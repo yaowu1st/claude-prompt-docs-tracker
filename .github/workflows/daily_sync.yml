@@ -1,0 +1,71 @@
+name: Daily Anthropic Prompt Docs Sync
+
+on:
+  schedule:
+    # Runs daily at 04:00 Beijing Time (UTC+8), i.e., 20:00 UTC
+    - cron: '0 20 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run sync verification only without writing or committing changes'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: claude-prompt-docs-daily-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-docs:
+    name: Sync & Prune Official Claude Prompt Docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Execute incremental sync and retired-model cleanup
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python scripts/sync_docs.py --dry-run
+          else
+            python scripts/sync_docs.py
+          fi
+
+      - name: Commit and push changes if detected
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No documentation additions, updates, or removals detected. Exiting cleanly."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add docs/ manifest.json CHANGELOG.md README.md
+
+          if git diff --staged --quiet; then
+            echo "No tracked documentation artifacts changed after staging. Exiting cleanly."
+            exit 0
+          fi
+
+          SYNC_DATE="$(date -u +'%Y-%m-%d')"
+          git commit -m "chore(docs): daily sync Anthropic prompt engineering docs (${SYNC_DATE})"
+          git push

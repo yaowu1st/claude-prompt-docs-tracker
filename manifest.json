@@ -1,0 +1,1854 @@
+{
+  "schema_version": "1.0",
+  "last_updated_utc": "2026-11-28T10:34:57Z",
+  "canonical_llms_txt": "https://platform.claude.com/llms.txt",
+  "summary": {
+    "total_synced_docs": 165,
+    "reference_portals_count": 6,
+    "added_in_last_sync": 165,
+    "updated_in_last_sync": 0,
+    "purged_in_last_sync": 0,
+    "skipped_inactive_model_pages_count": 10
+  },
+  "inactive_models_detected": [
+    {
+      "model_id": "claude-mythos-preview",
+      "status": "Deprecated",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-opus-4-5-20251101",
+      "status": "Deprecated",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-sonnet-4-5-20250929",
+      "status": "Deprecated",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-1.0",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-1.1",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-1.2",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-1.3",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-2.0",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-2.1",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-3-5-haiku-20241022",
+      "status": "Retired",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-3-5-sonnet-20240620",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-3-5-sonnet-20241022",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-3-7-sonnet-20250219",
+      "status": "Retired",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-3-haiku-20240307",
+      "status": "Retired",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-3-opus-20240229",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-3-sonnet-20240229",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-instant-1.0",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-instant-1.1",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-instant-1.2",
+      "status": "Retired",
+      "source": "model-deprecations#history"
+    },
+    {
+      "model_id": "claude-opus-4",
+      "status": "Retired",
+      "source": "models-overview"
+    },
+    {
+      "model_id": "claude-opus-4-1",
+      "status": "Retired",
+      "source": "models-overview"
+    },
+    {
+      "model_id": "claude-opus-4-1-20250805",
+      "status": "Retired",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-opus-4-20250514",
+      "status": "Retired",
+      "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-sonnet-4",
+      "status": "Retired",
+      "source": "models-overview"
+    },
+    {
+      "model_id": "claude-sonnet-4-20250514",
+      "status": "Retired",
+      "source": "model-deprecations#status"
+    }
+  ],
+  "skipped_inactive_model_pages": [
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3",
+      "model_slug": "claude-haiku-3",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3-5",
+      "model_slug": "claude-haiku-3-5",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-3",
+      "model_slug": "claude-opus-3",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4",
+      "model_slug": "claude-opus-4",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-1",
+      "model_slug": "claude-opus-4-1",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-5",
+      "model_slug": "claude-opus-4-5",
+      "status": "Deprecated",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-5",
+      "model_slug": "claude-sonnet-3-5",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-7",
+      "model_slug": "claude-sonnet-3-7",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4",
+      "model_slug": "claude-sonnet-4",
+      "status": "Retired",
+      "discovered_from": "llms.txt"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-5",
+      "model_slug": "claude-sonnet-4-5",
+      "status": "Deprecated",
+      "discovered_from": "llms.txt"
+    }
+  ],
+  "documents": {
+    "docs/01-prompt-engineering/about-claude__use-case-guides__commerce-agents.md": {
+      "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__commerce-agents.md",
+      "title": "Commerce agent",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "6913b5806638d5deb93f089e367794c8704e98f08b8d82de867858db9a1c12d7",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/about-claude__use-case-guides__content-moderation.md": {
+      "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__content-moderation.md",
+      "title": "Content moderation",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "c162fd2432cd88879d363dbd367ccee7b7ce35c0e691ed997159c373ad2c8b07",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/about-claude__use-case-guides__customer-support-chat.md": {
+      "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__customer-support-chat.md",
+      "title": "Customer support agent",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "30dd88152307c1cf916cefd8eb22ae697e8574c5cf3104f87a970f8240134dbc",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/about-claude__use-case-guides__legal-summarization.md": {
+      "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__legal-summarization.md",
+      "title": "Legal summarization",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "052339032aa2b4b7e85325948fd31304ac6d4f72fca65bd0d7775831283ea00a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/about-claude__use-case-guides__overview.md": {
+      "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__overview.md",
+      "title": "Guides to common use cases",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "3a7eccaee13a351db27bf548653eba15b93be1bf839ddf0d0193b9f3f7764ab5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/about-claude__use-case-guides__ticket-routing.md": {
+      "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__ticket-routing.md",
+      "title": "Ticket routing",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "19c2cf3270a86e476e37dd5a72d1e6c65715a05f94aec01c97a677e1d66ca08a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/anthropic__news__prompt-engineering-for-business-performance.md": {
+      "rel_path": "docs/01-prompt-engineering/anthropic__news__prompt-engineering-for-business-performance.md",
+      "title": "Prompt engineering for business performance",
+      "source_url": "https://www.anthropic.com/news/prompt-engineering-for-business-performance",
+      "fetch_url": "https://www.anthropic.com/news/prompt-engineering-for-business-performance",
+      "category": "01-prompt-engineering",
+      "sync_mode": "html_article",
+      "content_sha256": "12aa19323700a2a8f9d561f56fffeae030c14eb7eeb2bcb344d31ab81f500ac4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/anthropic__news__prompting-long-context.md": {
+      "rel_path": "docs/01-prompt-engineering/anthropic__news__prompting-long-context.md",
+      "title": "Prompt engineering for Claude's long context window",
+      "source_url": "https://www.anthropic.com/news/prompting-long-context",
+      "fetch_url": "https://www.anthropic.com/news/prompting-long-context",
+      "category": "01-prompt-engineering",
+      "sync_mode": "html_article",
+      "content_sha256": "6be0d65f2368759b20bda6ed1ca7546a1ac992dadfa4b28c4c3069ab3180d9a5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/build-with-claude__multilingual-support.md": {
+      "rel_path": "docs/01-prompt-engineering/build-with-claude__multilingual-support.md",
+      "title": "Multilingual support",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "2047974ba6f1ea4a1a2ec79b95467bbf0722229d2fe56738086675c9003b2e10",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/build-with-claude__prompt-engineering__claude-prompting-best-practices.md": {
+      "rel_path": "docs/01-prompt-engineering/build-with-claude__prompt-engineering__claude-prompting-best-practices.md",
+      "title": "Prompting best practices",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "d256bb522f8439a1a4c7b786c95487f6d404535dd5e2f867dc78057b09068bea",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/build-with-claude__prompt-engineering__overview.md": {
+      "rel_path": "docs/01-prompt-engineering/build-with-claude__prompt-engineering__overview.md",
+      "title": "Prompt engineering overview",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "20151366c81814b6e129bc98b9faa99bb58ff161eb8f40828cacc62e12ab6c1c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/build-with-claude__structured-outputs.md": {
+      "rel_path": "docs/01-prompt-engineering/build-with-claude__structured-outputs.md",
+      "title": "Structured outputs",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "7015bf60037f96592e5007580a5d7de08fe05d5b2abd85cfa49b2e6714c09fc4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/build-with-claude__working-with-messages.md": {
+      "rel_path": "docs/01-prompt-engineering/build-with-claude__working-with-messages.md",
+      "title": "Using the Messages API",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "6eb7002e1b0f276a69c44918806cb9962bcf03485d6e8f0ea326982db003e11e",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/claude__resources__articles__best-practices-for-prompt-engineering.md": {
+      "rel_path": "docs/01-prompt-engineering/claude__resources__articles__best-practices-for-prompt-engineering.md",
+      "title": "Best practices for prompt engineering for 2026",
+      "source_url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "fetch_url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "category": "01-prompt-engineering",
+      "sync_mode": "html_article",
+      "content_sha256": "3d1206c26ca6cf20356f03331a15608024292aec504752c93898563f40a8e286",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/cookbook__coding-prompting-for-frontend-aesthetics.md": {
+      "rel_path": "docs/01-prompt-engineering/cookbook__coding-prompting-for-frontend-aesthetics.md",
+      "title": "Prompting for frontend aesthetics",
+      "source_url": "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics",
+      "fetch_url": "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics",
+      "category": "01-prompt-engineering",
+      "sync_mode": "html_article",
+      "content_sha256": "326c698fd5b6c5c5de66ffee0ddb3ec34227c80bb6da2bf61b54b08248600c0d",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5-1.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5-1.md",
+      "title": "Claude Fable 5.1 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-1",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-1.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "7c8f6e31d96e1c429d5938d99f88fa761835ba47aabbdda79f8b2deeb5332a89",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5-2.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5-2.md",
+      "title": "Claude Fable 5.2 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-2",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-2.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "8a8bf2f33fe78f8e82ade676a00785e9036620adc8b45b4d5688dc7ee71127f6",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5.md",
+      "title": "Claude Fable 5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "82db37ae8d747bddc35782f46cfdabd0968923d8023ab12ecf5524fae1c0d43e",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-haiku-4-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-haiku-4-5.md",
+      "title": "Claude Haiku 4.5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-4-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-4-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "53170a0b35b61588baf4cd99156bb507ddd23c1f3f696473ffcea02aea36ab43",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-haiku-5-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-haiku-5-5.md",
+      "title": "Claude Haiku 5.5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-5-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-5-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "110160072a8f2fb09b84462eba97ab3f285fd310a08511f24e7a49750e0cecf1",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-6.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-6.md",
+      "title": "Claude Opus 4.6 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-6",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-6.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "3ca2823ae1d5a3205c493a6877de9bad91643fe949cbec7a13b0ad9bcdf2c72a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-7.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-7.md",
+      "title": "Claude Opus 4.7 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-7",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-7.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "0993bc6e7cf71c86443e703d61c076e88f715e182cf1e86183aba1ddb07410b7",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-8.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-8.md",
+      "title": "Claude Opus 4.8 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-8",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-8.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "8ef1d7e37a1272c3d1c5463844546b3c087fc9232b29dad22410a39aacbbed9d",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5-5.md",
+      "title": "Claude Opus 5.5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "c7fe90fcac2f850b1825db668db8adf780029e65d97d8f815ed0568292f2dcd0",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5.md",
+      "title": "Claude Opus 5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "84c90dabd1c725f91570f6327ee35e1dbe97f526a769344de14f34f2f551e431",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-4-6.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-4-6.md",
+      "title": "Claude Sonnet 4.6 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-6",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-6.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "4ca05b19a67fce81bcda456145409329116552cb963cd036f72931b90c8caef1",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5-5.md",
+      "title": "Claude Sonnet 5.5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "c82c5eac77405ce5a17452d9aaeeb36a133fe002c0d0f41c669614c0b5ab38e3",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5.md",
+      "title": "Claude Sonnet 5 system prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "8f5476f48c271749b035317b05be94b853ea54f0f9eca55d24e4dd8635a1d4d4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/01-prompt-engineering/release-notes__system-prompts__overview.md": {
+      "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__overview.md",
+      "title": "System prompts",
+      "source_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "be72f814c72e6db3fd8b590917f1057c447c3bb7180ba4ac499cd6ca2894b4c3",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/about-claude__model-deprecations.md": {
+      "rel_path": "docs/02-models-and-thinking/about-claude__model-deprecations.md",
+      "title": "Model deprecations",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "a00f0c230f8d9c403c0cc8593fb90312ab3468fdd16bc26a0ced7bc209cc2f56",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/about-claude__models__migration-guide.md": {
+      "rel_path": "docs/02-models-and-thinking/about-claude__models__migration-guide.md",
+      "title": "Migration guides",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/models/migration-guide",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/models/migration-guide.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "575f3553dfb313cae750ead967d89a95402a0cae76aca52f8871ce5888ae339b",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/anthropic__news__visible-extended-thinking.md": {
+      "rel_path": "docs/02-models-and-thinking/anthropic__news__visible-extended-thinking.md",
+      "title": "Claude’s extended thinking",
+      "source_url": "https://www.anthropic.com/news/visible-extended-thinking",
+      "fetch_url": "https://www.anthropic.com/news/visible-extended-thinking",
+      "category": "02-models-and-thinking",
+      "sync_mode": "html_article",
+      "content_sha256": "358bc502ae8e068e151e39f4eb4fe8ebdee85fd74f53be1a7a7e32298063d7ee",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__effort-per-message.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__effort-per-message.md",
+      "title": "Per-message effort",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "296754c0272c1fa605ad532595137bf6322f901979ef0ab7545f649901b51cba",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__effort.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__effort.md",
+      "title": "Effort",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "6c7a8056739056a6e0aa458524da25b9f414ddc908392390aa44f35a32bbe572",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__extended-thinking.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__extended-thinking.md",
+      "title": "Extended thinking",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "b87e6919dbaaa640e770790c3c765da363e25209f0bf4856a6715428ea6b1d14",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__handling-stop-reasons.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__handling-stop-reasons.md",
+      "title": "Stop reasons and fallback",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "0824657160ad4e112455310c4d9c832fcf2eec16705b49342a5cf352e4a8c1ae",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__mid-conversation-effort-example.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__mid-conversation-effort-example.md",
+      "title": "Build an orchestration mode",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "91ae0ad84c5617c5dab5ccc24123d2b0b83c6ffa1b6482ba88d10adf6f2677d4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__preserved-thinking.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__preserved-thinking.md",
+      "title": "Preserved thinking",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "4ff06fcf0c479f34d316b0dbdaf2c8d6fe4b4f536a0b63182ea331ce294999a6",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__preserved-thinking__change-tools-or-instructions.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__preserved-thinking__change-tools-or-instructions.md",
+      "title": "Change tools or instructions without failing the prefix check",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "a24e1a8058899fe4d91a59f690366411ab44d0074bc7f4b65bc90c968f478d84",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__preserved-thinking__fix-bound-to-a-different-conversation.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__preserved-thinking__fix-bound-to-a-different-conversation.md",
+      "title": "Fix a thinking block bound to a different conversation",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "3c8255efa5be9c48579b3723b288fb101701553a929338939dbab9548bd63acc",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__preserved-thinking__prefix-checks.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__preserved-thinking__prefix-checks.md",
+      "title": "Prefix checks on thinking blocks",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "1d3085f4e6f4d49e3d682676d8f9af8fc999b181416a601f1641841373a04145",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-1.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-1.md",
+      "title": "Prompting Claude Fable 5.1",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "6aa8785ba14b923e27655e738858607821cb8322106f48bcfa6552d1c672c682",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-2.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-2.md",
+      "title": "Prompting Claude Fable 5.2",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "c977aaac718dfec6f6af121506a4204521660b494798547e38fb7aa77290331e",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5.md",
+      "title": "Prompting Claude Fable 5",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "41776a241abd0d179c46a58a8425473db2d3a390c2923c6a6c4610f6f2a4e0d8",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-haiku-5-5.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-haiku-5-5.md",
+      "title": "Prompting Claude Haiku 5.5",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "11d09b2a422e36123f74a592590d4c50f0ef6e4202e32d5d9c0ea115e3f8e68c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-4-8.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-4-8.md",
+      "title": "Prompting Claude Opus 4.8",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "b023dc11b4a4e7c85056cf2c41f70317458a24f746b6f71074e446a6c851ac5b",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5-5.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5-5.md",
+      "title": "Prompting Claude Opus 5.5",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "6affae1a4667aff7461513adebd88e79104a27f7a7bf366465e803c3b1d166b4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5.md",
+      "title": "Prompting Claude Opus 5",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "a85413748a30637c6b0cd6e42130f1209844f93ab50dbeba543b1fe3429a652f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5-5.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5-5.md",
+      "title": "Prompting Claude Sonnet 5.5",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "1ee620b5e12cd48a8fcf34218108e94893bd5d7dbb9d5234f2b1ce541f9a0c7a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5.md",
+      "title": "Prompting Claude Sonnet 5",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "37699c8b6a18ef2228ffc2914052fd99c5491fbd7c4690402f66308808675d07",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__refusals-and-fallback.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__refusals-and-fallback.md",
+      "title": "Refusals and fallback",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "9c2d4835e70e9901d27003ade09e2e24456080fa6b6d9578854f6b2a07b407d4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__thinking-steering-and-cost.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__thinking-steering-and-cost.md",
+      "title": "Steering thinking",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "11058ae811fdfc2c4e78dfde7f5d7976227e0c4f00d708bc6f34109c76786764",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__thinking-tool-workflows.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__thinking-tool-workflows.md",
+      "title": "Thinking in tool and multi-turn workflows",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "b97d7e65f91888ee043ab778711a2aaa8f515a84824d20a3f0d91713d6b84eb2",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__thinking-troubleshooting.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__thinking-troubleshooting.md",
+      "title": "Troubleshooting thinking",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "d6d5c019fa2f49c9345659d90712584788b51dd624dcdf34159a5bf4c5ce4f1c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/build-with-claude__thinking.md": {
+      "rel_path": "docs/02-models-and-thinking/build-with-claude__thinking.md",
+      "title": "Thinking",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/thinking.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "c9753d4aadb5abbb90ef043040c4e05aa94b9e9a6baffac3c978a766bd4ca01a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking-with-tool-use.md": {
+      "rel_path": "docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking-with-tool-use.md",
+      "title": "Extended thinking with tool use",
+      "source_url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use",
+      "fetch_url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use",
+      "category": "02-models-and-thinking",
+      "sync_mode": "html_article",
+      "content_sha256": "f999331657f31ef5c9d8853da55d49f90d8576619ae6c5332a88aa8daf6bbc6a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking.md": {
+      "rel_path": "docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking.md",
+      "title": "Extended thinking",
+      "source_url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking",
+      "fetch_url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking",
+      "category": "02-models-and-thinking",
+      "sync_mode": "html_article",
+      "content_sha256": "f975fa6824325b4f72511f1a5e4a49e98a3b50904bff9986f9854e23dae326c5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/models__fable-5-2__migration-guide.md": {
+      "rel_path": "docs/02-models-and-thinking/models__fable-5-2__migration-guide.md",
+      "title": "Claude Fable 5.2 and Claude Mythos 5.2 migration guide",
+      "source_url": "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide",
+      "fetch_url": "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "0e89cf50f1a89cffd057c7ddd0fc79d4be70955a028b7f1cc91236750ae0c00c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/models__haiku-5-5__migration-guide.md": {
+      "rel_path": "docs/02-models-and-thinking/models__haiku-5-5__migration-guide.md",
+      "title": "Claude Haiku 5.5 migration guide",
+      "source_url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide",
+      "fetch_url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "802d8ccb71997c5f2b641e3a2c9fff04a38c7ec4f72c9ad12b790ef5a862989f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/models__opus-5-5__migration-guide.md": {
+      "rel_path": "docs/02-models-and-thinking/models__opus-5-5__migration-guide.md",
+      "title": "Claude Opus 5.5 migration guide",
+      "source_url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+      "fetch_url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "61697db8a5a0c459101f99e116a2a9a4d5aa10f8ae9370ae6773577cc9d83f29",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md": {
+      "rel_path": "docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md",
+      "title": "Claude Sonnet 5.5 migration guide",
+      "source_url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+      "fetch_url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "d9b03a06af5d8a25529e008d249f083d7943fc1591e02c688f7a5d84d9695c86",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md": {
+      "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md",
+      "title": "Handle streaming refusals",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "46066647200d59d9655f7655b7efe6fda25f50c05a2051d38ba4bf241abceae6",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__increase-consistency.md": {
+      "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__increase-consistency.md",
+      "title": "Increase output consistency",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "945267bb533a31929a532257eee8beeb9caca35a879518ff7e8849c59439247f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__mitigate-jailbreaks.md": {
+      "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__mitigate-jailbreaks.md",
+      "title": "Mitigate jailbreaks and prompt injections",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "8bc1198e290c3b5f3f917d64ba038506dbaeb4163e9d481a0561364d2a236a3d",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-hallucinations.md": {
+      "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-hallucinations.md",
+      "title": "Reduce hallucinations",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "db2e6ea7a662e9226326811a2fe4974ace2fb9eefbf073dbcba5429259151462",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-latency.md": {
+      "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-latency.md",
+      "title": "Reducing latency",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "175b7806f658eb36c9c07ad5122dff9abf0ec885b364affdc446e834cd71228f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-prompt-leak.md": {
+      "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-prompt-leak.md",
+      "title": "Reduce prompt leak",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak.md",
+      "category": "02-models-and-thinking",
+      "sync_mode": "platform_md",
+      "content_sha256": "34ff119367696433b189236ada35b7f92afab8a602e33a4b4f8786d545829508",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__agent-skills__best-practices.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__agent-skills__best-practices.md",
+      "title": "Skill authoring best practices",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "b379cbb3f46402a22e86da3b1590fdfbdc04ccde9a9d1e2b3e9f078f7e48ced9",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__agent-skills__claude-api-skill.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__agent-skills__claude-api-skill.md",
+      "title": "Claude API skill",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "ac937466f8c5b0eef79fc4d99a9b6c8620afc7b51deea7d9e3bddeede55e135a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__agent-skills__enterprise.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__agent-skills__enterprise.md",
+      "title": "Skills for enterprise",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "63a53226318e0ee603067702e8e4befd0441e216d4c7f97d6933c211ba6ac060",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__agent-skills__overview.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__agent-skills__overview.md",
+      "title": "Agent Skills",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "4bd8f5b054fcce5bf3f381b33599c8da78519d185fd824540b6ab69d0d123984",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__agent-skills__quickstart.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__agent-skills__quickstart.md",
+      "title": "Get started with Agent Skills in the API",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "f1dcd5ff5da5f12477061deeefdb63318e77e5277a931b9b037152730378a7d4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__mcp-connector.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__mcp-connector.md",
+      "title": "MCP connector",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "5a376d11e1616adf969fefca13d04da7cbbdb3d7968e20ca6adfe77af4bb2af7",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md",
+      "title": "Remote MCP servers",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "4798ce465485ddeedd4e24a04338e3b3959cb0f24dbfe65410289978230aa09a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__advisor-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__advisor-tool.md",
+      "title": "Advisor tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "e1c524c8a0a2edc9efb9b5d8a90d89e0eb37ca5814c7ecfafc4c6fef06c687ad",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__bash-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__bash-tool.md",
+      "title": "Bash tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "613dfcde9cd5b41db09abc18ec8edbe82d575ff84633024c33f18aa7d1c54208",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-sdk.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-sdk.md",
+      "title": "Browser and computer use with the SDK toolsets",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "111cb75e9b63102d6d7539053d19850ede2f3dcb8cac795b7ec4e9e7822e9904",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-tool.md",
+      "title": "Browser use tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "564b6b81a2e6165272105e39f955a361bb697b8475524d006f3fb958b5de0733",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__build-a-tool-using-agent.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__build-a-tool-using-agent.md",
+      "title": "Tutorial: Build a tool-using agent",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "ad88808bd6b2465ebf7401ee04b4311d7ecc0753514a23d8e850c77cd9a9eb0a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__code-execution-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__code-execution-tool.md",
+      "title": "Code execution tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "f99c392bd4086ad34771e4d6ff8b0f415688d12168cf3545ae5e58b5e995987a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__computer-use-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__computer-use-tool.md",
+      "title": "Computer use tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "77bbe4dd99e362338ade149ec17da96bc35392033dc257677e96fa83eca26b54",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__define-tools.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__define-tools.md",
+      "title": "Define tools",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "6cff46d60d01f899264430ebe2d8bca363a918bc76ea1f54dbcbe9ab86224ee3",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__fine-grained-tool-streaming.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__fine-grained-tool-streaming.md",
+      "title": "Fine-grained tool streaming",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "b97fbbbcd51d3079612940f23eb067895ad2aade2a22b08b52211c7ae21ac7f9",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__handle-tool-calls.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__handle-tool-calls.md",
+      "title": "Handle tool calls",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "6f9bc51db5d662c515c22b66fbfb8ddf768a3cf4a003ef718bf0bbc5aa7bad08",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__how-tool-use-works.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__how-tool-use-works.md",
+      "title": "How tool use works",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "255a74b56f32627403b72887af939f9ecd83912115827d063f76608d983dcd6a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__manage-tool-context.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__manage-tool-context.md",
+      "title": "Manage tool context",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "622cd8506f2322973bee2bda2878d57937f3d2b8a77066f2b02cb844be679ae0",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__memory-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__memory-tool.md",
+      "title": "Memory tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "f6b538e3a28428d5c1198d9877ea424718176e1a6028f57ae857334e8bcf15c1",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__overview.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__overview.md",
+      "title": "Tool use with Claude",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "3b6cb244c9890dab7f2c955de4383e7f2c02ad4d73bcccfc088176466cd87b66",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__parallel-tool-use.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__parallel-tool-use.md",
+      "title": "Parallel tool use",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "a3f67ce767bae97717a991638a2e823dbbe09fdbc2ce3e94cd854af837172c94",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__programmatic-tool-calling.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__programmatic-tool-calling.md",
+      "title": "Programmatic tool calling",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "92cde1070fbe71bf07e7f5223bcb5435e7f47be1357d9f06c18452adad7c54fc",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__server-tools.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__server-tools.md",
+      "title": "Server tools",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "0067cf06150d608d84fb833d288a9d74ca139e2fab89a710143f9be7101c42e5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__strict-tool-use.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__strict-tool-use.md",
+      "title": "Strict tool use",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "adda78f0f3386157ea038c379a42cd036bea401a4bd08d3952f8219617114872",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__text-editor-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__text-editor-tool.md",
+      "title": "Text editor tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "68303659e1b62db235b92c3a451cf4b5dedf6c91d35035190bf0f5c67c668984",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__tool-combinations.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__tool-combinations.md",
+      "title": "Tool combinations",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "f55d7e23d64ee4229adff17b084c7e0e30674adcbe790faf2d5d244d1d03abca",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__tool-reference.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__tool-reference.md",
+      "title": "Tool reference",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "d49f823c72e9e0416140511456c75ee0207b5d8380bcc4acdc0c32b7abd8a7b8",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__tool-runner.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__tool-runner.md",
+      "title": "Tool runner (SDK)",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "8cee008130e96f6d05fb60a969bb5dd07d64cf4032fc04c194da35e04d1c31f5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__tool-search-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__tool-search-tool.md",
+      "title": "Tool search tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "2970304a6f29c58764775d3437752d67b4f95a4b4418eb6190e6d6bea0e30bda",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__tool-use-with-prompt-caching.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__tool-use-with-prompt-caching.md",
+      "title": "Tool use with prompt caching",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "3ecbfbf494e97f0702e9b149e559354711c6799217706396b10a9c884a8eea6c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__troubleshooting-tool-use.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__troubleshooting-tool-use.md",
+      "title": "Troubleshooting tool use",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "6edaf0eeefb4f5d65a1e3e85227c5b6f6f864ae1f3b6c03caebef898ed2c4c8f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__web-fetch-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__web-fetch-tool.md",
+      "title": "Web fetch tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "349bf61b1c8476f066fbebd8baa701ad8e010d99c1e7d34ae925ae2eb6412e2c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/agents-and-tools__tool-use__web-search-tool.md": {
+      "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__web-search-tool.md",
+      "title": "Web search tool",
+      "source_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+      "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "f142a1feb904d047d588f6716d32a088a9fd048d29fb94ad67bc7260c0d5f966",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__advanced-tool-use.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__advanced-tool-use.md",
+      "title": "Introducing advanced tool use on the Claude Developer Platform",
+      "source_url": "https://www.anthropic.com/research/advanced-tool-use",
+      "fetch_url": "https://www.anthropic.com/research/advanced-tool-use",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "8dd91c73190226458c43fb789df6cff02a86fc1b56c647af1af044a583067e29",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__building-effective-agents.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__building-effective-agents.md",
+      "title": "Building effective agents",
+      "source_url": "https://www.anthropic.com/research/building-effective-agents",
+      "fetch_url": "https://www.anthropic.com/research/building-effective-agents",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "c04b60b330ca69e230f2abd143d46e3aad780d932f65bd340649a7e1bf47aabf",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__claude-think-tool.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__claude-think-tool.md",
+      "title": "The \"think\" tool : Enabling Claude to stop and think in complex tool use situations",
+      "source_url": "https://www.anthropic.com/research/claude-think-tool",
+      "fetch_url": "https://www.anthropic.com/research/claude-think-tool",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "e6a2b2100a09c24a6d4debad484a3c8e623b830f2b91896cf820f49202bfbc6f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__components-of-agent-memory.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__components-of-agent-memory.md",
+      "title": "The components of agent memory",
+      "source_url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "fetch_url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "3178e826668bfd12852e2d2808737c4bbb683fe523b90428337a8ec8ef469c3b",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__contextual-retrieval.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__contextual-retrieval.md",
+      "title": "Introducing Contextual Retrieval",
+      "source_url": "https://www.anthropic.com/research/contextual-retrieval",
+      "fetch_url": "https://www.anthropic.com/research/contextual-retrieval",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "387a2285e9d169500eec1bd3279da7e5ba5c986fc3e8e8bcaaf018dae1276a1a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__effective-context-engineering-for-ai-agents.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__effective-context-engineering-for-ai-agents.md",
+      "title": "Effective context engineering for AI agents",
+      "source_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "fetch_url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "b2200a1cd3e1d57005209fe94a19f5bd262063757b9b04fb711e056421f462d1",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__effective-harnesses-for-long-running-agents.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__effective-harnesses-for-long-running-agents.md",
+      "title": "Effective harnesses for long-running agents",
+      "source_url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "fetch_url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "d09cb5f3431d762b68c797b70400ac9fed30992a2a722e21c31768fa1b266264",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__equipping-agents-for-the-real-world-with-agent-skills.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__equipping-agents-for-the-real-world-with-agent-skills.md",
+      "title": "Equipping agents for the real world with Agent Skills",
+      "source_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "fetch_url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "c8a4566830021f0538f0da6802d8d1860eca32899677a0bfc4d3e7e044c64266",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__multi-agent-research-system.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__multi-agent-research-system.md",
+      "title": "How we built our multi-agent research system",
+      "source_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "fetch_url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "6712ec25884fc9f769022a86408038b58ddd2fb1fd011fec17c16b5f9440c4dd",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/anthropic__research__writing-tools-for-agents.md": {
+      "rel_path": "docs/03-context-and-agents/anthropic__research__writing-tools-for-agents.md",
+      "title": "Writing effective tools for agents — with agents",
+      "source_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "fetch_url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "5e9bd757c9104cd6cf99c54feb4a1d5277408c97c8c9b2deee62f482c835a9e5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__cache-diagnostics.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__cache-diagnostics.md",
+      "title": "Cache diagnostics",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "8e44de602f841122a3d6fb9510b3a5b9b6036b71c3d13d1f022d47df44d9485c",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__citations.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__citations.md",
+      "title": "Citations",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/citations.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "e4e2fc32db68ff62d71d682aa4bd73918db8c745ddd54cf4127eda8056e47b7e",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__compaction-background.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__compaction-background.md",
+      "title": "Compaction in the background",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-background",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-background.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "c80d166a0dc31406abcde1de8492e3a9daf1469eb68e9c61f7b177ce71b7be26",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__compaction-keep-recent-turns.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__compaction-keep-recent-turns.md",
+      "title": "Compaction that keeps recent turns",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "ed7c455061569fe8555edd8d4519c04e1ba57005d07be5b0234f7b29e9799706",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__compaction-on-demand.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__compaction-on-demand.md",
+      "title": "Compaction on demand",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "18c80a23985c9276d64d9c4b4ced7c6494cb7e23f616eba5182b9611183f1009",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__compaction-thinking-blocks.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__compaction-thinking-blocks.md",
+      "title": "Compaction and preserved thinking",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "f6021a274d566e7a0a43cd6bf95cb139a7344d943cb9c5a0e60db9e3eaa416a4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__compaction-threshold.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__compaction-threshold.md",
+      "title": "Compaction at a token threshold",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "0a9e1f84784c1ac0fba3902e84be8ed6320f25e7ef12d40eb31437a6138801b5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__compaction.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__compaction.md",
+      "title": "Compaction overview",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/compaction.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "fdb812d92e8499c680b67cb5ec8d5449e7c9105576c3b42771909b473fd13e4b",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__context-editing.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__context-editing.md",
+      "title": "Context editing",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/context-editing.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "51e44f5bce71a3f3534aeeaa0c3d3f811d283d3095b992b47c2e8883bba55cb9",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__context-windows.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__context-windows.md",
+      "title": "Context windows",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/context-windows.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "852b36195f24325b706a1c427aab9f6740b72750489281b408e2d9b943bde5e5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__mid-conversation-system-messages.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__mid-conversation-system-messages.md",
+      "title": "Mid-conversation system messages and tool changes",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "9f258a64bb2255e85c72d41b2dcd8d55982fa2e0727e3793e412399a7fb28926",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__prompt-caching.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__prompt-caching.md",
+      "title": "Prompt caching",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "72e9aee03bf26dc83d8c9c4751338c89d9f3f2a64aa5efc8937e2418122cd37d",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__search-results.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__search-results.md",
+      "title": "Search results",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/search-results.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "6ec840aeef264177506d76136258f868b255e05ede9e429ba8c5003670372123",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__skills-guide.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__skills-guide.md",
+      "title": "Using Agent Skills with the API",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/skills-guide",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/skills-guide.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "72e750efe262280eff0836a97a45a7618d93217797e6143de3f00187dfb0abe5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__task-budgets.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__task-budgets.md",
+      "title": "Task budgets",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "c4ac2faa48606d1ec5fd741d552c5ec8f5fba4943dadd3ffedf7fbfaed1618af",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/build-with-claude__token-counting.md": {
+      "rel_path": "docs/03-context-and-agents/build-with-claude__token-counting.md",
+      "title": "Token counting",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/token-counting.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "67328c3b0248b58192a641922087224c4db4a0fffff6cfac8577fd12f249ca91",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/claude__resources__articles__1m-context-ga.md": {
+      "rel_path": "docs/03-context-and-agents/claude__resources__articles__1m-context-ga.md",
+      "title": "1M context is now generally available for Opus 4.6 and Sonnet 4.6",
+      "source_url": "https://claude.com/resources/articles/1m-context-ga",
+      "fetch_url": "https://claude.com/resources/articles/1m-context-ga",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "b464158c5c176a546af6d930929b1e277d48809b4d7a9f3e3134cd0157ce41d7",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/claude__resources__articles__context-management.md": {
+      "rel_path": "docs/03-context-and-agents/claude__resources__articles__context-management.md",
+      "title": "Managing context on the Claude Developer Platform",
+      "source_url": "https://claude.com/resources/articles/context-management",
+      "fetch_url": "https://claude.com/resources/articles/context-management",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "aca42987001afb8e059903935ff966dbd9c07294b02ed37a05d8a24cfb926b04",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md": {
+      "rel_path": "docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md",
+      "title": "Improving frontend design through Skills",
+      "source_url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+      "fetch_url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "f1207b435ca46ad94d412dddbc2e35c8acfd8055d73ebeb182c37069c7acd425",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/claude__resources__articles__prompt-caching.md": {
+      "rel_path": "docs/03-context-and-agents/claude__resources__articles__prompt-caching.md",
+      "title": "Prompt caching with Claude",
+      "source_url": "https://claude.com/resources/articles/prompt-caching",
+      "fetch_url": "https://claude.com/resources/articles/prompt-caching",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "662656327b74f16d957e037f96cc6b1e6cd96436ce8e02c8cca5e10c38c6d529",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/claude__resources__guides__building-effective-ai-agents.md": {
+      "rel_path": "docs/03-context-and-agents/claude__resources__guides__building-effective-ai-agents.md",
+      "title": "Building Effective AI Agents: Architecture Patterns and Implementation Frameworks",
+      "source_url": "https://claude.com/resources/guides/building-effective-ai-agents",
+      "fetch_url": "https://claude.com/resources/guides/building-effective-ai-agents",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "a6c8227ff3118670c1efa8b73b01e5c56c0b8f6d300ad14bc8e6ab3c38acfae7",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/claude__resources__guides__the-complete-guide-to-building-skills-for-claude.md": {
+      "rel_path": "docs/03-context-and-agents/claude__resources__guides__the-complete-guide-to-building-skills-for-claude.md",
+      "title": "The Complete Guide to Building Skills for Claude",
+      "source_url": "https://claude.com/resources/guides/the-complete-guide-to-building-skills-for-claude",
+      "fetch_url": "https://claude.com/resources/guides/the-complete-guide-to-building-skills-for-claude",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "dadb40dd040c00f0ecd4b158ae555342b5a21ebd56c61e44a8a330d6b500e781",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/cookbook__misc-prompt-caching.md": {
+      "rel_path": "docs/03-context-and-agents/cookbook__misc-prompt-caching.md",
+      "title": "Prompt caching through the Claude API",
+      "source_url": "https://platform.claude.com/cookbook/misc-prompt-caching",
+      "fetch_url": "https://platform.claude.com/cookbook/misc-prompt-caching",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "60f894ddd1ae8ca78ff0656e4b8fa08713388944e0add9a0c8a3caca81053e18",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/cookbook__misc-session-memory-compaction.md": {
+      "rel_path": "docs/03-context-and-agents/cookbook__misc-session-memory-compaction.md",
+      "title": "Session memory compaction",
+      "source_url": "https://platform.claude.com/cookbook/misc-session-memory-compaction",
+      "fetch_url": "https://platform.claude.com/cookbook/misc-session-memory-compaction",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "522f383ee4610f3bd7e54011dfb7e32803fa4ed9c28267f2a98fea70759f5951",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/cookbook__misc-speculative-prompt-caching.md": {
+      "rel_path": "docs/03-context-and-agents/cookbook__misc-speculative-prompt-caching.md",
+      "title": "Speculative prompt caching",
+      "source_url": "https://platform.claude.com/cookbook/misc-speculative-prompt-caching",
+      "fetch_url": "https://platform.claude.com/cookbook/misc-speculative-prompt-caching",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "2f41df6edcc3a88d96446bc3f116ea7068eba94102eeb90f8a07b2d11d168860",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/cookbook__tool-use-automatic-context-compaction.md": {
+      "rel_path": "docs/03-context-and-agents/cookbook__tool-use-automatic-context-compaction.md",
+      "title": "Automatic context compaction",
+      "source_url": "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction",
+      "fetch_url": "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "18dee5ff3a43f972be1f5e6005fc9e594045c2c259f29d7905d9193f66bba001",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/cookbook__tool-use-context-engineering-context-engineering-tools.md": {
+      "rel_path": "docs/03-context-and-agents/cookbook__tool-use-context-engineering-context-engineering-tools.md",
+      "title": "Context engineering: memory, compaction, and tool clearing",
+      "source_url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
+      "fetch_url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
+      "category": "03-context-and-agents",
+      "sync_mode": "html_article",
+      "content_sha256": "856765ff29a51122bf4ddc81835a2c531c36736733591033be9eb65e3838f43a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__agent-setup.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__agent-setup.md",
+      "title": "Define your agent",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/agent-setup.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "15c474080b3f2cf14134a426ba2e24c1e9a8941268da52e9ffbee4fbbce150a8",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__define-outcomes.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__define-outcomes.md",
+      "title": "Define outcomes",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/define-outcomes",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/define-outcomes.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "0d9fa2fa106de6eb5759ff06965d62dfae47481cfa87ca15f8ad1d4034d39831",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__dreams.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__dreams.md",
+      "title": "Dreams",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/dreams.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "8eb106365322fbe76b261e459f8afbff7062b216335b639bddffb985bbd74f2a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__memory.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__memory.md",
+      "title": "Using agent memory",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/memory",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/memory.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "23355c168536531a81c3cd8e7c90fbc0ecad77d38585d565c2dde31bf82a51aa",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__multiagent-orchestration.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__multiagent-orchestration.md",
+      "title": "Multiagent orchestration",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "12ef5689ee70b1c1c12f0daee801f9404cad7227bb3e7a59623dfb38180d3b2d",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__overview.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__overview.md",
+      "title": "Claude Managed Agents overview",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "887a715da8bbce5f81ca6dd82ac8cce92b748cb155d02879556b374bc0ead249",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__skills.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__skills.md",
+      "title": "Skills",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/skills",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/skills.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "b58ddd97ded6883cf3bb64775e342b3ed8b79a77c8b26869c431eb41a115f883",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/03-context-and-agents/managed-agents__tools.md": {
+      "rel_path": "docs/03-context-and-agents/managed-agents__tools.md",
+      "title": "Tools",
+      "source_url": "https://platform.claude.com/docs/en/managed-agents/tools",
+      "fetch_url": "https://platform.claude.com/docs/en/managed-agents/tools.md",
+      "category": "03-context-and-agents",
+      "sync_mode": "platform_md",
+      "content_sha256": "35a822549696d09729f9252d6bc8710c539369cef342a534ae0e8642e19e7f65",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/about-claude__additional-resources.md": {
+      "rel_path": "docs/04-tools-and-tutorials/about-claude__additional-resources.md",
+      "title": "Additional resources",
+      "source_url": "https://platform.claude.com/docs/en/about-claude/additional-resources",
+      "fetch_url": "https://platform.claude.com/docs/en/about-claude/additional-resources.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "platform_md",
+      "content_sha256": "b106a71d484044c961508bce82c63cb408c4fab071ac93718474ec2d672ef36f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/anthropic__research__demystifying-evals-for-ai-agents.md": {
+      "rel_path": "docs/04-tools-and-tutorials/anthropic__research__demystifying-evals-for-ai-agents.md",
+      "title": "Demystifying evals for AI agents",
+      "source_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "fetch_url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "3c3c775e06e1a5fe5bad1d1eabc0cf576fd5767f53d8d1500987d746cc0e76a5",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/claude__resources__articles__evaluate-prompts.md": {
+      "rel_path": "docs/04-tools-and-tutorials/claude__resources__articles__evaluate-prompts.md",
+      "title": "Evaluate prompts in the developer console",
+      "source_url": "https://claude.com/resources/articles/evaluate-prompts",
+      "fetch_url": "https://claude.com/resources/articles/evaluate-prompts",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "dc471667564f60dc67fe056e767c9de466b64a9af4fb33149aa8d07dec79d03a",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/claude__resources__articles__prompt-generator.md": {
+      "rel_path": "docs/04-tools-and-tutorials/claude__resources__articles__prompt-generator.md",
+      "title": "Generate better prompts in the developer console",
+      "source_url": "https://claude.com/resources/articles/prompt-generator",
+      "fetch_url": "https://claude.com/resources/articles/prompt-generator",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "5bab58337b169e900055bc9c2df395856713c086a3ae14acea7349e88e576971",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/claude__resources__articles__prompt-improver.md": {
+      "rel_path": "docs/04-tools-and-tutorials/claude__resources__articles__prompt-improver.md",
+      "title": "Improve your prompts in the developer console",
+      "source_url": "https://claude.com/resources/articles/prompt-improver",
+      "fetch_url": "https://claude.com/resources/articles/prompt-improver",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "fb49736e1a2d9238a650607e9eab22a9c674d81fa4f6b286fbdd6319b6802d3d",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/claude__resources__articles__upgraded-anthropic-console.md": {
+      "rel_path": "docs/04-tools-and-tutorials/claude__resources__articles__upgraded-anthropic-console.md",
+      "title": "Get to production faster with the upgraded Anthropic Console",
+      "source_url": "https://claude.com/resources/articles/upgraded-anthropic-console",
+      "fetch_url": "https://claude.com/resources/articles/upgraded-anthropic-console",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "dcf2789a50f1d232c56442fe5a5937e28e61b7d044f0df2490ec04da1c4467c7",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/claude_api_primer.md": {
+      "rel_path": "docs/04-tools-and-tutorials/claude_api_primer.md",
+      "title": "API usage primer for Claude",
+      "source_url": "https://platform.claude.com/docs/en/claude_api_primer",
+      "fetch_url": "https://platform.claude.com/docs/en/claude_api_primer.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "platform_md",
+      "content_sha256": "6b18fa71e71260feb7544c9f9300f0af9e9c89d2ed952b8f4fc103762de385cd",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/cookbook__managed-agents-cma-prompt-versioning-and-rollback.md": {
+      "rel_path": "docs/04-tools-and-tutorials/cookbook__managed-agents-cma-prompt-versioning-and-rollback.md",
+      "title": "Managed Agents tutorial: prompt versioning and rollback",
+      "source_url": "https://platform.claude.com/cookbook/managed-agents-cma-prompt-versioning-and-rollback",
+      "fetch_url": "https://platform.claude.com/cookbook/managed-agents-cma-prompt-versioning-and-rollback",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "54c9d51b8f378c86384bdcd297faeb708ae872aba75a0fd5c8debbab8ad61b15",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/cookbook__misc-building-evals.md": {
+      "rel_path": "docs/04-tools-and-tutorials/cookbook__misc-building-evals.md",
+      "title": "Building evals",
+      "source_url": "https://platform.claude.com/cookbook/misc-building-evals",
+      "fetch_url": "https://platform.claude.com/cookbook/misc-building-evals",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "f14b30c26296b77966ca6cfdf1b604f1f85ed49eaabd945424e8fed680b39227",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/cookbook__misc-generate-test-cases.md": {
+      "rel_path": "docs/04-tools-and-tutorials/cookbook__misc-generate-test-cases.md",
+      "title": "Generate synthetic test data for your prompt template",
+      "source_url": "https://platform.claude.com/cookbook/misc-generate-test-cases",
+      "fetch_url": "https://platform.claude.com/cookbook/misc-generate-test-cases",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "91f93336a105f1a90efa0bb62a53dccca72a0362cb71bb06a6a208da907115f9",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/cookbook__misc-metaprompt.md": {
+      "rel_path": "docs/04-tools-and-tutorials/cookbook__misc-metaprompt.md",
+      "title": "Metaprompt",
+      "source_url": "https://platform.claude.com/cookbook/misc-metaprompt",
+      "fetch_url": "https://platform.claude.com/cookbook/misc-metaprompt",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "b3293402a78fb50e3ae3b07503a656e0b0004d01ed1bfac14784348cab30099f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/cookbook__tool-evaluation-tool-evaluation.md": {
+      "rel_path": "docs/04-tools-and-tutorials/cookbook__tool-evaluation-tool-evaluation.md",
+      "title": "Tool evaluation",
+      "source_url": "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation",
+      "fetch_url": "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "html_article",
+      "content_sha256": "a4eb1ad792fc6686ca722bd3e62466a6f8da22f15cad703026ae0ef75e883fc4",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/github__anthropics__claude-cookbooks.md": {
+      "rel_path": "docs/04-tools-and-tutorials/github__anthropics__claude-cookbooks.md",
+      "title": "anthropics/claude-cookbooks（Claude Cookbooks 官方开源主仓库 · GitHub）",
+      "source_url": "https://github.com/anthropics/claude-cookbooks",
+      "fetch_url": "https://raw.githubusercontent.com/anthropics/claude-cookbooks/HEAD/README.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "github_readme",
+      "content_sha256": "137321948e00512eb9a35f068613b42ed2280b37bcc73347fc0f5ee7c01971d2",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/github__anthropics__claude-quickstarts.md": {
+      "rel_path": "docs/04-tools-and-tutorials/github__anthropics__claude-quickstarts.md",
+      "title": "anthropics/claude-quickstarts（Claude Quickstarts 官方全栈参考应用仓库 · GitHub）",
+      "source_url": "https://github.com/anthropics/claude-quickstarts",
+      "fetch_url": "https://raw.githubusercontent.com/anthropics/claude-quickstarts/HEAD/README.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "github_readme",
+      "content_sha256": "47b8b4ecfe9979e4875d7a1d40d3176d09c3a42d2d44ac77c40ef85faeded5af",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/github__anthropics__courses.md": {
+      "rel_path": "docs/04-tools-and-tutorials/github__anthropics__courses.md",
+      "title": "anthropics/courses（Anthropic 官方开发者系列教育课程开源仓库 · GitHub）",
+      "source_url": "https://github.com/anthropics/courses",
+      "fetch_url": "https://raw.githubusercontent.com/anthropics/courses/HEAD/README.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "github_readme",
+      "content_sha256": "aab1323f153d2c42ea9dbabdc4a10896a914823e839015aae596b1958c3c2acf",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/github__anthropics__evals.md": {
+      "rel_path": "docs/04-tools-and-tutorials/github__anthropics__evals.md",
+      "title": "anthropics/evals（Anthropic 官方公开评测基准数据集仓库 · GitHub）",
+      "source_url": "https://github.com/anthropics/evals",
+      "fetch_url": "https://raw.githubusercontent.com/anthropics/evals/HEAD/README.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "github_readme",
+      "content_sha256": "3e42060976c56f6b58d5fec32f5a2199766ee5e2e0ca836639506d7594743ccb",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/github__anthropics__prompt-eng-interactive-tutorial.md": {
+      "rel_path": "docs/04-tools-and-tutorials/github__anthropics__prompt-eng-interactive-tutorial.md",
+      "title": "anthropics/prompt-eng-interactive-tutorial（官方交互式提示词工程开源教程仓库 · GitHub）",
+      "source_url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "fetch_url": "https://raw.githubusercontent.com/anthropics/prompt-eng-interactive-tutorial/HEAD/README.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "github_readme",
+      "content_sha256": "6dcaf4ab36561daf0464d2032d0fa93dc3e61845cc1387f838990dc8388fc440",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/github__anthropics__skills.md": {
+      "rel_path": "docs/04-tools-and-tutorials/github__anthropics__skills.md",
+      "title": "anthropics/skills（Anthropic 官方 Agent Skills 开源指令与技能模板仓库 · GitHub）",
+      "source_url": "https://github.com/anthropics/skills",
+      "fetch_url": "https://raw.githubusercontent.com/anthropics/skills/HEAD/README.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "github_readme",
+      "content_sha256": "df7113922e71723c4827d52bc7d7b1f7ab246e5232f933c970dca27bb56d4d04",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    },
+    "docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md": {
+      "rel_path": "docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md",
+      "title": "Define success criteria and build evaluations",
+      "source_url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md",
+      "category": "04-tools-and-tutorials",
+      "sync_mode": "platform_md",
+      "content_sha256": "9140615a18c035ded474a2f841f8059e46d97b1657402e75e7ac450f6378041f",
+      "last_synced_utc": "2026-11-28T10:34:57Z"
+    }
+  }
+}

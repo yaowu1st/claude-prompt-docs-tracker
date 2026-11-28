@@ -1,0 +1,1252 @@
+{
+  "schema_version": "1.0",
+  "project": "claude-prompt-docs-tracker",
+  "index_sources": {
+    "llms_txt_url": "https://docs.anthropic.com/llms.txt",
+    "canonical_docs_base": "https://platform.claude.com/docs/en",
+    "model_deprecations_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+    "models_overview_url": "https://platform.claude.com/docs/en/models/overview.md"
+  },
+  "sync_policy": {
+    "user_agent": "claude-prompt-docs-tracker/1.0 (+https://github.com/yaowu1st/claude-prompt-docs-tracker)",
+    "respect_robots_txt": true,
+    "request_interval_seconds": 0.15,
+    "timeout_seconds": 25,
+    "max_retries": 4,
+    "backoff_base_seconds": 1.5,
+    "min_valid_docs_threshold": 30,
+    "max_error_ratio": 0.2,
+    "exclude_retired_models": true,
+    "exclude_deprecated_models": true
+  },
+  "discovery_rules": [
+    {
+      "category": "02-models-and-thinking",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-[a-z0-9-]+$"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/build-with-claude/prompt-engineering/[a-z0-9-]+$"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/release-notes/system-prompts/[a-z0-9-]+$"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/about-claude/use-case-guides/[a-z0-9-]+$"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/build-with-claude/(thinking|thinking-[a-z0-9-]+|extended-thinking|preserved-thinking(/[a-z0-9-]+)?|effort|effort-[a-z0-9-]+|mid-conversation-effort-example|refusals-and-fallback|handling-stop-reasons)$"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/(about-claude/models/migration-guide|models/[a-z0-9-]+/migration-guide|about-claude/model-deprecations)$"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/test-and-evaluate/strengthen-guardrails/[a-z0-9-]+$"
+    },
+    {
+      "category": "03-context-and-agents",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/build-with-claude/(context-[a-z0-9-]+|compaction(-[a-z0-9-]+)?|mid-conversation-system-messages|task-budgets|token-counting|prompt-caching|cache-diagnostics|citations|search-results|skills-guide)$"
+    },
+    {
+      "category": "03-context-and-agents",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/agents-and-tools/(tool-use/[a-z0-9-]+|agent-skills/[a-z0-9-]+|mcp-connector|remote-mcp-servers)$"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "pattern": "^https://platform\\.claude\\.com/docs/en/(test-and-evaluate/develop-tests|about-claude/additional-resources|claude_api_primer)$"
+    }
+  ],
+  "seed_entries": [
+    {
+      "category": "01-prompt-engineering",
+      "title": "Prompt engineering overview（提示词工程总览）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "sync_mode": "platform_md",
+      "summary": "阐述提示词工程的前置条件（成功标准与评测基准）、适用边界以及何时优先调整模型或架构而非死磕提示词。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Prompting best practices（Claude 提示词最佳实践活体总纲）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "sync_mode": "platform_md",
+      "summary": "官方维护的最新一代 Claude 提示词工程核心参考总集，统一整合通用原则、格式控制、工具调用、思考推理与智能体提示规范。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Using the Messages API（Messages API 对话构造指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages",
+      "sync_mode": "platform_md",
+      "summary": "详解 `system` 顶层参数、`user` / `assistant` 交替轮次及多模态内容块的底层消息编排规范。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Structured outputs（结构化 JSON Schema 约束输出）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "sync_mode": "platform_md",
+      "summary": "通过语法约束采样强制 Claude 输出严格符合指定 JSON Schema 的结构化数据。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Multilingual support（多语言任务提示词支持与优化）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/multilingual-support",
+      "sync_mode": "platform_md",
+      "summary": "提供跨语言任务处理、目标输出语种显式声明及非英语语境下的提示词性能保障建议。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "System prompts（Claude 官方客户端内置系统提示词公开库）",
+      "url": "https://platform.claude.com/docs/en/release-notes/system-prompts/overview",
+      "sync_mode": "platform_md",
+      "summary": "汇总 Anthropic 官方在 `claude.ai` 与移动端实际部署的各代模型生产级 System Prompts 原文范本。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Guides to common use cases（常见生产用例提示词工程总览）",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/overview",
+      "sync_mode": "platform_md",
+      "summary": "汇总五大高频企业级场景的端到端提示词架构设计、评测指标定义与生产落地指南入口。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Customer support agent（智能客服对话提示词构建指南）",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat",
+      "sync_mode": "platform_md",
+      "summary": "演示如何结合角色护栏、防跑题约束与工具调用构造高可靠的客户支持对话系统提示词。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Legal summarization（法律长文档摘要提示词构建指南）",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization",
+      "sync_mode": "platform_md",
+      "summary": "针对合同与法规审阅场景，详解 XML 元数据分块、关键条款抽取与零幻觉摘要验证的提示词范式。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Ticket routing（工单意图分类与路由提示词指南）",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing",
+      "sync_mode": "platform_md",
+      "summary": "展示多标签分类任务中的类别边界定义、少样本示范选取与分类准确率迭代调优流程。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Content moderation（内容安全审核提示词构建指南）",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation",
+      "sync_mode": "platform_md",
+      "summary": "指导如何编写细粒度安全策略准则、分级判定示例与结构化审核结果输出的提示词模板。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Commerce agent（电商导购与商户智能体提示词指南）",
+      "url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents",
+      "sync_mode": "platform_md",
+      "summary": "提供基于 Messages API、Agent SDK 与 Managed Agents 的双端电商智能体系统提示词蓝图与交易确认规范。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Prompt engineering best practices for 2026（2026 提示词工程最佳实践官方长文）",
+      "url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
+      "sync_mode": "html_article",
+      "summary": "官方文档总览页直链的通用提示词工艺指南，系统总结面向前沿模型的任务拆解与指令调优原则。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Prompting Claude's long context window（长上下文窗口提示词专项研究报告）",
+      "url": "https://www.anthropic.com/news/prompting-long-context",
+      "sync_mode": "html_article",
+      "summary": "通过多文档推理实验论证长上下文下“先引述原文证据再推理作答”与上下文内示例的显著增益。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Prompt engineering for business performance（面向业务绩效的提示词工程指南）",
+      "url": "https://www.anthropic.com/news/prompt-engineering-for-business-performance",
+      "sync_mode": "html_article",
+      "summary": "从企业投资回报视角阐述如何结合业务指标、测试集与分层提示优化取代高成本模型微调。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Prompting for frontend aesthetics | Claude Cookbook（前端视觉美学提示词实战手册）",
+      "url": "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics",
+      "sync_mode": "html_article",
+      "summary": "详解如何通过排版、配色与动效提示词消除网页生成中的通用“AI 模板感（AI Slop）”。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Fable 5.2（Claude Fable 5.2 与 Mythos 5.2 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2",
+      "sync_mode": "platform_md",
+      "summary": "详解旗舰模型 Fable 5.2 / Mythos 5.2 的 `effort` 校准、长周期任务防提前终止、高风险审批、旧版 Harness 清理及最终报告格式优化。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Fable 5.1（Claude Fable 5.1 与 Mythos 5.1 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1",
+      "sync_mode": "platform_md",
+      "summary": "针对 Fable 5.1 默认减少工具轮间用户可见进度的特性，指导显式请求进度播报、保持仅追加历史及长循环工具并行批处理提示。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Fable 5（Claude Fable 5 与 Mythos 5 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5",
+      "sync_mode": "platform_md",
+      "summary": "梳理从 Opus 4.8 升级至 Fable 5 / Mythos 5 时的字面指令遵循、长时任务进度校验、外部记忆读写与 `reasoning_extraction` 拒答规避技巧。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Opus 5.5（Claude Opus 5.5 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5",
+      "sync_mode": "platform_md",
+      "summary": "针对 Opus 5.5 默认全时开启自适应思考且默认中等 `effort` 的特性，提供历史“禁用思考”提示词改造、无人值守多智能体与复杂视觉工具配合方案。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Opus 5（Claude Opus 5 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5",
+      "sync_mode": "platform_md",
+      "summary": "解决 Opus 5 默认回复偏长与内置强自检带来的过度验证问题，建议显式约束回复篇幅、移除旧版冗余自检指令并抑制子智能体过度派生。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Opus 4.8（Claude Opus 4.8 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8",
+      "sync_mode": "platform_md",
+      "summary": "指导 Opus 4.8 在思考深度与 `effort` 校准、工具调用触发阈值、精确字面指令遵循及前端代码生成默认审美上的调优策略。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Sonnet 5.5（Claude Sonnet 5.5 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5",
+      "sync_mode": "platform_md",
+      "summary": "详解 Sonnet 5.5 使用 `between_tools` 关闭前置思考时的提示注意事项、推理任务 JSON 输出保障、轮中用户插话响应及代码验证边界控制。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Sonnet 5（Claude Sonnet 5 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5",
+      "sync_mode": "platform_md",
+      "summary": "说明 Sonnet 5 相较 Sonnet 4.6 默认启用自适应思考的变化，提供篇幅控制、工具触发微调与精确指令遵循的升级提示建议。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prompting Claude Haiku 5.5（Claude Haiku 5.5 专属提示指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5",
+      "sync_mode": "platform_md",
+      "summary": "指导高速模型 Haiku 5.5 通过 `effort` 控制思考开销、在自定义工具配合 JSON 输出时保持自适应思考开启，以及防止长智能体循环提前停止。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Migration guides（Claude 跨代模型升级与提示迁移总览）",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/migration-guide",
+      "sync_mode": "platform_md",
+      "summary": "汇总各代 Claude 模型升级时的 API 破坏性变更（如移除 `budget_tokens` 与末轮 Prefill）及系统提示词抗惰性语句降权核对清单。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Claude Fable 5.2 and Claude Mythos 5.2 migration guide（Fable 5.2 / Mythos 5.2 迁移指南）",
+      "url": "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide",
+      "sync_mode": "platform_md",
+      "summary": "提供从 Fable 5.1、Opus 5.5 或早期模型迁移至 Fable 5.2 / Mythos 5.2 时的参数兼容性核查表与提示词重构要点。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Claude Opus 5.5 migration guide（Claude Opus 5.5 迁移指南）",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide",
+      "sync_mode": "platform_md",
+      "summary": "针对从早期 Opus 或 Sonnet 5 升级至 Opus 5.5 的应用，列出报错参数清理、强制返回思考块解析及提示词适配步骤。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Claude Sonnet 5.5 migration guide（Claude Sonnet 5.5 迁移指南）",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+      "sync_mode": "platform_md",
+      "summary": "详解从 Sonnet 5、Sonnet 4.6 或 Haiku 4.5 升级至 Sonnet 5.5 时移除 `disabled` 思考模式与 `budget_tokens` 的迁移操作指南。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Claude Haiku 5.5 migration guide（Claude Haiku 5.5 迁移指南）",
+      "url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide",
+      "sync_mode": "platform_md",
+      "summary": "指导从 Haiku 4.5 及更早轻量模型迁移至 Haiku 5.5 时的默认思考行为变更、Effort 参数配置与提示词调优。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Model deprecations（模型弃用状态与替代路线对照表）",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "sync_mode": "platform_md",
+      "summary": "实时公示已退役、已弃用与现役主力模型清单及官方推荐升级目标，是自动化清理下线模型文档的权威数据源。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Thinking（Claude 思考机制与自适应思考 Adaptive Thinking 总览）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+      "sync_mode": "platform_md",
+      "summary": "全面解析最新自适应思考（`thinking: {type: \"adaptive\"}`）的工作原理、支持矩阵、加密签名回传及 `display` 流式输出控制。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Steering thinking（思考深度引导与推理成本控制）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost",
+      "sync_mode": "platform_md",
+      "summary": "指导如何优先使用高层通用目标而非死板步骤引导模型推理，并结合 `effort` 等级与 `max_tokens` 平衡推理深度、延迟与成本。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Thinking in tool and multi-turn workflows（工具调用与多轮工作流中的交错思考规范）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows",
+      "sync_mode": "platform_md",
+      "summary": "演示多轮工具调用循环中如何原样回传 `thinking` 块与 `signature`，以及利用交错思考在工具返回后动态反思规划下一步行动。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Troubleshooting thinking（思考模式常见报错排查与诊断手册）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting",
+      "sync_mode": "platform_md",
+      "summary": "提供逐模型的思考参数兼容表，系统解决 400 参数冲突报错、思考块为空、`max_tokens` 截断与提示缓存意外失效问题。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Extended thinking（手动预算扩展思考配置与自适应思考迁移指南 · Legacy）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
+      "sync_mode": "platform_md",
+      "summary": "记录早期模型基于固定 `budget_tokens` 的手动扩展思考调优规则，以及向 `adaptive` + `effort` 架构平滑迁移的标准范式。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Effort（Effort 推理投入度参数配置指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "sync_mode": "platform_md",
+      "summary": "详解通过 `output_config.effort` 全局调控模型思考深度、工具探索频次与 Token 消耗效率的实战策略。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Per-message effort（单轮消息级动态 Effort 调节 · Beta）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort-per-message",
+      "sync_mode": "platform_md",
+      "summary": "演示如何在多轮对话中途按单条请求复杂度动态切换 `effort` 等级，且不破坏前序消息的 Prompt Cache 命中率。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Build an orchestration mode（基于对话中途 Effort 切换构建多智能体编排模式）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example",
+      "sync_mode": "platform_md",
+      "summary": "通过会话级中期系统消息动态开闭高投入度多智能体扇出授权模式，兼顾日常交互低延迟与复杂研究深推理。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Preserved thinking（保留思考块机制总览）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking",
+      "sync_mode": "platform_md",
+      "summary": "阐明新一代模型如何复用历史轮次回传的加密思考块以维持长链路推理连贯性，以及触发前缀校验的判定机制。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Prefix checks on thinking blocks（思考块前缀一致性校验规则）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks",
+      "sync_mode": "platform_md",
+      "summary": "剖析服务端对历史消息前缀的逐字节比对逻辑，防止中途篡改历史文本、`system` 或 `tools` 导致历史思考块失效。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Change tools or instructions without failing the prefix check（无损通过思考块前缀校验地变更工具或指令）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions",
+      "sync_mode": "platform_md",
+      "summary": "指导如何通过追加对话中途系统消息而非重写头部定义来注入新指令、新工具或摘要，完整保留已有思考链。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Fix a thinking block bound to a different conversation（修复“思考块绑定至其他会话” 400 错误）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation",
+      "sync_mode": "platform_md",
+      "summary": "提供跨会话复用或分支对话时触发签名绑定 400 报错的定位方法、清洗恢复流程与回归测试方案。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Reduce hallucinations（减少模型幻觉的提示护栏指南）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+      "sync_mode": "platform_md",
+      "summary": "系统总结授权模型承认“不知道”、强制基于原文逐字引证再推理与外部知识溯源校验等核心抗幻觉提示技术。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Increase output consistency（提升输出格式与语义一致性指南）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency",
+      "sync_mode": "platform_md",
+      "summary": "通过显式输出规范、多样化少样本模板、结构化模式约束与检索接地，消除同类输入下的格式漂移与口径波动。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Mitigate jailbreaks and prompt injections（防御越狱与提示词注入攻击护栏）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks",
+      "sync_mode": "platform_md",
+      "summary": "利用输入前置筛查、XML 边界隔离不可信外部数据与强化系统提示词指令层级，抵御间接提示注入与越狱诱导。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Reduce prompt leak（防止系统提示词泄露护栏指南）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak",
+      "sync_mode": "platform_md",
+      "summary": "通过分离敏感规则与用户查询、后置输出过滤及最小化商业机密硬编码降低提示词被套取风险。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Reducing latency（降低响应延迟的提示与架构优化指南）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
+      "sync_mode": "platform_md",
+      "summary": "从模型选型、精简提示词与请求输出长度、合理下调 `effort` 等级以及流式传输四个维度压缩端到端推理耗时。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Handle streaming refusals（流式输出中的安全拒答检测与回退）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals",
+      "sync_mode": "platform_md",
+      "summary": "指导如何在 SSE 流式响应中实时捕获安全分类器拒答停止信号并平滑执行提示词修正或备选模型重试。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Refusals and fallback（误拒答规避、推理提取限制与回退机制）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback",
+      "sync_mode": "platform_md",
+      "summary": "详解安全分类器拒答结构，重点说明切勿在正文中强索内部原始思维链（避免触发 `reasoning_extraction` 拒答）而应读取 `thinking` 摘要块。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Stop reasons and fallback（停止原因解析与异常截断兜底策略）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "sync_mode": "platform_md",
+      "summary": "全面解析 `end_turn`、`max_tokens`、`tool_use`、`pause_turn` 与 `refusal` 等停止码，避免思考耗时挤占 `max_tokens` 导致截断。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Extended thinking | Claude Cookbook（扩展与自适应思考代码实战配方）",
+      "url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking",
+      "sync_mode": "html_article",
+      "summary": "通过可运行代码实例演示思考块解析、流式增量读取与复杂数理逻辑推理提示设计模式。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Extended thinking with tool use | Claude Cookbook（思考模式结合工具调用实战配方）",
+      "url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use",
+      "sync_mode": "html_article",
+      "summary": "演示在多步工具调用智能体中保留加密思考签名、启用交错思考以及控制工具间推理深度的完整实现。"
+    },
+    {
+      "category": "02-models-and-thinking",
+      "title": "Claude's extended thinking（Anthropic 官方扩展思考深度技术解析）",
+      "url": "https://www.anthropic.com/news/visible-extended-thinking",
+      "sync_mode": "html_article",
+      "summary": "阐述串行测试时计算扩展与可见思考摘要的设计哲学及其对复杂编码与科学推理任务的性能跃升机制。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Context windows（上下文窗口机制与容量管理）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+      "sync_mode": "platform_md",
+      "summary": "解析输入、输出、思考块与工具定义在百万级上下文窗口中的占用规则，避免长对话后期注意力稀释（Context Rot）。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Context editing（自动化上下文编辑与历史工具结果清理）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/context-editing",
+      "sync_mode": "platform_md",
+      "summary": "在多轮智能体循环中按策略自动裁剪陈旧冗长的工具返回结果与早期块，保持工作记忆高信噪比。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Compaction overview（上下文自动压缩 Compaction 总览）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction",
+      "sync_mode": "platform_md",
+      "summary": "对比阈值自动压缩与按需主动压缩两种长程会话上下文收敛机制的适用场景与提示词配合策略。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Compaction at a token threshold（基于 Token 阈值的自动上下文压缩）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold",
+      "sync_mode": "platform_md",
+      "summary": "配置对话达到预设 Token 水位线时由 API 自动生成高保真历史摘要，实现无限长程任务续跑。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Compaction on demand（应用层按需触发上下文压缩）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand",
+      "sync_mode": "platform_md",
+      "summary": "允许应用在任务阶段切换点主动请求 Claude 提炼上下文状态摘要并以此作为新窗口起点。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Compaction in the background（后台异步无感上下文压缩）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-background",
+      "sync_mode": "platform_md",
+      "summary": "在前台主会话不中断的前提下后台异步生成历史压缩块并在就绪后平滑替换，消除同步压缩卡顿。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Compaction that keeps recent turns（保留最近完整轮次的混合上下文压缩）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns",
+      "sync_mode": "platform_md",
+      "summary": "将远期历史压缩为结构化摘要的同时原字保留最近若干轮完整交互，兼顾全局记忆与近期操作精度。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Compaction and preserved thinking（上下文压缩与保留思考块兼容规范）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks",
+      "sync_mode": "platform_md",
+      "summary": "阐明在执行服务端压缩或自定义截断后如何保持后续保留轮次中的加密思考块合法有效。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Mid-conversation system messages and tool changes（对话中途动态注入系统消息与变更工具）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+      "sync_mode": "platform_md",
+      "summary": "在不改动首部前缀的前提下于消息流中途安全追加阶段性系统指令或增减工具集，保住缓存与思考块有效性。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Task budgets（长周期智能体全局任务 Token 预算 · Beta）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/task-budgets",
+      "sync_mode": "platform_md",
+      "summary": "向模型传递整个智能体循环的指导性 Token 总预算，辅助 Claude 自主规划探索广度并有序收尾。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Token counting（发送前精确 Token 计数 API 指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+      "sync_mode": "platform_md",
+      "summary": "在发起推理前精准测算包含系统提示、工具 Schema、图片与文档在内的总 Token 数。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Prompt caching（提示词缓存机制与静态前缀编排规范）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "sync_mode": "platform_md",
+      "summary": "按 `tools` → `system` → 静态长文档/示例 → 动态增量 `messages` 固定顺序编排前缀，配合 `cache_control` 大幅降低成本与延迟。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Cache diagnostics（提示词缓存未命中诊断与前缀比对指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "sync_mode": "platform_md",
+      "summary": "提供逐段排查连续请求间工具顺序变动、动态时间戳注入或思考参数变更导致前缀偏移（Cache Miss）的实操方法。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Citations（源文档精确引证与上下文溯源指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/citations",
+      "sync_mode": "platform_md",
+      "summary": "启用原生文档引证功能让 Claude 为每条结论自动返回原文精确字符级或页码级出处片段。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Search results（RAG 检索结果结构化上下文块注入规范）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/search-results",
+      "sync_mode": "platform_md",
+      "summary": "使用原生 `search_result` 内容块向模型传递自定义知识库检索片段与来源元数据。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tool use with Claude（Claude 工具调用总览）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "sync_mode": "platform_md",
+      "summary": "全面概览客户端工具与服务端工具的运行架构、工具触发控制策略及面向不同智能体场景的工具选型路线图。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "How tool use works（工具调用底层交互循环原理）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works",
+      "sync_mode": "platform_md",
+      "summary": "详解从注入工具定义、模型输出 `tool_use` 块、应用执行外部逻辑到拼装 `tool_result` 块回传的多轮状态机规范。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Define tools（高质量工具 Schema 与提示词级描述编写指南）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "sync_mode": "platform_md",
+      "summary": "强调工具名称、功能详述与参数描述本质上都是核心提示词，需写清调用边界、参数格式示例与适用条件。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Handle tool calls（解析工具调用与格式化 `tool_result` 响应）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "sync_mode": "platform_md",
+      "summary": "规范多工具调用结果的顺序对齐、高信噪比返回信息裁剪以及利用 `is_error: true` 引导模型自我纠错。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Strict tool use（严格模式工具参数 JSON Schema 强约束）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "sync_mode": "platform_md",
+      "summary": "通过开启 `strict: true` 语法约束采样，确保复杂嵌套工具调用的输入参数 100% 符合类型与必填项定义。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Parallel tool use（并行工具调用提示引导与历史格式化）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use",
+      "sync_mode": "platform_md",
+      "summary": "指导如何通过提示词最大化无依赖工具的同轮并发调用效率，并确保所有并行结果归并至单一 `user` 消息回传。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tool use with prompt caching（工具调用与提示词缓存协同编排）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching",
+      "sync_mode": "platform_md",
+      "summary": "详解在庞大工具列表末尾放置缓存断点及保持工具定义确定性排序的最佳实践。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Manage tool context（工具上下文膨胀治理策略全景）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context",
+      "sync_mode": "platform_md",
+      "summary": "提供综合运用按需工具检索、编程式工具调用、缓存与上下文编辑抑制工具上下文膨胀的决策矩阵。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Programmatic tool calling（编程式工具调用以压缩上下文往返）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling",
+      "sync_mode": "platform_md",
+      "summary": "允许 Claude 在代码执行沙箱中编写脚本批量编排工具调用，将海量中间数据留在沙箱内、仅把精炼结论送入模型上下文。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tool search tool（大规模工具目录按需检索加载工具）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool",
+      "sync_mode": "platform_md",
+      "summary": "面对成百上千个工具时，通过 `defer_loading` 与动态检索工具仅按需加载相关 Schema，大幅节省前置提示 Token。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Fine-grained tool streaming（细粒度无缓冲工具参数流式输出）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming",
+      "sync_mode": "platform_md",
+      "summary": "在生成大段文件写入或代码参数时跳过服务端完整 JSON 缓冲逐块流式推送，优化实时反馈体验。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tool combinations（面向典型智能体场景的黄金工具组合模式）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-combinations",
+      "sync_mode": "platform_md",
+      "summary": "针对深度研究智能体、自主编程智能体与跨会话长时智能体，给出官方验证的工具集搭配与协同提示范式。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tool runner (SDK)（基于官方 SDK Tool Runner 自动托管工具循环）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner",
+      "sync_mode": "platform_md",
+      "summary": "利用 SDK 内置运行器从类型注解与文档字符串自动提取工具 Schema 并闭环执行多轮工具结果回传。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tutorial: Build a tool-using agent（端到端构建工具调用智能体实战教程）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent",
+      "sync_mode": "platform_md",
+      "summary": "从单次工具调用逐步演进为具备多轮规划、错误自愈与终止条件判定的生产级工具智能体循环。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Troubleshooting tool use（工具调用异常与误触发诊断排错表）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use",
+      "sync_mode": "platform_md",
+      "summary": "针对工具漏触发、过度触发及参数幻觉提供从症状定位到提示词修复方案的精准对照。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tool reference（Anthropic 官方内置工具与可选属性参考目录）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-reference",
+      "sync_mode": "platform_md",
+      "summary": "汇总全部官方托管服务端工具、客户端标准工具集标识符及扩展工具定义字段规范。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Server tools（Anthropic 服务端托管工具编排规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools",
+      "sync_mode": "platform_md",
+      "summary": "解析 `server_tool_use` 块、`pause_turn` 超长轮次续接以及服务端与客户端工具同轮混用的编排逻辑。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Advisor tool（执行器—顾问双模型协同推理工具）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool",
+      "sync_mode": "platform_md",
+      "summary": "让高速执行模型在关键决策节点中途调用旗舰顾问模型获取战略指导，兼顾规划智商与执行低成本。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Memory tool（跨会话文件系统持久化记忆工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+      "sync_mode": "platform_md",
+      "summary": "实现外部记忆文件读写接口并与上下文刷新提示词配合，让 Claude 在跨窗口长任务中自主保存状态与经验。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Bash tool（持久化 Shell 命令执行工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool",
+      "sync_mode": "platform_md",
+      "summary": "规范持久化 Bash 会话的状态保持、输出长度截断保护与高危命令沙箱隔离提示约束。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Code execution tool（沙箱容器 Python/Bash 代码执行工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+      "sync_mode": "platform_md",
+      "summary": "赋予 Claude 在托管安全容器中直接运行数据分析与验证脚本的能力，用确定性计算替代语言估算。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Text editor tool（标准化文件查看与精确替换编辑工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+      "sync_mode": "platform_md",
+      "summary": "详解官方预训练适配的 `view`、`str_replace`、`create`、`insert` 文件操作原语及错误反馈设计。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Web search tool（实时联网搜索与动态域名过滤工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool",
+      "sync_mode": "platform_md",
+      "summary": "配置黑白名单域名过滤与动态结果筛选，让模型按需获取带权威引证的最新外部网页事实。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Web fetch tool（指定 URL 网页与 PDF 全文抓取工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool",
+      "sync_mode": "platform_md",
+      "summary": "安全抓取对话中已出现链接的完整正文注入上下文，并通过域名限制防范数据外泄风险。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Computer use tool（桌面截图与键鼠操控 GUI 智能体工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+      "sync_mode": "platform_md",
+      "summary": "提供分辨率缩放对齐、动作后截图验证提示模板以及防范界面内恶意提示注入的安全准则。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Browser use tool（浏览器页面导航与 DOM 交互工具规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool",
+      "sync_mode": "platform_md",
+      "summary": "指导在自有浏览器环境中接入官方浏览器交互工具集，支持智能体完成页面巡检与前端 UI 自验证。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Browser and computer use with the SDK toolsets（使用 SDK 工具集运行浏览器与桌面智能体）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk",
+      "sync_mode": "platform_md",
+      "summary": "借助 Python / TypeScript SDK 内置工具集自动处理截图循环与安全校验钩子。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Agent Skills（Agent Skills 模块化技能体系总览）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview",
+      "sync_mode": "platform_md",
+      "summary": "解析以渐进式披露（平时仅加载元数据、触发时按需读取 `SKILL.md` 与脚本）为核心的模块化上下文扩展架构。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Get started with Agent Skills in the API（API 中快速接入 Agent Skills 指南）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart",
+      "sync_mode": "platform_md",
+      "summary": "演示通过 API 容器挂载预置或自定义技能包生成专业文档与复杂产物的标准配置流程。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Skill authoring best practices（编写高效 Agent Skills 指令包的最佳实践）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+      "sync_mode": "platform_md",
+      "summary": "系统规定 `SKILL.md` 的触发描述写法、精简主文件行数、参考资料按需拆分及脚本反馈闭环设计规范。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Skills for enterprise（企业级 Agent Skills 治理、评测与安全规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise",
+      "sync_mode": "platform_md",
+      "summary": "提供大规模组织内部共享技能包的版本审核、权限边界审计与自动化回归评测准则。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Claude API skill（官方开源 Claude API 开发辅助技能包）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill",
+      "sync_mode": "platform_md",
+      "summary": "为编程智能体按需注入最新 Claude API、SDK 与自适应思考最佳实践文档。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Using Agent Skills with the API（通过 Messages API 集成与管理自定义技能指南）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/skills-guide",
+      "sync_mode": "platform_md",
+      "summary": "详解 Skills API 的打包上传、多技能组合挂载、代码执行环境联动与跨轮状态传递细节。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "MCP connector（Messages API 原生远程 MCP 连接器指南）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+      "sync_mode": "platform_md",
+      "summary": "在 API 请求中直连远程 MCP 服务器，并支持按工具白名单/黑名单精细裁剪暴露给模型的工具上下文。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Remote MCP servers（第三方远程 MCP 服务器接入目录与配置规范）",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers",
+      "sync_mode": "platform_md",
+      "summary": "梳理标准远程 MCP 服务接入步骤、鉴权令牌传递与多服务工具命名冲突规避方案。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Claude Managed Agents overview（Claude 托管智能体架构总览）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/overview",
+      "sync_mode": "platform_md",
+      "summary": "介绍官方预置长程智能体运行框架如何自动接管自适应思考、上下文管理与异步会话执行。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Define your agent（托管智能体系统指令与版本化配置规范）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/agent-setup",
+      "sync_mode": "platform_md",
+      "summary": "指导如何将模型选择、核心系统提示词、工具集与技能声明封装为可复用的不可变版本化智能体定义。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Define outcomes（面向结果驱动的智能体目标定义规范）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/define-outcomes",
+      "sync_mode": "platform_md",
+      "summary": "示范用清晰的验收结果定义配合评分器替代微观过程干预，让智能体自主迭代直至达标。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Using agent memory（托管智能体持久化记忆库配置与检索引导）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/memory",
+      "sync_mode": "platform_md",
+      "summary": "利用 Memory Stores 为智能体赋予跨会话长期记忆能力，并指导编写记忆读取优先级与更新时机规范。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Dreams（基于历史会话复盘的智能体记忆自整理机制 Dreams）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+      "sync_mode": "platform_md",
+      "summary": "让 Claude 离线审阅过往会话日志，去重合并碎片化记录、剔除过时噪音并提炼结构化长期记忆。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Multiagent orchestration（单会话内多智能体分工编排指南）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration",
+      "sync_mode": "platform_md",
+      "summary": "通过主控智能体将子任务委派给拥有独立隔离上下文窗口的专职子智能体，仅汇总高密度结论回传主上下文。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Skills (Managed Agents)（在托管智能体中挂载领域技能包）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/skills",
+      "sync_mode": "platform_md",
+      "summary": "指导将文件系统级专业工作流技能挂载至托管智能体环境，实现提示词核心精简化与领域专长按需加载。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Tools (Managed Agents)（托管智能体工具集权限与接口配置）",
+      "url": "https://platform.claude.com/docs/en/managed-agents/tools",
+      "sync_mode": "platform_md",
+      "summary": "规范内置沙箱工具、MCP 工具与自定义工具在托管长程会话中的声明方式与风险审批策略绑定。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Engineering \\ Anthropic（Anthropic 官方工程技术门户首页）",
+      "url": "https://www.anthropic.com/engineering",
+      "sync_mode": "reference_portal",
+      "summary": "Anthropic 一线研发团队发布上下文工程、智能体架构、工具设计与评测体系工程实践文章的官方总入口。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Effective context engineering for AI agents（AI 智能体的高效上下文工程 · 官方奠基长文）",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "sync_mode": "html_article",
+      "summary": "系统定义向上下文工程的范式跃迁，详述高高度系统提示、即时检索、上下文压缩、结构化笔记与子智能体隔离五大法则。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Writing effective tools for AI agents（为 AI 智能体编写高效工具 · ACI 设计规范）",
+      "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+      "sync_mode": "html_article",
+      "summary": "提出面向模型的智能体—计算机接口（ACI）设计原则：合并高耦合 API、规范命名空间前缀、返回高信噪比信息并用评测驱动工具描述迭代。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Introducing advanced tool use for Claude（Claude 高级工具调用三大能力解析）",
+      "url": "https://www.anthropic.com/research/advanced-tool-use",
+      "sync_mode": "html_article",
+      "summary": "解析 Tool Search Tool、Programmatic Tool Calling 与 Tool Use Examples 如何协同解决千级工具库的上下文爆炸与参数歧义问题。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Building effective AI agents（构建高效 AI 智能体：工作流与自主架构模式）",
+      "url": "https://www.anthropic.com/research/building-effective-agents",
+      "sync_mode": "html_article",
+      "summary": "系统拆解提示链、路由、并行化、编排器—工作者、评估器—优化器五大模式与 ACI 工具提示工程实践。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "The \"think\" tool for complex tool use（复杂工具调用场景下的 `think` 工具模式研究）",
+      "url": "https://www.anthropic.com/research/claude-think-tool",
+      "sync_mode": "html_article",
+      "summary": "解析在长链工具调用与严格策略合规任务中提供结构化中途驻足反思空间及系统提示示例带来的准确率提升。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Contextual retrieval in AI systems（上下文检索 Contextual Retrieval：RAG 上下文增强技术）",
+      "url": "https://www.anthropic.com/research/contextual-retrieval",
+      "sync_mode": "html_article",
+      "summary": "提出在文档切块索引前利用 Claude 生成块级全篇语境前缀提示（搭配提示缓存降本），大幅降低检索失败率。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "The components of agent memory（智能体记忆体系的核心组件与分层设计）",
+      "url": "https://www.anthropic.com/research/components-of-agent-memory",
+      "sync_mode": "html_article",
+      "summary": "剖析工作上下文、情景日志、语义知识库与离线记忆整理（Dreaming）之间的协同架构及记忆提示准则。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Effective harnesses for long-running agents（长周期运行智能体的高效脚手架工程实践）",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "sync_mode": "html_article",
+      "summary": "将首轮初始化智能体与后续增量编码智能体提示分离，并用结构化功能清单、`progress.txt` 与 Git 持久化跨窗口状态。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Equipping agents with Agent Skills（用 Agent Skills 赋能真实世界智能体工程解析）",
+      "url": "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills",
+      "sync_mode": "html_article",
+      "summary": "阐述将程序性领域知识从系统提示词剥离为三级渐进加载技能包的上下文扩展架构。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "How we built our multi-agent research system（Anthropic 多智能体深度研究系统架构与提示复盘）",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "sync_mode": "html_article",
+      "summary": "公开主从多智能体系统的提示工程经验，涵盖按复杂度缩放子智能体、明确输出边界与大模型自诊断改进工具描述。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Managing context on the Claude Developer Platform（Claude 开发者平台上下文管理全景指南）",
+      "url": "https://claude.com/resources/articles/context-management",
+      "sync_mode": "html_article",
+      "summary": "阐述如何组合运用上下文编辑与持久化记忆工具突破单窗口容量瓶颈。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Prompt caching with Claude（Claude 提示词缓存原理与高命中架构实践）",
+      "url": "https://claude.com/resources/articles/prompt-caching",
+      "sync_mode": "html_article",
+      "summary": "总结长系统提示词、大型代码库上下文与多轮工具调用在启用前缀缓存时的结构设计模式。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "1M context is now generally available for Opus 4.6 and Sonnet 4.6（百万级上下文窗口正式版应用指南）",
+      "url": "https://claude.com/resources/articles/1m-context-ga",
+      "sync_mode": "html_article",
+      "summary": "说明超大规模代码库与文档集直投百万级上下文窗口时的适用场景及与上下文压缩策略的取舍建议。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Improving frontend design through Skills（通过 Skills 显著提升前端设计美学的提示实践）",
+      "url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
+      "sync_mode": "html_article",
+      "summary": "剖析如何利用领域技能包按需注入高密度审美约束而避免污染通用系统提示词。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "The complete guide to building Skills for Claude（构建 Claude Skills 完整官方指南手册）",
+      "url": "https://claude.com/resources/guides/the-complete-guide-to-building-skills-for-claude",
+      "sync_mode": "html_article",
+      "summary": "从技能规划、触发词设计、渐进式指令结构到自动化测试迭代全流程指导高质量技能编写。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Building effective AI agents: Architecture patterns（构建高效 AI 智能体：企业级架构模式手册）",
+      "url": "https://claude.com/resources/guides/building-effective-ai-agents",
+      "sync_mode": "html_article",
+      "summary": "梳理常见智能体工作流编排拓扑、人机协作边界与工具上下文治理规范。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Context engineering: memory, compaction, and tool clearing | Claude Cookbook（上下文工程实战配方）",
+      "url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
+      "sync_mode": "html_article",
+      "summary": "对比并组合演示外部记忆工具、上下文自动压缩与历史工具结果清理三大上下文工程核心手段。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Automatic context compaction | Claude Cookbook（自动上下文压缩代码实战配方）",
+      "url": "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction",
+      "sync_mode": "html_article",
+      "summary": "演示在长链路工具调用智能体中配置自动上下文摘要压缩与自定义压缩指令以维持跨轮连续性。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Session memory compaction | Claude Cookbook（会话级结构化记忆压缩实战配方）",
+      "url": "https://platform.claude.com/cookbook/misc-session-memory-compaction",
+      "sync_mode": "html_article",
+      "summary": "展示如何设计高保真结构化会话摘要提示词，防止多轮压缩迭代丢失关键约束与待办状态。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Prompt caching through the Claude API | Claude Cookbook（Claude API 提示词缓存实战配方）",
+      "url": "https://platform.claude.com/cookbook/misc-prompt-caching",
+      "sync_mode": "html_article",
+      "summary": "直观展示 `cache_control` 断点设置位置对延迟削减与缓存命中率的影响。"
+    },
+    {
+      "category": "03-context-and-agents",
+      "title": "Speculative prompt caching | Claude Cookbook（推测性提示词缓存预热优化配方）",
+      "url": "https://platform.claude.com/cookbook/misc-speculative-prompt-caching",
+      "sync_mode": "html_article",
+      "summary": "演示在用户输入期间后台异步预热缓存前缀，在用户正式提交瞬间实现极速首字响应。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Playground | Claude Platform（Claude 开发者控制台交互式调试台 · 原 Workbench）",
+      "url": "https://platform.claude.com/playground",
+      "sync_mode": "reference_portal",
+      "summary": "官方一站式在线提示词开发环境（需登录访问），内置提示词自动生成、一键优化、变量模板管理与多模型测试用例对比评测。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Improve your prompts in the developer console（开发者控制台内置 Prompt Improver 自动优化工具官方指南）",
+      "url": "https://claude.com/resources/articles/prompt-improver",
+      "sync_mode": "html_article",
+      "summary": "详解官方内置 Prompt Improver 如何通过思维链分析、XML 重构与少样本标准化增强全自动升级已有草稿或跨模型迁移提示词。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Generate better prompts in the developer console（开发者控制台内置 Prompt Generator 自动生成工具官方指南）",
+      "url": "https://claude.com/resources/articles/prompt-generator",
+      "sync_mode": "html_article",
+      "summary": "只需输入任务目标即可自动生成含角色设定、XML 标签边界、变量占位符与推理引导的生产级初始提示词模板。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Evaluate prompts in the developer console（开发者控制台内置提示词评测工具 Evaluate 官方指南）",
+      "url": "https://claude.com/resources/articles/evaluate-prompts",
+      "sync_mode": "html_article",
+      "summary": "演示在控制台内批量运行边缘测试用例、自动合成测试数据、并排对比不同提示词版本输出及打分量化回归表现。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Get to production faster with the upgraded Anthropic Console（升级版控制台提示词开发与协作工作流指南）",
+      "url": "https://claude.com/resources/articles/upgraded-anthropic-console",
+      "sync_mode": "html_article",
+      "summary": "梳理在团队环境中串联提示词生成、测试集共享、五分制质量评级与代码一键导出的工程化路径。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Define success criteria and build evaluations（定义可量化成功标准与构建自动化提示词评测体系）",
+      "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests",
+      "sync_mode": "platform_md",
+      "summary": "详述 SMART 指标设计及精确匹配、余弦相似度、代码规则判分与 LLM-as-a-Judge 评分器的多语言实现。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Demystifying evals for AI agents（揭秘 AI 智能体与复杂提示系统的评测设计 · 官方工程长文）",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "sync_mode": "html_article",
+      "summary": "解析多轮智能体评测方法论，涵盖三级评分器组合、`pass@k` 与 `pass^k` 稳定性度量及防作弊环境隔离。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Metaprompt | Claude Cookbook（官方元提示词 Metaprompt 自动生成器在线配方）",
+      "url": "https://platform.claude.com/cookbook/misc-metaprompt",
+      "sync_mode": "html_article",
+      "summary": "公开 Console Prompt Generator 底层同源元提示词工程模板源码，支持离线批量自动生成高质量 Claude 提示词。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Prompt generator notebook (Google Colab)（官方云端一键运行提示词生成器 Notebook）",
+      "url": "https://colab.research.google.com/github/anthropics/claude-cookbooks/blob/main/misc/metaprompt.ipynb",
+      "sync_mode": "reference_portal",
+      "summary": "官方文档总览页直链的 Google Colab 交互式笔记本，免本地配置即可运行元提示词生成初版提示模板。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Building evals | Claude Cookbook（构建自动化提示词评测流水线实战配方）",
+      "url": "https://platform.claude.com/cookbook/misc-building-evals",
+      "sync_mode": "html_article",
+      "summary": "演示如何结合代码级判分与模型裁判提示词对提示词修改前后的准确率变化进行客观量化回归测试。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Generate synthetic test data for your prompt template | Claude Cookbook（为提示词模板自动合成测试数据集配方）",
+      "url": "https://platform.claude.com/cookbook/misc-generate-test-cases",
+      "sync_mode": "html_article",
+      "summary": "指导利用 Claude 自动生成覆盖常规输入、边界情况与对抗样本的高多样性合成评测用例。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Tool evaluation | Claude Cookbook（工具选择与参数构造提示词定量评测配方）",
+      "url": "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation",
+      "sync_mode": "html_article",
+      "summary": "提供端到端工具调用评测框架，用于量化对比修改工具描述或系统提示词前后的工具路由准确率与参数合规率。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Managed Agents tutorial: prompt versioning and rollback | Claude Cookbook（生产环境提示词版本管理与回滚教程）",
+      "url": "https://platform.claude.com/cookbook/managed-agents-cma-prompt-versioning-and-rollback",
+      "sync_mode": "html_article",
+      "summary": "演示如何将智能体系统提示词纳入版本控制，并在新版本提示词线上异常时执行零停机秒级回滚。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Additional resources（官方学习资源与 AI 摄取专用文档总入口）",
+      "url": "https://platform.claude.com/docs/en/about-claude/additional-resources",
+      "sync_mode": "platform_md",
+      "summary": "集中索引官方课程学院、Cookbook、Quickstarts 以及专为投喂大模型而设计的机器可读文档入口。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "API usage primer for Claude（专为注入 Claude 上下文编写的官方 API 精简提示手册）",
+      "url": "https://platform.claude.com/docs/en/claude_api_primer",
+      "sync_mode": "platform_md",
+      "summary": "可直接粘贴进系统提示词或项目上下文的单页高密度参考文档，让 Claude 零错误编写最新 API 与自适应思考代码。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "anthropics/prompt-eng-interactive-tutorial（官方交互式提示词工程开源教程仓库 · GitHub）",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "sync_mode": "github_readme",
+      "summary": "官方出品的 9 章渐进式 Jupyter Notebook 交互练习仓库，通过正反对比练习教授清晰指令、XML 隔离、少样本与防幻觉构造。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Anthropic's Prompt Engineering Interactive Tutorial (Google Sheets)（官方在线表格版轻量交互式提示词教程）",
+      "url": "https://docs.google.com/spreadsheets/d/19jzLgRruG9kjUQNKtCg1ZjdD6l6weA6qRXG5zLIAhC8",
+      "sync_mode": "reference_portal",
+      "summary": "公开只读副本在线表格教程，配合 Claude for Sheets 插件即可在单元格内实时改写提示词并查看反馈。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "anthropics/courses（Anthropic 官方开发者系列教育课程开源仓库 · GitHub）",
+      "url": "https://github.com/anthropics/courses",
+      "sync_mode": "github_readme",
+      "summary": "汇总基础交互式提示词工程、真实业务复杂提示词、提示词自动评测与工具调用四大核心课程源码。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Courses · Claude Academy（Claude Academy 官方在线交互式学习学院）",
+      "url": "https://academy.claude.com/courses",
+      "sync_mode": "reference_portal",
+      "summary": "Anthropic 官方在线培训平台，提供系统化提示词工程、上下文管理、MCP 与智能体开发课程。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "Claude Cookbook Portal（Claude 官方在线代码配方与提示工程案例中心）",
+      "url": "https://platform.claude.com/cookbook",
+      "sync_mode": "reference_portal",
+      "summary": "集成于开发者平台下的可视化食谱检索站点，支持按提示词优化、RAG、扩展思考与上下文工程分类查阅。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "anthropics/claude-cookbooks（Claude Cookbooks 官方开源主仓库 · GitHub）",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "sync_mode": "github_readme",
+      "summary": "官方维护的可复现 Jupyter Notebook 代码库，包含元提示词、评测集构建、提示词缓存与上下文压缩全部源码。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "anthropics/skills（Anthropic 官方 Agent Skills 开源指令与技能模板仓库 · GitHub）",
+      "url": "https://github.com/anthropics/skills",
+      "sync_mode": "github_readme",
+      "summary": "官方公开的标准化 Agent Skills 范例仓库，提供文档处理、前端设计与技能创建器等生产级模块化提示参考实现。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "anthropics/claude-quickstarts（Claude Quickstarts 官方全栈参考应用仓库 · GitHub）",
+      "url": "https://github.com/anthropics/claude-quickstarts",
+      "sync_mode": "github_readme",
+      "summary": "官方可一键部署的端到端应用样板库，内含客服支持、金融分析与 Computer Use 等系统的生产级提示词源码。"
+    },
+    {
+      "category": "04-tools-and-tutorials",
+      "title": "anthropics/evals（Anthropic 官方公开评测基准数据集仓库 · GitHub）",
+      "url": "https://github.com/anthropics/evals",
+      "sync_mode": "github_readme",
+      "summary": "收录 Anthropic 研究团队公开的模型行为、推理与安全性评测数据集。"
+    }
+  ],
+  "anchor_references": [
+    {
+      "category": "01-prompt-engineering",
+      "title": "Be clear and direct（清晰且直接地表达指令 · 锚点章节 / 原 `be-clear-and-direct` 308 合并）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct",
+      "summary": "将 Claude 视作缺乏内部背景的新员工，通过明确任务目标、有序步骤与输出约束消除模糊推断。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Add context to improve performance（补充背景动机以提升表现 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#add-context-to-improve-performance",
+      "summary": "在指令中解释规则背后的业务原因与使用场景，帮助模型从动机中泛化出更精准的行为。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Use examples effectively（高效使用 Few-shot / Multishot 示例 · 锚点章节 / 原 `multishot-prompting` 308 合并）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#use-examples-effectively",
+      "summary": "提供 3–5 个贴合真实场景、覆盖边界情况并用 `<examples>` 标签包裹的少样本示例，锚定输出格式与语气一致性。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Structure prompts with XML tags（使用 XML 标签结构化提示词 · 锚点章节 / 原 `use-xml-tags` 308 合并）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#structure-prompts-with-xml-tags",
+      "summary": "使用语义化与层级嵌套的 XML 标签（如 `<instructions>`、`<context>`、`<input>`）隔离混合内容，消除指令与变量输入的边界歧义。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Give Claude a role（通过 System Prompts 设定角色 · 锚点章节 / 原 `system-prompts` 308 合并）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role",
+      "summary": "在 `system` 参数中为 Claude 赋予明确的领域专家角色定位，聚焦回答视角、专业深度与沟通风格。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Long context prompting（长上下文提示词优化技巧 · 锚点章节 / 原 `long-context-tips` 308 合并）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#long-context-prompting",
+      "summary": "处理 20K+ Token 长文档时将长文本置于顶部、查询指令置于末尾，并用 `<documents>` 标签包裹且要求先提取原文引语再作答。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Model self-knowledge（模型自我认知与模型标识提示 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#model-self-knowledge",
+      "summary": "针对需要模型准确声明自身版本或在生成代码中调用最新 API 模型字符串的场景，提供标准身份注入提示模板。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Communication style and verbosity（沟通风格与详略度调控 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#communication-style-and-verbosity",
+      "summary": "针对新一代模型默认精炼直接的表达特征，指导如何通过显式提示控制工具调用后的进度小结与可见回复长度。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Control the format of responses（精确控制响应输出格式 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#control-the-format-of-responses",
+      "summary": "采用正向肯定指令替代否定禁令、配合 XML 输出容器标签并使提示词排版风格与期望输出一致，抑制冗余 Markdown。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "LaTeX output（LaTeX 数学公式输出控制 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#latex-output",
+      "summary": "说明最新 Claude 模型默认输出 LaTeX 数学表达式的特性，并提供切换为纯文本数学符号的提示词模板。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Document creation（演示文稿与视觉文档生成提示 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#document-creation",
+      "summary": "指导如何在创建幻灯片、动画及可视化文档时显式指定视觉层级与交互设计要求以提升首轮成稿率。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Migrating away from prefilled responses（从 Assistant 预填充响应迁移 · 锚点章节）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses",
+      "summary": "鉴于 Claude 4.6+ 移除末轮 Assistant 预填充支持，详解改用 Structured Outputs、直接去开场白指令及用户轮续写的替代方案。"
+    },
+    {
+      "category": "01-prompt-engineering",
+      "title": "Chain complex prompts（复杂任务提示词链式编排 · 锚点章节 / 原 `chain-prompts` 308 合并）",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#chain-complex-prompts",
+      "summary": "在需审计中间产物或强制执行多阶段流水线时，采用“生成初稿 → 自检评审 → 定向重写”的分步 API 调用模式。"
+    }
+  ]
+}
