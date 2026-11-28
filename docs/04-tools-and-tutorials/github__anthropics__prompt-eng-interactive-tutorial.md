@@ -1,11 +1,11 @@
 ---
-title: "anthropics/prompt-eng-interactive-tutorial（官方交互式提示词工程开源教程仓库 · GitHub）"
+title: "anthropics/prompt-eng-interactive-tutorial"
 source_url: "https://github.com/anthropics/prompt-eng-interactive-tutorial"
 fetched_from: "https://raw.githubusercontent.com/anthropics/prompt-eng-interactive-tutorial/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
 last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6dcaf4ab36561daf0464d2032d0fa93dc3e61845cc1387f838990dc8388fc440"
+content_sha256: "5bcb6cfec749c1c59d1fef0eff330e9debf2fe88e462e50ebc22793181b4e1c8"
 ---
 
 # Welcome to Anthropic's Prompt Engineering Interactive Tutorial

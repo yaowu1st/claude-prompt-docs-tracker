@@ -1,11 +1,11 @@
 ---
-title: "anthropics/courses（Anthropic 官方开发者系列教育课程开源仓库 · GitHub）"
+title: "anthropics/courses"
 source_url: "https://github.com/anthropics/courses"
 fetched_from: "https://raw.githubusercontent.com/anthropics/courses/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
 last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "aab1323f153d2c42ea9dbabdc4a10896a914823e839015aae596b1958c3c2acf"
+content_sha256: "cc97b27ed317aee87d7f09c01a9cc7ffdd8449232653672d01ab8d88be1ca14b"
 ---
 
 # Anthropic courses

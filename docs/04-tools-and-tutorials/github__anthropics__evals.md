@@ -1,11 +1,11 @@
 ---
-title: "anthropics/evals（Anthropic 官方公开评测基准数据集仓库 · GitHub）"
+title: "anthropics/evals"
 source_url: "https://github.com/anthropics/evals"
 fetched_from: "https://raw.githubusercontent.com/anthropics/evals/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
 last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "3e42060976c56f6b58d5fec32f5a2199766ee5e2e0ca836639506d7594743ccb"
+content_sha256: "ea96dc62559d8c6e773061c7cf2a5f53c111dd90d3c79b833900c59c93fd1847"
 ---
 
 # Model-Written Evaluation Datasets

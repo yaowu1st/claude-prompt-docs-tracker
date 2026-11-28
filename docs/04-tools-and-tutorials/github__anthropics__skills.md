@@ -1,11 +1,11 @@
 ---
-title: "anthropics/skills（Anthropic 官方 Agent Skills 开源指令与技能模板仓库 · GitHub）"
+title: "anthropics/skills"
 source_url: "https://github.com/anthropics/skills"
 fetched_from: "https://raw.githubusercontent.com/anthropics/skills/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
 last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "df7113922e71723c4827d52bc7d7b1f7ab246e5232f933c970dca27bb56d4d04"
+content_sha256: "d4cff78b844276a6998fad3bea7469b83f8b70a0277349f34127431c3929bbe3"
 ---
 
 > **Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see [agentskills.io](http://agentskills.io).

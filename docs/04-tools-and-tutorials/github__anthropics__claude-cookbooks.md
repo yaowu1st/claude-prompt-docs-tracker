@@ -1,11 +1,11 @@
 ---
-title: "anthropics/claude-cookbooks（Claude Cookbooks 官方开源主仓库 · GitHub）"
+title: "anthropics/claude-cookbooks"
 source_url: "https://github.com/anthropics/claude-cookbooks"
 fetched_from: "https://raw.githubusercontent.com/anthropics/claude-cookbooks/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
 last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "137321948e00512eb9a35f068613b42ed2280b37bcc73347fc0f5ee7c01971d2"
+content_sha256: "35dfc4069d4fc33da8b27904c551f5b82c0f8cced456311da1ef014b2630a1fa"
 ---
 
 # Claude Cookbooks

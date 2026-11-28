@@ -1,84 +1,87 @@
 # Claude Prompt Engineering & Context Optimization Docs Tracker
 
-自动化追踪、归档并清理 **Anthropic (Claude)** 官方「提示词工程（Prompt Engineering）」、「自适应与扩展思考（Adaptive / Extended Thinking）」、「上下文工程（Context Engineering）」与「智能体工具调用（Agent & Tool Use）」全套英文权威文档的 Git 版本库。
+Automated daily synchronization, archiving, and lifecycle hygiene tracker for official **Anthropic (Claude)** documentation covering **Prompt Engineering**, **Adaptive & Extended Thinking**, **Context Engineering**, and **Agent / Tool-Use Prompting**.
 
 ---
 
-## 核心特性与工程机制
+## Overview & Key Features
 
-1. **官方索引优先与无损抓取**：
-   - 优先解析官方机器可读总索引 [`https://docs.anthropic.com/llms.txt`](https://docs.anthropic.com/llms.txt)（规范跳转至 `https://platform.claude.com/llms.txt`）与原生 `.md` 端点，辅以官方 Cookbook、Anthropic Engineering/Research 长文及官方 GitHub 教程仓库 `README.md`。
-   - 严格遵循各站点 `robots.txt`，内置礼貌请求间隔（Per-host Rate Limiting）与指数退避重试（自动处理 `429` / `5xx`）。
-2. **已下线/已弃用模型双重自动清除机制**：
-   - **抓取前动态过滤**：每次运行实时解析官方 [`model-deprecations.md`](https://platform.claude.com/docs/en/about-claude/model-deprecations) 与 [`models/overview.md`](https://platform.claude.com/docs/en/models/overview)，自动提取状态为 `Retired`（已退役）或 `Deprecated`（已弃用）的模型代号并归一化跨代命名，自动跳过旧模型专属归档页。
-   - **本地残留自动清理**：基于 `manifest.json` 比对上次同步快照，自动删除官方已下架或新晋退役模型的本地残留 `.md` 文件，并将清理原因写入 [`CHANGELOG.md`](CHANGELOG.md)。
-3. **防误删熔断保护（Circuit Breaker）**：
-   - 在执行任何本地删除操作前，强制校验上游索引状态、抓取错误率上限（`<= 20%`）以及本次成功拉取的有效文档数量阈值（默认 `>= 30` 篇，硬下限 `>= 3` 篇）。一旦遭遇上游故障或超时，立即熔断退出（Exit Code `2`），确保现有归档绝不被误清空。
-4. **GitHub Actions 每日定时幂等同步**：
-   - 每日北京时间凌晨 **`04:00`（UTC `20:00`，Cron `'0 20 * * *'`）** 自动运行，同时支持 `workflow_dispatch` 手动触发（含 `dry_run` 模式）。
-   - 基于文档正文 `content_sha256` 摘要去重：若上游文档无实质增删改，保持工作区零变更并干净退出，绝不产生空提交或纯时间戳噪音提交。
+1. **Official Machine-Readable Index First**:
+   - Discovers and syncs pages from Anthropic's official machine-readable index [`https://docs.anthropic.com/llms.txt`](https://docs.anthropic.com/llms.txt) (canonicalized to `https://platform.claude.com/llms.txt`) and native `.md` documentation endpoints, supplemented by official Claude Cookbook recipes, Anthropic Engineering & Research articles, and official `anthropics/*` GitHub tutorial repositories.
+   - Enforces `robots.txt` per origin via `urllib.robotparser`, sends an explicit `User-Agent`, applies polite per-host rate limiting, and retries transient `429` / `5xx` responses with exponential backoff.
+
+2. **Dual Retired & Deprecated Model Pruning**:
+   - **Pre-fetch Lifecycle Filtering**: Dynamically parses [`model-deprecations.md`](https://platform.claude.com/docs/en/about-claude/model-deprecations) and [`models/overview.md`](https://platform.claude.com/docs/en/models/overview) on every run to extract `Retired` and `Deprecated` model identifiers (normalizing slugs across Claude 1/2/3/4/5 naming schemes with strict token-boundary matching) and skips legacy model-exclusive archive pages.
+   - **Manifest-Driven Stale Cleanup**: Compares the active documentation set against [`manifest.json`](manifest.json), automatically deleting local `.md` files belonging to newly retired models or delisted upstream pages while logging every removal in [`CHANGELOG.md`](CHANGELOG.md).
+
+3. **Circuit-Breaker Deletion Safeguard**:
+   - Before deleting any local file, the sync engine verifies that upstream index fetches succeeded, the fetch error rate is within bounds (`<= 20%`), and the count of valid fetched documents meets `min_valid_docs_threshold` (default `>= 30`, hard floor `>= 3`). If an upstream outage occurs, the script aborts immediately with exit code `2` so existing docs are never wiped out.
+
+4. **Idempotent Daily GitHub Actions Workflow**:
+   - Runs automatically at **20:00 UTC daily** (`04:00` UTC+8, `cron: '0 20 * * *'`) and supports manual `workflow_dispatch` triggers (including an optional `dry_run` mode).
+   - Computes SHA-256 digests over normalized Markdown content so unchanged upstream pages produce zero noisy timestamp-only commits.
 
 ---
 
-## 仓库目录结构
+## Repository Structure
 
 ```text
 claude-prompt-docs-tracker/
 ├── .github/workflows/
-│   └── daily_sync.yml          # GitHub Actions 每日 04:00 (UTC+8) 定时与手动触发工作流
+│   └── daily_sync.yml          # Scheduled (0 20 * * *) + manual workflow_dispatch pipeline
 ├── config/
-│   └── seed_sources.json       # 初始种子链接配置、增量发现正则规则与熔断阈值参数
-├── docs/                       # 自动同步落盘的带元数据头官方文档 (.md)
-│   ├── 01-prompt-engineering/  # 提示词工程方法论、结构化输出、系统提示词与生产用例
-│   ├── 02-models-and-thinking/ # 最新 Claude 模型专属提示指南、迁移指南、思考控制与安全护栏
-│   ├── 03-context-and-agents/  # 上下文工程、Compaction、Prompt Caching、工具调用与 Skills
-│   └── 04-tools-and-tutorials/ # 评测构建、Metaprompt 配方、Console 优化指南与开源教程
+│   └── seed_sources.json       # Seed URLs, incremental llms.txt discovery regexes & safety policy
+├── docs/                       # Synchronized Markdown docs with provenance YAML frontmatter
+│   ├── 01-prompt-engineering/  # Core prompting principles, structured outputs, system prompts & use cases
+│   ├── 02-models-and-thinking/ # Model-specific prompting guides, migrations, thinking & guardrails
+│   ├── 03-context-and-agents/  # Context engineering, compaction, prompt caching, tool use & Agent Skills
+│   └── 04-tools-and-tutorials/ # Evaluations, metaprompt recipes, Console guides & tutorial repositories
 ├── scripts/
-│   └── sync_docs.py            # 核心增量发现、礼貌抓取、退役模型过滤与防误删熔断脚本
-├── CHANGELOG.md                # 自动维护的增量更新与退役模型文档清理审计日志
-├── INITIAL_LINKS.md            # 经全量核验的 171 条官方提示词优化分类导航总表
-├── README.md                   # 项目说明与最新同步文档动态索引
-├── manifest.json               # 已收录文档状态清单（SHA-256、来源 URL、退役模型快照）
-└── requirements.txt            # Python 依赖声明
+│   └── sync_docs.py            # Incremental discovery, polite fetcher, retired-model pruner & circuit breaker
+├── CHANGELOG.md                # Audit log of added, updated, and pruned documentation files
+├── INITIAL_LINKS.md            # Curated reference table of verified official links and section anchors
+├── README.md                   # Project documentation and live synchronized document index
+├── manifest.json               # State manifest tracking SHA-256 digests, URLs & retired model snapshots
+└── requirements.txt            # Python runtime dependencies
 ```
 
 ---
 
-## 本地运行与测试指引
+## Local Usage
 
 ```bash
-# 1. 安装依赖
+# 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. 先执行 Dry-run 演练（仅核验抓取与清理逻辑，不修改磁盘文件）
+# 2. Run a read-only verification dry-run (no files written or deleted)
 python scripts/sync_docs.py --dry-run
 
-# 3. 执行正式增量同步与退役模型清理
+# 3. Run a full incremental sync and retired-model cleanup
 python scripts/sync_docs.py
 ```
 
 ---
 
-## 最新同步状态概览
+## Latest Sync Summary
 
 <!-- SYNC_STATS_START -->
-- **最近同步检验时间（UTC）**：`2026-11-28T10:34:57Z`
-- **本地已落盘有效文档总数**：**165** 篇（跨四大核心分类）
-- **在线交互门户索引数（免抓取直链）**：**6** 个
-- **动态识别并拦截的已下线/已弃用模型专属页数**：**10** 篇
+- **Last Synced (UTC)**: `2026-11-28T10:34:57Z`
+- **Active Local Markdown Docs**: **165** (across 4 categories)
+- **Interactive Reference Portals (Direct Links)**: **6**
+- **Skipped Retired / Deprecated Model Pages**: **10**
 <!-- SYNC_STATS_END -->
 
-完整初始分类导航（含锚点章节与在线交互调试台入口）请查阅 [`INITIAL_LINKS.md`](INITIAL_LINKS.md)。
+For the complete curated directory (including deep-link methodology anchors and interactive web portals such as Claude Console Playground, Claude Academy, Google Colab, and Google Sheets tutorials), see [`INITIAL_LINKS.md`](INITIAL_LINKS.md).
 
 ---
 
-## 已同步本地文档全量索引
+## Synchronized Documentation Index
 
 <!-- SYNC_INDEX_START -->
 
-### 类别一：Prompt Engineering 核心方法论与系统提示词（29 篇）
+### Category 1: Prompt Engineering Core Methodology & System Prompts (29 docs)
 
-| 本地归档文档 | 官方来源 URL |
+| Local Archive | Official Source URL |
 | :--- | :--- |
 | [Commerce agent](docs/01-prompt-engineering/about-claude__use-case-guides__commerce-agents.md) | [https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents](https://platform.claude.com/docs/en/about-claude/use-case-guides/commerce-agents) |
 | [Content moderation](docs/01-prompt-engineering/about-claude__use-case-guides__content-moderation.md) | [https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation](https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation) |
@@ -110,9 +113,9 @@ python scripts/sync_docs.py
 | [Claude Sonnet 5 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5) |
 | [System prompts](docs/01-prompt-engineering/release-notes__system-prompts__overview.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/overview](https://platform.claude.com/docs/en/release-notes/system-prompts/overview) |
 
-### 类别二：最新 Claude 模型专属提示指南与扩展/自适应思考（38 篇）
+### Category 2: Model-Specific Prompting, Adaptive/Extended Thinking & Guardrails (38 docs)
 
-| 本地归档文档 | 官方来源 URL |
+| Local Archive | Official Source URL |
 | :--- | :--- |
 | [Model deprecations](docs/02-models-and-thinking/about-claude__model-deprecations.md) | [https://platform.claude.com/docs/en/about-claude/model-deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations) |
 | [Migration guides](docs/02-models-and-thinking/about-claude__models__migration-guide.md) | [https://platform.claude.com/docs/en/about-claude/models/migration-guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide) |
@@ -153,9 +156,9 @@ python scripts/sync_docs.py
 | [Reducing latency](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-latency.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency) |
 | [Reduce prompt leak](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-prompt-leak.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak) |
 
-### 类别三：上下文工程、缓存编排、Agent 与工具调用规范（79 篇）
+### Category 3: Context Engineering, Prompt Caching, Agents & Tool Use (79 docs)
 
-| 本地归档文档 | 官方来源 URL |
+| Local Archive | Official Source URL |
 | :--- | :--- |
 | [Skill authoring best practices](docs/03-context-and-agents/agents-and-tools__agent-skills__best-practices.md) | [https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) |
 | [Claude API skill](docs/03-context-and-agents/agents-and-tools__agent-skills__claude-api-skill.md) | [https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill) |
@@ -237,9 +240,9 @@ python scripts/sync_docs.py
 | [Skills](docs/03-context-and-agents/managed-agents__skills.md) | [https://platform.claude.com/docs/en/managed-agents/skills](https://platform.claude.com/docs/en/managed-agents/skills) |
 | [Tools](docs/03-context-and-agents/managed-agents__tools.md) | [https://platform.claude.com/docs/en/managed-agents/tools](https://platform.claude.com/docs/en/managed-agents/tools) |
 
-### 类别四：提示词评测、自动优化工具与开源交互式教程（19 篇）
+### Category 4: Prompt Evaluation, Optimization Tools & Interactive Tutorials (19 docs)
 
-| 本地归档文档 | 官方来源 URL |
+| Local Archive | Official Source URL |
 | :--- | :--- |
 | [Additional resources](docs/04-tools-and-tutorials/about-claude__additional-resources.md) | [https://platform.claude.com/docs/en/about-claude/additional-resources](https://platform.claude.com/docs/en/about-claude/additional-resources) |
 | [Demystifying evals for AI agents](docs/04-tools-and-tutorials/anthropic__research__demystifying-evals-for-ai-agents.md) | [https://www.anthropic.com/research/demystifying-evals-for-ai-agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) |
@@ -253,12 +256,12 @@ python scripts/sync_docs.py
 | [Generate synthetic test data for your prompt template](docs/04-tools-and-tutorials/cookbook__misc-generate-test-cases.md) | [https://platform.claude.com/cookbook/misc-generate-test-cases](https://platform.claude.com/cookbook/misc-generate-test-cases) |
 | [Metaprompt](docs/04-tools-and-tutorials/cookbook__misc-metaprompt.md) | [https://platform.claude.com/cookbook/misc-metaprompt](https://platform.claude.com/cookbook/misc-metaprompt) |
 | [Tool evaluation](docs/04-tools-and-tutorials/cookbook__tool-evaluation-tool-evaluation.md) | [https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation](https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation) |
-| [anthropics/claude-cookbooks（Claude Cookbooks 官方开源主仓库 · GitHub）](docs/04-tools-and-tutorials/github__anthropics__claude-cookbooks.md) | [https://github.com/anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
-| [anthropics/claude-quickstarts（Claude Quickstarts 官方全栈参考应用仓库 · GitHub）](docs/04-tools-and-tutorials/github__anthropics__claude-quickstarts.md) | [https://github.com/anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts) |
-| [anthropics/courses（Anthropic 官方开发者系列教育课程开源仓库 · GitHub）](docs/04-tools-and-tutorials/github__anthropics__courses.md) | [https://github.com/anthropics/courses](https://github.com/anthropics/courses) |
-| [anthropics/evals（Anthropic 官方公开评测基准数据集仓库 · GitHub）](docs/04-tools-and-tutorials/github__anthropics__evals.md) | [https://github.com/anthropics/evals](https://github.com/anthropics/evals) |
-| [anthropics/prompt-eng-interactive-tutorial（官方交互式提示词工程开源教程仓库 · GitHub）](docs/04-tools-and-tutorials/github__anthropics__prompt-eng-interactive-tutorial.md) | [https://github.com/anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) |
-| [anthropics/skills（Anthropic 官方 Agent Skills 开源指令与技能模板仓库 · GitHub）](docs/04-tools-and-tutorials/github__anthropics__skills.md) | [https://github.com/anthropics/skills](https://github.com/anthropics/skills) |
+| [anthropics/claude-cookbooks](docs/04-tools-and-tutorials/github__anthropics__claude-cookbooks.md) | [https://github.com/anthropics/claude-cookbooks](https://github.com/anthropics/claude-cookbooks) |
+| [anthropics/claude-quickstarts](docs/04-tools-and-tutorials/github__anthropics__claude-quickstarts.md) | [https://github.com/anthropics/claude-quickstarts](https://github.com/anthropics/claude-quickstarts) |
+| [anthropics/courses](docs/04-tools-and-tutorials/github__anthropics__courses.md) | [https://github.com/anthropics/courses](https://github.com/anthropics/courses) |
+| [anthropics/evals](docs/04-tools-and-tutorials/github__anthropics__evals.md) | [https://github.com/anthropics/evals](https://github.com/anthropics/evals) |
+| [anthropics/prompt-eng-interactive-tutorial](docs/04-tools-and-tutorials/github__anthropics__prompt-eng-interactive-tutorial.md) | [https://github.com/anthropics/prompt-eng-interactive-tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) |
+| [anthropics/skills](docs/04-tools-and-tutorials/github__anthropics__skills.md) | [https://github.com/anthropics/skills](https://github.com/anthropics/skills) |
 | [Define success criteria and build evaluations](docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md) | [https://platform.claude.com/docs/en/test-and-evaluate/develop-tests](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) |
 
 <!-- SYNC_INDEX_END -->

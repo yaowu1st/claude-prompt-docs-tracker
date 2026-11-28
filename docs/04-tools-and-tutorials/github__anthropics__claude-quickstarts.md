@@ -1,11 +1,11 @@
 ---
-title: "anthropics/claude-quickstarts（Claude Quickstarts 官方全栈参考应用仓库 · GitHub）"
+title: "anthropics/claude-quickstarts"
 source_url: "https://github.com/anthropics/claude-quickstarts"
 fetched_from: "https://raw.githubusercontent.com/anthropics/claude-quickstarts/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
 last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "47b8b4ecfe9979e4875d7a1d40d3176d09c3a42d2d44ac77c40ef85faeded5af"
+content_sha256: "be9d1a4fef2010f663b54a54809a468263509068e1c1741a5ffd3b4e8fd964ae"
 ---
 
 # Claude Quickstarts

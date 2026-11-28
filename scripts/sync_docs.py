@@ -53,10 +53,10 @@ DEFAULT_README_PATH = REPO_ROOT / "README.md"
 DOCS_DIR = REPO_ROOT / "docs"
 
 CATEGORY_LABELS = {
-    "01-prompt-engineering": "类别一：Prompt Engineering 核心方法论与系统提示词",
-    "02-models-and-thinking": "类别二：最新 Claude 模型专属提示指南与扩展/自适应思考",
-    "03-context-and-agents": "类别三：上下文工程、缓存编排、Agent 与工具调用规范",
-    "04-tools-and-tutorials": "类别四：提示词评测、自动优化工具与开源交互式教程",
+    "01-prompt-engineering": "Category 1: Prompt Engineering Core Methodology & System Prompts",
+    "02-models-and-thinking": "Category 2: Model-Specific Prompting, Adaptive/Extended Thinking & Guardrails",
+    "03-context-and-agents": "Category 3: Context Engineering, Prompt Caching, Agents & Tool Use",
+    "04-tools-and-tutorials": "Category 4: Prompt Evaluation, Optimization Tools & Interactive Tutorials",
 }
 
 logging.basicConfig(
@@ -584,7 +584,7 @@ def fetch_single_target(client: PoliteHttpClient, target: TargetDoc) -> FetchedD
         status, final_url, raw_text = client.get_text(fetch_url)
         if status != 200:
             raise RuntimeError(f"HTTP {status} fetching {fetch_url}")
-        title = target.seed_title or f"{owner}/{repo}"
+        title = f"{owner}/{repo}"
         body_md = raw_text.replace("\r\n", "\n").strip()
 
     elif target.sync_mode == "html_article":
@@ -658,10 +658,10 @@ def update_readme_index(
 
     stats_lines = [
         "<!-- SYNC_STATS_START -->",
-        f"- **最近同步检验时间（UTC）**：`{synced_at_utc}`",
-        f"- **本地已落盘有效文档总数**：**{len(docs_by_path)}** 篇（跨四大核心分类）",
-        f"- **在线交互门户索引数（免抓取直链）**：**{len(reference_portals)}** 个",
-        f"- **动态识别并拦截的已下线/已弃用模型专属页数**：**{len(skipped_inactive)}** 篇",
+        f"- **Last Synced (UTC)**: `{synced_at_utc}`",
+        f"- **Active Local Markdown Docs**: **{len(docs_by_path)}** (across 4 categories)",
+        f"- **Interactive Reference Portals (Direct Links)**: **{len(reference_portals)}**",
+        f"- **Skipped Retired / Deprecated Model Pages**: **{len(skipped_inactive)}**",
         "<!-- SYNC_STATS_END -->",
     ]
     stats_block = "\n".join(stats_lines)
@@ -678,8 +678,8 @@ def update_readme_index(
             [d for d in docs_by_path.values() if d["category"] == cat_key],
             key=lambda x: x["rel_path"],
         )
-        idx_lines.append(f"\n### {cat_title}（{len(cat_docs)} 篇）\n")
-        idx_lines.append("| 本地归档文档 | 官方来源 URL |")
+        idx_lines.append(f"\n### {cat_title} ({len(cat_docs)} docs)\n")
+        idx_lines.append("| Local Archive | Official Source URL |")
         idx_lines.append("| :--- | :--- |")
         for d in cat_docs:
             disp_title = str(d["title"]).replace("|", "\\|")
