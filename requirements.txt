@@ -1,4 +1,8 @@
-requests==2.34.2
+httpx==0.29.0
+h2==4.4.1
+pydantic==2.14.4
+brotli==1.2.1
+zstandard==0.25.0; python_version < '3.14'
 beautifulsoup4==4.15.0
 PyYAML==6.0.4
 pytest==9.2.0

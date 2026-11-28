@@ -6,20 +6,22 @@ Automated daily synchronization, archiving, and lifecycle hygiene tracker for of
 
 ## Overview & Key Features
 
-1. **Official Machine-Readable Index First**:
-   - Discovers and syncs pages from Anthropic's official machine-readable index [`https://docs.anthropic.com/llms.txt`](https://docs.anthropic.com/llms.txt) (canonicalized to `https://platform.claude.com/llms.txt`) and native `.md` documentation endpoints, supplemented by official Claude Cookbook recipes, Anthropic Engineering & Research articles, and official `anthropics/*` GitHub tutorial repositories.
-   - Enforces `robots.txt` per origin via `urllib.robotparser`, sends an explicit `User-Agent`, applies polite per-host rate limiting, and retries transient `429` / `5xx` responses with exponential backoff.
+1. **Dual-Index Discovery & Async HTTP/2 Transport**:
+   - Discovers and syncs pages concurrently from Anthropic's official [`https://docs.anthropic.com/llms.txt`](https://docs.anthropic.com/llms.txt) (`https://platform.claude.com/llms.txt`) and [`sitemap.xml`](https://platform.claude.com/sitemap.xml), native `.md` endpoints, Claude Cookbook recipes, Anthropic Engineering & Research articles, and official `anthropics/*` GitHub tutorial repositories.
+   - Powered by `httpx.AsyncClient(http2=True)` with bounded `asyncio.Semaphore` concurrency, `Accept-Encoding: zstd, br, gzip, deflate`, 4-tier granular timeouts (`connect`, `read`, `write`, `pool`), adaptive EWMA RTT / `429` congestion control, RFC 9110 `Retry-After` compliance, and strict hop-by-hop `robots.txt` + SSRF enforcement.
 
 2. **Dual Retired & Deprecated Model Pruning**:
-   - **Pre-fetch Lifecycle Filtering**: Dynamically parses [`model-deprecations.md`](https://platform.claude.com/docs/en/about-claude/model-deprecations) and [`models/overview.md`](https://platform.claude.com/docs/en/models/overview) on every run to extract `Retired` and `Deprecated` model identifiers (normalizing slugs across Claude 1/2/3/4/5 naming schemes with strict token-boundary matching) and skips legacy model-exclusive archive pages.
+   - **Pre-fetch Lifecycle Filtering**: Dynamically parses [`model-deprecations.md`](https://platform.claude.com/docs/en/about-claude/model-deprecations) and [`models/overview.md`](https://platform.claude.com/docs/en/models/overview) on every run to extract `Retired` and `Deprecated` model identifiers (normalizing slugs across Claude 1/2/3/4/5 naming schemes with pre-compiled token-boundary matching) and skips legacy model-exclusive archive pages.
    - **Manifest-Driven Stale Cleanup**: Compares the active documentation set against [`manifest.json`](manifest.json), automatically deleting local `.md` files belonging to newly retired models or delisted upstream pages while logging every removal in [`CHANGELOG.md`](CHANGELOG.md).
 
-3. **Circuit-Breaker Deletion Safeguard**:
-   - Before deleting any local file, the sync engine verifies that upstream index fetches succeeded, the fetch error rate is within bounds (`<= 20%`), and the count of valid fetched documents meets `min_valid_docs_threshold` (default `>= 30`, hard floor `>= 3`). If an upstream outage occurs, the script aborts immediately with exit code `2` so existing docs are never wiped out.
+3. **Zero-Trust Guards: Anti-Soft-200, Schema Contracts & Multi-Level Circuit Breakers**:
+   - Validates `seed_sources.json` and `manifest.json` via strict **Pydantic v2** contracts (blocking path traversal, symlink escapes, and CRLF header injection in cached `ETag` / `Last-Modified` tokens).
+   - Automatically detects and rejects **Soft-200** upstream anomalies (Next.js `id="__next_error__"` pages, SPA fallback shells, WAF/login gates, and truncated stubs), preserving last-known-good local archives instead of overwriting or purging them.
+   - Enforces both per-domain consecutive-failure circuit breakers and global deletion-protection circuit breakers (`min_valid_docs_threshold >= 30`, `max_error_ratio <= 20%`).
 
-4. **Idempotent Daily GitHub Actions Workflow**:
-   - Runs automatically at **20:00 UTC daily** (`04:00` UTC+8, `cron: '0 20 * * *'`) and supports manual `workflow_dispatch` triggers (including an optional `dry_run` mode).
-   - Computes SHA-256 digests over normalized Markdown content so unchanged upstream pages produce zero noisy timestamp-only commits.
+4. **Idempotent Daily GitHub Actions Workflow & Observability**:
+   - Runs automatically at **20:00 UTC daily** (`04:00` UTC+8, `cron: '0 20 * * *'`) with an offline `pytest` gate and manual `workflow_dispatch` support (`dry_run` mode).
+   - Persists `ETag` / `Last-Modified` conditional headers (`304 Not Modified`) and SHA-256 content digests so unchanged upstream pages produce zero noisy commits, while emitting P50/P95 latency and throughput telemetry to `$GITHUB_STEP_SUMMARY`.
 
 ---
 
@@ -30,16 +32,19 @@ claude-prompt-docs-tracker/
 ├── .github/workflows/
 │   └── daily_sync.yml          # Scheduled (0 20 * * *) + manual workflow_dispatch pipeline
 ├── config/
-│   └── seed_sources.json       # Seed URLs, incremental llms.txt discovery regexes & safety policy
+│   └── seed_sources.json       # Seed URLs, llms.txt/sitemap discovery regexes & safety policy
 ├── docs/                       # Synchronized Markdown docs with provenance YAML frontmatter
 │   ├── 01-prompt-engineering/  # Core prompting principles, structured outputs, system prompts & use cases
 │   ├── 02-models-and-thinking/ # Model-specific prompting guides, migrations, thinking & guardrails
 │   ├── 03-context-and-agents/  # Context engineering, compaction, prompt caching, tool use & Agent Skills
 │   └── 04-tools-and-tutorials/ # Evaluations, metaprompt recipes, Console guides & tutorial repositories
 ├── scripts/
-│   └── sync_docs.py            # Hardened sync engine, SSRF/path guards, pruner & circuit breaker
+│   ├── sync_docs.py            # Async orchestration, Soft-200 guard, lifecycle pruner & CLI entrypoint
+│   ├── http_client.py          # HTTP/2 client, SSRF/redirect/robots guards, adaptive rate limiter & redaction
+│   └── schemas.py              # Strict Pydantic v2 contracts & structured exception hierarchy
 ├── tests/
-│   └── test_sync_docs.py       # Offline pytest suite covering AppSec, encoding, concurrency & 304 cache
+│   ├── fixtures/               # Static fixtures (Markdown, UTF-8 HTML, Soft-200 shell, deprecations, malicious manifest)
+│   └── test_sync_docs.py       # Offline pytest suite covering AppSec, Soft-200, HTTP/2, 304 cache & idempotency
 ├── CHANGELOG.md                # Audit log of added, updated, and pruned documentation files
 ├── INITIAL_LINKS.md            # Curated reference table of verified official links and section anchors
 ├── README.md                   # Project documentation and live synchronized document index

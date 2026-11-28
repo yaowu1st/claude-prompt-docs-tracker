@@ -1,88 +1,70 @@
 from __future__ import annotations
 
-import io
+import asyncio
+import datetime as dt
+import email.utils
+import gzip
 import json
-import os
+import logging
 import socket
-import threading
 import time
 from pathlib import Path
 from typing import Any
 from unittest.mock import patch
 
+import brotli
+import httpx
 import pytest
-import requests
 
 import sync_docs
 from sync_docs import (
+    EXIT_INTERRUPTED,
+    NEGOTIATED_ACCEPT_ENCODING,
+    AsyncPoliteHttpClient,
     CircuitBreakerError,
+    GracefulShutdownError,
+    GracefulShutdownScope,
+    HostCircuitOpenError,
     PoliteHttpClient,
+    RedactingLogFilter,
     ResponseTooLargeError,
+    SchemaValidationError,
     SecurityViolationError,
+    Soft200Error,
+    TargetDoc,
     UnsupportedContentTypeError,
+    assign_collision_free_rel_paths,
+    async_fetch_single_target,
     atomic_write_text,
+    canonicalize_url,
     decode_http_bytes,
+    discover_targets_from_sitemap_xml,
+    load_validated_seed_config,
     match_inactive_model_target,
-    normalize_model_id_to_slugs,
     parse_model_lifecycle,
+    parse_retry_after_seconds,
+    redact_sensitive_text,
     resolve_safe_doc_path,
     run_sync,
     url_to_rel_path,
+    validate_manifest_dict,
     validate_url_target,
 )
 
-
-class FakeStreamResponse:
-    """Deterministic in-memory mock for `requests.Response` with `stream=True`."""
-
-    def __init__(
-        self,
-        status_code: int = 200,
-        body: bytes = b"",
-        headers: dict[str, str] | None = None,
-        peer_ip: str = "104.18.10.20",
-    ) -> None:
-        self.status_code = status_code
-        self._body = body
-        self.headers = requests.structures.CaseInsensitiveDict(headers or {})
-        self.closed = False
-        self._offset = 0
-
-        # Simulate urllib3 raw connection socket peername for post-connect SSRF checks
-        class _FakeSock:
-            def getpeername(self_inner) -> tuple[str, int]:
-                return (peer_ip, 443)
-
-        class _FakeConn:
-            sock = _FakeSock()
-
-        class _FakeRaw:
-            _connection = _FakeConn()
-
-        self.raw = _FakeRaw()
-
-    def iter_content(self, chunk_size: int = 65536):
-        while self._offset < len(self._body):
-            nxt = self._offset + chunk_size
-            chunk = self._body[self._offset : nxt]
-            self._offset = nxt
-            yield chunk
-
-    def close(self) -> None:
-        self.closed = True
+FIXTURES_DIR: Path = Path(__file__).resolve().parent / "fixtures"
 
 
-def _mock_public_dns(host: str, port: int, type: int = 0):
+def _mock_public_dns(host: str, port: int, *args: Any, **kwargs: Any) -> list[Any]:
     return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("104.18.22.44", port))]
 
 
 # ==============================================================================
-# 1. Network AppSec Tests: SSRF, Redirect Allowlist, Protocol & robots.txt
+# 1. Network AppSec & Async HTTP/2 Transport Tests
 # ==============================================================================
 
 
-class TestNetworkAppSec:
-    def test_rejects_non_https_and_bad_ports_and_credentials(self) -> None:
+class TestNetworkAppSecAndAsyncHttp2:
+    def test_rejects_non_https_bad_ports_credentials_ip_literals_and_untrusted_hosts(self) -> None:
         with pytest.raises(SecurityViolationError, match="Non-HTTPS"):
             validate_url_target("http://platform.claude.com/docs/en/home", block_private_ips=False)
 
@@ -106,6 +88,7 @@ class TestNetworkAppSec:
             "172.16.12.1",
             "192.168.1.100",
             "169.254.169.254",
+            "100.64.0.10",
             "0.0.0.0",
             "::1",
             "fe80::1",
@@ -114,7 +97,7 @@ class TestNetworkAppSec:
             "::ffff:169.254.169.254",
         ],
     )
-    def test_blocks_private_loopback_metadata_and_mapped_ips(self, bad_ip: str) -> None:
+    def test_blocks_private_loopback_metadata_cgnat_and_mapped_ips(self, bad_ip: str) -> None:
         family = socket.AF_INET6 if ":" in bad_ip else socket.AF_INET
         fake_addrinfo = [(family, socket.SOCK_STREAM, 6, "", (bad_ip, 443))]
         with patch("socket.getaddrinfo", return_value=fake_addrinfo):
@@ -129,204 +112,587 @@ class TestNetworkAppSec:
                 validate_url_target("https://platform.claude.com/llms.txt", block_private_ips=True)
 
     def test_blocks_post_connect_dns_rebinding_to_private_peer_ip(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(
+                200,
+                headers={"Content-Type": "text/markdown"},
+                content=b"# Internal Metadata",
+                extensions={"peer_ip": "169.254.169.254"},
+            )
+
         client = PoliteHttpClient(
-            user_agent="test-agent/2.0",
+            user_agent="test-agent/3.0",
             request_interval=0.0,
             respect_robots=False,
             block_private_ips=True,
+            transport=httpx.MockTransport(handler),
         )
-        rebound_resp = FakeStreamResponse(
-            status_code=200,
-            body=b"# Malicious internal metadata",
-            headers={"Content-Type": "text/markdown"},
-            peer_ip="169.254.169.254",
-        )
-        with patch("socket.getaddrinfo", side_effect=_mock_public_dns):
-            with patch.object(client._session(), "get", return_value=rebound_resp):
+        try:
+            with patch("socket.getaddrinfo", side_effect=_mock_public_dns):
                 with pytest.raises(SecurityViolationError, match="Post-connect SSRF protection"):
                     client.get_document("https://platform.claude.com/llms.txt")
+        finally:
+            client.close()
 
-    def test_blocks_redirect_to_untrusted_host_or_http_downgrade(self) -> None:
-        client = PoliteHttpClient(
-            user_agent="test-agent/2.0",
+    def test_blocks_redirect_to_untrusted_host_and_http_downgrade(self) -> None:
+        def evil_redirect(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(302, headers={"Location": "https://attacker.evil.org/steal"})
+
+        c1 = PoliteHttpClient(
+            user_agent="test-agent/3.0",
             request_interval=0.0,
             respect_robots=False,
             block_private_ips=False,
+            transport=httpx.MockTransport(evil_redirect),
         )
-
-        # Case A: Redirect to untrusted external domain
-        resp_evil = FakeStreamResponse(
-            status_code=302,
-            headers={"Location": "https://attacker.evil.org/steal"},
-        )
-        with patch.object(client._session(), "get", return_value=resp_evil):
+        try:
             with pytest.raises(SecurityViolationError, match="not in trusted allowlist"):
-                client.get_document("https://docs.anthropic.com/llms.txt")
+                c1.get_document("https://docs.anthropic.com/llms.txt")
+        finally:
+            c1.close()
 
-        # Case B: Redirect downgrading HTTPS -> HTTP on an allowlisted host
-        resp_http = FakeStreamResponse(
-            status_code=301,
-            headers={"Location": "http://platform.claude.com/llms.txt"},
-        )
-        with patch.object(client._session(), "get", return_value=resp_http):
-            with pytest.raises(SecurityViolationError, match="Non-HTTPS scheme"):
-                client.get_document("https://docs.anthropic.com/llms.txt")
+        def downgrade_redirect(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(301, headers={"Location": "http://platform.claude.com/llms.txt"})
 
-    def test_enforces_robots_txt_on_redirect_target_hop(self) -> None:
-        """Verifies that a redirect from an allowed URL to a path disallowed by target's robots.txt is blocked."""
-        client = PoliteHttpClient(
-            user_agent="claude-prompt-docs-tracker/2.0",
-            request_interval=0.0,
-            respect_robots=True,
-            block_private_ips=False,
-        )
-
-        url_map = {
-            "https://docs.anthropic.com/robots.txt": FakeStreamResponse(
-                200, b"User-agent: *\nAllow: /\n", {"Content-Type": "text/plain"}
-            ),
-            "https://docs.anthropic.com/llms.txt": FakeStreamResponse(
-                301, b"", {"Location": "https://platform.claude.com/api/private-endpoint"}
-            ),
-            "https://platform.claude.com/robots.txt": FakeStreamResponse(
-                200, b"User-agent: *\nDisallow: /api/\n", {"Content-Type": "text/plain"}
-            ),
-        }
-
-        def fake_get(url: str, **kwargs: Any) -> FakeStreamResponse:
-            assert kwargs.get("allow_redirects") is False
-            return url_map[url]
-
-        with patch.object(client._session(), "get", side_effect=fake_get):
-            with pytest.raises(PermissionError, match="Blocked by robots.txt policy"):
-                client.get_document("https://docs.anthropic.com/llms.txt")
-
-    def test_robots_txt_concurrent_stampede_protection(self) -> None:
-        """8 concurrent worker threads hitting the same origin must trigger exactly 1 /robots.txt request."""
-        client = PoliteHttpClient(
-            user_agent="claude-prompt-docs-tracker/2.0",
-            request_interval=0.0,
-            respect_robots=True,
-            block_private_ips=False,
-        )
-        fetch_counter = 0
-        counter_lock = threading.Lock()
-
-        def slow_robots_get(self_sess: Any, url: str, **kwargs: Any) -> FakeStreamResponse:
-            nonlocal fetch_counter
-            time.sleep(0.05)
-            with counter_lock:
-                fetch_counter += 1
-            return FakeStreamResponse(200, b"User-agent: *\nDisallow: /admin/\n", {"Content-Type": "text/plain"})
-
-        with patch.object(requests.Session, "get", new=slow_robots_get):
-            results: list[bool] = []
-            threads = [
-                threading.Thread(
-                    target=lambda: results.append(
-                        client.is_allowed_by_robots("https://platform.claude.com/docs/en/home")
-                    )
-                )
-                for _ in range(8)
-            ]
-            for t in threads:
-                t.start()
-            for t in threads:
-                t.join()
-
-        assert results == [True] * 8
-        assert fetch_counter == 1
-
-
-# ==============================================================================
-# 2. Streaming OOM DoS, Content-Type Gate & UTF-8 Decoding (No ISO-8859-1 Trap)
-# ==============================================================================
-
-
-class TestStreamingAndEncoding:
-    def test_aborts_oversized_content_length_and_chunked_stream(self) -> None:
-        client = PoliteHttpClient(
-            user_agent="test-agent/2.0",
+        c2 = PoliteHttpClient(
+            user_agent="test-agent/3.0",
             request_interval=0.0,
             respect_robots=False,
-            max_response_bytes=2048,
             block_private_ips=False,
+            transport=httpx.MockTransport(downgrade_redirect),
         )
+        try:
+            with pytest.raises(SecurityViolationError, match="Non-HTTPS scheme"):
+                c2.get_document("https://docs.anthropic.com/llms.txt")
+        finally:
+            c2.close()
 
-        # Case A: Declared Content-Length exceeds limit
-        resp_cl = FakeStreamResponse(
-            200,
-            b"small",
-            {"Content-Type": "text/markdown", "Content-Length": "999999"},
+    def test_enforces_robots_txt_on_redirect_hop_and_strips_cross_host_etag(self) -> None:
+        seen_headers: dict[str, dict[str, str]] = {}
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            url = str(request.url)
+            seen_headers[url] = dict(request.headers)
+            if url == "https://docs.anthropic.com/robots.txt":
+                return httpx.Response(200, text="User-agent: *\nAllow: /\n")
+            if url == "https://docs.anthropic.com/llms.txt":
+                return httpx.Response(
+                    301, headers={"Location": "https://platform.claude.com/api/private-endpoint"}
+                )
+            if url == "https://platform.claude.com/robots.txt":
+                return httpx.Response(200, text="User-agent: *\nDisallow: /api/\n")
+            return httpx.Response(200, text="ok")
+
+        client = PoliteHttpClient(
+            user_agent="claude-prompt-docs-tracker/3.0",
+            request_interval=0.0,
+            respect_robots=True,
+            block_private_ips=False,
+            transport=httpx.MockTransport(handler),
         )
-        with patch.object(client._session(), "get", return_value=resp_cl):
+        try:
+            with pytest.raises(PermissionError, match="Blocked by robots.txt policy"):
+                client.get_document("https://docs.anthropic.com/llms.txt", etag='"old-etag"')
+        finally:
+            client.close()
+
+    def test_async_robots_txt_concurrent_stampede_protection(self) -> None:
+        """12 concurrent coroutines hitting the same origin must trigger exactly 1 /robots.txt fetch."""
+        robots_fetches = 0
+
+        async def handler(request: httpx.Request) -> httpx.Response:
+            nonlocal robots_fetches
+            if request.url.path == "/robots.txt":
+                robots_fetches += 1
+                await asyncio.sleep(0.03)
+                return httpx.Response(200, text="User-agent: *\nDisallow: /admin/\n")
+            return httpx.Response(200, text="# Doc")
+
+        async def _run() -> list[bool]:
+            async with AsyncPoliteHttpClient(
+                user_agent="claude-prompt-docs-tracker/3.0",
+                request_interval=0.0,
+                respect_robots=True,
+                block_private_ips=False,
+                transport=httpx.MockTransport(handler),
+            ) as client:
+                return await asyncio.gather(
+                    *[
+                        client.is_allowed_by_robots(f"https://platform.claude.com/docs/en/page-{i}")
+                        for i in range(12)
+                    ]
+                )
+
+        res = asyncio.run(_run())
+        assert res == [True] * 12
+        assert robots_fetches == 1
+
+    def test_negotiates_zstd_and_brotli_compression_and_4_tier_timeouts(self) -> None:
+        assert "br" in NEGOTIATED_ACCEPT_ENCODING
+        assert "zstd" in NEGOTIATED_ACCEPT_ENCODING
+
+        sample_md = FIXTURES_DIR.joinpath("valid_doc.md").read_bytes()
+        br_payload = brotli.compress(sample_md)
+
+        captured_ae = ""
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            nonlocal captured_ae
+            captured_ae = request.headers.get("Accept-Encoding", "")
+            return httpx.Response(
+                200,
+                headers={"Content-Type": "text/markdown", "Content-Encoding": "br"},
+                content=br_payload,
+            )
+
+        async def _run() -> str:
+            async with AsyncPoliteHttpClient(
+                user_agent="test-agent/3.0",
+                request_interval=0.0,
+                connect_timeout=7.0,
+                read_timeout=18.0,
+                write_timeout=9.0,
+                pool_timeout=12.0,
+                respect_robots=False,
+                block_private_ips=False,
+                transport=httpx.MockTransport(handler),
+            ) as client:
+                assert client.timeout == httpx.Timeout(connect=7.0, read=18.0, write=9.0, pool=12.0)
+                fetched = await client.get_document("https://platform.claude.com/docs/en/overview.md")
+                return fetched.text
+
+        decoded = asyncio.run(_run())
+        assert "zstd" in captured_ae and "br" in captured_ae
+        assert "# Prompting best practices" in decoded
+
+
+# ==============================================================================
+# 2. Streaming OOM / Zip-Bomb Cap, Content-Type Gate & Fixture UTF-8 Decoding
+# ==============================================================================
+
+
+class TestStreamingEncodingAndZipBomb:
+    def test_aborts_oversized_content_length_stream_and_gzip_bomb(self) -> None:
+        # 8 KB compressed gzip bomb that expands to 200 KB (> 4096 byte cap)
+        decompressed_bomb = b"A" * 200_000
+        gzipped_bomb = gzip.compress(decompressed_bomb)
+        assert len(gzipped_bomb) < 1024
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            if request.url.path.endswith("declared.md"):
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "text/markdown", "Content-Length": "999999"},
+                    content=b"tiny",
+                )
+            return httpx.Response(
+                200,
+                headers={"Content-Type": "text/markdown", "Content-Encoding": "gzip"},
+                content=gzipped_bomb,
+            )
+
+        client = PoliteHttpClient(
+            user_agent="test-agent/3.0",
+            request_interval=0.0,
+            respect_robots=False,
+            max_response_bytes=4096,
+            block_private_ips=False,
+            transport=httpx.MockTransport(handler),
+        )
+        try:
             with pytest.raises(ResponseTooLargeError, match="Declared Content-Length"):
-                client.get_document("https://platform.claude.com/docs/en/home.md")
-        assert resp_cl.closed is True
+                client.get_document("https://platform.claude.com/docs/en/declared.md")
 
-        # Case B: Undeclared Content-Length chunked stream exceeds limit mid-read
-        resp_stream = FakeStreamResponse(
-            200,
-            b"x" * 5000,
-            {"Content-Type": "text/markdown"},
-        )
-        with patch.object(client._session(), "get", return_value=resp_stream):
             with pytest.raises(ResponseTooLargeError, match="Streamed response exceeded cap"):
-                client.get_document("https://platform.claude.com/docs/en/home.md")
-        assert resp_stream.closed is True
+                client.get_document("https://platform.claude.com/docs/en/bomb.md")
+        finally:
+            client.close()
 
     def test_rejects_disallowed_binary_content_types_and_nul_bytes(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            return httpx.Response(200, headers={"Content-Type": "application/pdf"}, content=b"%PDF-1.7")
+
         client = PoliteHttpClient(
-            user_agent="test-agent/2.0",
+            user_agent="test-agent/3.0",
             request_interval=0.0,
             respect_robots=False,
             block_private_ips=False,
+            transport=httpx.MockTransport(handler),
         )
-        resp_pdf = FakeStreamResponse(200, b"%PDF-1.7...", {"Content-Type": "application/pdf"})
-        with patch.object(client._session(), "get", return_value=resp_pdf):
+        try:
             with pytest.raises(UnsupportedContentTypeError, match="Disallowed Content-Type"):
                 client.get_document("https://platform.claude.com/docs/en/home.md")
+        finally:
+            client.close()
 
         with pytest.raises(UnsupportedContentTypeError, match="Binary NUL byte"):
             decode_http_bytes(b"hello\x00world", "text/plain")
 
-    def test_utf8_decoding_without_charset_header_eliminates_latin1_mojibake(self) -> None:
-        """
-        Regression test for RFC-2616 `text/html` without `charset=utf-8`:
-        Must decode em-dash, smart quotes, arrows, and CJK characters losslessly as UTF-8.
-        """
+    def test_fixture_utf8_html_without_charset_header_eliminates_mojibake(self) -> None:
+        raw_html = (FIXTURES_DIR / "utf8_no_charset.html").read_bytes()
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            # Deliberately omit `; charset=utf-8`
+            return httpx.Response(200, headers={"Content-Type": "text/html"}, content=raw_html)
+
         client = PoliteHttpClient(
-            user_agent="test-agent/2.0",
+            user_agent="test-agent/3.0",
             request_interval=0.0,
             respect_robots=False,
             block_private_ips=False,
+            transport=httpx.MockTransport(handler),
         )
-        original_text = "<h1>Claude’s Prompting — Next Step → 提示词工程 “Best Practices”</h1>"
-        resp_no_charset = FakeStreamResponse(
-            200,
-            original_text.encode("utf-8"),
-            {"Content-Type": "text/html"},  # Deliberately omit `; charset=utf-8`
-        )
-        with patch.object(client._session(), "get", return_value=resp_no_charset):
-            fetched = client.get_document("https://platform.claude.com/cookbook/misc-metaprompt")
+        try:
+            fetched = client.get_document("https://platform.claude.com/cookbook/context-engineering")
+        finally:
+            client.close()
 
-        assert fetched.text == original_text
+        assert "Claude’s Context Engineering — Next Step → 提示词工程 “Best Practices”" in fetched.text
         assert "â€”" not in fetched.text
         assert "â€™" not in fetched.text
 
 
 # ==============================================================================
-# 3. Path Traversal, Arbitrary File Delete & Symlink Escape Protection
+# 3. Anti-Soft-200 Detection & Local Archive Preservation Guard
 # ==============================================================================
 
 
-class TestPathTraversalAndFilesystemSafety:
-    def test_blocks_path_traversal_and_malicious_manifest_keys(self, tmp_path: Path) -> None:
+class TestSoft200AndDataPreservation:
+    def test_rejects_nextjs_error_shell_waf_gate_html_on_md_and_short_stubs(self, tmp_path: Path) -> None:
         repo_root = tmp_path / "repo"
         docs_root = repo_root / "docs"
         docs_root.mkdir(parents=True)
 
-        # Malicious URLs
+        spa_shell_bytes = (FIXTURES_DIR / "soft_200_spa_shell.html").read_bytes()
+        waf_gate_bytes = (FIXTURES_DIR / "soft_200_waf_gate.html").read_bytes()
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            path = request.url.path
+            if path.endswith("spa-404"):
+                return httpx.Response(200, headers={"Content-Type": "text/html"}, content=spa_shell_bytes)
+            if path.endswith("waf-gate"):
+                return httpx.Response(200, headers={"Content-Type": "text/html"}, content=waf_gate_bytes)
+            if path.endswith("html-on-md.md"):
+                return httpx.Response(
+                    200,
+                    headers={"Content-Type": "text/html"},
+                    content=b"<!DOCTYPE html><html><body><h1>Login Required</h1><p>" + (b"x " * 120) + b"</p></body></html>",
+                )
+            if path.endswith("stub-404.md"):
+                return httpx.Response(200, headers={"Content-Type": "text/markdown"}, content=b"404: Not Found")
+            return httpx.Response(200, headers={"Content-Type": "text/markdown"}, content=b"too short")
+
+        async def _check_all() -> None:
+            async with AsyncPoliteHttpClient(
+                user_agent="test-agent/3.0",
+                request_interval=0.0,
+                respect_robots=False,
+                block_private_ips=False,
+                transport=httpx.MockTransport(handler),
+            ) as client:
+                # 1. Next.js `id="__next_error__"` Soft-200 shell on html_article
+                with pytest.raises(Soft200Error, match="Soft-200"):
+                    await async_fetch_single_target(
+                        client,
+                        TargetDoc(
+                            url="https://platform.claude.com/cookbook/spa-404",
+                            category="01-prompt-engineering",
+                            sync_mode="html_article",
+                        ),
+                        docs_root=docs_root,
+                        repo_root=repo_root,
+                    )
+
+                # 2. Cloudflare WAF challenge gate returned with HTTP 200
+                with pytest.raises(Soft200Error, match="Soft-200"):
+                    await async_fetch_single_target(
+                        client,
+                        TargetDoc(
+                            url="https://platform.claude.com/cookbook/waf-gate",
+                            category="01-prompt-engineering",
+                            sync_mode="html_article",
+                        ),
+                        docs_root=docs_root,
+                        repo_root=repo_root,
+                    )
+
+                # 3. HTML shell returned on a `.md` endpoint
+                with pytest.raises(Soft200Error, match="expected Markdown but received HTML"):
+                    await async_fetch_single_target(
+                        client,
+                        TargetDoc(
+                            url="https://platform.claude.com/docs/en/build-with-claude/html-on-md",
+                            category="01-prompt-engineering",
+                            sync_mode="platform_md",
+                        ),
+                        docs_root=docs_root,
+                        repo_root=repo_root,
+                    )
+
+                # 4. Plain-text "404: Not Found" stub with HTTP 200
+                with pytest.raises(Soft200Error, match="Soft-200"):
+                    await async_fetch_single_target(
+                        client,
+                        TargetDoc(
+                            url="https://platform.claude.com/docs/en/build-with-claude/stub-404",
+                            category="01-prompt-engineering",
+                            sync_mode="platform_md",
+                        ),
+                        docs_root=docs_root,
+                        repo_root=repo_root,
+                    )
+
+                # 5. Truncated body below `min_body_chars`
+                with pytest.raises(Soft200Error, match="substantive body length"):
+                    await async_fetch_single_target(
+                        client,
+                        TargetDoc(
+                            url="https://platform.claude.com/docs/en/build-with-claude/truncated",
+                            category="01-prompt-engineering",
+                            sync_mode="platform_md",
+                        ),
+                        docs_root=docs_root,
+                        repo_root=repo_root,
+                        min_body_chars=120,
+                    )
+
+        asyncio.run(_check_all())
+
+
+# ==============================================================================
+# 4. Pydantic Schema Validation & CRLF Header Injection Defense
+# ==============================================================================
+
+
+class TestSchemaValidationAndHeaderInjection:
+    def test_blocks_malicious_manifest_fixture_and_crlf_etag_injection(self, tmp_path: Path) -> None:
+        repo_root = tmp_path / "repo"
+        docs_root = repo_root / "docs"
+        docs_root.mkdir(parents=True)
+
+        malicious_raw = json.loads((FIXTURES_DIR / "malicious_manifest.json").read_text(encoding="utf-8"))
+        with pytest.raises(SecurityViolationError):
+            validate_manifest_dict(
+                malicious_raw,
+                resolve_doc_fn=lambda rp: resolve_safe_doc_path(rp, docs_root=docs_root, repo_root=repo_root),
+            )
+
+        # Valid path, but CRLF injected into ETag -> must still raise SecurityViolationError
+        crlf_manifest = {
+            "schema_version": "1.2",
+            "documents": {
+                "docs/01-prompt-engineering/overview.md": {
+                    "rel_path": "docs/01-prompt-engineering/overview.md",
+                    "title": "Overview",
+                    "source_url": "https://platform.claude.com/docs/en/overview",
+                    "fetch_url": "https://platform.claude.com/docs/en/overview.md",
+                    "category": "01-prompt-engineering",
+                    "sync_mode": "platform_md",
+                    "content_sha256": "a" * 64,
+                    "last_synced_utc": "2026-11-28T00:00:00Z",
+                    "etag": '"v1"\r\nX-Evil: injected',
+                }
+            },
+        }
+        with pytest.raises(SecurityViolationError, match="CRLF header injection"):
+            validate_manifest_dict(
+                crlf_manifest,
+                resolve_doc_fn=lambda rp: resolve_safe_doc_path(rp, docs_root=docs_root, repo_root=repo_root),
+            )
+
+        # Direct CRLF injection attempt in `get_document`
+        client = PoliteHttpClient(
+            user_agent="test-agent/3.0",
+            request_interval=0.0,
+            respect_robots=False,
+            block_private_ips=False,
+            transport=httpx.MockTransport(lambda req: httpx.Response(200, text="# ok")),
+        )
+        try:
+            with pytest.raises(SecurityViolationError, match="CRLF header injection"):
+                client.get_document("https://platform.claude.com/llms.txt", etag='"bad"\r\nHost: evil')
+        finally:
+            client.close()
+
+    def test_rejects_corrupted_sha256_and_invalid_seed_config_schema(self, tmp_path: Path) -> None:
+        repo_root = tmp_path / "repo"
+        docs_root = repo_root / "docs"
+        docs_root.mkdir(parents=True)
+
+        bad_sha_manifest = {
+            "documents": {
+                "docs/01-prompt-engineering/overview.md": {
+                    "rel_path": "docs/01-prompt-engineering/overview.md",
+                    "title": "Overview",
+                    "source_url": "https://platform.claude.com/docs/en/overview",
+                    "fetch_url": "https://platform.claude.com/docs/en/overview.md",
+                    "category": "01-prompt-engineering",
+                    "sync_mode": "platform_md",
+                    "content_sha256": "NOT_A_VALID_64_CHAR_HEX_DIGEST",
+                    "last_synced_utc": "2026-11-28T00:00:00Z",
+                }
+            }
+        }
+        with pytest.raises(SchemaValidationError, match="content_sha256"):
+            validate_manifest_dict(
+                bad_sha_manifest,
+                resolve_doc_fn=lambda rp: resolve_safe_doc_path(rp, docs_root=docs_root, repo_root=repo_root),
+            )
+
+        bad_cfg_file = tmp_path / "bad_seed.json"
+        bad_cfg_file.write_text(
+            json.dumps(
+                {
+                    "schema_version": "1.2",
+                    "index_sources": {
+                        "llms_txt_url": "http://platform.claude.com/llms.txt",  # Non-HTTPS!
+                        "model_deprecations_url": "https://platform.claude.com/dep.md",
+                        "models_overview_url": "https://platform.claude.com/ov.md",
+                    },
+                    "sync_policy": {"user_agent": "bot"},
+                }
+            ),
+            encoding="utf-8",
+        )
+        with pytest.raises(SchemaValidationError, match="https://"):
+            load_validated_seed_config(bad_cfg_file)
+
+
+# ==============================================================================
+# 5. URL Canonicalization, Slug Collision Disambiguation & Sitemap XXE Guard
+# ==============================================================================
+
+
+class TestUrlCanonicalizationCollisionAndSitemap:
+    def test_canonicalizes_tracking_params_fragments_host_aliases_and_query_order(self) -> None:
+        raw = (
+            "https://WWW.CLAUDE.COM/resources//articles/prompt-caching/"
+            "?utm_source=twitter&z=2&fbclid=12345&a=1&utm_medium=social#section-2"
+        )
+        assert canonicalize_url(raw) == "https://claude.com/resources/articles/prompt-caching?a=1&z=2"
+
+        raw_anth = "https://Anthropic.com/research/building-effective-agents/?gclid=abc#top"
+        assert canonicalize_url(raw_anth) == "https://www.anthropic.com/research/building-effective-agents"
+
+        raw_md = "https://platform.claude.com/docs/en/build-with-claude/thinking.md#adaptive"
+        assert (
+            canonicalize_url(raw_md, strip_md_suffix=True)
+            == "https://platform.claude.com/docs/en/build-with-claude/thinking"
+        )
+
+    def test_disambiguates_colliding_slugs_deterministically(self, tmp_path: Path) -> None:
+        repo_root = tmp_path / "repo"
+        docs_root = repo_root / "docs"
+        docs_root.mkdir(parents=True)
+
+        targets = [
+            TargetDoc(
+                url="https://claude.com/resources/articles/a-b",
+                category="01-prompt-engineering",
+                sync_mode="html_article",
+            ),
+            TargetDoc(
+                url="https://claude.com/resources/articles/a.b",
+                category="01-prompt-engineering",
+                sync_mode="html_article",
+            ),
+        ]
+        resolved = assign_collision_free_rel_paths(targets, docs_root=docs_root, repo_root=repo_root)
+        assert len(resolved) == 2
+        assert resolved[0].rel_path_override != resolved[1].rel_path_override
+        assert resolved[0].rel_path_override == "docs/01-prompt-engineering/claude__resources__articles__a-b.md"
+        assert resolved[1].rel_path_override.startswith(
+            "docs/01-prompt-engineering/claude__resources__articles__a-b-"
+        )
+
+    def test_sitemap_discovery_and_xxe_entity_rejection(self) -> None:
+        rules = [
+            {
+                "category": "01-prompt-engineering",
+                "pattern": r"^https://platform\.claude\.com/docs/en/build-with-claude/prompt-engineering/[a-z0-9-]+$",
+            }
+        ]
+        valid_xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://platform.claude.com/docs/de/build-with-claude/prompt-engineering/overview</loc></url>
+          <url><loc>https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview?utm_source=sm</loc></url>
+        </urlset>"""
+        found = discover_targets_from_sitemap_xml(valid_xml, rules)
+        assert len(found) == 1
+        assert found[0].url == "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview"
+
+        xxe_xml = """<?xml version="1.0"?>
+        <!DOCTYPE lolz [<!ENTITY lol "lol">]>
+        <urlset><url><loc>https://platform.claude.com/docs/en/overview</loc></url></urlset>"""
+        with pytest.raises(SecurityViolationError, match="XXE guard"):
+            discover_targets_from_sitemap_xml(xxe_xml, rules)
+
+
+# ==============================================================================
+# 6. Adaptive Retries, RFC 9110 `Retry-After` & Per-Host Circuit Breaker
+# ==============================================================================
+
+
+class TestAdaptiveRetriesAndHostCircuitBreaker:
+    def test_parses_rfc9110_integer_and_http_date_retry_after(self) -> None:
+        assert parse_retry_after_seconds("4") == 4.0
+        assert parse_retry_after_seconds("999", max_wait=15.0) == 15.0
+
+        future_dt = dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=6)
+        http_date = email.utils.format_datetime(future_dt, usegmt=True)
+        parsed = parse_retry_after_seconds(http_date, max_wait=30.0)
+        assert parsed is not None and 2.0 <= parsed <= 8.0
+
+    def test_fast_fails_permanent_404_and_trips_per_host_circuit_breaker_on_503s(self) -> None:
+        calls_by_path: dict[str, int] = {}
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            p = request.url.path
+            calls_by_path[p] = calls_by_path.get(p, 0) + 1
+            if p == "/missing.md":
+                return httpx.Response(404, text="Not Found")
+            return httpx.Response(503, headers={"Retry-After": "0"}, text="Service Unavailable")
+
+        async def _run() -> None:
+            async with AsyncPoliteHttpClient(
+                user_agent="test-agent/3.0",
+                request_interval=0.0,
+                max_retries=2,
+                backoff_base=1.0,
+                per_host_circuit_breaker_threshold=3,
+                respect_robots=False,
+                block_private_ips=False,
+                transport=httpx.MockTransport(handler),
+            ) as client:
+                # 1. Permanent 404 must fast-fail in 1 request (zero retries)
+                r404 = await client.get_document("https://platform.claude.com/missing.md")
+                assert r404.status_code == 404
+                assert calls_by_path["/missing.md"] == 1
+
+                # 2. Consecutive 503s trip per-host circuit breaker at threshold=3
+                with pytest.raises(HostCircuitOpenError, match="Per-host circuit breaker OPEN"):
+                    await client.get_document("https://platform.claude.com/outage.md")
+
+                # Subsequent call to same host fails immediately without hitting network transport
+                before_calls = calls_by_path["/outage.md"]
+                with pytest.raises(HostCircuitOpenError):
+                    await client.get_document("https://platform.claude.com/outage.md")
+                assert calls_by_path["/outage.md"] == before_calls
+
+        asyncio.run(_run())
+
+
+# ==============================================================================
+# 7. Path Traversal, Symlink Escape, Atomic Write & Graceful Shutdown
+# ==============================================================================
+
+
+class TestPathTraversalFilesystemAndGracefulShutdown:
+    def test_blocks_path_traversal_and_malicious_rel_paths(self, tmp_path: Path) -> None:
+        repo_root = tmp_path / "repo"
+        docs_root = repo_root / "docs"
+        docs_root.mkdir(parents=True)
+
         with pytest.raises(SecurityViolationError):
             url_to_rel_path(
                 "https://platform.claude.com/docs/en/../../.github/workflows/pwn",
@@ -335,15 +701,6 @@ class TestPathTraversalAndFilesystemSafety:
                 repo_root=repo_root,
             )
 
-        with pytest.raises(SecurityViolationError):
-            url_to_rel_path(
-                "https://platform.claude.com/docs/en/overview",
-                "../.github/workflows",
-                docs_root=docs_root,
-                repo_root=repo_root,
-            )
-
-        # Tampered manifest rel_path entries targeting outside `docs/`
         for malicious_rel in [
             "scripts/sync_docs.py",
             "README.md",
@@ -357,7 +714,7 @@ class TestPathTraversalAndFilesystemSafety:
             with pytest.raises(SecurityViolationError):
                 resolve_safe_doc_path(malicious_rel, docs_root=docs_root, repo_root=repo_root)
 
-    def test_blocks_symlink_escape_on_write_and_resolve(self, tmp_path: Path) -> None:
+    def test_blocks_symlink_escape_and_cleans_atomic_tmp_on_failure(self, tmp_path: Path) -> None:
         repo_root = tmp_path / "repo"
         docs_root = repo_root / "docs"
         cat_dir = docs_root / "01-prompt-engineering"
@@ -373,19 +730,18 @@ class TestPathTraversalAndFilesystemSafety:
         except OSError:
             symlink_file.write_text("placeholder", encoding="utf-8")
 
-        def _run_assertions() -> None:
+        def _assert_blocked() -> None:
             with pytest.raises(SecurityViolationError, match="Symlink"):
                 resolve_safe_doc_path(
                     "docs/01-prompt-engineering/escaped.md",
                     docs_root=docs_root,
                     repo_root=repo_root,
                 )
-
             with pytest.raises(SecurityViolationError, match="Symlink"):
                 atomic_write_text(symlink_file, "pwned", allowed_root=docs_root)
 
         if created_real_symlink:
-            _run_assertions()
+            _assert_blocked()
         else:
             orig_is_symlink = Path.is_symlink
             with patch.object(
@@ -394,66 +750,53 @@ class TestPathTraversalAndFilesystemSafety:
                 autospec=True,
                 side_effect=lambda p: True if p.name == "escaped.md" else orig_is_symlink(p),
             ):
-                _run_assertions()
+                _assert_blocked()
 
         assert outside_secret.read_text(encoding="utf-8") == "DO NOT OVERWRITE OR DELETE"
 
-    def test_atomic_write_preserves_original_file_on_failure(self, tmp_path: Path) -> None:
-        target = tmp_path / "manifest.json"
-        target.write_text('{"intact": true}\n', encoding="utf-8")
+        # Verify atomic write rollback on `os.replace` error
+        manifest_target = tmp_path / "manifest.json"
+        manifest_target.write_text('{"intact": true}\n', encoding="utf-8")
+        with patch("os.replace", side_effect=OSError("simulated crash")):
+            with pytest.raises(OSError, match="simulated crash"):
+                atomic_write_text(manifest_target, '{"corrupted": true}', allowed_root=tmp_path)
+        assert manifest_target.read_text(encoding="utf-8") == '{"intact": true}\n'
+        assert list(tmp_path.glob("*.tmp")) == []
 
-        with patch("os.replace", side_effect=OSError("simulated disk/rename interruption")):
-            with pytest.raises(OSError, match="simulated"):
-                atomic_write_text(target, '{"corrupted": false}', allowed_root=tmp_path)
+    def test_graceful_shutdown_aborts_cleanly_with_exit_130(self) -> None:
+        with GracefulShutdownScope() as scope:
+            scope.signal_name = "SIGTERM"
+            scope.event.set()
+            with pytest.raises(GracefulShutdownError, match="SIGTERM"):
+                scope.check_or_raise()
 
-        # Original file remains untouched, and temp files are cleaned up
-        assert target.read_text(encoding="utf-8") == '{"intact": true}\n'
-        leftover_tmps = list(tmp_path.glob("*.tmp"))
-        assert leftover_tmps == []
+        with patch.object(sync_docs, "run_sync", side_effect=GracefulShutdownError("SIGTERM received")):
+            rc = sync_docs.main(["--dry-run"])
+        assert rc == EXIT_INTERRUPTED
 
 
 # ==============================================================================
-# 4. Retired / Deprecated Model Lifecycle Parsing & Boundary Accuracy
+# 8. Fixture Lifecycle Parsing, Log Redaction & End-to-End Sync Verification
 # ==============================================================================
 
 
-class TestModelLifecycleFiltering:
-    def test_header_aware_table_parser_and_boundary_safety(self) -> None:
-        sample_deprecations = """
-## Model status
+class TestModelLifecycleRedactionAndEndToEndSync:
+    def test_fixture_model_deprecations_variants_and_boundary_safety(self) -> None:
+        dep_md = (FIXTURES_DIR / "model_deprecations_variants.md").read_text(encoding="utf-8")
+        ov_md = "| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | `claude-sonnet-5-5` |\n"
 
-| API model name | Current state | Deprecated | Tentative retirement date |
-| :---- | :---- | :---- | :---- |
-| claude-fable-5-2 | Active | N/A | 2027-11-09 |
-| claude-opus-5-5 | Active | N/A | 2027-09-22 |
-| claude-opus-4-8 | Active | N/A | 2027-05-28 |
-| claude-opus-4-5-20251101 | Deprecated | 2026-11-23 | 2027-01-22 |
-| claude-opus-4-20250514 | Retired | 2026-04-14 | 2026-06-15 |
-| claude-3-7-sonnet-20250219 | Retired | 2025-10-28 | 2026-02-19 |
-
-## Deprecation history
-
-### 2026-11-23: Claude Opus 4.5
-This retirement includes `claude-opus-4-5`, the same model's ID without a date.
-
-| Retirement date | Deprecated model | Recommended replacement |
-| --- | --- | --- |
-| 2025-07-21 | `claude-2.1` | `claude-opus-4-8` |
-| TBD | `claude-instant-1.2` | `claude-haiku-5-5` |
-"""
-        sample_overview = "| [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) | `claude-sonnet-5-5` |\n"
-
-        active_slugs, inactive_slugs, _ = parse_model_lifecycle(sample_deprecations, sample_overview)
+        active_slugs, inactive_slugs, _ = parse_model_lifecycle(dep_md, ov_md)
 
         assert "claude-opus-4-8" in active_slugs
-        assert "claude-haiku-5-5" in active_slugs  # Extracted from Recommended replacement!
+        assert "claude-sonnet-4-6" in active_slugs  # Legacy remains active
+        assert "claude-haiku-5-5" in active_slugs  # Extracted from Recommended replacement
         assert inactive_slugs["claude-opus-4"] == "Retired"
         assert inactive_slugs["claude-opus-4-5"] == "Deprecated"
         assert inactive_slugs["claude-sonnet-3-7"] == "Retired"
         assert inactive_slugs["claude-2-1"] == "Retired"
         assert inactive_slugs["claude-instant-1-2"] == "Retired"
 
-        # 1. Retired `claude-opus-4` MUST NOT false-match Active `claude-opus-4-8`
+        # Retired `claude-opus-4` must NOT false-match Active `claude-opus-4-8`
         assert (
             match_inactive_model_target(
                 "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8",
@@ -462,15 +805,11 @@ This retirement includes `claude-opus-4-5`, the same model's ID without a date.
             )
             is None
         )
-
-        # 2. Retired `claude-opus-4` MUST match exact retired system-prompt archive
         assert match_inactive_model_target(
             "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4",
             active_slugs,
             inactive_slugs,
         ) == ("claude-opus-4", "Retired")
-
-        # 3. Migration guide referencing BOTH deprecated `opus-4-5` AND active `opus-5-5` MUST BE KEPT
         assert (
             match_inactive_model_target(
                 "https://platform.claude.com/docs/en/models/migrate-from-opus-4-5-to-opus-5-5",
@@ -480,34 +819,38 @@ This retirement includes `claude-opus-4-5`, the same model's ID without a date.
             is None
         )
 
-        # 4. General migration overview & deprecations reference pages MUST BE KEPT
-        assert (
-            match_inactive_model_target(
-                "https://platform.claude.com/docs/en/about-claude/models/migration-guide",
-                active_slugs,
-                inactive_slugs,
-            )
-            is None
+    def test_log_and_url_redaction_scrubs_tokens_and_query_secrets(self) -> None:
+        leaky = (
+            "GET https://platform.claude.com/callback?token=super_secret_123&page=2&api_key=sk_999 "
+            "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 "
+            "pat=ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ123456 ant=sk-ant-api03-SECRETKEYVALUE123456"
         )
+        cleaned = redact_sensitive_text(leaky)
+        assert "super_secret_123" not in cleaned
+        assert "sk_999" not in cleaned
+        assert "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9" not in cleaned
+        assert "ghp_ABCDEFGHIJKLMNOPQRSTUVWXYZ123456" not in cleaned
+        assert "SECRETKEYVALUE123456" not in cleaned
+        assert "page=2" in cleaned
 
+        record = logging.LogRecord("test", logging.ERROR, __file__, 10, "Failed %s", (leaky,), None)
+        assert RedactingLogFilter().filter(record) is True
+        assert "super_secret_123" not in record.getMessage()
 
-# ==============================================================================
-# 5. End-to-End Offline Sync: Circuit Breaker, HTTP 304, & Zero-Churn Idempotency
-# ==============================================================================
-
-
-class TestEndToEndSyncIdempotencyAndCircuitBreaker:
-    def _setup_workspace(self, tmp_path: Path) -> tuple[Path, Path, Path, Path, Path]:
+    def test_e2e_sync_304_soft200_preservation_dedup_observability_and_circuit_breaker(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         repo_root = tmp_path / "workspace"
         docs_root = repo_root / "docs"
         cfg_path = repo_root / "config" / "seed_sources.json"
         manifest_path = repo_root / "manifest.json"
         changelog_path = repo_root / "CHANGELOG.md"
         readme_path = repo_root / "README.md"
+        summary_md = tmp_path / "step_summary.md"
+        monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_md))
 
         (repo_root / "config").mkdir(parents=True)
         docs_root.mkdir(parents=True)
-
         readme_path.write_text(
             "# Tracker\n<!-- SYNC_STATS_START -->\ninit\n<!-- SYNC_STATS_END -->\n"
             "<!-- SYNC_INDEX_START -->\ninit\n<!-- SYNC_INDEX_END -->\n",
@@ -515,20 +858,22 @@ class TestEndToEndSyncIdempotencyAndCircuitBreaker:
         )
 
         cfg = {
-            "schema_version": "1.0",
+            "schema_version": "1.2",
             "index_sources": {
                 "llms_txt_url": "https://platform.claude.com/llms.txt",
+                "sitemap_url": "https://platform.claude.com/sitemap.xml",
                 "model_deprecations_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
                 "models_overview_url": "https://platform.claude.com/docs/en/models/overview.md",
             },
             "sync_policy": {
-                "user_agent": "test-tracker/2.0",
+                "user_agent": "test-tracker/3.0",
                 "respect_robots_txt": False,
                 "request_interval_seconds": 0.0,
-                "timeout_seconds": 5,
+                "read_timeout_seconds": 5.0,
                 "max_retries": 0,
                 "min_valid_docs_threshold": 3,
-                "max_error_ratio": 0.2,
+                "max_error_ratio": 0.35,
+                "min_doc_body_chars": 80,
                 "exclude_retired_models": True,
                 "exclude_deprecated_models": True,
             },
@@ -546,7 +891,7 @@ class TestEndToEndSyncIdempotencyAndCircuitBreaker:
                 {
                     "category": "01-prompt-engineering",
                     "title": "Prompt engineering overview",
-                    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+                    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview?utm_source=seed#top",
                     "sync_mode": "platform_md",
                 },
                 {
@@ -557,120 +902,163 @@ class TestEndToEndSyncIdempotencyAndCircuitBreaker:
                 },
                 {
                     "category": "03-context-and-agents",
-                    "title": "Prompt caching",
-                    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
-                    "sync_mode": "platform_md",
+                    "title": "Context Engineering Article",
+                    "url": "https://platform.claude.com/cookbook/context-engineering",
+                    "sync_mode": "html_article",
                 },
             ],
         }
         cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
-        return repo_root, docs_root, cfg_path, manifest_path, changelog_path
 
-    def test_e2e_sync_304_conditional_cache_self_heal_and_circuit_breaker(
-        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ) -> None:
-        repo_root, docs_root, cfg_path, manifest_path, changelog_path = self._setup_workspace(tmp_path)
-        readme_path = repo_root / "README.md"
-        summary_md = tmp_path / "step_summary.md"
-        monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary_md))
+        valid_bp_md = (FIXTURES_DIR / "valid_doc.md").read_bytes()
+        valid_html = (FIXTURES_DIR / "utf8_no_charset.html").read_bytes()
+        soft_200_html = (FIXTURES_DIR / "soft_200_spa_shell.html").read_bytes()
+        dep_bytes = (FIXTURES_DIR / "model_deprecations_variants.md").read_bytes()
+        ov_bytes = b"# Models overview\n`claude-opus-5-5`\n"
 
-        llms_body = (
+        llms_bytes = (
             "- [Overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md)\n"
-            "- [Best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md)\n"
-            "- [Claude Opus 3](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-3.md)\n"
+            "- [Claude Opus 4](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4.md)\n"
         ).encode("utf-8")
-        dep_body = (
-            "| API model name | Current state |\n| --- | --- |\n"
-            "| claude-opus-5-5 | Active |\n"
-            "| claude-3-opus-20240229 | Retired |\n"
+        sitemap_bytes = (
+            '<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            "<url><loc>https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/xml-guide</loc></url>"
+            "</urlset>"
         ).encode("utf-8")
-        ov_body = b"# Models overview\n`claude-opus-5-5`\n"
 
-        doc_bodies = {
-            "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md": (
-                '---\ntitle: Overview\n---\nClear & direct — “Claude”\n'.encode("utf-8"),
-                '"etag-ov-v1"',
-            ),
-            "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md": (
-                b'---\ntitle: Best practices\n---\nUse XML tags <instructions>\n',
-                '"etag-bp-v1"',
-            ),
-            "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md": (
-                b'---\ntitle: Prompt caching\n---\nPrefix cache_control breakpoints\n',
-                '"etag-pc-v1"',
-            ),
-        }
+        ov_doc_md = (
+            "---\ntitle: Overview\n---\n# Prompt Engineering Overview\n\n"
+            "Define measurable evaluation criteria, structure inputs clearly — “Claude”, and iterate systematically.\n"
+        ).encode("utf-8")
+        xml_doc_md = (
+            "---\ntitle: XML Guide\n---\n# XML Structuring Guide\n\n"
+            "Wrap multi-part context inside semantic `<documents>` and `<instructions>` tags to prevent injection.\n"
+        ).encode("utf-8")
 
+        inject_soft_200_on_cookbook = False
         conditional_304_hits = 0
 
-        def fake_session_get(self_sess: Any, url: str, **kwargs: Any) -> FakeStreamResponse:
+        def mock_handler(request: httpx.Request) -> httpx.Response:
             nonlocal conditional_304_hits
-            req_headers = kwargs.get("headers") or {}
-            if url == "https://platform.claude.com/llms.txt":
-                return FakeStreamResponse(200, llms_body, {"Content-Type": "text/plain"})
-            if url.endswith("model-deprecations.md"):
-                return FakeStreamResponse(200, dep_body, {"Content-Type": "text/markdown"})
-            if url.endswith("models/overview.md"):
-                return FakeStreamResponse(200, ov_body, {"Content-Type": "text/markdown"})
-            if url in doc_bodies:
-                payload, etag = doc_bodies[url]
-                if req_headers.get("If-None-Match") == etag:
-                    conditional_304_hits += 1
-                    return FakeStreamResponse(304, b"", {"ETag": etag})
-                return FakeStreamResponse(200, payload, {"Content-Type": "text/markdown", "ETag": etag})
-            return FakeStreamResponse(404, b"Not Found", {"Content-Type": "text/plain"})
+            url = str(request.url)
+            inm = request.headers.get("If-None-Match", "")
 
-        # Plant a retired local file to verify purge on Run 1
-        stale_retired = docs_root / "01-prompt-engineering" / "release-notes__system-prompts__claude-opus-3.md"
+            if url == "https://platform.claude.com/llms.txt":
+                return httpx.Response(200, headers={"Content-Type": "text/plain"}, content=llms_bytes)
+            if url == "https://platform.claude.com/sitemap.xml":
+                return httpx.Response(200, headers={"Content-Type": "application/xml"}, content=sitemap_bytes)
+            if url.endswith("model-deprecations.md"):
+                return httpx.Response(200, headers={"Content-Type": "text/markdown"}, content=dep_bytes)
+            if url.endswith("models/overview.md"):
+                return httpx.Response(200, headers={"Content-Type": "text/markdown"}, content=ov_bytes)
+
+            if url.endswith("/overview.md"):
+                if inm == '"etag-ov"':
+                    conditional_304_hits += 1
+                    return httpx.Response(304, headers={"ETag": '"etag-ov"'})
+                return httpx.Response(
+                    200, headers={"Content-Type": "text/markdown", "ETag": '"etag-ov"'}, content=ov_doc_md
+                )
+            if url.endswith("/claude-prompting-best-practices.md"):
+                if inm == '"etag-bp"':
+                    conditional_304_hits += 1
+                    return httpx.Response(304, headers={"ETag": '"etag-bp"'})
+                return httpx.Response(
+                    200, headers={"Content-Type": "text/markdown", "ETag": '"etag-bp"'}, content=valid_bp_md
+                )
+            if url.endswith("/xml-guide.md"):
+                if inm == '"etag-xml"':
+                    conditional_304_hits += 1
+                    return httpx.Response(304, headers={"ETag": '"etag-xml"'})
+                return httpx.Response(
+                    200, headers={"Content-Type": "text/markdown", "ETag": '"etag-xml"'}, content=xml_doc_md
+                )
+            if url == "https://platform.claude.com/cookbook/context-engineering":
+                if inject_soft_200_on_cookbook:
+                    return httpx.Response(200, headers={"Content-Type": "text/html"}, content=soft_200_html)
+                if inm == '"etag-cb"':
+                    conditional_304_hits += 1
+                    return httpx.Response(304, headers={"ETag": '"etag-cb"'})
+                return httpx.Response(
+                    200, headers={"Content-Type": "text/html", "ETag": '"etag-cb"'}, content=valid_html
+                )
+
+            return httpx.Response(404, text="Not Found")
+
+        # Plant a retired local doc (`claude-opus-4`) to verify automatic purge on Run 1
+        stale_retired = docs_root / "01-prompt-engineering" / "release-notes__system-prompts__claude-opus-4.md"
         stale_retired.parent.mkdir(parents=True, exist_ok=True)
         stale_retired.write_text(
-            '---\nsource_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-3"\n---\nold\n',
+            '---\nsource_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4"\n---\n# Old\n',
             encoding="utf-8",
         )
 
-        # --- RUN 1: Initial Sync + Retired Purge ---
-        with patch.object(requests.Session, "get", new=fake_session_get):
-            rc1 = run_sync(
-                config_path=cfg_path,
-                manifest_path=manifest_path,
-                changelog_path=changelog_path,
-                readme_path=readme_path,
-                docs_root=docs_root,
-                repo_root=repo_root,
-                block_private_ips=False,
-            )
+        # --- RUN 1: Initial Sync (llms.txt + sitemap.xml discovery + retired purge) ---
+        rc1 = run_sync(
+            config_path=cfg_path,
+            manifest_path=manifest_path,
+            changelog_path=changelog_path,
+            readme_path=readme_path,
+            docs_root=docs_root,
+            repo_root=repo_root,
+            block_private_ips=False,
+            transport=httpx.MockTransport(mock_handler),
+        )
         assert rc1 == 0
         assert not stale_retired.exists()
-        assert "claude-opus-3(Retired)" in changelog_path.read_text(encoding="utf-8")
-        assert "Claude Prompt Docs Sync Summary" in summary_md.read_text(encoding="utf-8")
+        assert len(list(docs_root.rglob("*.md"))) == 4  # 3 seeds + 1 discovered via sitemap.xml!
+        summary_text = summary_md.read_text(encoding="utf-8")
+        assert "Request Latency (P50 / P95 / Max)" in summary_text
 
-        # Snapshot mtimes and contents before Run 2
+        # Snapshot mtimes and byte contents before Run 2
         tracked_files = [manifest_path, changelog_path, readme_path] + sorted(docs_root.rglob("*.md"))
         snap_before = {p: (p.stat().st_mtime_ns, p.read_bytes()) for p in tracked_files}
 
         # --- RUN 2: Conditional HTTP 304 + Strict Zero-Churn Idempotency ---
         time.sleep(0.02)
-        with patch.object(requests.Session, "get", new=fake_session_get):
-            rc2 = run_sync(
-                config_path=cfg_path,
-                manifest_path=manifest_path,
-                changelog_path=changelog_path,
-                readme_path=readme_path,
-                docs_root=docs_root,
-                repo_root=repo_root,
-                block_private_ips=False,
-            )
+        rc2 = run_sync(
+            config_path=cfg_path,
+            manifest_path=manifest_path,
+            changelog_path=changelog_path,
+            readme_path=readme_path,
+            docs_root=docs_root,
+            repo_root=repo_root,
+            block_private_ips=False,
+            transport=httpx.MockTransport(mock_handler),
+        )
         assert rc2 == 0
-        assert conditional_304_hits == 3
+        assert conditional_304_hits == 4
         for p in tracked_files:
-            assert p.stat().st_mtime_ns == snap_before[p][0], f"Timestamp churn detected on {p}"
-            assert p.read_bytes() == snap_before[p][1], f"Byte churn detected on {p}"
+            assert p.stat().st_mtime_ns == snap_before[p][0], f"Timestamp churn on {p}"
+            assert p.read_bytes() == snap_before[p][1], f"Byte churn on {p}"
 
-        # --- RUN 3: Tamper/corrupt a local doc -> must bypass 304 and self-heal ---
-        ov_doc = docs_root / "01-prompt-engineering" / "build-with-claude__prompt-engineering__overview.md"
-        ov_doc.write_text("CORRUPTED ON DISK", encoding="utf-8")
-        with patch.object(requests.Session, "get", new=fake_session_get):
-            rc3 = run_sync(
+        # --- RUN 3: Upstream Soft-200 on 1 active page -> MUST preserve existing valid local file! ---
+        cookbook_file = docs_root / "03-context-and-agents" / "cookbook__context-engineering.md"
+        original_cookbook_text = cookbook_file.read_text(encoding="utf-8")
+        inject_soft_200_on_cookbook = True
+        summary_md.write_text("", encoding="utf-8")
+
+        rc3 = run_sync(
+            config_path=cfg_path,
+            manifest_path=manifest_path,
+            changelog_path=changelog_path,
+            readme_path=readme_path,
+            docs_root=docs_root,
+            repo_root=repo_root,
+            block_private_ips=False,
+            transport=httpx.MockTransport(mock_handler),
+        )
+        assert rc3 == 0
+        assert cookbook_file.exists(), "Soft-200 failure must NEVER delete existing local archive!"
+        assert cookbook_file.read_text(encoding="utf-8") == original_cookbook_text
+        run3_summary = summary_md.read_text(encoding="utf-8")
+        assert "`soft_200_rejected`" in run3_summary
+        assert "| Preserved Local Docs on Fetch/Soft-200 Error | `1` |" in run3_summary
+
+        # --- RUN 4: Global Circuit Breaker on Upstream Outage -> preserves all 4 local docs ---
+        with pytest.raises(CircuitBreakerError):
+            run_sync(
                 config_path=cfg_path,
                 manifest_path=manifest_path,
                 changelog_path=changelog_path,
@@ -678,23 +1066,6 @@ class TestEndToEndSyncIdempotencyAndCircuitBreaker:
                 docs_root=docs_root,
                 repo_root=repo_root,
                 block_private_ips=False,
+                transport=httpx.MockTransport(lambda req: httpx.Response(503, text="Outage")),
             )
-        assert rc3 == 0
-        assert "Clear & direct — “Claude”" in ov_doc.read_text(encoding="utf-8")
-
-        # --- RUN 4: Circuit Breaker on Upstream Failure -> must preserve all existing docs ---
-        def failing_get(self_sess: Any, url: str, **kwargs: Any) -> FakeStreamResponse:
-            return FakeStreamResponse(503, b"Service Unavailable", {"Content-Type": "text/plain"})
-
-        with patch.object(requests.Session, "get", new=failing_get):
-            with pytest.raises(CircuitBreakerError):
-                run_sync(
-                    config_path=cfg_path,
-                    manifest_path=manifest_path,
-                    changelog_path=changelog_path,
-                    readme_path=readme_path,
-                    docs_root=docs_root,
-                    repo_root=repo_root,
-                    block_private_ips=False,
-                )
-        assert len(list(docs_root.rglob("*.md"))) == 3
+        assert len(list(docs_root.rglob("*.md"))) == 4

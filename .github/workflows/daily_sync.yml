@@ -41,12 +41,12 @@ jobs:
           cache: 'pip'
 
       - name: Install pinned Python dependencies
-        run: python -m pip install --disable-pip-version-check -r requirements.txt
+        run: python -m pip install --disable-pip-version-check --prefer-binary -r requirements.txt
 
-      - name: Run offline security and logic unit tests (pytest gate)
+      - name: Run offline security, Soft-200, and schema unit tests (pytest gate)
         run: pytest -v --tb=short
 
-      - name: Execute incremental sync and retired-model cleanup
+      - name: Execute async HTTP/2 incremental sync and retired-model cleanup
         env:
           IS_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true && 'true' || 'false' }}
         run: |
@@ -56,11 +56,13 @@ jobs:
             python scripts/sync_docs.py
           fi
 
-      - name: Commit and push changes with safe rebase retry
+      - name: Commit and push changes with conflict-safe rebase retry
         if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run == true) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          set -euo pipefail
+
           if [ -z "$(git status --porcelain)" ]; then
             echo "No documentation additions, updates, or removals detected. Exiting cleanly."
             exit 0
@@ -69,25 +71,45 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add docs/ manifest.json CHANGELOG.md README.md
+          stage_and_commit() {
+            git add docs/ manifest.json CHANGELOG.md README.md
+            if git diff --staged --quiet; then
+              return 1
+            fi
+            local sync_date
+            sync_date="$(date -u +'%Y-%m-%d')"
+            git commit -m "chore(docs): daily sync Anthropic prompt engineering docs (${sync_date})"
+            return 0
+          }
 
-          if git diff --staged --quiet; then
+          if ! stage_and_commit; then
             echo "No tracked documentation artifacts changed after staging. Exiting cleanly."
             exit 0
           fi
 
-          SYNC_DATE="$(date -u +'%Y-%m-%d')"
-          git commit -m "chore(docs): daily sync Anthropic prompt engineering docs (${SYNC_DATE})"
+          # Pass Authorization header via GIT_CONFIG_* env vars so credentials never appear in /proc/<pid>/cmdline
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w 0)"
 
-          AUTH_HEADER="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w 0)"
           for attempt in 1 2 3; do
-            if git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" push origin HEAD:main; then
+            if git push origin HEAD:main; then
               echo "Successfully pushed synced documentation on attempt ${attempt}."
               exit 0
             fi
-            echo "Push attempt ${attempt} rejected due to concurrent remote updates; rebasing onto origin/main..."
-            git -c "http.https://github.com/.extraheader=${AUTH_HEADER}" fetch origin main
-            git rebase origin/main
+
+            echo "Push attempt ${attempt} rejected due to concurrent remote updates; running pull --rebase..."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "Rebase conflict on generated manifest/index; resetting to origin/main and re-applying clean sync..."
+              git rebase --abort || true
+              git reset --hard origin/main
+              python scripts/sync_docs.py
+              if ! stage_and_commit; then
+                echo "Remote main already contains identical documentation state. Exiting cleanly."
+                exit 0
+              fi
+            fi
             sleep $((attempt * 2))
           done
 

@@ -1,14 +1,15 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.2",
   "project": "claude-prompt-docs-tracker",
   "index_sources": {
     "llms_txt_url": "https://docs.anthropic.com/llms.txt",
+    "sitemap_url": "https://platform.claude.com/sitemap.xml",
     "canonical_docs_base": "https://platform.claude.com/docs/en",
     "model_deprecations_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
     "models_overview_url": "https://platform.claude.com/docs/en/models/overview.md"
   },
   "sync_policy": {
-    "user_agent": "claude-prompt-docs-tracker/2.0 (+https://github.com/yaowu1st/claude-prompt-docs-tracker)",
+    "user_agent": "claude-prompt-docs-tracker/3.0 (+https://github.com/yaowu1st/claude-prompt-docs-tracker)",
     "respect_robots_txt": true,
     "allowed_hosts": [
       "docs.anthropic.com",
@@ -22,13 +23,20 @@
     ],
     "max_redirects": 5,
     "max_response_bytes": 5242880,
-    "connect_timeout_seconds": 10,
-    "timeout_seconds": 25,
-    "request_interval_seconds": 0.15,
+    "connect_timeout_seconds": 10.0,
+    "read_timeout_seconds": 25.0,
+    "write_timeout_seconds": 10.0,
+    "pool_timeout_seconds": 15.0,
+    "max_concurrency": 16,
+    "per_host_concurrency": 6,
+    "request_interval_seconds": 0.05,
+    "max_request_interval_seconds": 5.0,
     "max_retries": 4,
     "backoff_base_seconds": 1.5,
+    "per_host_circuit_breaker_threshold": 8,
     "min_valid_docs_threshold": 30,
     "max_error_ratio": 0.2,
+    "min_doc_body_chars": 120,
     "exclude_retired_models": true,
     "exclude_deprecated_models": true
   },

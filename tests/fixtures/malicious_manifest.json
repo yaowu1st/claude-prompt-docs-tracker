@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.2",
+  "last_updated_utc": "2026-11-28T11:00:00Z",
+  "canonical_llms_txt": "https://platform.claude.com/llms.txt",
+  "documents": {
+    "docs/01-prompt-engineering/../../.github/workflows/daily_sync.yml": {
+      "rel_path": "docs/01-prompt-engineering/../../.github/workflows/daily_sync.yml",
+      "title": "Tampered Traversal Entry",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview",
+      "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview.md",
+      "category": "01-prompt-engineering",
+      "sync_mode": "platform_md",
+      "content_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "last_synced_utc": "2026-11-28T11:00:00Z",
+      "etag": "\"v1\"\r\nX-Injected-Header: pwned"
+    }
+  }
+}
