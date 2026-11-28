@@ -1,6 +1,6 @@
 """
 Strict schema contracts, custom exception hierarchy, and pre-compiled validation patterns
-for `claude-prompt-docs-tracker` (v3.0 Zero-Trust Architecture).
+for `claude-prompt-docs-tracker` (Zero-Trust AppSec & Async HTTP/2 Architecture).
 """
 
 from __future__ import annotations
@@ -34,15 +34,18 @@ DEFAULT_ALLOWED_HOSTS: frozenset[str] = frozenset(
 
 DEFAULT_MAX_RESPONSE_BYTES: int = 5 * 1024 * 1024  # 5 MiB
 
-SAFE_FILENAME_RE: re.Pattern[str] = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,190}\.md$")
+# Canonical lowercase slug filenames prevent NTFS/APFS case-insensitive inode collisions
+SAFE_FILENAME_RE: re.Pattern[str] = re.compile(r"^[a-z0-9][a-z0-9_-]{0,190}\.md$")
 SAFE_REL_PATH_RE: re.Pattern[str] = re.compile(
     r"^docs/(01-prompt-engineering|02-models-and-thinking|03-context-and-agents|04-tools-and-tutorials)/"
-    r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,190}\.md$"
+    r"[a-z0-9][a-z0-9_-]{0,190}\.md$"
 )
 SHA256_HEX_RE: re.Pattern[str] = re.compile(r"^[0-9a-f]{64}$")
 CONTROL_CHAR_RE: re.Pattern[str] = re.compile(r"[\x00-\x1f\x7f]")
 URL_FORBIDDEN_CHAR_RE: re.Pattern[str] = re.compile(r"[\x00-\x20\x7f]")
-HOSTNAME_RE: re.Pattern[str] = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
+HOSTNAME_RE: re.Pattern[str] = re.compile(
+    r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$"
+)
 
 SyncModeLiteral = Literal["platform_md", "github_readme", "html_article", "reference_portal"]
 ActiveSyncModeLiteral = Literal["platform_md", "github_readme", "html_article"]
@@ -70,11 +73,11 @@ class ResponseTooLargeError(SyncError):
 
 
 class UnsupportedContentTypeError(SyncError):
-    """Raised when an HTTP response returns a disallowed binary MIME type or NUL bytes."""
+    """Raised when an HTTP response returns a disallowed binary/API MIME type or NUL bytes."""
 
 
 class Soft200Error(SyncError):
-    """Raised when HTTP 200 OK contains an SPA fallback shell, Next.js error page, WAF/login gate, or truncated stub."""
+    """Raised when HTTP 200 OK contains an SPA fallback shell, error JSON/page, WAF/login gate, or truncated stub."""
 
 
 class HostCircuitOpenError(SyncError):
@@ -97,9 +100,9 @@ class GracefulShutdownError(SyncError):
 def _validate_https_url_str(val: str, field_name: str) -> str:
     cleaned = val.strip()
     if not cleaned or URL_FORBIDDEN_CHAR_RE.search(cleaned):
-        raise ValueError(f"{field_name} contains whitespace or control characters: {val!r}")
+        raise ValueError(f"{field_name} contains whitespace or control characters")
     if not cleaned.lower().startswith("https://"):
-        raise ValueError(f"{field_name} must use https:// scheme: {val!r}")
+        raise ValueError(f"{field_name} must use https:// scheme")
     return cleaned
 
 
@@ -180,6 +183,12 @@ class SyncPolicySchema(BaseModel):
             copied.setdefault("read_timeout_seconds", legacy_val)
             return copied
         return data
+
+    @model_validator(mode="after")
+    def _normalize_interval_bounds(self) -> SyncPolicySchema:
+        if self.max_request_interval_seconds < self.request_interval_seconds:
+            self.max_request_interval_seconds = max(0.1, self.request_interval_seconds)
+        return self
 
     @field_validator("user_agent")
     @classmethod
@@ -295,6 +304,7 @@ class ManifestDocumentEntry(BaseModel):
     category: str
     sync_mode: ActiveSyncModeLiteral
     content_sha256: str
+    body_sha256: str = ""
     last_synced_utc: str
     etag: str = ""
     last_modified: str = ""
@@ -323,6 +333,13 @@ class ManifestDocumentEntry(BaseModel):
     def _check_sha256(cls, v: str) -> str:
         if not SHA256_HEX_RE.match(v):
             raise ValueError(f"Invalid SHA-256 hex digest in manifest: {v!r}")
+        return v
+
+    @field_validator("body_sha256")
+    @classmethod
+    def _check_body_sha256(cls, v: str) -> str:
+        if v and not SHA256_HEX_RE.match(v):
+            raise ValueError(f"Invalid body_sha256 hex digest in manifest: {v!r}")
         return v
 
     @field_validator("etag", "last_modified")
@@ -368,7 +385,7 @@ def validate_manifest_dict(
     """
     Validates `manifest.json` structure and each document entry individually.
     - Path traversal, symlink escapes, or CRLF header injection inside `manifest.json` raise `SecurityViolationError`.
-    - Non-security schema corruption on individual entries logs/raises `SchemaValidationError` cleanly.
+    - Case-colliding keys, duplicate `source_url` entries, or malformed fields raise `SchemaValidationError`.
     """
     if not isinstance(raw_manifest, dict):
         raise SchemaValidationError("Manifest root must be a JSON object")
@@ -378,6 +395,9 @@ def validate_manifest_dict(
         raise SchemaValidationError("Manifest 'documents' field must be a JSON object")
 
     validated_docs: dict[str, dict[str, Any]] = {}
+    seen_lower_paths: dict[str, str] = {}
+    seen_source_urls: dict[str, str] = {}
+
     for key_rp, raw_meta in raw_docs.items():
         if not isinstance(key_rp, str) or not isinstance(raw_meta, dict):
             raise SchemaValidationError(f"Malformed document entry key/value in manifest: {key_rp!r}")
@@ -394,6 +414,13 @@ def validate_manifest_dict(
         validate_safe_header_token(str(raw_meta.get("etag") or ""), "manifest.etag")
         validate_safe_header_token(str(raw_meta.get("last_modified") or ""), "manifest.last_modified")
 
+        lower_rp = key_rp.lower()
+        if lower_rp in seen_lower_paths:
+            raise SchemaValidationError(
+                f"Case-colliding manifest paths detected: {seen_lower_paths[lower_rp]!r} vs {key_rp!r}"
+            )
+        seen_lower_paths[lower_rp] = key_rp
+
         # 2. Full Pydantic contract validation (SHA-256 hex format, HTTPS URLs, sync_mode, category)
         try:
             entry = ManifestDocumentEntry.model_validate({**raw_meta, "rel_path": key_rp})
@@ -402,7 +429,15 @@ def validate_manifest_dict(
                 f"Manifest entry '{key_rp}' failed schema validation: {exc}"
             ) from exc
 
+        if entry.source_url in seen_source_urls:
+            raise SchemaValidationError(
+                f"Duplicate source_url '{entry.source_url}' across '{seen_source_urls[entry.source_url]}' and '{key_rp}'"
+            )
+        seen_source_urls[entry.source_url] = key_rp
+
         dumped = entry.model_dump()
+        if not dumped["body_sha256"]:
+            dumped.pop("body_sha256", None)
         if not dumped["etag"]:
             dumped.pop("etag", None)
         if not dumped["last_modified"]:

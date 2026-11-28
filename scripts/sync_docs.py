@@ -3,26 +3,27 @@
 Synchronize Anthropic (Claude) official Prompt Engineering, Adaptive/Extended Thinking,
 Context Engineering, and Agent/Tool-Use documentation into local Markdown files.
 
-Zero-Trust AppSec, Async HTTP/2 & Observability Architecture (v3.0):
+Zero-Trust AppSec, Async HTTP/2 & Observability Architecture:
 1. Dual-Index Discovery & HTTP Conditional Caching (`llms.txt` + `sitemap.xml` + `ETag`/`Last-Modified` -> `304`):
-   - Concurrent `asyncio.gather` discovery across `llms.txt` and `sitemap.xml` (with XXE entity guard).
-   - Persists validated `ETag` & `Last-Modified` tokens in `manifest.json`; sends `If-None-Match` /
-     `If-Modified-Since` and skips body transfer on `304 Not Modified`.
-2. Modern Async HTTP/2 Transport (`AsyncPoliteHttpClient`):
-   - `httpx.AsyncClient(http2=True)` with connection pooling, `Accept-Encoding: zstd, br, gzip, deflate`,
+   - Concurrent `asyncio.gather` discovery across `llms.txt` and streaming `sitemap.xml` (XXE & depth-guarded).
+   - Persists validated `ETag`, `Last-Modified` & `body_sha256` in `manifest.json`; sends `If-None-Match` /
+     `If-Modified-Since` (strictly scoped to matching URL + sync_mode) and always refreshes rotated ETags.
+2. Modern Async HTTP/2 Transport (`AsyncPoliteHttpClient` + `SSRFPinnedNetworkBackend`):
+   - `httpx.AsyncClient` over `HTTP/2` with connection pooling, `Accept-Encoding: zstd, br, gzip, deflate`,
      and 4-tier granular timeouts (`connect`, `read`, `write`, `pool`).
-   - Hop-by-hop HTTPS/443/allowlist/async-DNS-cached SSRF + post-connect peer-IP + per-hop `robots.txt`.
+   - Pre-connect DNS-pinned SSRF protection + post-connect `server_addr` peer-IP + per-hop `robots.txt`.
 3. Adaptive Scheduling, Tiered Retries & Multi-Level Circuit Breakers:
    - Global & per-domain `asyncio.Semaphore` backpressure, EWMA RTT & `429`/`503` dynamic slowdown,
      RFC 9110 integer & HTTP-date `Retry-After`, fast-fail on permanent `400`/`404` errors, per-host
      consecutive-failure circuit breaker, and global min-doc / max-error-ratio deletion breaker.
-4. Strict URL Canonicalization, Slug Collision Guard & Content-Level SHA-256 Deduplication.
+4. Strict URL Canonicalization, Lowercase Slug Collision Guard & `304`-Aware Content SHA-256 Deduplication.
 5. Pre-Compiled Regexes & Strict Pydantic v2 Schema Contracts (`scripts/schemas.py`).
 6. Anti-Soft-200 Detector (`validate_document_quality`):
-   - Rejects Next.js `id="__next_error__"`, SPA fallback shells, WAF/login gates, HTML returned on `.md`
-     endpoints, missing Markdown headings, and truncated fragments — preserving last-known-good local docs.
-7. Bounded Streaming Memory (`aiter_bytes`), Crash-Safe Atomic Disk Writes & `SIGINT`/`SIGTERM` Graceful Shutdown.
-8. Automatic Log/Summary Secret Redaction & P50/P95 Latency Observability in `$GITHUB_STEP_SUMMARY`.
+   - Validates authentic upstream heading/frontmatter structure BEFORE synthetic title injection; rejects
+     JSON API error envelopes, Next.js `__next_error__`, client exception pages, SPA shells, WAF/login gates,
+     and truncated stubs — preserving last-known-good local archives.
+7. Bounded Streaming Memory (`aiter_bytes`), `lstat`-Verified Safe Unlink, Atomic Writes & Immediate `SIGINT`/`SIGTERM` Cancellation.
+8. Automatic Log/URL/Basic-Auth Secret Redaction & P50/P95 Latency Observability in `$GITHUB_STEP_SUMMARY`.
 """
 
 from __future__ import annotations
@@ -32,12 +33,14 @@ import asyncio
 import contextlib
 import datetime as dt
 import hashlib
+import io
 import json
 import logging
 import math
 import os
 import re
 import signal
+import stat
 import sys
 import tempfile
 import threading
@@ -47,7 +50,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
-from typing import Any
+from typing import Any, Coroutine, TypeVar
 
 # Ensure sibling modules under `scripts/` resolve whether invoked via CLI or imported as a package
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
@@ -63,11 +66,13 @@ from http_client import (
     NEGOTIATED_ACCEPT_ENCODING,
     ROBOTS_MAX_BYTES,
     STREAM_CHUNK_SIZE,
+    XML_CONTENT_TYPES,
     AdaptiveHostController,
     AsyncPoliteHttpClient,
     HttpFetchResult,
     PoliteHttpClient,
     RedactingLogFilter,
+    SSRFPinnedNetworkBackend,
     canonicalize_url,
     classify_exception,
     decode_http_bytes,
@@ -117,7 +122,17 @@ PROTECTED_CROSS_MODEL_SUFFIXES: tuple[str, ...] = (
     "/build-with-claude/prompt-engineering/claude-prompting-best-practices",
 )
 
+# Source-migration URL patterns ("how to migrate AWAY from <retired-model>") must never be falsely pruned
+SOURCE_MIGRATION_PATH_MARKERS: tuple[str, ...] = (
+    "/migrating-from-",
+    "/migrate-from-",
+    "/migrating-away-from-",
+    "/migration-from-",
+)
+
 SITEMAP_MAX_BYTES: int = 4 * 1024 * 1024  # 4 MiB
+SITEMAP_MAX_ELEMENTS: int = 50_000
+SITEMAP_MAX_DEPTH: int = 16
 
 EXIT_SUCCESS: int = 0
 EXIT_FATAL_ERROR: int = 1
@@ -126,14 +141,18 @@ EXIT_SECURITY_ERROR: int = 3
 EXIT_SCHEMA_ERROR: int = 4
 EXIT_INTERRUPTED: int = 130
 
+_T = TypeVar("_T")
+
 # ==============================================================================
 # Pre-Compiled Hot-Path Regular Expressions (Zero Per-Iteration Compilation)
 # ==============================================================================
 
 SNAPSHOT_DATE_SUFFIX_RE: re.Pattern[str] = re.compile(r"-20\d{6}$")
-ERA3_MODEL_RE: re.Pattern[str] = re.compile(r"^claude-(\d+(?:-\d+)*)-(opus|sonnet|haiku|instant)$")
+ERA3_MODEL_RE: re.Pattern[str] = re.compile(
+    r"^claude-(\d+(?:-\d+)*)-(opus|sonnet|haiku|instant)(?:-(preview|latest|beta))?$"
+)
 ERA4_MODEL_RE: re.Pattern[str] = re.compile(
-    r"^claude-(opus|sonnet|haiku|fable|mythos|instant)-(\d+(?:-\d+)*|preview)$"
+    r"^claude-(opus|sonnet|haiku|fable|mythos|instant)-(\d+(?:-\d+)*(?:-(?:preview|latest|beta))?|preview|latest|beta)$"
 )
 MODEL_ID_EXTRACT_RE: re.Pattern[str] = re.compile(r"(claude-[a-z0-9.-]+)")
 TABLE_SEP_LINE_RE: re.Pattern[str] = re.compile(r"^[\s|:-]+$")
@@ -143,7 +162,7 @@ PROSE_ALIAS_NOTE_RE: re.Pattern[str] = re.compile(
     re.IGNORECASE,
 )
 OVERVIEW_ACTIVE_MODEL_RE: re.Pattern[str] = re.compile(
-    r"`(claude-(?:fable|mythos|opus|sonnet|haiku)-[0-9-]+)`"
+    r"`(claude-(?:fable|mythos|opus|sonnet|haiku)-[0-9a-z-]+)`"
 )
 OVERVIEW_RETIRED_ROW_RE: re.Pattern[str] = re.compile(
     r"^\|\s*Claude\s+(Opus|Sonnet|Haiku|Fable|Mythos|Instant)\s+([0-9.]+)\s*\(\[retired",
@@ -151,7 +170,7 @@ OVERVIEW_RETIRED_ROW_RE: re.Pattern[str] = re.compile(
 )
 
 LLMS_TXT_LINK_RE: re.Pattern[str] = re.compile(
-    r"-\s*\[([^\]]+)\]\((https://platform\.claude\.com/docs/en/[^\)\s]+?\.md)\)(?:\s*-\s*(.+))?"
+    r"[-*]\s*\[([^\]]+)\]\((https://(?:platform\.claude\.com|docs\.anthropic\.com)/docs/en/[^\)\s]+?\.md)\)(?:\s*-\s*(.+))?"
 )
 XML_FORBIDDEN_ENTITY_RE: re.Pattern[str] = re.compile(r"<!(?:ENTITY|DOCTYPE)\b", re.IGNORECASE)
 
@@ -172,6 +191,10 @@ README_INDEX_BLOCK_RE: re.Pattern[str] = re.compile(
 
 # Anti-Soft-200 & Structural Quality Patterns
 HTML_PREFIX_RE: re.Pattern[str] = re.compile(r"^\s*(?:<!doctype\s+html\b|<html\b)", re.IGNORECASE)
+JSON_ERROR_ENVELOPE_RE: re.Pattern[str] = re.compile(
+    r'^\s*(?:\{\s*"(?:error|errors|message|statusCode|detail|status)"\s*:|\{\s*"type"\s*:\s*"error"|\[\s*\{\s*"error"\s*:)',
+    re.IGNORECASE | re.DOTALL,
+)
 MARKDOWN_HEADING_RE: re.Pattern[str] = re.compile(
     r"^(?:#{1,6}\s+\S+|\S[^\n]*\n[=-]{3,}\s*$|<h[1-6]\b)",
     re.MULTILINE | re.IGNORECASE,
@@ -180,14 +203,18 @@ SOFT_200_RAW_HTML_RE: re.Pattern[str] = re.compile(
     r'(?:id=["\']__next_error__["\']|'
     r"cf-browser-verification|"
     r"/cdn-cgi/challenge-platform/|"
+    r"Application error:\s*a client-side exception has occurred|"
     r"<title>\s*(?:Just a moment\.\.\.|Attention Required!\s*\|\s*Cloudflare|"
+    r"404\s*[:|-]?\s*(?:Page\s+|This\s+page\s+could\s+)?Not\s+be\s+Found|"
     r"404\s*[:|-]?\s*(?:Page\s+)?Not\s+Found|Page\s+not\s+found|Access\s+Denied|"
     r"Sign\s+in\s*(?:\||to)\s*Claude|Log\s+in\s*(?:\||to)\s*Claude)\s*</title>)",
     re.IGNORECASE,
 )
 SOFT_200_TEXT_STUB_RE: re.Pattern[str] = re.compile(
-    r"^\s*(?:404\s*:?\s*not\s+found|page\s+not\s+found|access\s+denied|forbidden|"
-    r"internal\s+server\s+error|service\s+unavailable|enable\s+javascript\s+and\s+cookies\s+to\s+continue)\s*\.?\s*$",
+    r"^\s*(?:404\s*:?\s*(?:page\s+)?not\s+found|this\s+page\s+could\s+not\s+be\s+found\.?|"
+    r"page\s+not\s+found|access\s+denied|forbidden|502\s+bad\s+gateway|503\s+service\s+unavailable|"
+    r"internal\s+server\s+error|service\s+unavailable|"
+    r"enable\s+javascript\s+and\s+cookies\s+to\s+continue)\s*\.?\s*$",
     re.IGNORECASE,
 )
 GENERIC_SPA_SHELL_TITLES: frozenset[str] = frozenset(
@@ -202,6 +229,7 @@ GENERIC_SPA_SHELL_TITLES: frozenset[str] = frozenset(
         "404",
         "not found",
         "page not found",
+        "something went wrong",
     }
 )
 
@@ -241,14 +269,14 @@ class FetchedDoc:
 
 
 # ==============================================================================
-# Graceful Shutdown Coordinator (`SIGINT` / `SIGTERM`)
+# Graceful Shutdown Coordinator (`SIGINT` / `SIGTERM` Immediate Cancellation)
 # ==============================================================================
 
 
 class GracefulShutdownScope:
     """
-    Traps `SIGINT` and `SIGTERM` cleanly so in-flight async requests are cancelled and
-    the engine aborts BEFORE writing partial/inconsistent state to `docs/` or `manifest.json`.
+    Traps `SIGINT` and `SIGTERM` cleanly so in-flight async requests are cancelled immediately
+    and the engine aborts BEFORE writing partial/inconsistent state to `docs/` or `manifest.json`.
     """
 
     def __init__(self) -> None:
@@ -298,8 +326,51 @@ class GracefulShutdownScope:
             )
 
 
+async def _gather_with_shutdown(
+    coros: list[Coroutine[Any, Any, _T]],
+    shutdown_scope: GracefulShutdownScope,
+) -> list[_T]:
+    """
+    Executes `coros` concurrently while racing against `shutdown_scope.event.wait()` so
+    `SIGINT`/`SIGTERM` cancels slow in-flight network sockets immediately instead of hanging.
+    """
+    if not coros:
+        shutdown_scope.check_or_raise()
+        return []
+    shutdown_scope.check_or_raise()
+
+    tasks = [asyncio.create_task(c) for c in coros]
+    gather_future = asyncio.gather(*tasks)
+    stop_waiter = asyncio.create_task(shutdown_scope.event.wait())
+    try:
+        done, _ = await asyncio.wait(
+            {gather_future, stop_waiter},
+            return_when=asyncio.FIRST_COMPLETED,
+        )
+        if stop_waiter in done and not gather_future.done():
+            for t in tasks:
+                if not t.done():
+                    t.cancel()
+            with contextlib.suppress(BaseException):
+                await asyncio.gather(*tasks, return_exceptions=True)
+            shutdown_scope.check_or_raise()
+        return await gather_future
+    except BaseException:
+        for t in tasks:
+            if not t.done():
+                t.cancel()
+        with contextlib.suppress(BaseException):
+            await asyncio.gather(*tasks, return_exceptions=True)
+        raise
+    finally:
+        if not stop_waiter.done():
+            stop_waiter.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await stop_waiter
+
+
 # ==============================================================================
-# Filesystem Path Containment, Symlink Guard & Crash-Safe Atomic Writes
+# Filesystem Path Containment, Symlink Guard, Safe Unlink & Atomic Writes
 # ==============================================================================
 
 
@@ -311,14 +382,14 @@ def _assert_no_symlinks_in_chain(target_path: Path, stop_root: Path) -> None:
     stop_resolved = stop_root.resolve()
     try:
         rel_parts = target_path.relative_to(stop_root).parts
+        cur = stop_root
     except ValueError:
         try:
             rel_parts = target_path.relative_to(stop_resolved).parts
-            stop_root = stop_resolved
+            cur = stop_resolved
         except ValueError as exc:
             raise SecurityViolationError(f"Path {target_path} escapes root {stop_root}") from exc
 
-    cur = stop_root
     for part in rel_parts:
         if part in ("", ".", ".."):
             raise SecurityViolationError(f"Traversal segment '{part}' rejected in {target_path}")
@@ -334,7 +405,7 @@ def resolve_safe_doc_path(
 ) -> Path:
     """
     Validates a repository-relative document path (`docs/<category>/<slug>.md`), blocking
-    path traversal (`..`), absolute/drive paths, unknown categories, and symlink escapes.
+    path traversal (`..`), absolute/drive paths, uppercase collisions, unknown categories, and symlinks.
     """
     if not rel_path or "\x00" in rel_path or "\\" in rel_path or ":" in rel_path:
         raise SecurityViolationError(f"Unsafe characters or drive prefix in doc path: {rel_path!r}")
@@ -354,7 +425,7 @@ def resolve_safe_doc_path(
         raise SecurityViolationError(f"Disallowed doc category '{category}' in path: {rel_path!r}")
 
     if ".." in filename or not SAFE_FILENAME_RE.match(filename):
-        raise SecurityViolationError(f"Unsafe Markdown filename '{filename}' in path: {rel_path!r}")
+        raise SecurityViolationError(f"Unsafe or non-canonical Markdown filename '{filename}' in path: {rel_path!r}")
 
     docs_root_resolved = docs_root.resolve()
     repo_root_resolved = repo_root.resolve()
@@ -371,10 +442,40 @@ def resolve_safe_doc_path(
     return resolved
 
 
+def safe_unlink_doc(
+    rel_path: str,
+    docs_root: Path = DOCS_DIR,
+    repo_root: Path = REPO_ROOT,
+) -> bool:
+    """
+    TOCTOU-hardened deletion of a stale `.md` archive:
+    - Validates `rel_path` containment and non-symlink parent chain on the UNRESOLVED lexical path
+    - Uses `os.lstat()` (`O_NOFOLLOW` semantics) to reject symlinks, directories, FIFOs, or special files
+    - Unlinks the lexical path directly without following symlinks
+    """
+    resolve_safe_doc_path(rel_path, docs_root=docs_root, repo_root=repo_root)
+    _, category, filename = PurePosixPath(rel_path).parts
+    lexical_target = docs_root / category / filename
+    _assert_no_symlinks_in_chain(lexical_target, repo_root)
+
+    try:
+        st = os.lstat(lexical_target)
+    except FileNotFoundError:
+        return False
+
+    if stat.S_ISLNK(st.st_mode):
+        raise SecurityViolationError(f"Refusing to unlink symlink at {lexical_target}")
+    if not stat.S_ISREG(st.st_mode):
+        raise SecurityViolationError(f"Refusing to unlink non-regular file at {lexical_target}")
+
+    os.unlink(lexical_target)
+    return True
+
+
 def atomic_write_text(target_path: Path, content: str, allowed_root: Path = REPO_ROOT) -> None:
     """
     Crash-safe atomic UTF-8 file write (`NamedTemporaryFile` in same directory + `fsync` + `os.replace`)
-    with strict path-containment and symlink rejection.
+    with strict path-containment and symlink rejection before and after directory creation.
     """
     allowed_resolved = allowed_root.resolve()
     _assert_no_symlinks_in_chain(target_path, allowed_root)
@@ -384,7 +485,13 @@ def atomic_write_text(target_path: Path, content: str, allowed_root: Path = REPO
 
     parent = resolved_target.parent
     parent.mkdir(parents=True, exist_ok=True)
-    _assert_no_symlinks_in_chain(resolved_target, allowed_root)
+    _assert_no_symlinks_in_chain(target_path, allowed_root)
+
+    # Re-verify target via `lstat` if it already exists so we never clobber a newly planted symlink
+    with contextlib.suppress(FileNotFoundError):
+        existing_st = os.lstat(target_path)
+        if stat.S_ISLNK(existing_st.st_mode):
+            raise SecurityViolationError(f"Symlink escape blocked at atomic write target: {target_path}")
 
     tmp_name: str | None = None
     try:
@@ -417,7 +524,7 @@ def atomic_write_text(target_path: Path, content: str, allowed_root: Path = REPO
 def normalize_model_id_to_slugs(raw_model_id: str) -> set[str]:
     """
     Normalizes an API model ID (e.g., `claude-3-7-sonnet-20250219`, `claude-opus-4-5-20251101`,
-    `claude-instant-1.2`, `claude-2.1`) into canonical URL slug variants across all Claude eras.
+    `claude-mythos-5-preview`, `claude-instant-1.2`, `claude-2.1`) into canonical URL slug variants.
     """
     m = raw_model_id.strip().strip("`").lower()
     if not m.startswith("claude-"):
@@ -432,17 +539,20 @@ def normalize_model_id_to_slugs(raw_model_id: str) -> set[str]:
 
     m_era3 = ERA3_MODEL_RE.match(m_hyphen)
     if m_era3:
-        ver, fam = m_era3.group(1), m_era3.group(2)
-        slugs.add(f"claude-{fam}-{ver}")
-        slugs.add(f"{fam}-{ver}")
+        ver, fam, tag = m_era3.group(1), m_era3.group(2), m_era3.group(3)
+        suffix = f"-{tag}" if tag in ("preview",) else ""
+        slugs.add(f"claude-{ver}-{fam}")
+        slugs.add(f"claude-{fam}-{ver}{suffix}")
+        slugs.add(f"{fam}-{ver}{suffix}")
 
     m_era4 = ERA4_MODEL_RE.match(m_hyphen)
     if m_era4:
         fam, ver = m_era4.group(1), m_era4.group(2)
-        slugs.add(f"claude-{fam}-{ver}")
-        slugs.add(f"{fam}-{ver}")
-        if ver != "preview":
-            slugs.add(f"claude-{ver}-{fam}")
+        base_ver = re.sub(r"-(?:latest|beta)$", "", ver)
+        slugs.add(f"claude-{fam}-{base_ver}")
+        slugs.add(f"{fam}-{base_ver}")
+        if base_ver not in ("preview", "latest", "beta") and not base_ver.endswith("-preview"):
+            slugs.add(f"claude-{base_ver}-{fam}")
 
     return slugs
 
@@ -485,33 +595,23 @@ def parse_model_lifecycle(
     exclude_deprecated: bool = True,
 ) -> tuple[set[str], dict[str, str], list[dict[str, str]]]:
     """
-    Header-aware parser for `model-deprecations.md` and `models/overview.md` extracting:
-    - `active_slugs`: normalized slugs of Active / Legacy models
-    - `inactive_slugs`: mapping of normalized slug -> status (`Retired` or `Deprecated`)
-    - `raw_records`: structured list of model lifecycle states
+    Priority-ranked, header-aware parser for `model-deprecations.md` and `models/overview.md`:
+    - Authoritative `#status` table (priority 3) > `#history` / `#alias` / `#retired` (priority 2)
+      > advisory `#replacement` / `models-overview` mentions (priority 1).
+    - Prevents historical replacement columns from resurrecting models that later became Retired/Deprecated!
+    - Respects `exclude_retired` / `exclude_deprecated` toggles by keeping un-excluded models in `active_slugs`.
     """
-    active_slugs: set[str] = set()
-    inactive_slugs: dict[str, str] = {}
-    raw_records: list[dict[str, str]] = []
-    state_by_model_id: dict[str, str] = {}
+    state_by_model_id: dict[str, tuple[str, int, str]] = {}
 
-    def record_model(raw_id: str, state: str, source: str) -> None:
+    def record_model(raw_id: str, state: str, source: str, priority: int) -> None:
         m_match = MODEL_ID_EXTRACT_RE.search(raw_id.lower())
         if not m_match:
             return
         model_id = m_match.group(1).rstrip(".")
         norm_state = state.strip().capitalize()
-        if model_id not in state_by_model_id:
-            state_by_model_id[model_id] = norm_state
-            raw_records.append({"model_id": model_id, "status": norm_state, "source": source})
-        slugs = normalize_model_id_to_slugs(model_id)
-        if norm_state in ("Active", "Legacy"):
-            active_slugs.update(slugs)
-        elif (norm_state == "Retired" and exclude_retired) or (
-            norm_state == "Deprecated" and exclude_deprecated
-        ):
-            for s in slugs:
-                inactive_slugs.setdefault(s, norm_state)
+        existing = state_by_model_id.get(model_id)
+        if existing is None or priority > existing[1]:
+            state_by_model_id[model_id] = (norm_state, priority, source)
 
     for headers, rows in _iter_markdown_tables(deprecations_md):
         model_col = next(
@@ -536,7 +636,7 @@ def parse_model_lifecycle(
                 if max(model_col, state_col) < len(row):
                     st_cell = row[state_col].strip()
                     if st_cell.lower() in ("active", "legacy", "deprecated", "retired"):
-                        record_model(row[model_col], st_cell, "model-deprecations#status")
+                        record_model(row[model_col], st_cell, "model-deprecations#status", priority=3)
 
         elif dep_model_col is not None:
             for row in rows:
@@ -544,31 +644,50 @@ def parse_model_lifecycle(
                     dep_cell = row[dep_model_col]
                     m_id = MODEL_ID_EXTRACT_RE.search(dep_cell.lower())
                     if m_id:
-                        known = state_by_model_id.get(m_id.group(1).rstrip("."), "Retired")
-                        record_model(dep_cell, known, "model-deprecations#history")
+                        extracted_id = m_id.group(1).rstrip(".")
+                        known_tuple = state_by_model_id.get(extracted_id)
+                        known_state = known_tuple[0] if known_tuple is not None else "Retired"
+                        record_model(dep_cell, known_state, "model-deprecations#history", priority=2)
                 if repl_col is not None and repl_col < len(row):
-                    record_model(row[repl_col], "Active", "model-deprecations#replacement")
+                    # Advisory priority=1: NEVER overrides an authoritative Retired/Deprecated status!
+                    record_model(row[repl_col], "Active", "model-deprecations#replacement", priority=1)
 
     for m_alias in PROSE_ALIAS_NOTE_RE.finditer(deprecations_md):
-        alias_id = m_alias.group(1).lower()
+        alias_id = m_alias.group(1).lower().rstrip(".")
         matched_status = "Retired"
-        for existing_id, st in state_by_model_id.items():
+        for existing_id, (st, _, _) in state_by_model_id.items():
             if existing_id.startswith(alias_id + "-") and st in ("Deprecated", "Retired"):
                 matched_status = st
                 break
-        record_model(alias_id, matched_status, "model-deprecations#alias")
-
-    for m_api_row in OVERVIEW_ACTIVE_MODEL_RE.finditer(models_overview_md):
-        cand = m_api_row.group(1).lower()
-        if cand not in state_by_model_id:
-            cand_slugs = normalize_model_id_to_slugs(cand)
-            if not (cand_slugs & set(inactive_slugs.keys())):
-                active_slugs.update(cand_slugs)
+        record_model(alias_id, matched_status, "model-deprecations#alias", priority=2)
 
     for match in OVERVIEW_RETIRED_ROW_RE.finditer(models_overview_md):
         fam = match.group(1).lower()
         ver = match.group(2).replace(".", "-")
-        record_model(f"claude-{fam}-{ver}", "Retired", "models-overview")
+        record_model(f"claude-{fam}-{ver}", "Retired", "models-overview", priority=2)
+
+    for m_api_row in OVERVIEW_ACTIVE_MODEL_RE.finditer(models_overview_md):
+        cand = m_api_row.group(1).lower().rstrip(".")
+        record_model(cand, "Active", "models-overview#active", priority=1)
+
+    active_slugs: set[str] = set()
+    inactive_slugs: dict[str, str] = {}
+    raw_records: list[dict[str, str]] = []
+
+    for model_id, (norm_state, _, source) in state_by_model_id.items():
+        raw_records.append({"model_id": model_id, "status": norm_state, "source": source})
+        slugs = normalize_model_id_to_slugs(model_id)
+        should_prune = (norm_state == "Retired" and exclude_retired) or (
+            norm_state == "Deprecated" and exclude_deprecated
+        )
+        if should_prune:
+            for s in slugs:
+                # Prefer "Retired" label over "Deprecated" if two snapshots share an undated slug
+                if s not in inactive_slugs or norm_state == "Retired":
+                    inactive_slugs[s] = norm_state
+        else:
+            # Includes Active, Legacy, AND un-excluded Deprecated/Retired models so prefix slugs never false-kill them
+            active_slugs.update(slugs)
 
     for s in list(inactive_slugs.keys()):
         if s in active_slugs:
@@ -602,12 +721,18 @@ class CompiledLifecycleMatcher:
         if any(path.endswith(sfx) for sfx in PROTECTED_CROSS_MODEL_SUFFIXES):
             return None
 
+        # Never misclassify guides about migrating AWAY from a retired/deprecated model
+        if any(marker in path for marker in SOURCE_MIGRATION_PATH_MARKERS):
+            return None
+
         is_model_scoped = any(
             marker in path
             for marker in (
                 "/prompting-claude-",
-                "/system-prompts/claude-",
+                "/prompt-engineering/claude-",
+                "/system-prompts/",
                 "/models/",
+                "/whats-new-claude-",
                 "-prompting",
                 "-migration",
             )
@@ -633,13 +758,13 @@ def match_inactive_model_target(
 ) -> tuple[str, str] | None:
     """
     Returns `(matched_slug, status)` ONLY if `url` is a model-exclusive page targeting a
-    Retired/Deprecated model and NO Active model.
+    Retired/Deprecated model and NO Active/keepable model.
     """
     return CompiledLifecycleMatcher(active_slugs, inactive_slugs).match(url)
 
 
 # ==============================================================================
-# Dual-Source Discovery (`llms.txt` + `sitemap.xml`)
+# Dual-Source Discovery (`llms.txt` + Streaming Depth-Guarded `sitemap.xml`)
 # ==============================================================================
 
 
@@ -669,7 +794,12 @@ def discover_targets_from_llms_txt(
         if not m:
             continue
         link_title, md_url, suffix_title = m.group(1).strip(), m.group(2).strip(), (m.group(3) or "").strip()
-        canonical_url = canonicalize_url(md_url, strip_md_suffix=True)
+        try:
+            canonical_url = canonicalize_url(md_url, strip_md_suffix=True)
+        except SecurityViolationError:
+            continue
+        if canonical_url.startswith("https://docs.anthropic.com/"):
+            canonical_url = "https://platform.claude.com/" + canonical_url[len("https://docs.anthropic.com/") :]
         if canonical_url in seen_urls:
             continue
 
@@ -694,10 +824,13 @@ def discover_targets_from_llms_txt(
 def discover_targets_from_sitemap_xml(
     sitemap_xml: str,
     discovery_rules: list[dict[str, str]] | list[DiscoveryRuleSchema],
+    max_elements: int = SITEMAP_MAX_ELEMENTS,
+    max_depth: int = SITEMAP_MAX_DEPTH,
 ) -> list[TargetDoc]:
     """
-    Safely parses `<loc>` entries from `sitemap.xml` (blocking DTD/ENTITY XXE declarations)
-    and discovers English documentation pages matching `discovery_rules`.
+    Safely stream-parses `<loc>` entries from `sitemap.xml` via `ET.iterparse`, enforcing:
+    - Explicit DTD/ENTITY XXE rejection
+    - Maximum XML nesting depth (`max_depth=16`) & element count (`max_elements=50,000`) DoS caps
     """
     if not sitemap_xml.strip():
         return []
@@ -708,36 +841,48 @@ def discover_targets_from_sitemap_xml(
     discovered: list[TargetDoc] = []
     seen_urls: set[str] = set()
 
+    depth = 0
+    elem_count = 0
     try:
-        root = ET.fromstring(sitemap_xml)
+        for event, elem in ET.iterparse(io.StringIO(sitemap_xml), events=("start", "end")):
+            if event == "start":
+                depth += 1
+                elem_count += 1
+                if depth > max_depth:
+                    raise SecurityViolationError(
+                        f"XML nesting depth ({depth}) exceeded cap ({max_depth}) in sitemap.xml"
+                    )
+                if elem_count > max_elements:
+                    raise ResponseTooLargeError(
+                        f"XML element count ({elem_count}) exceeded cap ({max_elements}) in sitemap.xml"
+                    )
+            else:
+                if elem.tag.endswith("loc") and elem.text:
+                    raw_loc = elem.text.strip()
+                    if "/docs/en/" in raw_loc:
+                        try:
+                            canonical_url = canonicalize_url(raw_loc, strip_md_suffix=True)
+                        except SecurityViolationError:
+                            canonical_url = ""
+                        if canonical_url and canonical_url not in seen_urls:
+                            for category, regex in compiled_rules:
+                                if regex.search(canonical_url):
+                                    discovered.append(
+                                        TargetDoc(
+                                            url=canonical_url,
+                                            category=category,
+                                            sync_mode="platform_md",
+                                            seed_title="",
+                                            discovered_from="sitemap.xml",
+                                        )
+                                    )
+                                    seen_urls.add(canonical_url)
+                                    break
+                elem.clear()
+                depth = max(0, depth - 1)
     except ET.ParseError as exc:
         logger.warning("Malformed sitemap.xml ignored (%s)", exc)
         return []
-
-    for elem in root.iter():
-        if elem.tag.endswith("loc") and elem.text:
-            raw_loc = elem.text.strip()
-            if "/docs/en/" not in raw_loc:
-                continue
-            try:
-                canonical_url = canonicalize_url(raw_loc, strip_md_suffix=True)
-            except SecurityViolationError:
-                continue
-            if canonical_url in seen_urls:
-                continue
-            for category, regex in compiled_rules:
-                if regex.search(canonical_url):
-                    discovered.append(
-                        TargetDoc(
-                            url=canonical_url,
-                            category=category,
-                            sync_mode="platform_md",
-                            seed_title="",
-                            discovered_from="sitemap.xml",
-                        )
-                    )
-                    seen_urls.add(canonical_url)
-                    break
 
     return discovered
 
@@ -777,11 +922,12 @@ def validate_document_quality(
     fetch_url: str,
     min_body_chars: int = 120,
     has_article_h1: bool = True,
+    has_frontmatter_title: bool = False,
 ) -> None:
     """
     Detects "Soft-200" silent corruption payloads (HTTP 200 OK containing SPA fallback shells,
-    Next.js `id="__next_error__"`, Cloudflare/WAF challenges, login redirects, HTML served on
-    `.md` endpoints, missing Markdown headings, or truncated stubs).
+    Next.js `id="__next_error__"`, JSON API error envelopes, Cloudflare/WAF challenges, login gates,
+    HTML served on `.md` endpoints, missing upstream headings/frontmatter, or truncated stubs).
     """
     safe_url = redact_sensitive_text(fetch_url)
     base_ctype = (content_type or "").split(";", 1)[0].strip().lower()
@@ -794,18 +940,22 @@ def validate_document_quality(
                 f"(Content-Type='{base_ctype or 'unknown'}')"
             )
 
-    # 2. Check raw HTML / text for known Next.js 404 (`__next_error__`), WAF, challenge, or login gates
+    # 2. Reject JSON API error envelopes masquerading behind text/plain or text/markdown
+    if JSON_ERROR_ENVELOPE_RE.match(raw_text[:2048]):
+        raise Soft200Error(f"Soft-200 JSON error payload rejected on {safe_url}")
+
+    # 3. Check raw HTML / text for known Next.js 404 (`__next_error__`), WAF, challenge, or login gates
     if SOFT_200_RAW_HTML_RE.search(raw_text[:16_384]):
         raise Soft200Error(
             f"Soft-200 error/WAF/login shell signature detected in HTTP 200 payload from {safe_url}"
         )
 
-    # 3. Check plain-text error stubs (e.g., "404: Not Found", "Access Denied")
+    # 4. Check plain-text error stubs (e.g., "404: Not Found", "Access Denied", "This page could not be found.")
     stripped_body = extracted_body.strip()
     if SOFT_200_TEXT_STUB_RE.match(stripped_body):
         raise Soft200Error(f"Soft-200 error stub text rejected on {safe_url}: {stripped_body[:80]!r}")
 
-    # 4. Generic SPA fallback shell check on HTML pages (generic `<title>` + missing `<h1>` or tiny body)
+    # 5. Generic SPA fallback shell check on HTML pages (generic `<title>` + missing article `<h1>` or tiny body)
     norm_title_lower = title.strip().lower()
     if sync_mode == "html_article":
         if norm_title_lower in GENERIC_SPA_SHELL_TITLES and (not has_article_h1 or len(stripped_body) < 400):
@@ -813,7 +963,7 @@ def validate_document_quality(
                 f"Soft-200 generic SPA shell rejected on {safe_url} (title={title!r}, len={len(stripped_body)})"
             )
 
-    # 5. Substantive body length & Markdown heading structure enforcement
+    # 6. Substantive body length enforcement
     non_ws_len = len(WHITESPACE_COLLAPSE_RE.sub(" ", stripped_body).strip())
     effective_min = max(20, int(min_body_chars))
     if non_ws_len < effective_min:
@@ -822,9 +972,11 @@ def validate_document_quality(
             f"substantive body length ({non_ws_len} chars) < minimum ({effective_min} chars)"
         )
 
-    if not MARKDOWN_HEADING_RE.search(final_markdown):
+    # 7. Authentic upstream structural check BEFORE relying on synthetic `# {title}` header!
+    has_upstream_heading = bool(MARKDOWN_HEADING_RE.search(stripped_body))
+    if not (has_upstream_heading or has_frontmatter_title) or not MARKDOWN_HEADING_RE.search(final_markdown):
         raise Soft200Error(
-            f"Soft-200 rejected on {safe_url}: document lacks any valid Markdown heading structure"
+            f"Soft-200 rejected on {safe_url}: upstream payload lacks authentic Markdown heading or frontmatter title"
         )
 
 
@@ -835,41 +987,66 @@ def compute_doc_sha256(title: str, source_url: str, category: str, normalized_bo
     return hashlib.sha256(payload).hexdigest()
 
 
+def inspect_intact_local_doc(
+    abs_path: Path,
+    expected_sha256: str,
+    docs_root: Path = DOCS_DIR,
+    repo_root: Path = REPO_ROOT,
+) -> str | None:
+    """
+    Verifies that a cached local `.md` file exists, is free of symlinks, resides inside `docs_root`,
+    and matches `expected_sha256`. Returns the normalized `body_sha256` hex digest when intact,
+    or `None` when missing/corrupted.
+    """
+    if not expected_sha256:
+        return None
+    try:
+        _assert_no_symlinks_in_chain(abs_path, repo_root)
+        if not abs_path.is_file() or not abs_path.resolve().is_relative_to(docs_root.resolve()):
+            return None
+        raw = abs_path.read_text(encoding="utf-8")
+        fm, body = parse_markdown_frontmatter(raw)
+        if fm.get("content_sha256") != expected_sha256:
+            return None
+        normalized_body = body.replace("\r\n", "\n").strip() + "\n"
+        recomputed = compute_doc_sha256(
+            title=str(fm.get("title", "")),
+            source_url=str(fm.get("source_url", "")),
+            category=str(fm.get("category", "")),
+            normalized_body=normalized_body,
+        )
+        if recomputed != expected_sha256:
+            return None
+        return hashlib.sha256(normalized_body.encode("utf-8")).hexdigest()
+    except (OSError, UnicodeDecodeError, SecurityViolationError):
+        return None
+
+
 def verify_local_doc_integrity(
     abs_path: Path,
     expected_sha256: str,
     docs_root: Path = DOCS_DIR,
     repo_root: Path = REPO_ROOT,
 ) -> bool:
-    """
-    Verifies that a cached local `.md` file exists, is free of symlinks, resides inside `docs_root`,
-    and its on-disk content matches `expected_sha256`.
-    """
-    if not expected_sha256:
-        return False
-    try:
-        _assert_no_symlinks_in_chain(abs_path, repo_root)
-        if not abs_path.is_file() or not abs_path.resolve().is_relative_to(docs_root.resolve()):
-            return False
-        raw = abs_path.read_text(encoding="utf-8")
-        fm, body = parse_markdown_frontmatter(raw)
-        if fm.get("content_sha256") != expected_sha256:
-            return False
-        recomputed = compute_doc_sha256(
-            title=str(fm.get("title", "")),
-            source_url=str(fm.get("source_url", "")),
-            category=str(fm.get("category", "")),
-            normalized_body=body,
-        )
-        return recomputed == expected_sha256
-    except (OSError, UnicodeDecodeError, SecurityViolationError):
-        return False
+    """Boolean wrapper verifying local `.md` cryptographic & path integrity."""
+    return inspect_intact_local_doc(
+        abs_path=abs_path,
+        expected_sha256=expected_sha256,
+        docs_root=docs_root,
+        repo_root=repo_root,
+    ) is not None
 
 
 def html_node_to_markdown(root: Tag) -> str:
     """Converts a cleaned `<article>` or `<main>` BeautifulSoup DOM subtree into readable Markdown."""
-    for unwanted in root.select("script, style, nav, footer, noscript, svg, button, form, iframe"):
+    for unwanted in root.select(
+        'script, style, nav, footer, aside, dialog, noscript, svg, button, form, iframe, '
+        '[role="navigation"], [aria-hidden="true"]'
+    ):
         unwanted.decompose()
+    for hdr in list(root.find_all("header")):
+        if hdr.name != "article" and root.name != "article" and not hdr.find_parent("article"):
+            hdr.decompose()
 
     lines: list[str] = []
 
@@ -985,8 +1162,8 @@ def url_to_rel_path(
     repo_root: Path = REPO_ROOT,
 ) -> str:
     """
-    Maps a canonical source URL to a deterministic, traversal-safe relative `.md` file path
-    under `docs/<category>/`, validated via `resolve_safe_doc_path`.
+    Maps a canonical source URL to a deterministic, lowercase, traversal-safe relative `.md`
+    file path under `docs/<category>/`, validated via `resolve_safe_doc_path`.
     """
     if category not in CATEGORY_LABELS:
         raise SecurityViolationError(f"Invalid documentation category: {category!r}")
@@ -997,14 +1174,16 @@ def url_to_rel_path(
         host = host[4:]
 
     raw_segments = [seg for seg in parsed.path.split("/") if seg]
-    if any(seg in (".", "..") or urllib.parse.unquote(seg) in (".", "..") for seg in raw_segments):
-        raise SecurityViolationError(f"Path traversal segment in URL rejected: {redact_sensitive_text(url)}")
+    for seg in raw_segments:
+        unq = urllib.parse.unquote(seg)
+        if seg in (".", "..") or unq in (".", "..") or "/" in unq or "\\" in unq:
+            raise SecurityViolationError(f"Path traversal segment in URL rejected: {redact_sensitive_text(url)}")
 
     clean_path = "/".join(raw_segments)
     if clean_path.endswith(".md"):
         clean_path = clean_path[:-3]
 
-    if host == "platform.claude.com" and clean_path.startswith("docs/en/"):
+    if host in ("platform.claude.com", "docs.anthropic.com") and clean_path.startswith("docs/en/"):
         slug = clean_path[len("docs/en/") :].replace("/", "__")
     elif host == "platform.claude.com" and clean_path.startswith("cookbook/"):
         slug = "cookbook__" + clean_path[len("cookbook/") :].replace("/", "__")
@@ -1017,7 +1196,7 @@ def url_to_rel_path(
     else:
         slug = SLUG_FALLBACK_RE.sub("__", f"{host}_{clean_path}")
 
-    slug = SLUG_FALLBACK_RE.sub("-", slug).strip("-_")
+    slug = SLUG_FALLBACK_RE.sub("-", slug).strip("-_").lower()
     if not slug:
         raise SecurityViolationError(f"URL produced empty sanitized slug: {redact_sensitive_text(url)}")
 
@@ -1036,18 +1215,19 @@ def assign_collision_free_rel_paths(
     repo_root: Path = REPO_ROOT,
 ) -> list[TargetDoc]:
     """
-    Detects when two distinct canonical URLs sanitize to the same `rel_path` slug (e.g., `a-b` vs `a.b`)
-    and deterministically disambiguates the secondary slug with a short SHA-256 suffix instead of
-    silently clobbering `fetched_docs[rel_path]`.
+    Detects when two distinct canonical URLs sanitize to the same lowercase `rel_path` slug
+    (e.g., `a-b` vs `a.b`, or `Courses` vs `courses`) and deterministically disambiguates the
+    secondary slug with an 8-char SHA-256 suffix instead of clobbering files across NTFS/APFS/ext4.
     """
-    assigned_by_path: dict[str, str] = {}
+    assigned_by_lower_path: dict[str, str] = {}
     resolved_targets: list[TargetDoc] = []
 
     for t in targets:
         base_rp = url_to_rel_path(t.url, t.category, docs_root=docs_root, repo_root=repo_root)
-        existing_url = assigned_by_path.get(base_rp)
+        lower_rp = base_rp.lower()
+        existing_url = assigned_by_lower_path.get(lower_rp)
         if existing_url is None or existing_url == t.url:
-            assigned_by_path[base_rp] = t.url
+            assigned_by_lower_path[lower_rp] = t.url
             resolved_targets.append(
                 TargetDoc(
                     url=t.url,
@@ -1072,7 +1252,7 @@ def assign_collision_free_rel_paths(
             base_rp,
             disambiguated_rp,
         )
-        assigned_by_path[disambiguated_rp] = t.url
+        assigned_by_lower_path[disambiguated_rp.lower()] = t.url
         resolved_targets.append(
             TargetDoc(
                 url=t.url,
@@ -1087,6 +1267,24 @@ def assign_collision_free_rel_paths(
     return resolved_targets
 
 
+def _resolve_target_fetch_url(target: TargetDoc) -> str:
+    if target.sync_mode == "platform_md":
+        return target.url if target.url.endswith(".md") else f"{target.url}.md"
+    if target.sync_mode == "github_readme":
+        parts = [p for p in urllib.parse.urlsplit(target.url).path.strip("/").split("/") if p]
+        if len(parts) < 2 or any(p in (".", "..") for p in parts[:2]):
+            raise SecurityViolationError(f"Invalid GitHub repo URL: {redact_sensitive_text(target.url)}")
+        owner, repo = parts[0], parts[1]
+        if not GITHUB_REPO_SEG_RE.match(owner) or not GITHUB_REPO_SEG_RE.match(repo):
+            raise SecurityViolationError(
+                f"Unsafe GitHub owner/repo segment in {redact_sensitive_text(target.url)}"
+            )
+        return f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/README.md"
+    if target.sync_mode == "html_article":
+        return target.url
+    raise ValueError(f"Unsupported sync_mode: {target.sync_mode}")
+
+
 async def async_fetch_single_target(
     client: AsyncPoliteHttpClient,
     target: TargetDoc,
@@ -1096,39 +1294,50 @@ async def async_fetch_single_target(
     min_body_chars: int = 120,
 ) -> FetchedDoc:
     """
-    Asynchronously fetches a single target document (supporting HTTP 304 conditional reuse),
-    enforces Anti-Soft-200 structural quality validation, and computes SHA-256 digests.
+    Asynchronously fetches a single target document (supporting HTTP 304 conditional reuse
+    strictly when `(fetch_url, source_url, sync_mode)` match), enforces Anti-Soft-200 structural
+    quality validation BEFORE synthetic heading injection, and computes SHA-256 digests.
     """
     rel_path = target.rel_path_override or url_to_rel_path(
         target.url, target.category, docs_root=docs_root, repo_root=repo_root
     )
     resolve_safe_doc_path(rel_path, docs_root=docs_root, repo_root=repo_root)
+    fetch_url = _resolve_target_fetch_url(target)
 
-    cond_etag = str(cached_meta.get("etag") or "") if cached_meta else ""
-    cond_lm = str(cached_meta.get("last_modified") or "") if cached_meta else ""
+    # Only reuse conditional headers if cached entry points to the exact same URL and sync_mode!
+    can_reuse_304 = (
+        cached_meta is not None
+        and cached_meta.get("fetch_url") == fetch_url
+        and cached_meta.get("source_url") == target.url
+        and cached_meta.get("sync_mode") == target.sync_mode
+    )
+    cond_etag = str(cached_meta.get("etag") or "") if can_reuse_304 and cached_meta else ""
+    cond_lm = str(cached_meta.get("last_modified") or "") if can_reuse_304 and cached_meta else ""
+    cached_body_sha256 = str(cached_meta.get("body_sha256") or "") if can_reuse_304 and cached_meta else ""
+
+    res = await client.get_document(fetch_url, etag=cond_etag, last_modified=cond_lm)
+    if res.status_code == 304 and can_reuse_304 and cached_meta is not None:
+        return FetchedDoc(
+            rel_path=rel_path,
+            title=str(cached_meta["title"]),
+            source_url=target.url,
+            fetch_url=fetch_url,
+            category=target.category,
+            sync_mode=target.sync_mode,
+            body_markdown="",
+            content_sha256=str(cached_meta["content_sha256"]),
+            body_sha256=cached_body_sha256,
+            etag=res.etag,
+            last_modified=res.last_modified,
+            not_modified=True,
+        )
+    if res.status_code != 200:
+        raise SyncError(f"HTTP {res.status_code} fetching {redact_sensitive_text(fetch_url)}")
 
     if target.sync_mode == "platform_md":
-        fetch_url = target.url if target.url.endswith(".md") else f"{target.url}.md"
-        res = await client.get_document(fetch_url, etag=cond_etag, last_modified=cond_lm)
-        if res.status_code == 304 and cached_meta is not None:
-            return FetchedDoc(
-                rel_path=rel_path,
-                title=str(cached_meta["title"]),
-                source_url=target.url,
-                fetch_url=fetch_url,
-                category=target.category,
-                sync_mode=target.sync_mode,
-                body_markdown="",
-                content_sha256=str(cached_meta["content_sha256"]),
-                etag=res.etag,
-                last_modified=res.last_modified,
-                not_modified=True,
-            )
-        if res.status_code != 200:
-            raise SyncError(f"HTTP {res.status_code} fetching {redact_sensitive_text(fetch_url)}")
-
         fm, body = parse_markdown_frontmatter(res.text)
-        title = str(fm.get("title") or target.seed_title or Path(target.url).name).strip()
+        fm_title = str(fm.get("title") or "").strip()
+        title = (fm_title or target.seed_title or Path(target.url).name).strip()
         desc = str(fm.get("description") or "").strip()
         if desc and not body.startswith(f"# {title}"):
             body_md = f"# {title}\n\n> {desc}\n\n{body}"
@@ -1146,36 +1355,13 @@ async def async_fetch_single_target(
             final_markdown=body_md,
             fetch_url=fetch_url,
             min_body_chars=min_body_chars,
+            has_frontmatter_title=bool(fm_title),
         )
 
     elif target.sync_mode == "github_readme":
         parts = [p for p in urllib.parse.urlsplit(target.url).path.strip("/").split("/") if p]
-        if len(parts) < 2 or any(p in (".", "..") for p in parts[:2]):
-            raise SecurityViolationError(f"Invalid GitHub repo URL: {redact_sensitive_text(target.url)}")
-        owner, repo = parts[0], parts[1]
-        if not GITHUB_REPO_SEG_RE.match(owner) or not GITHUB_REPO_SEG_RE.match(repo):
-            raise SecurityViolationError(
-                f"Unsafe GitHub owner/repo segment in {redact_sensitive_text(target.url)}"
-            )
-        fetch_url = f"https://raw.githubusercontent.com/{owner}/{repo}/HEAD/README.md"
-        res = await client.get_document(fetch_url, etag=cond_etag, last_modified=cond_lm)
-        if res.status_code == 304 and cached_meta is not None:
-            return FetchedDoc(
-                rel_path=rel_path,
-                title=str(cached_meta["title"]),
-                source_url=target.url,
-                fetch_url=fetch_url,
-                category=target.category,
-                sync_mode=target.sync_mode,
-                body_markdown="",
-                content_sha256=str(cached_meta["content_sha256"]),
-                etag=res.etag,
-                last_modified=res.last_modified,
-                not_modified=True,
-            )
-        if res.status_code != 200:
-            raise SyncError(f"HTTP {res.status_code} fetching {redact_sensitive_text(fetch_url)}")
-        title = f"{owner}/{repo}"
+        title = f"{parts[0]}/{parts[1]}"
+        fm, raw_body = parse_markdown_frontmatter(res.text)
         body_md = res.text.replace("\r\n", "\n").strip()
 
         validate_document_quality(
@@ -1183,47 +1369,47 @@ async def async_fetch_single_target(
             content_type=res.content_type,
             sync_mode=target.sync_mode,
             title=title,
-            extracted_body=body_md,
+            extracted_body=raw_body,
             final_markdown=body_md,
             fetch_url=fetch_url,
             min_body_chars=min_body_chars,
+            has_frontmatter_title=bool(fm.get("title")),
         )
 
     elif target.sync_mode == "html_article":
-        fetch_url = target.url
-        res = await client.get_document(fetch_url, etag=cond_etag, last_modified=cond_lm)
-        if res.status_code == 304 and cached_meta is not None:
-            return FetchedDoc(
-                rel_path=rel_path,
-                title=str(cached_meta["title"]),
-                source_url=target.url,
-                fetch_url=fetch_url,
-                category=target.category,
-                sync_mode=target.sync_mode,
-                body_markdown="",
-                content_sha256=str(cached_meta["content_sha256"]),
-                etag=res.etag,
-                last_modified=res.last_modified,
-                not_modified=True,
-            )
-        if res.status_code != 200:
-            raise SyncError(f"HTTP {res.status_code} fetching {redact_sensitive_text(fetch_url)}")
-
         # Parse DOM inside worker thread for large HTML pages so event loop stays responsive
         def _extract_html_dom(html_str: str) -> tuple[str, str, bool]:
             soup = BeautifulSoup(html_str, "html.parser")
-            h1_el = soup.find("h1")
-            title_el = h1_el or soup.find("title")
-            doc_title = (
-                WHITESPACE_COLLAPSE_RE.sub(" ", title_el.get_text(" ", strip=True)).strip()
-                if title_el
-                else (target.seed_title or target.url)
+            raw_title_tag = soup.find("title")
+            page_title_text = (
+                WHITESPACE_COLLAPSE_RE.sub(" ", raw_title_tag.get_text(" ", strip=True)).strip()
+                if raw_title_tag
+                else ""
             )
+            # Strip nav/site-header/footer/aside chrome BEFORE locating article `<h1>` to prevent nav banner spoofing,
+            # while preserving semantic `<article><header><h1>...</h1></header>` headings on research/blog articles!
+            for chrome in soup.select(
+                'script, style, nav, footer, aside, dialog, noscript, svg, button, form, iframe, '
+                '[role="navigation"], [aria-hidden="true"]'
+            ):
+                chrome.decompose()
+            for hdr in list(soup.find_all("header")):
+                if not hdr.find_parent("article"):
+                    hdr.decompose()
+
             container = soup.find("article") or soup.find("main") or soup.body
             if container is None or not isinstance(container, Tag):
                 raise Soft200Error(f"Empty HTML container on {redact_sensitive_text(fetch_url)}")
+
+            h1_el = container.find("h1")
+            h1_text = (
+                WHITESPACE_COLLAPSE_RE.sub(" ", h1_el.get_text(" ", strip=True)).strip()
+                if h1_el
+                else ""
+            )
+            doc_title = h1_text or page_title_text or target.seed_title or target.url
             extracted_md = html_node_to_markdown(container)
-            return doc_title, extracted_md, (h1_el is not None)
+            return doc_title, extracted_md, bool(h1_text)
 
         title, extracted, has_h1 = await asyncio.to_thread(_extract_html_dom, res.text)
         body_md = extracted if extracted.startswith("# ") else f"# {title}\n\n{extracted}"
@@ -1406,7 +1592,9 @@ def append_changelog(
     if skipped_inactive:
         section.append("\n### 动态拦截的已退役/已弃用模型专属页")
         for s in skipped_inactive:
-            section.append(f"- `{redact_sensitive_text(s['url'])}` -> 命中模型 `{s['model_slug']}`（官方状态：`{s['status']}`）")
+            section.append(
+                f"- `{redact_sensitive_text(s['url'])}` -> 命中模型 `{s['model_slug']}`（官方状态：`{s['status']}`）"
+            )
 
     section_text = "\n".join(section) + "\n\n"
     marker = "自动清除明细。\n\n"
@@ -1420,7 +1608,7 @@ def append_changelog(
 
 
 def compute_latency_percentiles_ms(samples_ms: list[float]) -> tuple[float, float, float]:
-    """Returns `(p50_ms, p95_ms, max_ms)` using nearest-rank / linear interpolation."""
+    """Returns `(p50_ms, p95_ms, max_ms)` using linear interpolation."""
     if not samples_ms:
         return 0.0, 0.0, 0.0
     ordered = sorted(samples_ms)
@@ -1453,6 +1641,9 @@ def write_github_step_summary(
     dedup_skipped_count: int,
     purged_count: int,
     skipped_inactive_count: int,
+    added_paths: list[str] | None = None,
+    updated_paths: list[str] | None = None,
+    removed_entries: list[dict[str, str]] | None = None,
     latencies_ms: list[float],
     protocol_counts: Counter[str],
     error_counts: Counter[str],
@@ -1487,6 +1678,26 @@ def write_github_step_summary(
         f"| Fetch / Soft-200 Errors | `{sum(error_counts.values())}` |",
         "",
     ]
+
+    if added_paths:
+        lines.append("### Added Documents")
+        for p in added_paths[:20]:
+            lines.append(f"- `{p}`")
+        lines.append("")
+
+    if updated_paths:
+        lines.append("### Updated Documents")
+        for p in updated_paths[:20]:
+            lines.append(f"- `{p}`")
+        lines.append("")
+
+    if removed_entries:
+        lines.append("### Purged Stale / Retired Documents")
+        for item in removed_entries[:20]:
+            lines.append(
+                f"- `{item['rel_path']}` (`{item['reason']}` — `{redact_sensitive_text(item['source_url'])}`)"
+            )
+        lines.append("")
 
     if fetch_errors:
         lines.extend(
@@ -1564,18 +1775,20 @@ async def async_run_sync(
             block_private_ips=block_private_ips,
             transport=transport,
         ) as client:
-            logger.info("Step 1/5: Fetching official llms.txt, optional sitemap.xml & model deprecation tables concurrently...")
+            logger.info(
+                "Step 1/5: Fetching official llms.txt, optional sitemap.xml & model deprecation tables concurrently..."
+            )
             try:
-                index_coros: list[Any] = [
+                index_coros: list[Coroutine[Any, Any, HttpFetchResult]] = [
                     client.get_document(idx_cfg.llms_txt_url),
                     client.get_document(idx_cfg.model_deprecations_url),
                     client.get_document(idx_cfg.models_overview_url),
                 ]
                 if idx_cfg.sitemap_url:
                     index_coros.append(
-                        client.get_document(idx_cfg.sitemap_url, max_bytes=SITEMAP_MAX_BYTES)
+                        client.get_document(idx_cfg.sitemap_url, max_bytes=SITEMAP_MAX_BYTES, allow_xml=True)
                     )
-                index_results = await asyncio.gather(*index_coros)
+                index_results = await _gather_with_shutdown(index_coros, shutdown_scope)
             except (SecurityViolationError, GracefulShutdownError):
                 raise
             except Exception as exc:
@@ -1583,8 +1796,6 @@ async def async_run_sync(
                     f"Upstream index fetch failed ({classify_exception(exc)}), aborting sync & cleanup: "
                     f"{redact_sensitive_text(str(exc))}"
                 ) from exc
-
-            shutdown_scope.check_or_raise()
 
             res_llms, res_dep, res_ov = index_results[0], index_results[1], index_results[2]
             res_sitemap: HttpFetchResult | None = index_results[3] if len(index_results) > 3 else None
@@ -1595,9 +1806,19 @@ async def async_run_sync(
                     f"(llms={res_llms.status_code}, deprecations={res_dep.status_code}, overview={res_ov.status_code}); aborting."
                 )
 
+            sitemap_xml = ""
+            if res_sitemap is not None:
+                if res_sitemap.status_code == 200:
+                    sitemap_xml = res_sitemap.text
+                else:
+                    logger.warning(
+                        "Optional sitemap.xml returned HTTP %d from %s; continuing with llms.txt + seeds.",
+                        res_sitemap.status_code,
+                        redact_sensitive_text(idx_cfg.sitemap_url or ""),
+                    )
+
             llms_txt = res_llms.text
             final_llms_url = res_llms.final_url
-            sitemap_xml = res_sitemap.text if (res_sitemap is not None and res_sitemap.status_code == 200) else ""
             logger.info(
                 "Resolved canonical index: %s (%d lines%s)",
                 redact_sensitive_text(final_llms_url),
@@ -1712,7 +1933,9 @@ async def async_run_sync(
             fetch_errors: list[tuple[str, str, str]] = []
             error_counts: Counter[str] = Counter()
 
-            async def _fetch_task(target: TargetDoc) -> tuple[TargetDoc, FetchedDoc | None, BaseException | None]:
+            async def _fetch_task(
+                target: TargetDoc,
+            ) -> tuple[TargetDoc, FetchedDoc | None, BaseException | None]:
                 if shutdown_scope.event.is_set():
                     return target, None, GracefulShutdownError("Interrupted")
                 try:
@@ -1721,15 +1944,18 @@ async def async_run_sync(
                     cached_for_304: dict[str, Any] | None = None
                     if prev_entry is not None:
                         abs_p = resolve_safe_doc_path(rp, docs_root=docs_root, repo_root=repo_root)
-                        is_intact = await asyncio.to_thread(
-                            verify_local_doc_integrity,
+                        verified_body_sha256 = await asyncio.to_thread(
+                            inspect_intact_local_doc,
                             abs_p,
                             str(prev_entry.get("content_sha256", "")),
                             docs_root,
                             repo_root,
                         )
-                        if is_intact:
-                            cached_for_304 = prev_entry
+                        if verified_body_sha256 is not None:
+                            cached_for_304 = {
+                                **prev_entry,
+                                "body_sha256": str(prev_entry.get("body_sha256") or verified_body_sha256),
+                            }
 
                     fdoc = await async_fetch_single_target(
                         client,
@@ -1743,16 +1969,10 @@ async def async_run_sync(
                 except BaseException as exc:
                     return target, None, exc
 
-            tasks = [asyncio.create_task(_fetch_task(t)) for t in active_targets]
-            try:
-                results = await asyncio.gather(*tasks)
-            except BaseException:
-                for tsk in tasks:
-                    if not tsk.done():
-                        tsk.cancel()
-                raise
-
-            shutdown_scope.check_or_raise()
+            results = await _gather_with_shutdown(
+                [_fetch_task(t) for t in active_targets],
+                shutdown_scope,
+            )
 
             for target, fdoc, exc in results:
                 if exc is not None:
@@ -1772,16 +1992,16 @@ async def async_run_sync(
                 elif fdoc is not None:
                     fetched_by_path[fdoc.rel_path] = fdoc
 
-            # Content-level SHA-256 deduplication across distinct URLs
+            # Content-level SHA-256 deduplication across distinct URLs (including 304-cached primary docs!)
             seen_body_hashes: dict[str, str] = {}
             fetched_docs: dict[str, FetchedDoc] = {}
-            dedup_skipped_paths: set[str] = set()
+            dedup_skipped_by_path: dict[str, str] = {}
             for rp in sorted(fetched_by_path.keys()):
                 doc = fetched_by_path[rp]
-                if not doc.not_modified and doc.body_sha256:
+                if doc.body_sha256:
                     primary_rp = seen_body_hashes.get(doc.body_sha256)
                     if primary_rp is not None and primary_rp != rp:
-                        dedup_skipped_paths.add(rp)
+                        dedup_skipped_by_path[rp] = primary_rp
                         logger.warning(
                             "Skipping duplicate body SHA-256 on '%s' (identical content to '%s')",
                             rp,
@@ -1792,10 +2012,10 @@ async def async_run_sync(
                 fetched_docs[rp] = doc
 
             total_attempted = len(active_targets)
-            valid_count = len(fetched_docs) + len(dedup_skipped_paths)
+            valid_count = len(fetched_docs) + len(dedup_skipped_by_path)
             error_ratio = (len(fetch_errors) / total_attempted) if total_attempted else 1.0
 
-            p50_ms, p95_ms, max_ms = compute_latency_percentiles_ms(client.latencies_ms)
+            p50_ms, p95_ms, _ = compute_latency_percentiles_ms(client.latencies_ms)
             logger.info(
                 "Step 4/5: Validating circuit-breaker safety thresholds "
                 "(valid=%d, min_required=%d, errors=%d, error_ratio=%.2f%%, P50=%.1fms, P95=%.1fms)...",
@@ -1838,7 +2058,14 @@ async def async_run_sync(
                 if doc.not_modified and prev_entry is not None:
                     not_modified_304_count += 1
                     unchanged_paths.append(rel_path)
-                    next_manifest_docs[rel_path] = prev_entry
+                    merged_304 = dict(prev_entry)
+                    if doc.body_sha256:
+                        merged_304["body_sha256"] = doc.body_sha256
+                    if doc.etag:
+                        merged_304["etag"] = doc.etag
+                    if doc.last_modified:
+                        merged_304["last_modified"] = doc.last_modified
+                    next_manifest_docs[rel_path] = merged_304
                     continue
 
                 is_intact_same = (
@@ -1852,9 +2079,12 @@ async def async_run_sync(
                 if is_intact_same and prev_entry is not None:
                     unchanged_paths.append(rel_path)
                     merged_entry = dict(prev_entry)
-                    if doc.etag and not merged_entry.get("etag"):
+                    if doc.body_sha256:
+                        merged_entry["body_sha256"] = doc.body_sha256
+                    # Always overwrite rotated upstream ETags/Last-Modified so future runs hit 304 instead of poisoning!
+                    if doc.etag:
                         merged_entry["etag"] = doc.etag
-                    if doc.last_modified and not merged_entry.get("last_modified"):
+                    if doc.last_modified:
                         merged_entry["last_modified"] = doc.last_modified
                     next_manifest_docs[rel_path] = merged_entry
                 else:
@@ -1878,6 +2108,7 @@ async def async_run_sync(
                         "category": doc.category,
                         "sync_mode": doc.sync_mode,
                         "content_sha256": doc.content_sha256,
+                        "body_sha256": doc.body_sha256,
                         "last_synced_utc": synced_at_utc,
                     }
                     if doc.etag:
@@ -1903,7 +2134,7 @@ async def async_run_sync(
 
             protected_active_paths = set(fetched_docs.keys()) | set(failed_active_rel_paths.keys())
 
-            # Identify genuinely stale docs (retired models or delisted pages — NOT failed active targets!)
+            # Identify genuinely stale docs (retired models, delisted pages, or newly redundant duplicates)
             candidate_stale_paths: dict[str, str] = {
                 rp: str(meta.get("source_url", ""))
                 for rp, meta in validated_prev_docs.items()
@@ -1933,12 +2164,15 @@ async def async_run_sync(
 
             for stale_rp, stale_url in sorted(candidate_stale_paths.items()):
                 shutdown_scope.check_or_raise()
-                stale_abs = resolve_safe_doc_path(stale_rp, docs_root=docs_root, repo_root=repo_root)
-                hit = lifecycle_matcher.match(stale_url or stale_rp)
-                if hit is not None:
-                    reason = f"retired_or_deprecated_model:{hit[0]}({hit[1]})"
+                resolve_safe_doc_path(stale_rp, docs_root=docs_root, repo_root=repo_root)
+                if stale_rp in dedup_skipped_by_path:
+                    reason = f"duplicate_content_of:{dedup_skipped_by_path[stale_rp]}"
                 else:
-                    reason = "removed_upstream_or_delisted"
+                    hit = lifecycle_matcher.match(stale_url or stale_rp)
+                    if hit is not None:
+                        reason = f"retired_or_deprecated_model:{hit[0]}({hit[1]})"
+                    else:
+                        reason = "removed_upstream_or_delisted"
 
                 removed_entries.append({"rel_path": stale_rp, "source_url": stale_url, "reason": reason})
                 logger.info(
@@ -1947,8 +2181,8 @@ async def async_run_sync(
                     reason,
                     dry_run,
                 )
-                if not dry_run and stale_abs.exists():
-                    stale_abs.unlink()
+                if not dry_run:
+                    safe_unlink_doc(stale_rp, docs_root=docs_root, repo_root=repo_root)
 
             has_content_changes = bool(
                 added_paths or updated_paths or removed_entries or not manifest_path.exists()
@@ -1964,7 +2198,7 @@ async def async_run_sync(
                 len(unchanged_paths),
                 not_modified_304_count,
                 len(preserved_on_error_paths),
-                len(dedup_skipped_paths),
+                len(dedup_skipped_by_path),
                 len(removed_entries),
                 len(fetch_errors),
                 p50_ms,
@@ -1982,9 +2216,12 @@ async def async_run_sync(
                 unchanged_count=len(unchanged_paths),
                 not_modified_304_count=not_modified_304_count,
                 preserved_on_error_count=len(preserved_on_error_paths),
-                dedup_skipped_count=len(dedup_skipped_paths),
+                dedup_skipped_count=len(dedup_skipped_by_path),
                 purged_count=len(removed_entries),
                 skipped_inactive_count=len(skipped_inactive),
+                added_paths=added_paths,
+                updated_paths=updated_paths,
+                removed_entries=removed_entries,
                 latencies_ms=client.latencies_ms,
                 protocol_counts=client.protocol_counts,
                 error_counts=error_counts,

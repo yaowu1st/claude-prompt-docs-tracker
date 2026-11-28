@@ -1,6 +1,6 @@
 """
-Modern Async HTTP/2 Transport, SSRF/Redirect Guards, URL Canonicalizer, Log Redaction,
-Adaptive Per-Host Rate Limiting, Tiered Retries, and Per-Domain Circuit Breaker (v3.0).
+Modern Async HTTP/2 Transport, Pre-Connect DNS-Pinned SSRF Network Backend, URL Canonicalizer,
+Log/Credential Redaction, Adaptive Per-Host Rate Limiting, Tiered Retries & Circuit Breaker.
 """
 
 from __future__ import annotations
@@ -23,8 +23,9 @@ import urllib.request
 import urllib.robotparser
 from collections import Counter
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Iterable
 
+import httpcore
 import httpx
 import httpx._decoders as _httpx_decoders
 
@@ -92,6 +93,7 @@ def build_negotiated_accept_encoding() -> str:
 
 NEGOTIATED_ACCEPT_ENCODING: str = build_negotiated_accept_encoding()
 
+# Document MIME allowlist: `application/json` is intentionally excluded so JSON API error envelopes fail closed
 ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
     {
         "text/markdown",
@@ -99,7 +101,10 @@ ALLOWED_CONTENT_TYPES: frozenset[str] = frozenset(
         "text/plain",
         "text/html",
         "application/xhtml+xml",
-        "application/json",
+    }
+)
+XML_CONTENT_TYPES: frozenset[str] = frozenset(
+    {
         "application/xml",
         "text/xml",
     }
@@ -163,6 +168,9 @@ TRACKING_QUERY_KEYS: frozenset[str] = frozenset(
     }
 )
 
+URL_USERINFO_SECRET_RE: re.Pattern[str] = re.compile(
+    r"([a-zA-Z][a-zA-Z0-9+.-]*://)([^/\s@\"']+)@"
+)
 SENSITIVE_QUERY_PARAM_RE: re.Pattern[str] = re.compile(
     r"([?&](?:token|access_token|refresh_token|id_token|api_key|apikey|key|secret|client_secret|"
     r"password|passwd|sig|signature|x-amz-signature|x-amz-credential|x-amz-security-token|"
@@ -193,18 +201,29 @@ logger = logging.getLogger("sync_docs")
 # ==============================================================================
 
 
+def _redact_url_userinfo_match(match: re.Match[str]) -> str:
+    scheme_prefix = match.group(1)
+    userinfo = match.group(2)
+    if ":" in userinfo:
+        user_part, _ = userinfo.split(":", 1)
+        safe_user = SENSITIVE_KNOWN_TOKEN_RE.sub("REDACTED_TOKEN", user_part)
+        return f"{scheme_prefix}{safe_user}:REDACTED@"
+    return f"{scheme_prefix}REDACTED@"
+
+
 def redact_sensitive_text(text: str) -> str:
-    """Scrubs sensitive query parameters, Authorization headers, and API tokens from logs/reports."""
+    """Scrubs URL basic-auth credentials, sensitive query params, auth headers, and API tokens."""
     if not text:
         return text
-    scrubbed = SENSITIVE_QUERY_PARAM_RE.sub(r"\1REDACTED", text)
+    scrubbed = URL_USERINFO_SECRET_RE.sub(_redact_url_userinfo_match, text)
+    scrubbed = SENSITIVE_QUERY_PARAM_RE.sub(r"\1REDACTED", scrubbed)
     scrubbed = SENSITIVE_HEADER_INLINE_RE.sub(r"\1REDACTED", scrubbed)
     scrubbed = SENSITIVE_KNOWN_TOKEN_RE.sub("REDACTED_TOKEN", scrubbed)
     return scrubbed
 
 
 class RedactingLogFilter(logging.Filter):
-    """Logging filter that automatically scrubs secrets from formatted log messages and args."""
+    """Logging filter that automatically scrubs secrets from formatted log messages and fallback raw args."""
 
     def filter(self, record: logging.LogRecord) -> bool:
         try:
@@ -214,7 +233,14 @@ class RedactingLogFilter(logging.Filter):
                 record.msg = redacted
                 record.args = ()
         except Exception:
-            pass
+            record.msg = redact_sensitive_text(str(record.msg))
+            if record.args:
+                if isinstance(record.args, dict):
+                    record.args = {k: redact_sensitive_text(str(v)) for k, v in record.args.items()}
+                elif isinstance(record.args, tuple):
+                    record.args = tuple(redact_sensitive_text(str(a)) for a in record.args)
+                else:
+                    record.args = ()
         return True
 
 
@@ -238,35 +264,37 @@ for _noisy_logger_name in ("httpx", "httpcore"):
 def canonicalize_url(raw_url: str, *, strip_md_suffix: bool = False) -> str:
     """
     Normalizes an HTTPS URL prior to queue insertion and deduplication:
-    - Rejects control chars, whitespace, non-HTTPS schemes, credentials, non-443 ports, and `..` segments
+    - Rejects control chars, whitespace, non-HTTPS schemes, credentials, non-443 ports, IP literals & `..`
     - Lowercases hostname and canonicalizes known `www.` / apex aliases consistently
     - Strips `#` fragments and tracking query parameters (`utm_*`, `fbclid`, `gclid`, etc.)
     - Sorts remaining query parameters lexicographically
     - Collapses redundant `/` and strips trailing slashes (preserving root `/`)
     """
+    safe_display = redact_sensitive_text(repr(raw_url))
     if not raw_url or any(ch in raw_url for ch in ("\x00", "\r", "\n", "\t", " ")):
-        raise SecurityViolationError(f"Malformed or control-character URL rejected: {raw_url!r}")
+        raise SecurityViolationError(f"Malformed or control-character URL rejected: {safe_display}")
 
     parsed = urllib.parse.urlsplit(raw_url)
+    safe_url = redact_sensitive_text(raw_url)
     if parsed.scheme.lower() != "https":
-        raise SecurityViolationError(f"Non-HTTPS scheme '{parsed.scheme}' is forbidden: {raw_url}")
+        raise SecurityViolationError(f"Non-HTTPS scheme '{parsed.scheme}' is forbidden: {safe_url}")
     if parsed.username is not None or parsed.password is not None:
-        raise SecurityViolationError(f"Embedded URL credentials are forbidden: {raw_url}")
+        raise SecurityViolationError(f"Embedded URL credentials are forbidden: {safe_url}")
 
     try:
         port = parsed.port
     except ValueError as exc:
-        raise SecurityViolationError(f"Invalid URL port in {raw_url}: {exc}") from exc
+        raise SecurityViolationError(f"Invalid URL port in {safe_url}: {exc}") from exc
     if port not in (None, 443):
-        raise SecurityViolationError(f"Non-standard HTTPS port '{port}' is forbidden: {raw_url}")
+        raise SecurityViolationError(f"Non-standard HTTPS port '{port}' is forbidden: {safe_url}")
 
     raw_host = (parsed.hostname or "").lower().rstrip(".")
     if not raw_host:
-        raise SecurityViolationError(f"Missing hostname in URL: {raw_url}")
+        raise SecurityViolationError(f"Missing hostname in URL: {safe_url}")
 
     try:
         ipaddress.ip_address(raw_host)
-        raise SecurityViolationError(f"Direct IP literal URLs are forbidden: {raw_url}")
+        raise SecurityViolationError(f"Direct IP literal URLs are forbidden: {safe_url}")
     except ValueError:
         pass
 
@@ -277,7 +305,7 @@ def canonicalize_url(raw_url: str, *, strip_md_suffix: bool = False) -> str:
     for seg in raw_segments:
         decoded_seg = urllib.parse.unquote(seg)
         if seg in (".", "..") or decoded_seg in (".", "..") or "/" in decoded_seg or "\\" in decoded_seg:
-            raise SecurityViolationError(f"Path traversal segment in URL rejected: {raw_url}")
+            raise SecurityViolationError(f"Path traversal segment in URL rejected: {safe_url}")
 
     norm_path = "/" + "/".join(raw_segments) if raw_segments else ""
     norm_path = MULTI_SLASH_RE.sub("/", norm_path)
@@ -303,7 +331,7 @@ def canonicalize_url(raw_url: str, *, strip_md_suffix: bool = False) -> str:
 
 
 # ==============================================================================
-# SSRF Public-IP Validation, Validated DNS Cache & UTF-8 Decoder
+# SSRF Public-IP Validation, Pre-Connect DNS-Pinned Backend & UTF-8 Decoder
 # ==============================================================================
 
 
@@ -342,17 +370,24 @@ def _allow_local_tun_fake_ip() -> bool:
     return os.environ.get("GITHUB_ACTIONS", "").lower() != "true"
 
 
-def _check_resolved_addrinfos(hostname: str, addr_infos: list[Any]) -> None:
+def _extract_and_validate_public_ips(hostname: str, addr_infos: list[Any]) -> tuple[str, ...]:
+    """Validates all resolved `getaddrinfo` records and returns deduplicated public IP literals."""
     if not addr_infos:
         raise httpx.ConnectError(f"DNS resolution returned no addresses for {hostname}")
     allow_tun = _allow_local_tun_fake_ip()
+    validated_ips: list[str] = []
+    seen: set[str] = set()
     for item in addr_infos:
         sockaddr = item[4]
-        ip_str = str(sockaddr[0])
+        ip_str = str(sockaddr[0]).split("%", 1)[0].strip()
         if not is_globally_routable_ip(ip_str, allow_tun_fake_ip=allow_tun):
             raise SecurityViolationError(
                 f"SSRF protection blocked non-public IP {ip_str} resolved for host '{hostname}'"
             )
+        if ip_str not in seen:
+            seen.add(ip_str)
+            validated_ips.append(ip_str)
+    return tuple(validated_ips)
 
 
 def validate_url_target(
@@ -360,81 +395,198 @@ def validate_url_target(
     allowed_hosts: frozenset[str] = DEFAULT_ALLOWED_HOSTS,
     block_private_ips: bool = True,
 ) -> urllib.parse.SplitResult:
-    """
-    Synchronous URL target & DNS public-IP validator (used directly and as the underlying
-    worker for `async_validate_url_target` so `socket.getaddrinfo` mocks apply uniformly).
-    """
-    if not url or any(ch in url for ch in ("\x00", "\r", "\n", " ")):
-        raise SecurityViolationError(f"Malformed or control-character URL rejected: {url!r}")
+    """Synchronous URL scheme/port/allowlist & DNS public-IP validator."""
+    safe_repr = redact_sensitive_text(repr(url))
+    if not url or any(ch in url for ch in ("\x00", "\r", "\n", "\t", " ")):
+        raise SecurityViolationError(f"Malformed or control-character URL rejected: {safe_repr}")
 
     parsed = urllib.parse.urlsplit(url)
+    safe_url = redact_sensitive_text(url)
     if parsed.scheme.lower() != "https":
-        raise SecurityViolationError(f"Non-HTTPS scheme '{parsed.scheme}' is forbidden: {url}")
+        raise SecurityViolationError(f"Non-HTTPS scheme '{parsed.scheme}' is forbidden: {safe_url}")
 
     if parsed.username is not None or parsed.password is not None:
-        raise SecurityViolationError(f"Embedded URL credentials are forbidden: {url}")
+        raise SecurityViolationError(f"Embedded URL credentials are forbidden: {safe_url}")
 
     try:
         port = parsed.port
     except ValueError as exc:
-        raise SecurityViolationError(f"Invalid URL port in {url}: {exc}") from exc
+        raise SecurityViolationError(f"Invalid URL port in {safe_url}: {exc}") from exc
 
     if port not in (None, 443):
-        raise SecurityViolationError(f"Non-standard HTTPS port '{port}' is forbidden: {url}")
+        raise SecurityViolationError(f"Non-standard HTTPS port '{port}' is forbidden: {safe_url}")
 
     hostname = (parsed.hostname or "").lower().rstrip(".")
     if not hostname:
-        raise SecurityViolationError(f"Missing hostname in URL: {url}")
+        raise SecurityViolationError(f"Missing hostname in URL: {safe_url}")
 
     try:
         ipaddress.ip_address(hostname)
-        raise SecurityViolationError(f"Direct IP literal URLs are forbidden: {url}")
+        raise SecurityViolationError(f"Direct IP literal URLs are forbidden: {safe_url}")
     except ValueError:
         pass
 
     if hostname not in allowed_hosts:
-        raise SecurityViolationError(f"Host '{hostname}' is not in trusted allowlist: {url}")
+        raise SecurityViolationError(f"Host '{hostname}' is not in trusted allowlist: {safe_url}")
 
     if block_private_ips:
         try:
             addr_infos = socket.getaddrinfo(hostname, port or 443, type=socket.SOCK_STREAM)
         except socket.gaierror as exc:
             raise httpx.ConnectError(f"DNS resolution failed for {hostname}: {exc}") from exc
-        _check_resolved_addrinfos(hostname, addr_infos)
+        _extract_and_validate_public_ips(hostname, addr_infos)
 
     return parsed
 
 
+@dataclass
+class _ValidatedDnsCacheEntry:
+    ips: tuple[str, ...]
+    expires_at: float
+
+
+class _ValidatedDnsResolver:
+    """
+    Async stampede-safe DNS resolver that validates EVERY returned IP address and caches
+    the validated public IP tuple so TCP connections dial pinned IPs directly (zero DNS rebinding).
+    """
+
+    def __init__(self, ttl_seconds: float = DNS_CACHE_TTL_SECONDS) -> None:
+        self._ttl = ttl_seconds
+        self._cache: dict[tuple[str, int], _ValidatedDnsCacheEntry] = {}
+        self._locks: dict[tuple[str, int], asyncio.Lock] = {}
+
+    async def resolve_public_ips(self, hostname: str, port: int = 443) -> tuple[str, ...]:
+        norm_host = hostname.lower().rstrip(".")
+        key = (norm_host, port)
+        now = time.monotonic()
+        cached = self._cache.get(key)
+        if cached is not None and cached.expires_at > now:
+            return cached.ips
+
+        lock = self._locks.setdefault(key, asyncio.Lock())
+        async with lock:
+            cached = self._cache.get(key)
+            if cached is not None and cached.expires_at > time.monotonic():
+                return cached.ips
+            try:
+                # Invoke `socket.getaddrinfo` via lambda so runtime `unittest.mock.patch` hooks work
+                addr_infos = await asyncio.to_thread(
+                    lambda: socket.getaddrinfo(norm_host, port, 0, socket.SOCK_STREAM)
+                )
+            except socket.gaierror as exc:
+                raise httpx.ConnectError(f"DNS resolution failed for {norm_host}: {exc}") from exc
+
+            ips = _extract_and_validate_public_ips(norm_host, addr_infos)
+            self._cache[key] = _ValidatedDnsCacheEntry(
+                ips=ips,
+                expires_at=time.monotonic() + self._ttl,
+            )
+            return ips
+
+
+class SSRFPinnedNetworkBackend(httpcore.AsyncNetworkBackend):
+    """
+    Wraps `httpcore`'s `AsyncNetworkBackend` to eliminate TOCTOU DNS-rebinding attacks:
+    - Enforces `allowed_hosts` and port `443` at socket dial time
+    - Resolves and validates public IPs ONCE via `_ValidatedDnsResolver`
+    - Dials `connect_tcp(host=validated_ip, ...)` directly while `httpcore` preserves
+      `server_hostname=original_host` during `start_tls()` for SNI and X.509 cert verification!
+    """
+
+    def __init__(
+        self,
+        inner: httpcore.AsyncNetworkBackend,
+        allowed_hosts: frozenset[str],
+        resolver: _ValidatedDnsResolver,
+    ) -> None:
+        self._inner = inner
+        self._allowed_hosts = allowed_hosts
+        self._resolver = resolver
+
+    async def connect_tcp(
+        self,
+        host: str,
+        port: int,
+        timeout: float | None = None,
+        local_address: str | None = None,
+        socket_options: Iterable[Any] | None = None,
+    ) -> httpcore.AsyncNetworkStream:
+        norm_host = host.lower().rstrip(".")
+        try:
+            ipaddress.ip_address(norm_host)
+            raise SecurityViolationError(f"Direct IP literal socket dial blocked: {norm_host}")
+        except ValueError:
+            pass
+
+        if norm_host not in self._allowed_hosts:
+            raise SecurityViolationError(f"Socket dial blocked for untrusted host '{norm_host}'")
+        if port != 443:
+            raise SecurityViolationError(f"Socket dial blocked for non-443 port {port} on '{norm_host}'")
+
+        public_ips = await self._resolver.resolve_public_ips(norm_host, port)
+        last_err: Exception | None = None
+        for target_ip in public_ips:
+            try:
+                return await self._inner.connect_tcp(
+                    host=target_ip,
+                    port=port,
+                    timeout=timeout,
+                    local_address=local_address,
+                    socket_options=socket_options,
+                )
+            except (httpcore.ConnectError, httpcore.ConnectTimeout) as exc:
+                last_err = exc
+                continue
+        if last_err is not None:
+            raise last_err
+        raise httpcore.ConnectError(f"Unable to connect to any validated public IP for {norm_host}")
+
+    async def connect_unix_socket(
+        self,
+        path: str,
+        timeout: float | None = None,
+        socket_options: Iterable[Any] | None = None,
+    ) -> httpcore.AsyncNetworkStream:
+        raise SecurityViolationError(f"Unix domain socket connections are forbidden: {path!r}")
+
+    async def sleep(self, seconds: float) -> None:
+        await self._inner.sleep(seconds)
+
+
 def _verify_httpx_peer_ip(resp: httpx.Response, block_private_ips: bool, via_proxy: bool = False) -> None:
-    """Post-connect DNS-rebinding defense inspecting underlying socket/stream peername."""
+    """
+    Defense-in-depth post-connect peer-IP verifier inspecting `peer_ip`, `httpcore` `AnyIOStream`
+    `server_addr`, raw `socket.getpeername()`, and `peername`.
+    """
     if not block_private_ips or via_proxy:
         return
-    try:
-        peer_ip: str | None = None
-        ext = getattr(resp, "extensions", None) or {}
-        if "peer_ip" in ext:
-            peer_ip = str(ext["peer_ip"])
-        else:
-            net_stream = ext.get("network_stream")
-            if net_stream is not None and hasattr(net_stream, "get_extra_info"):
+    peer_ip: str | None = None
+    ext = getattr(resp, "extensions", None) or {}
+    if "peer_ip" in ext:
+        peer_ip = str(ext["peer_ip"])
+    else:
+        net_stream = ext.get("network_stream")
+        if net_stream is not None and hasattr(net_stream, "get_extra_info"):
+            for key in ("server_addr", "peername"):
+                addr = net_stream.get_extra_info(key)
+                if isinstance(addr, tuple) and addr:
+                    peer_ip = str(addr[0])
+                    break
+            if not peer_ip:
                 sock = net_stream.get_extra_info("socket")
                 if sock is not None and hasattr(sock, "getpeername"):
-                    peer = sock.getpeername()
-                    if isinstance(peer, tuple) and peer:
-                        peer_ip = str(peer[0])
-                else:
-                    peername = net_stream.get_extra_info("peername")
-                    if isinstance(peername, tuple) and peername:
-                        peer_ip = str(peername[0])
+                    try:
+                        peer = sock.getpeername()
+                        if isinstance(peer, tuple) and peer:
+                            peer_ip = str(peer[0])
+                    except OSError:
+                        peer_ip = None
 
-        if peer_ip and not is_globally_routable_ip(peer_ip, allow_tun_fake_ip=_allow_local_tun_fake_ip()):
-            raise SecurityViolationError(
-                f"Post-connect SSRF protection blocked non-public peer IP {peer_ip}"
-            )
-    except SecurityViolationError:
-        raise
-    except Exception:
-        return
+    if peer_ip and not is_globally_routable_ip(peer_ip, allow_tun_fake_ip=_allow_local_tun_fake_ip()):
+        raise SecurityViolationError(
+            f"Post-connect SSRF protection blocked non-public peer IP {peer_ip}"
+        )
 
 
 def decode_http_bytes(raw_bytes: bytes, content_type_header: str = "") -> str:
@@ -595,10 +747,10 @@ class AdaptiveHostController:
     async def wait_for_slot(self, host: str) -> None:
         self.assert_circuit_closed(host)
         st = self._get_state(host)
-        if st.current_interval <= 0:
-            return
         async with st.lock:
             now = time.monotonic()
+            if st.current_interval <= 0 and st.next_allowed_ts <= now:
+                return
             scheduled = max(now, st.next_allowed_ts)
             st.next_allowed_ts = scheduled + st.current_interval
             wait = scheduled - now
@@ -614,12 +766,17 @@ class AdaptiveHostController:
             if prev_ewma is None:
                 st.ewma_rtt_sec = rtt_sec
             else:
-                # Detect RTT spike (> 2.5x baseline EWMA and > 1.2s) -> adaptive slowdown
-                if rtt_sec > max(1.2, prev_ewma * 2.5) and self.base_interval > 0:
-                    st.current_interval = min(self.max_interval, max(0.10, st.current_interval * 1.5))
+                # Detect RTT spike (> 2.5x baseline EWMA and > 1.2s) -> adaptive slowdown even if base_interval == 0
+                if rtt_sec > max(1.2, prev_ewma * 2.5):
+                    bumped = max(0.10, st.current_interval * 1.5)
+                    st.current_interval = min(max(0.10, self.max_interval), bumped)
                 else:
-                    # Gradual AIMD recovery back toward base_interval
-                    st.current_interval = max(self.base_interval, st.current_interval * 0.90)
+                    # Gradual AIMD recovery back toward base_interval (snapping near-zero back to 0.0)
+                    decayed = st.current_interval * 0.85
+                    if self.base_interval == 0.0 and decayed < 0.01:
+                        st.current_interval = 0.0
+                    else:
+                        st.current_interval = max(self.base_interval, decayed)
                 st.ewma_rtt_sec = (0.25 * rtt_sec) + (0.75 * prev_ewma)
 
     async def record_congestion(self, host: str, retry_after_sec: float | None = None) -> None:
@@ -627,7 +784,7 @@ class AdaptiveHostController:
         st = self._get_state(host)
         async with st.lock:
             bumped = max(0.20, st.current_interval * 2.0) if st.current_interval > 0 else 0.20
-            st.current_interval = min(self.max_interval, bumped)
+            st.current_interval = min(max(0.20, self.max_interval), bumped)
             if retry_after_sec is not None and retry_after_sec > 0:
                 st.next_allowed_ts = max(st.next_allowed_ts, time.monotonic() + retry_after_sec)
 
@@ -669,7 +826,7 @@ class AsyncPoliteHttpClient:
     - 4-tier granular timeouts (`connect`, `read`, `write`, `pool`) & connection pooling
     - `Accept-Encoding: zstd, br, gzip, deflate` high-ratio compression negotiation
     - Global + per-domain `asyncio.Semaphore` backpressure & adaptive RTT/429 rate limiting
-    - Hop-by-hop HTTPS/port/allowlist/async-DNS-cached SSRF + post-connect peer-IP + `robots.txt`
+    - Pre-connect DNS-pinned SSRF network backend + post-connect peer-IP + per-hop `robots.txt`
     - Bounded streaming (`aiter_bytes`) protecting against uncompressed & zip-bomb OOM DoS
     - Tiered retries (RFC 9110 `Retry-After` + jittered backoff on transient errors, fast-fail on 400/404)
     """
@@ -751,8 +908,7 @@ class AsyncPoliteHttpClient:
 
         self._robots_locks: dict[str, asyncio.Lock] = {}
         self._robots_cache: dict[str, urllib.robotparser.RobotFileParser | None] = {}
-        self._dns_cache: dict[str, float] = {}
-        self._dns_locks: dict[str, asyncio.Lock] = {}
+        self._dns_resolver = _ValidatedDnsResolver(ttl_seconds=DNS_CACHE_TTL_SECONDS)
 
         # Observability telemetry
         self.latencies_ms: list[float] = []
@@ -768,7 +924,6 @@ class AsyncPoliteHttpClient:
     async def _ensure_client(self) -> httpx.AsyncClient:
         if self._client is None:
             kwargs: dict[str, Any] = {
-                "http2": self._custom_transport is None,
                 "follow_redirects": False,
                 "timeout": self.timeout,
                 "limits": self.limits,
@@ -780,6 +935,23 @@ class AsyncPoliteHttpClient:
             }
             if self._custom_transport is not None:
                 kwargs["transport"] = self._custom_transport
+            elif self.block_private_ips and not self._via_env_proxy:
+                pinned_transport = httpx.AsyncHTTPTransport(
+                    http1=True,
+                    http2=True,
+                    limits=self.limits,
+                )
+                pool = getattr(pinned_transport, "_pool", None)
+                if isinstance(pool, httpcore.AsyncConnectionPool):
+                    pool._network_backend = SSRFPinnedNetworkBackend(
+                        inner=pool._network_backend,
+                        allowed_hosts=self.allowed_hosts,
+                        resolver=self._dns_resolver,
+                    )
+                kwargs["transport"] = pinned_transport
+            else:
+                kwargs["http2"] = True
+
             self._client = httpx.AsyncClient(**kwargs)
         return self._client
 
@@ -790,8 +962,8 @@ class AsyncPoliteHttpClient:
 
     async def _async_validate_target(self, url: str) -> urllib.parse.SplitResult:
         """
-        Validates URL scheme/port/allowlist immediately, and performs async thread-offloaded
-        DNS SSRF checks with a 60s validated public-IP TTL cache per host.
+        Validates URL scheme/port/allowlist immediately, and resolves/pins validated public IPs
+        via `_ValidatedDnsResolver` (shared with `SSRFPinnedNetworkBackend`).
         """
         parsed = validate_url_target(
             url,
@@ -802,24 +974,7 @@ class AsyncPoliteHttpClient:
             return parsed
 
         hostname = (parsed.hostname or "").lower().rstrip(".")
-        now = time.monotonic()
-        cached_exp = self._dns_cache.get(hostname, 0.0)
-        if cached_exp > now:
-            return parsed
-
-        lock = self._dns_locks.setdefault(hostname, asyncio.Lock())
-        async with lock:
-            if self._dns_cache.get(hostname, 0.0) > time.monotonic():
-                return parsed
-            try:
-                addr_infos = await asyncio.to_thread(
-                    socket.getaddrinfo, hostname, parsed.port or 443, 0, socket.SOCK_STREAM
-                )
-            except socket.gaierror as exc:
-                raise httpx.ConnectError(f"DNS resolution failed for {hostname}: {exc}") from exc
-            _check_resolved_addrinfos(hostname, addr_infos)
-            self._dns_cache[hostname] = time.monotonic() + DNS_CACHE_TTL_SECONDS
-
+        await self._dns_resolver.resolve_public_ips(hostname, parsed.port or 443)
         return parsed
 
     async def _stream_bounded_bytes(
@@ -828,10 +983,12 @@ class AsyncPoliteHttpClient:
         url: str,
         max_bytes: int,
         check_content_type: bool = True,
+        allow_xml: bool = False,
     ) -> bytes:
         ctype_header = resp.headers.get("Content-Type") or ""
         base_ctype = ctype_header.split(";", 1)[0].strip().lower()
-        if check_content_type and base_ctype and base_ctype not in ALLOWED_CONTENT_TYPES:
+        allowed_mimes = (ALLOWED_CONTENT_TYPES | XML_CONTENT_TYPES) if allow_xml else ALLOWED_CONTENT_TYPES
+        if check_content_type and base_ctype and base_ctype not in allowed_mimes:
             raise UnsupportedContentTypeError(
                 f"Disallowed Content-Type '{base_ctype}' from {redact_sensitive_text(url)}"
             )
@@ -929,6 +1086,7 @@ class AsyncPoliteHttpClient:
         etag: str = "",
         last_modified: str = "",
         max_bytes: int | None = None,
+        allow_xml: bool = False,
     ) -> HttpFetchResult:
         """
         Fetches a document over async HTTP/2 with hop-by-hop SSRF + `robots.txt` verification,
@@ -1065,6 +1223,7 @@ class AsyncPoliteHttpClient:
                                 url=current_url,
                                 max_bytes=effective_max_bytes,
                                 check_content_type=True,
+                                allow_xml=allow_xml,
                             )
                             ctype_hdr = resp.headers.get("Content-Type") or ""
                             decoded_text = decode_http_bytes(raw_bytes, ctype_hdr)
@@ -1096,6 +1255,8 @@ class AsyncPoliteHttpClient:
                 except httpx.HTTPError as exc:
                     last_exc = exc
                     await self._host_controller.record_failure(host, counts_toward_circuit=True)
+                    # Fail immediately if per-host circuit breaker just tripped (avoid futile backoff sleeps)
+                    self._host_controller.assert_circuit_closed(host)
                     if attempt < self.max_retries:
                         delay = (self.backoff_base**attempt) + random.uniform(0.1, 0.5)
                         logger.warning(
@@ -1195,6 +1356,7 @@ class PoliteHttpClient:
         etag: str = "",
         last_modified: str = "",
         max_bytes: int | None = None,
+        allow_xml: bool = False,
     ) -> HttpFetchResult:
         res: HttpFetchResult = self._run_sync_coro(
             self._async_client.get_document(
@@ -1202,6 +1364,7 @@ class PoliteHttpClient:
                 etag=etag,
                 last_modified=last_modified,
                 max_bytes=max_bytes,
+                allow_xml=allow_xml,
             )
         )
         return res

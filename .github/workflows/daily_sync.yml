@@ -40,15 +40,17 @@ jobs:
           python-version: '3.12'
           cache: 'pip'
 
-      - name: Install pinned Python dependencies
-        run: python -m pip install --disable-pip-version-check --prefer-binary -r requirements.txt
+      - name: Install pinned Python dependencies and verify integrity
+        run: |
+          python -m pip install --disable-pip-version-check --prefer-binary -r requirements.txt
+          python -m pip check
 
       - name: Run offline security, Soft-200, and schema unit tests (pytest gate)
         run: pytest -v --tb=short
 
       - name: Execute async HTTP/2 incremental sync and retired-model cleanup
         env:
-          IS_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == true && 'true' || 'false' }}
+          IS_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || github.event.inputs.dry_run == 'true')) && 'true' || 'false' }}
         run: |
           if [ "$IS_DRY_RUN" = "true" ]; then
             python scripts/sync_docs.py --dry-run
@@ -56,8 +58,8 @@ jobs:
             python scripts/sync_docs.py
           fi
 
-      - name: Commit and push changes with conflict-safe rebase retry
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.dry_run == true) }}
+      - name: Commit and push changes with credential-isolated rebase retry
+        if: ${{ !(github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || github.event.inputs.dry_run == 'true')) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -70,6 +72,17 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Scoped git network helper: injects Authorization ONLY into transient git child process
+          # so GITHUB_TOKEN / GIT_CONFIG_VALUE_0 are NEVER exported to Python sync/test subprocesses!
+          git_authed() {
+            local auth_header
+            auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w 0)"
+            GIT_CONFIG_COUNT=1 \
+              GIT_CONFIG_KEY_0="http.https://github.com/.extraheader" \
+              GIT_CONFIG_VALUE_0="${auth_header}" \
+              git "$@"
+          }
 
           stage_and_commit() {
             git add docs/ manifest.json CHANGELOG.md README.md
@@ -87,24 +100,20 @@ jobs:
             exit 0
           fi
 
-          # Pass Authorization header via GIT_CONFIG_* env vars so credentials never appear in /proc/<pid>/cmdline
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.https://github.com/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 -w 0)"
-
           for attempt in 1 2 3; do
-            if git push origin HEAD:main; then
+            if git_authed push origin HEAD:main; then
               echo "Successfully pushed synced documentation on attempt ${attempt}."
               exit 0
             fi
 
             echo "Push attempt ${attempt} rejected due to concurrent remote updates; running pull --rebase..."
-            git fetch origin main
+            git_authed fetch origin main
             if ! git rebase origin/main; then
-              echo "Rebase conflict on generated manifest/index; resetting to origin/main and re-applying clean sync..."
+              echo "Rebase conflict on generated manifest/index; resetting to origin/main, gating with pytest, and re-running credential-isolated sync..."
               git rebase --abort || true
               git reset --hard origin/main
-              python scripts/sync_docs.py
+              env -u GITHUB_TOKEN pytest -q --tb=short
+              env -u GITHUB_TOKEN python scripts/sync_docs.py
               if ! stage_and_commit; then
                 echo "Remote main already contains identical documentation state. Exiting cleanly."
                 exit 0
