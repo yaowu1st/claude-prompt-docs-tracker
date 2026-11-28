@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/misc-speculative-prompt-cachin
 fetched_from: "https://platform.claude.com/cookbook/misc-speculative-prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "2f41df6edcc3a88d96446bc3f116ea7068eba94102eeb90f8a07b2d11d168860"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "0cf6f9cb2e388b5e6b04db1be0d5ba0398b95457ab7c62c8cc6089225d4a01dd"
 ---
 
 # Speculative Prompt Caching
@@ -30,7 +30,7 @@ This cookbook demonstrates "Speculative Prompt Caching" - a pattern that reduces
 First, let's install the required packages:
 
 %pip install anthropic httpx --quiet
-î
+
 
 ```
 Note: you may need to restart the kernel to use updated packages.
@@ -148,7 +148,7 @@ model=MODEL,
 async for text in stream.text_stream:
 if first_token_time is None and text.strip():
 first_token_time = time.time() - start_time
-print(f"\nð Time to first token: {first_token_time:.2f} seconds")
+print(f"\n🕐 Time to first token: {first_token_time:.2f} seconds")
 break
 # Get the full response
 response = await stream.get_final_message()
@@ -158,7 +158,7 @@ print_query_statistics(response, "Standard Caching")
 return first_token_time, total_time
 # Run the standard demo
 standard_ttft, standard_total = await standard_prompt_caching_demo()
-î
+
 
 ```
 Downloading SQLite source files...
@@ -170,7 +170,7 @@ User submitted: What is the purpose of the BtShared structure?
 
 Sending request to API...
 
-ð Time to first token: 20.87 seconds
+🕐 Time to first token: 20.87 seconds
 Total response time: 28.32 seconds
 
 Standard Caching query statistics:
@@ -191,7 +191,7 @@ client = AsyncAnthropic()
 initial_message = await create_initial_message()
 # Start speculative caching while user is typing
 print("User is typing their question...")
-print("ð¥ Starting cache warming in background...")
+print("🔥 Starting cache warming in background...")
 # While the user is typing out their question, we sample a single token
 # from the context the user is going to be interacting with with explicit
 # prompt caching turned on to warm up the cache.
@@ -202,7 +202,7 @@ user_question = "What is the purpose of the BtShared structure?"
 print(f"User submitted: {user_question}")
 # Ensure cache warming is complete
 await cache_task
-print("â Cache warming completed!")
+print("✅ Cache warming completed!")
 # Prepare messages for cached query. We make sure we
 # reuse the same initial message as was cached to ensure we have a cache hit.
 cached_message = copy.deepcopy(initial_message)
@@ -221,7 +221,7 @@ model=MODEL,
 async for text in stream.text_stream:
 if first_token_time is None and text.strip():
 first_token_time = time.time() - start_time
-print(f"\nð Time to first token: {first_token_time:.2f} seconds")
+print(f"\n🚀 Time to first token: {first_token_time:.2f} seconds")
 break
 # Get the full response
 response = await stream.get_final_message()
@@ -231,7 +231,7 @@ print_query_statistics(response, "Speculative Caching")
 return first_token_time, total_time
 # Run the speculative caching demo
 speculative_ttft, speculative_total = await speculative_prompt_caching_demo()
-î
+
 
 ```
 Downloading SQLite source files...
@@ -239,13 +239,13 @@ Successfully downloaded btree.h
 Successfully downloaded btree.c
 Downloaded 2 files in 0.36 seconds
 User is typing their question...
-ð¥ Starting cache warming in background...
+🔥 Starting cache warming in background...
 User submitted: What is the purpose of the BtShared structure?
-â Cache warming completed!
+✅ Cache warming completed!
 
 Sending request to API (with warm cache)...
 
-ð Time to first token: 1.94 seconds
+🚀 Time to first token: 1.94 seconds
 Total response time: 8.40 seconds
 
 Speculative Caching query statistics:
@@ -270,14 +270,14 @@ print(f"  Time to First Token: {speculative_ttft:.2f} seconds")
 print(f"  Total Response Time: {speculative_total:.2f} seconds")
 ttft_improvement = (standard_ttft - speculative_ttft) / standard_ttft * 100
 total_improvement = (standard_total - speculative_total) / standard_total * 100
-print("\nð¯ IMPROVEMENTS:")
+print("\n🎯 IMPROVEMENTS:")
 print(
 f"  TTFT Improvement: {ttft_improvement:.1f}% ({standard_ttft - speculative_ttft:.2f}s faster)"
 )
 print(
 f"  Total Time Improvement: {total_improvement:.1f}% ({standard_total - speculative_total:.2f}s faster)"
 )
-î
+
 
 ```
 ============================================================
@@ -292,7 +292,7 @@ Speculative Prompt Caching:
   Time to First Token: 1.94 seconds
   Total Response Time: 8.40 seconds
 
-ð¯ IMPROVEMENTS:
+🎯 IMPROVEMENTS:
   TTFT Improvement: 90.7% (18.93s faster)
   Total Time Improvement: 70.4% (19.92s faster)
 ```

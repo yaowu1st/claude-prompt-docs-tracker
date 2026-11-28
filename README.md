@@ -37,12 +37,15 @@ claude-prompt-docs-tracker/
 │   ├── 03-context-and-agents/  # Context engineering, compaction, prompt caching, tool use & Agent Skills
 │   └── 04-tools-and-tutorials/ # Evaluations, metaprompt recipes, Console guides & tutorial repositories
 ├── scripts/
-│   └── sync_docs.py            # Incremental discovery, polite fetcher, retired-model pruner & circuit breaker
+│   └── sync_docs.py            # Hardened sync engine, SSRF/path guards, pruner & circuit breaker
+├── tests/
+│   └── test_sync_docs.py       # Offline pytest suite covering AppSec, encoding, concurrency & 304 cache
 ├── CHANGELOG.md                # Audit log of added, updated, and pruned documentation files
 ├── INITIAL_LINKS.md            # Curated reference table of verified official links and section anchors
 ├── README.md                   # Project documentation and live synchronized document index
-├── manifest.json               # State manifest tracking SHA-256 digests, URLs & retired model snapshots
-└── requirements.txt            # Python runtime dependencies
+├── manifest.json               # State manifest tracking SHA-256 digests, ETags, URLs & model snapshots
+├── pyproject.toml              # Pytest configuration
+└── requirements.txt            # Pinned Python runtime & test dependencies
 ```
 
 ---
@@ -50,13 +53,16 @@ claude-prompt-docs-tracker/
 ## Local Usage
 
 ```bash
-# 1. Install dependencies
+# 1. Install pinned dependencies
 pip install -r requirements.txt
 
-# 2. Run a read-only verification dry-run (no files written or deleted)
+# 2. Run offline security & regression unit tests
+pytest -v
+
+# 3. Run a read-only verification dry-run (no files written or deleted)
 python scripts/sync_docs.py --dry-run
 
-# 3. Run a full incremental sync and retired-model cleanup
+# 4. Run a full incremental sync and retired-model cleanup
 python scripts/sync_docs.py
 ```
 
@@ -65,7 +71,7 @@ python scripts/sync_docs.py
 ## Latest Sync Summary
 
 <!-- SYNC_STATS_START -->
-- **Last Synced (UTC)**: `2026-11-28T10:34:57Z`
+- **Last Synced (UTC)**: `2026-11-28T11:09:14Z`
 - **Active Local Markdown Docs**: **165** (across 4 categories)
 - **Interactive Reference Portals (Direct Links)**: **6**
 - **Skipped Retired / Deprecated Model Pages**: **10**

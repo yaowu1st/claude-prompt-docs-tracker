@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/misc-prompt-caching"
 fetched_from: "https://platform.claude.com/cookbook/misc-prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "60f894ddd1ae8ca78ff0656e4b8fa08713388944e0add9a0c8a3caca81053e18"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "9ea1dcca88234addd217ae896cd98fb686c339a983dc8b98184f89156f68120e"
 ---
 
 # Prompt caching with the Claude API
@@ -22,7 +22,7 @@ This cookbook demonstrates both approaches, starting with the simpler automatic 
 ## Setup
 
 %pip install --upgrade 'anthropic>=0.83.0' bs4 requests python-dotenv --quiet
-î
+
 
 ```
 Note: you may need to restart the kernel to use updated packages.
@@ -55,7 +55,7 @@ book_content = fetch_article_content(book_url)
 print(f"Fetched {len(book_content)} characters from the book.")
 print("First 500 characters:")
 print(book_content[:500])
-î
+
 
 ```
 Fetched 737526 characters from the book.
@@ -92,13 +92,13 @@ print(f"  Cache read tokens:   {cache_read}")
 
 ## Example 1: Automatic caching (single turn)
 
-Automatic caching is the easiest way to get started. Add `cache_control={"type": "ephemeral"}` at the **top level** of your `messages.create()` call and the system handles the restâââautomatically placing the cache breakpoint on the last cacheable block.
+Automatic caching is the easiest way to get started. Add `cache_control={"type": "ephemeral"}` at the **top level** of your `messages.create()` call and the system handles the rest — automatically placing the cache breakpoint on the last cacheable block.
 
 We'll compare three scenarios:
 
-1. **No caching** â baseline
-2. **First cached call** â creates the cache entry (similar timing to baseline)
-3. **Second cached call** â reads from cache (the big speedup)
+1. **No caching** — baseline
+2. **First cached call** — creates the cache entry (similar timing to baseline)
+3. **Second cached call** — reads from cache (the big speedup)
 
 ### Baseline: no caching
 
@@ -120,7 +120,7 @@ messages=[
 baseline_time = time.time() - start
 print(f"Response: {response_text(baseline_response)}")
 print_usage(baseline_response, baseline_time)
-î
+
 
 ```
 Response: Pride and Prejudice
@@ -152,7 +152,7 @@ messages=[
 write_time = time.time() - start
 print(f"Response: {response_text(write_response)}")
 print_usage(write_response, write_time)
-î
+
 
 ```
 Response: Pride and Prejudice
@@ -192,7 +192,7 @@ print(f"No caching:     {baseline_time:.2f}s")
 print(f"Cache write:    {write_time:.2f}s")
 print(f"Cache hit:      {hit_time:.2f}s")
 print(f"Speedup:        {baseline_time / hit_time:.1f}x")
-î
+
 
 ```
 Response: Pride and Prejudice
@@ -212,7 +212,7 @@ Speedup:        3.3x
 
 ## Example 2: Automatic caching in a multi-turn conversation
 
-Automatic caching really shines in multi-turn conversations. The cache breakpoint **automatically moves forward** as the conversation growsâââyou don't need to manage any markers yourself.
+Automatic caching really shines in multi-turn conversations. The cache breakpoint **automatically moves forward** as the conversation grows — you don't need to manage any markers yourself.
 
 | Request | Cache behavior |
 | --- | --- |
@@ -247,7 +247,7 @@ conversation.append({"role": "assistant", "content": assistant_reply})
 print(f"\nAssistant: {assistant_reply[:200]}{'...' if len(assistant_reply) > 200 else ''}")
 print()
 print_usage(response, elapsed)
-î
+
 
 ```
 ==================================================
@@ -301,7 +301,7 @@ Assistant: **Pride and Prejudice** explores several important themes throughout 
   Cache read tokens:   187682
 ```
 
-After the first turn, nearly 100% of input tokens are read from cache on every subsequent turn. The conversation code is just a plain list of messagesâââno special `cache_control` markers needed on individual blocks.
+After the first turn, nearly 100% of input tokens are read from cache on every subsequent turn. The conversation code is just a plain list of messages — no special `cache_control` markers needed on individual blocks.
 
 ## Example 3: Explicit cache breakpoints
 
@@ -369,7 +369,7 @@ conv.add_assistant(assistant_reply)
 print(f"\nAssistant: {assistant_reply[:200]}{'...' if len(assistant_reply) > 200 else ''}")
 print()
 print_usage(response, elapsed)
-î
+
 
 ```
 ==================================================
@@ -430,7 +430,7 @@ The most central theme is reflected in the title itself. Both M...
 | **Multi-turn** | Breakpoint moves forward automatically | You manage breakpoint placement |
 | **Fine-grained control** | No | Up to 4 independent breakpoints |
 | **Mixed TTLs** | Single TTL for auto breakpoint | Different TTLs per breakpoint |
-| **Combinable** | Yesâââautomatic + explicit together | Yes |
+| **Combinable** | Yes — automatic + explicit together | Yes |
 
 **Start with automatic caching.** It covers the majority of use cases with minimal effort. Switch to explicit breakpoints only when you need fine-grained control.
 

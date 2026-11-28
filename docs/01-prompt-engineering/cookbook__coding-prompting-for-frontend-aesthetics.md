@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/coding-prompting-for-frontend-
 fetched_from: "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "326c698fd5b6c5c5de66ffee0ddb3ec34227c80bb6da2bf61b54b08248600c0d"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "db6720d47717ce41eb797be942c76e3b5b23e60a2b75e5e2fd91ff4e8b0dfb42"
 ---
 
 # Frontend Aesthetics: A Prompting Guide
@@ -35,7 +35,7 @@ Motion: Use animations for effects and micro-interactions. Prioritize CSS-only s
 Backgrounds: Create atmosphere and depth rather than defaulting to solid colors. Layer CSS gradients, use geometric patterns, or add contextual effects that match the overall aesthetic.
 Avoid generic AI-generated aesthetics:
 - Overused font families (Inter, Roboto, Arial, system fonts)
-- ClichÃ©d color schemes (particularly purple gradients on white backgrounds)
+- Clichéd color schemes (particularly purple gradients on white backgrounds)
 - Predictable layouts and component patterns
 - Cookie-cutter design that lacks context-specific character
 Interpret creatively and make unexpected choices that feel genuinely designed for the context. Vary between light and dark themes, different fonts, different aesthetics. You still tend to converge on common choices (Space Grotesk, for example) across generations. Avoid this: it is critical that you think outside the box!
@@ -98,9 +98,9 @@ return matches[0] if matches else None
 def open_in_browser(filepath):
 abs_path = Path(filepath).resolve()
 webbrowser.open(f"file://{abs_path}")
-print(f"ð Opened in browser: {filepath}")
+print(f"🌐 Opened in browser: {filepath}")
 def generate_html_with_claude(system_prompt, user_prompt):
-print("ð Generating HTML...\n")
+print("🚀 Generating HTML...\n")
 full_response = ""
 start_time = time.time()
 display_id = display(DisplayHTML(""), display_id=True)
@@ -135,13 +135,13 @@ final_html = f"""
 </div>
 """
 display_id.update(DisplayHTML(final_html))
-print(f"\nâ Complete in {elapsed:.1f}s\n")
+print(f"\n✅ Complete in {elapsed:.1f}s\n")
 html_content = extract_html(full_response)
 if html_content is None:
-print("â Error: Could not extract HTML from response.")
+print("❌ Error: Could not extract HTML from response.")
 raise ValueError("Failed to extract HTML from Claude's response.")
 filepath = save_html(html_content)
-print(f"ð¾ HTML saved to: {filepath}")
+print(f"💾 HTML saved to: {filepath}")
 open_in_browser(filepath)
 return filepath
 Generate with the aesthetics prompt:
@@ -166,17 +166,17 @@ Our parser depends on this format - do not deviate from it!
 USER_PROMPT = "Create a SaaS landing page for a project management tool"
 # Generate with distilled aesthetics prompt
 generate_html_with_claude(BASE_SYSTEM_PROMPT + "\n\n" + DISTILLED_AESTHETICS_PROMPT, USER_PROMPT)
-î
+
 
 ```
-ð Generating HTML...
+🚀 Generating HTML...
 
 <IPython.core.display.HTML object>
 
-â Complete in 98.2s
+✅ Complete in 98.2s
 
-ð¾ HTML saved to: html_outputs/20251021_101010.html
-ð Opened in browser: html_outputs/20251021_101010.html
+💾 HTML saved to: html_outputs/20251021_101010.html
+🌐 Opened in browser: html_outputs/20251021_101010.html
 
 'html_outputs/20251021_101010.html'
 ```

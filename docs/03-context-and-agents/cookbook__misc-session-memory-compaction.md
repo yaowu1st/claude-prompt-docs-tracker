@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/misc-session-memory-compaction
 fetched_from: "https://platform.claude.com/cookbook/misc-session-memory-compaction"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "522f383ee4610f3bd7e54011dfb7e32803fa4ed9c28267f2a98fea70759f5951"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "32cc08a005e136ce96386d0f7e6876ffe6101cac36af3a4b70144aa4c42d021d"
 ---
 
 # Session Memory Compaction
@@ -132,7 +132,7 @@ Actions successfully performed. Be specific:
 - Problems encountered and how they were resolved
 - Approaches that failed (so they aren't retried)
 - User corrections: "don't do X", "actually I meant Y", "that's wrong because..."
-Capture corrections verbatimâthese represent learned preferences.
+Capture corrections verbatim—these represent learned preferences.
 ## Active Work
 What was in progress when the session ended. Include:
 - The specific task being performed
@@ -158,7 +158,7 @@ Always preserve when present:
 - The precise state of any in-progress work
 </preserve-rules>
 <compression-rules>
-- Weight recent messages more heavilyâthe end of the transcript is the active context
+- Weight recent messages more heavily—the end of the transcript is the active context
 - Omit pleasantries, acknowledgments, and filler ("Sure!", "Great question")
 - Omit system context that will be re-injected separately
 - Keep each section under 500 words; condense older content to make room for recent
@@ -172,16 +172,16 @@ In traditional compaction, you generate one summary once the token threshold is 
 Traditional compaction is slow: when you hit the context limit, you wait for a summary.
 
 TRADITIONAL COMPACTION (slow)
-âââââââââââââââââââââââââââââ
-Turn 1 â Turn 2 â Turn 3 â ... â Turn N â CONTEXT FULL!
-â
-â¼
-âââââââââââââââââââ
-â Generate summaryâ
-â ( USER WAITS !) â
-âââââââââââââââââââ
-â
-â¼
+─────────────────────────────
+Turn 1 → Turn 2 → Turn 3 → ... → Turn N → CONTEXT FULL!
+│
+▼
+┌─────────────────┐
+│ Generate summary│
+│ ( USER WAITS !) │
+└─────────────────┘
+│
+▼
 Continue
 import time
 class TraditionalCompactingChatSession:
@@ -196,7 +196,7 @@ def chat(self, user_message: str) -> tuple[str, anthropic.types.Usage]:
 # In traditional compaction, we check if we need to compact when the user sends a message. NOT IDEAL!
 if self.current_context_window_tokens >= self.context_limit:
 print(
-f"\nð§¹ Context window at {self.current_context_window_tokens} tokens. Limit exceeded, compacting session memory..."
+f"\n🧹 Context window at {self.current_context_window_tokens} tokens. Limit exceeded, compacting session memory..."
 )
 self.compact()  # compacts everything before the new user message
 self.messages.append({"role": "user", "content": user_message})
@@ -254,11 +254,11 @@ self.messages = [
 reduction = self.current_context_window_tokens - approximate_summary_tokens
 pct = (reduction / self.current_context_window_tokens) * 100
 print(f"\n{'-' * 60}")
-print("ð New session memory created.")
+print("📝 New session memory created.")
 print(
-f"â Tokens reduced: {self.current_context_window_tokens:,} â {approximate_summary_tokens:.0f} ({reduction:,} tokens saved, {pct:.0f}% reduction)"
+f"✅ Tokens reduced: {self.current_context_window_tokens:,} → {approximate_summary_tokens:.0f} ({reduction:,} tokens saved, {pct:.0f}% reduction)"
 )
-print(f"â±ï¸ Compaction time: {elapsed:.2f}s (user waiting...)")
+print(f"⏱️ Compaction time: {elapsed:.2f}s (user waiting...)")
 print(f" Cache used: {getattr(response.usage, 'cache_read_input_tokens', 0) > 0}")
 print(f"{'-' * 60}")
 # Update token count to reflect compacted state
@@ -303,7 +303,7 @@ for _i, message in enumerate(messages, 1):
 turn_count += 1
 print(f"==============================================\nTurn {turn_count}:\n")
 response, usage = session.chat(message)
-î
+
 
 ```
 Starting conversation...
@@ -426,12 +426,12 @@ Input=9,817, Prompt cached used= True | Output=5,840 | Messages=10
 ==============================================
 Turn 6:
 
-ð§¹ Context window at 13343 tokens. Limit exceeded, compacting session memory...
+🧹 Context window at 13343 tokens. Limit exceeded, compacting session memory...
 
 ------------------------------------------------------------
-ð New session memory created.
-â Tokens reduced: 13,343 â 3227 (10,116 tokens saved, 76% reduction)
-â±ï¸ Compaction time: 26.55s (user waiting...)
+📝 New session memory created.
+✅ Tokens reduced: 13,343 → 3227 (10,116 tokens saved, 76% reduction)
+⏱️ Compaction time: 26.55s (user waiting...)
  Cache used: True
 ------------------------------------------------------------
 
@@ -466,7 +466,7 @@ Compaction: by turn 6 the conversation had crossed our 10K context window limit,
 Whenever a turn starts above the 10K limit, the user waits for compaction before getting an answer; in the run above that happened on turn 6. The next turn carries on from the compacted session memory:
 
 response, usage = session.chat("Propose a title for the book")
-î
+
 
 ```
 User: Propose a title for the book
@@ -494,7 +494,7 @@ You'll notice above that it took **over 25 seconds** for the agent to compact th
 Below you can see the result of the compaction. It captures the key elements of the conversation in roughly 3K tokens.
 
 print(session.summary)
-î
+
 
 ```
 ## User Intent
@@ -545,7 +545,7 @@ The user is developing a short story or novelette about a young detective in a s
   - At home on Alder Lane: damp slippers by the door, silt in the hallway (Dilly assumes her own boots), the lake-facing curtain always drawn, thriving geraniums despite watering restrictions, and Hester confusing Wednesday and Thursday.
   - At the Pruitt porch, Sheriff Dale Kessler (50s, gray mustache) calls it kids.
   - Edna Pruitt (81-82) is unsurprised and says "I couldn't say."
-  - Dilly sketches the shoe, measures it with the ruler at 4â inches, and identifies fine deep-lake silt.
+  - Dilly sketches the shoe, measures it with the ruler at 4⅛ inches, and identifies fine deep-lake silt.
   - Ends with the line: "That's from below the 1,140 line."
 
 ## Errors & Corrections
@@ -603,21 +603,21 @@ Result: Instant compaction, no waiting.
 
 SESSION MEMORY COMPACTION (instant)
 
-ââââââââââââââââââââââââââââââââââââ
-Turn 1 â Turn 2 â ... â Turn K â Turn K+1 â ... â Turn N â ..  â CONTEXT FULL!
-â                         â            â
-(soft token threshold met:        (update          â
-initialize session memory)          trigger)        â
-â                                      â
-â                         â            â
-â¼                         â¼            â
-ââââââââââ                ââââââââââ        â
-â Create â                â Update â        â
-â memory â (background)   â memory â        â
-ââââââââââ                ââââââââââ        â
-â                         â            â
-â¼                         â¼            â¼
-ð session-memory.md âââââââââââââââââââº INSTANT SWAP!
+────────────────────────────────────
+Turn 1 → Turn 2 → ... → Turn K → Turn K+1 → ... → Turn N → ..  → CONTEXT FULL!
+│                         │            │
+(soft token threshold met:        (update          │
+initialize session memory)          trigger)        │
+│                                      │
+│                         │            │
+▼                         ▼            │
+┌────────┐                ┌────────┐        │
+│ Create │                │ Update │        │
+│ memory │ (background)   │ memory │        │
+└────────┘                └────────┘        │
+│                         │            │
+▼                         ▼            ▼
+📝 session-memory.md ──────────────────► INSTANT SWAP!
 (continuously updated)
 **Update triggers:** The first summary is generated after the initial soft token limit. Updates can be triggered after every subsequent turn, or at periodically at natural breakpoints intervals (e.g. every ~10k tokens or 3+ tool calls).
 
@@ -808,14 +808,14 @@ prev_msg_count = len(self.messages)
 # Ensure session memory is ready. Shouldn't be an issue normally, but here for safety.
 if self.session_memory is None:
 if self._update_thread is not None and self._update_thread.is_alive():
-print("   â³ Waiting for background memory update...")
+print("   ⏳ Waiting for background memory update...")
 self.wait_for_background_update()
 if self.session_memory is None:
-print("   â ï¸  No pre-built memory, creating synchronously...")
+print("   ⚠️  No pre-built memory, creating synchronously...")
 start = time.perf_counter()
 self.session_memory = self._create_session_memory(self.messages)
 elapsed = time.perf_counter() - start
-print(f"   â±ï¸  Took {elapsed:.2f}s (but should be instant normally!)")
+print(f"   ⏱️  Took {elapsed:.2f}s (but should be instant normally!)")
 self.last_summarized_index = len(self.messages)
 self._compactions += 1  # an update still in flight predates this memory: drop it
 with self._lock:
@@ -837,7 +837,7 @@ estimate_tokens(m["content"]) for m in self.messages
 )
 self.tokens_at_last_update = self.current_context_window_tokens
 print(f"\n{'=' * 60}")
-print(f"â¡ INSTANT COMPACTION! Messages: {prev_msg_count} â {len(self.messages)}")
+print(f"⚡ INSTANT COMPACTION! Messages: {prev_msg_count} → {len(self.messages)}")
 print("   Session memory was pre-built (no wait time!)")
 print(f"{'=' * 60}")
 
@@ -879,12 +879,12 @@ f"  Messages: {len(session.messages)} | Memory: {'ready' if session.session_memo
 )
 if cache_read > 0:
 cache_pct = (cache_read / total_input) * 100
-print(f"  â Cache hit! {cache_pct:.0f}% of input from cache")
+print(f"  ✓ Cache hit! {cache_pct:.0f}% of input from cache")
 if background_status:
 print(f"\n  [Background] Proactively {background_status} session memory...")
 print(f"  Context window: {session.current_context_window_tokens:,} tokens")
 print()
-î
+
 
 ```
 Starting conversation with instant compacting chat session...
@@ -936,7 +936,7 @@ Token Usage:
   Input: 3,251 (new: 4, cached: 2,139, cache write: 1,108)
   Output: 3,774
   Messages: 6 | Memory: not yet
-  â Cache hit! 66% of input from cache
+  ✓ Cache hit! 66% of input from cache
 
 ============================================================
 Turn 4:
@@ -953,7 +953,7 @@ Token Usage:
   Input: 5,646 (new: 4, cached: 3,247, cache write: 2,395)
   Output: 11,304
   Messages: 8 | Memory: not yet
-  â Cache hit! 58% of input from cache
+  ✓ Cache hit! 58% of input from cache
 
   [Background] Proactively initializing session memory...
   Context window: 8,843 tokens
@@ -974,13 +974,13 @@ Token Usage:
   Input: 8,885 (new: 4, cached: 5,642, cache write: 3,239)
   Output: 7,883
   Messages: 10 | Memory: ready
-  â Cache hit! 64% of input from cache
+  ✓ Cache hit! 64% of input from cache
 
   [Background] Proactively updating session memory...
   Context window: 12,877 tokens
 
 ============================================================
-â¡ INSTANT COMPACTION! Messages: 10 â 3
+⚡ INSTANT COMPACTION! Messages: 10 → 3
    Session memory was pre-built (no wait time!)
 ============================================================
    [Background] Session memory updated.
@@ -1023,11 +1023,11 @@ f"  Messages: {len(session.messages)} | Memory: {'ready' if session.session_memo
 )
 if cache_read > 0:
 cache_pct = (cache_read / total_input) * 100
-print(f"  â Cache hit! {cache_pct:.0f}% of input from cache")
+print(f"  ✓ Cache hit! {cache_pct:.0f}% of input from cache")
 # The last turn may have kicked off another background memory update. Wait for it so the
 # notebook doesn't finish with the daemon thread still mid-request.
 session.wait_for_background_update()
-î
+
 
 ```
 User: What did we just talk about? Give me one sentence
@@ -1039,7 +1039,7 @@ Token Usage:
   Input: 10,978 (new: 4, cached: 7,234, cache write: 3,740)
   Output: 408
   Messages: 7 | Memory: ready
-  â Cache hit! 66% of input from cache
+  ✓ Cache hit! 66% of input from cache
    [Background] Session memory updated.
 ```
 
@@ -1053,76 +1053,76 @@ The background updates can be made **~10x cheaper** by using prompt caching. The
 2. Add `cache_control` markers so subsequent requests hit the cache
 3. Only the new "summarize this" instruction is billed at full price
 
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
-â                    PROMPT CACHING FOR LONG CONVERSATIONS                        â
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ¤
-â                                                                                 â
-â  WITHOUT CACHING: Pay full price for entire context every turn                 â
-â  ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ                   â
-â                                                                                 â
-â  Turn 1:  [System][User1][Asst1]                         â  500 tokens  @ $3/M â
-â  Turn 2:  [System][User1][Asst1][User2][Asst2]           â 1500 tokens  @ $3/M â
-â  Turn 3:  [System][User1][Asst1][User2][Asst2][User3]... â 3000 tokens  @ $3/M â
-â  Turn 4:  [System][User1][Asst1][User2][Asst2][User3]... â 5000 tokens  @ $3/M â
-â           âââââââââââââââââââââââââââââââââââââââââââââ                         â
-â                                              Total: 10,000 tokens = $0.030      â
-â                                                                                 â
-â                                                                                 â
-â  WITH CACHING: Pay full price once, then 90% discount on prefix                â
-â  âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ                â
-â                                                                                 â
-â  Turn 1:  [System][User1][Asst1]â                        â  500 tokens  @ $3/M â
-â                                â²                            (cache created)    â
-â                          cache breakpoint                                       â
-â                                                                                 â
-â  Turn 2:  [System][User1][Asst1][User2][Asst2]â                                â
-â           â°âââââââ cached âââââââ¯                                              â
-â                500 @ $0.30/M + 1000 new @ $3/M  =  $0.0032                     â
-â                                                                                 â
-â  Turn 3:  [System][User1][Asst1][User2][Asst2][User3][Asst3]â                  â
-â           â°ââââââââââââ cached ââââââââââââââ¯                                  â
-â               1500 @ $0.30/M + 1500 new @ $3/M  =  $0.0050                     â
-â                                                                                 â
-â  Turn 4:  [System][User1][Asst1][User2][Asst2][User3][Asst3][User4][Asst4]â    â
-â           â°âââââââââââââââââââââ cached ââââââââââââââââââââââ¯                 â
-â                     3000 @ $0.30/M + 2000 new @ $3/M  =  $0.0069               â
-â           âââââââââââââââââââââââââââââââââââââââââââââ                         â
-â                                              Total: $0.0166  (45% savings)     â
-â                                                                                 â
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ¤
-â                                                                                 â
-â  COMPACTION + CACHING: Double benefit                                           â
-â  ââââââââââââââââââââââââââââââââââââ                                           â
-â                                                                                 â
-â    Main Chat                      Background Summarizer                         â
-â    âââââââââ                      âââââââââââââââââââââ                         â
-â                                                                                 â
-â  [Conversation grows...]          [Same conversation prefix]â + [Summarize!]   â
-â         â                                    â                                  â
-â         â                         Cache hit! Only pays for                      â
-â         â                         the summarization prompt                      â
-â         â                                    â                                  â
-â         â¼                                    â¼                                  â
-â  Context limit reached  âââââââº  Session memory ready instantly                â
-â                                  (built cheaply in background)                  â
-â                                                                                 â
-â  ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ  â
-â  â  Key insight: The background summarizer reuses the same conversation     â  â
-â  â  prefix that was just sent to the main chat - automatic cache hit!       â  â
-â  ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ  â
-â                                                                                 â
-âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
-â = cache_control breakpoint (cache everything before this point)
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│                    PROMPT CACHING FOR LONG CONVERSATIONS                        │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  WITHOUT CACHING: Pay full price for entire context every turn                 │
+│  ════════════════════════════════════════════════════════════                   │
+│                                                                                 │
+│  Turn 1:  [System][User1][Asst1]                         →  500 tokens  @ $3/M │
+│  Turn 2:  [System][User1][Asst1][User2][Asst2]           → 1500 tokens  @ $3/M │
+│  Turn 3:  [System][User1][Asst1][User2][Asst2][User3]... → 3000 tokens  @ $3/M │
+│  Turn 4:  [System][User1][Asst1][User2][Asst2][User3]... → 5000 tokens  @ $3/M │
+│           ─────────────────────────────────────────────                         │
+│                                              Total: 10,000 tokens = $0.030      │
+│                                                                                 │
+│                                                                                 │
+│  WITH CACHING: Pay full price once, then 90% discount on prefix                │
+│  ═══════════════════════════════════════════════════════════════                │
+│                                                                                 │
+│  Turn 1:  [System][User1][Asst1]◆                        →  500 tokens  @ $3/M │
+│                                ▲                            (cache created)    │
+│                          cache breakpoint                                       │
+│                                                                                 │
+│  Turn 2:  [System][User1][Asst1][User2][Asst2]◆                                │
+│           ╰─────── cached ──────╯                                              │
+│                500 @ $0.30/M + 1000 new @ $3/M  =  $0.0032                     │
+│                                                                                 │
+│  Turn 3:  [System][User1][Asst1][User2][Asst2][User3][Asst3]◆                  │
+│           ╰──────────── cached ─────────────╯                                  │
+│               1500 @ $0.30/M + 1500 new @ $3/M  =  $0.0050                     │
+│                                                                                 │
+│  Turn 4:  [System][User1][Asst1][User2][Asst2][User3][Asst3][User4][Asst4]◆    │
+│           ╰───────────────────── cached ─────────────────────╯                 │
+│                     3000 @ $0.30/M + 2000 new @ $3/M  =  $0.0069               │
+│           ─────────────────────────────────────────────                         │
+│                                              Total: $0.0166  (45% savings)     │
+│                                                                                 │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                 │
+│  COMPACTION + CACHING: Double benefit                                           │
+│  ════════════════════════════════════                                           │
+│                                                                                 │
+│    Main Chat                      Background Summarizer                         │
+│    ─────────                      ─────────────────────                         │
+│                                                                                 │
+│  [Conversation grows...]          [Same conversation prefix]◆ + [Summarize!]   │
+│         │                                    │                                  │
+│         │                         Cache hit! Only pays for                      │
+│         │                         the summarization prompt                      │
+│         │                                    │                                  │
+│         ▼                                    ▼                                  │
+│  Context limit reached  ──────►  Session memory ready instantly                │
+│                                  (built cheaply in background)                  │
+│                                                                                 │
+│  ┌──────────────────────────────────────────────────────────────────────────┐  │
+│  │  Key insight: The background summarizer reuses the same conversation     │  │
+│  │  prefix that was just sent to the main chat - automatic cache hit!       │  │
+│  └──────────────────────────────────────────────────────────────────────────┘  │
+│                                                                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
+◆ = cache_control breakpoint (cache everything before this point)
 
 ### Why this matters for compaction
 
 | Scenario | Cost per background update | Notes |
 | --- | --- | --- |
-| No caching | Full input cost | 5,000 tokens Ã 3/M=3/M = 3/M=0.015 |
+| No caching | Full input cost | 5,000 tokens × 3/M=3/M = 3/M=0.015 |
 | With caching | ~10% of input cost | 500 new + 4,500 cached = $0.003 |
 | **Savings** | **~80%** | Compounds over many updates |
 
-The longer the conversation, the bigger the savingsâexactly when you need compaction most!
+The longer the conversation, the bigger the savings—exactly when you need compaction most!
 
 ### How the Caching Works
 
@@ -1152,8 +1152,8 @@ system=[{
 
 **Cost math:**
 
-- Without caching: 5,000 tokens Ã 3.00/1M=3.00/1M = 3.00/1M=0.015 per update
-- With caching: 500 new tokens Ã 3.00/1M+4,500cachedÃ3.00/1M + 4,500 cached Ã 3.00/1M+4,500cachedÃ0.30/1M = $0.00285
+- Without caching: 5,000 tokens × 3.00/1M=3.00/1M = 3.00/1M=0.015 per update
+- With caching: 500 new tokens × 3.00/1M+4,500cached×3.00/1M + 4,500 cached × 3.00/1M+4,500cached×0.30/1M = $0.00285
 - **Savings: ~80%** on background summarization costs
 
 ## Conclusion
@@ -1162,13 +1162,13 @@ In this cookbook, you learned how to manage long-running Claude conversations th
 
 ### What We Covered
 
-â **Effective compaction prompts** - Structure your session memory to preserve user intent, completed work, errors, active work, and key references while discarding filler
+✅ **Effective compaction prompts** - Structure your session memory to preserve user intent, completed work, errors, active work, and key references while discarding filler
 
-â **Instant compaction** - Use background threading to proactively build session memory, eliminating user wait time when context limits are reached
+✅ **Instant compaction** - Use background threading to proactively build session memory, eliminating user wait time when context limits are reached
 
-â **Prompt caching for cost savings** - Reduce background update costs by ~80% by reusing the conversation prefix cache
+✅ **Prompt caching for cost savings** - Reduce background update costs by ~80% by reusing the conversation prefix cache
 
-â **Traditional vs. instant patterns** - Understand when to use each approach based on your application needs
+✅ **Traditional vs. instant patterns** - Understand when to use each approach based on your application needs
 
 ### Key Takeaways
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/tool-use-automatic-context-com
 fetched_from: "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "18dee5ff3a43f972be1f5e6005fc9e594045c2c259f29d7905d9193f66bba001"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "e76898df8b10e3074658ef94f403bd55f2a9b0b9318749c43f6ce4428c56490b"
 ---
 
 # Automatic Context Compaction
@@ -14,7 +14,7 @@ Long-running agentic tasks can often exceed context limits. Tool heavy workflows
 
 The Anthropic Python SDK's tool runner can help manage this context: when your loop decides the conversation has grown too large, one call to `runner.compact_before_next_turn()` has the API summarize the history server-side and the runner carries on from that summary, allowing tasks to continue beyond the model's context window limit.
 
-In this cookbook, we'll demonstrate context compaction through an **agentic customer service workflow**. Imagine you've built an AI customer service agent tasked with processing a queue of support tickets. For each ticket, you must classify the issue, search the knowledge base, set priority, route to the appropriate team, draft a response, and mark it complete. As you process ticket after ticket, the conversation history fills with classifications, knowledge base searches, and drafted responsesâquickly consuming thousands of tokens.
+In this cookbook, we'll demonstrate context compaction through an **agentic customer service workflow**. Imagine you've built an AI customer service agent tasked with processing a queue of support tickets. For each ticket, you must classify the issue, search the knowledge base, set priority, route to the appropriate team, draft a response, and mark it complete. As you process ticket after ticket, the conversation history fills with classifications, knowledge base searches, and drafted responses—quickly consuming thousands of tokens.
 
 ## What is Context Compaction?
 
@@ -180,7 +180,7 @@ print(f"Input tokens:  {total_input:,}")
 print(f"Output tokens: {total_output:,}")
 print(f"Total tokens:  {total_input + total_output:,}")
 print(f"{'=' * 60}")
-î
+
 
 ```
 Turn  1: Input=  1,732 tokens | Output=   30 tokens | Messages= 1 | Cumulative In=   1,732
@@ -234,7 +234,7 @@ This leads to high token consumption and potential context limits being reached 
 Let's review Claude's final response after processing all 5 tickets without compaction:
 
 print("".join(block.text for block in message.content if block.type == "text"))
-î
+
 
 ```
 I processed all 5 tickets, and the queue is now empty. Each one was classified, prioritized, routed, given a draft response and marked complete.
@@ -325,7 +325,7 @@ compaction_count += 1
 summary = next(block.content for block in message.content if block.type == "compaction")
 print(f"\n{'=' * 60}")
 print(
-f"ð Compaction occurred! {len(messages_list)} messages condensed into one summary block"
+f"🔄 Compaction occurred! {len(messages_list)} messages condensed into one summary block"
 )
 print("   Summary after compaction:")
 print(summary)
@@ -349,7 +349,7 @@ print(f"Input tokens:  {total_input_compact:,}")
 print(f"Output tokens: {total_output_compact:,}")
 print(f"Total tokens:  {total_input_compact + total_output_compact:,}")
 print(f"{'=' * 60}")
-î
+
 
 ```
 Turn  1: Input=  1,732 tokens | Output=   30 tokens | Messages= 1 | Cumulative In=   1,732
@@ -367,11 +367,11 @@ Turn  6: Input=  4,033 tokens | Output=  392 tokens | Messages=11 | Cumulative I
 Turn  7: Input=  5,026 tokens | Output=  321 tokens | Messages=13 | Cumulative In=  22,384
 
 ============================================================
-ð Compaction occurred! 15 messages condensed into one summary block
+🔄 Compaction occurred! 15 messages condensed into one summary block
    Summary after compaction:
 ## Progress summary
 
-**Task**: Process 5 support tickets one at a time. For each ticket: get_next_ticket â classify_ticket â search_knowledge_base â set_priority â route_to_team â draft_response â mark_complete. Keep going until the queue is empty (the 5 tickets are expected in total).
+**Task**: Process 5 support tickets one at a time. For each ticket: get_next_ticket → classify_ticket → search_knowledge_base → set_priority → route_to_team → draft_response → mark_complete. Keep going until the queue is empty (the 5 tickets are expected in total).
 
 **Completed so far (2 of 5):**
 - **TICKET-1** (John Williams, tracking number 1Z856942470332 reported invalid): classified shipping, priority medium, routed to logistics-team. The draft response made no unsupported claims and said the logistics team would verify the number. Marked complete.
@@ -403,11 +403,11 @@ Turn 14: Input=  4,890 tokens | Output=  426 tokens | Messages=11 | Cumulative I
 Turn 15: Input=  5,569 tokens | Output=   30 tokens | Messages=13 | Cumulative In=  53,772
 
 ============================================================
-ð Compaction occurred! 15 messages condensed into one summary block
+🔄 Compaction occurred! 15 messages condensed into one summary block
    Summary after compaction:
 ## Progress summary
 
-**Task**: Process 5 support tickets one at a time. For each ticket: get_next_ticket â classify_ticket â search_knowledge_base â set_priority â route_to_team â draft_response â mark_complete. Keep going until the queue is empty (the 5 tickets are expected in total).
+**Task**: Process 5 support tickets one at a time. For each ticket: get_next_ticket → classify_ticket → search_knowledge_base → set_priority → route_to_team → draft_response → mark_complete. Keep going until the queue is empty (the 5 tickets are expected in total).
 
 **Completed so far (4 of 5):**
 - **TICKET-1** (John Williams, tracking number reported invalid): shipping, medium, logistics-team. Draft made no unsupported claims. Marked complete.
@@ -453,7 +453,7 @@ Compared to the baseline, the run uses far fewer input tokens (the comparison ta
 Let's look at the final response after processing all 5 tickets with compaction enabled.
 
 print("".join(block.text for block in message.content if block.type == "text"))
-î
+
 
 ```
 All 5 tickets are processed and the queue is empty.
@@ -506,8 +506,8 @@ token_savings = (total_input + total_output) - (total_input_compact + total_outp
 savings_percent = (
 (token_savings / (total_input + total_output)) * 100 if (total_input + total_output) > 0 else 0
 )
-print(f"\nð° Token Savings: {token_savings:,} tokens ({savings_percent:.1f}% reduction)")
-î
+print(f"\n💰 Token Savings: {token_savings:,} tokens ({savings_percent:.1f}% reduction)")
+
 
 ```
 ======================================================================
@@ -521,7 +521,7 @@ Total tokens:                              113,507              75,083
 Compactions:                                   N/A                   2
 ======================================================================
 
-ð° Token Savings: 38,424 tokens (33.9% reduction)
+💰 Token Savings: 38,424 tokens (33.9% reduction)
 ```
 
 ## How Compaction Works Under the Hood
@@ -594,7 +594,7 @@ While the examples above focus on tool-heavy agentic workflows, context compacti
 
 **Note:** `compact_before_next_turn()` is a tool-runner method. In a plain chat loop you can either send `compaction={"type": "summarize"}` on a `client.beta.messages.create()` call yourself and put the returned block first in `messages`, or implement the summarization manually as shown below, which works with any model and gives you full control over the summary prompt.
 
-Consider a chat application where users are having extended conversations with Claudeâdiscussing complex topics, iterating on ideas, or working through problems. As the conversation grows, you face the same context accumulation challenges.
+Consider a chat application where users are having extended conversations with Claude—discussing complex topics, iterating on ideas, or working through problems. As the conversation grows, you face the same context accumulation challenges.
 
 **The Difference**: Instead of tool use triggering token growth, it's the back-and-forth conversation itself. Each exchange adds messages to the history:
 
@@ -645,7 +645,7 @@ SUMMARY_PROMPT = """You have been working on the task described above but have n
 - User preferences or style requirements
 - Domain-specific details that aren't obvious
 - Any promises made to the user
-Be concise but completeâerr on the side of including information that would prevent duplicate work or repeated mistakes.
+Be concise but complete—err on the side of including information that would prevent duplicate work or repeated mistakes.
 Write in a way that enables immediate resumption of the task.
 Wrap your summary in <summary></summary> tags."""
 # Message history
@@ -696,7 +696,7 @@ f"\n[Tokens: {total_input_tokens} in{cache_info} + {usage.output_tokens} out = {
 )
 if total_tokens > COMPACTION_THRESHOLD:
 print(f"\n{'=' * 60}")
-print(f"ð Compacting conversation... {len(messages)} messages â ", end="", flush=True)
+print(f"🔄 Compacting conversation... {len(messages)} messages → ", end="", flush=True)
 # Get summary using structured prompt
 summary_response = client.messages.create(
 model=MODEL,
@@ -712,7 +712,7 @@ print("1 message")
 print(f"{'=' * 60}\n")
 print(f"Final conversation messages: {messages[-1].get('content')}")
 print("\nDemo complete! In a real application, this loop would continue with user input.")
-î
+
 
 ```
 Chat with Claude (type 'quit' to exit, or just hit Enter to continue)
@@ -762,7 +762,7 @@ Claude: # Decorators That Take Arguments
 A normal decorator is a function that takes a function. To pass arguments, add one more layer: a function that takes the arguments and **returns** a decorator.
 
 ```
-decorator_factory(args)  â  decorator(func)  â  wrapper(*args, **kwargs)
+decorator_factory(args)  →  decorator(func)  →  wrapper(*args, **kwargs)
 ```
 
 ## Th ...
@@ -770,7 +770,7 @@ decorator_factory(args)  â  decorator(func)  â  wrapper(*args, **kwarg
 [Tokens: 2992 in + 1641 out = 4633 total]
 
 ============================================================
-ð Compacting conversation... 6 messages â 
+🔄 Compacting conversation... 6 messages → 
 1 message
 ============================================================
 
@@ -783,9 +783,9 @@ The user is learning Python decorators through a conversational Q&A. There is no
 ### 2. Current State
 Three user questions have been answered, all in chat (no files created or modified):
 
-1. **"Help me understand how Python decorators work"** â Covered: functions as first-class objects, nested/returned functions, manual decoration (`greet = shout(greet)`), `@` syntax as sugar, `*args/**kwargs` wrappers, `functools.wraps`, decorators with arguments (brief), a timing example, stacking order (`@a @b def f` = `a(b(f))`), a table of common built-in decorators (`staticmethod`, `classmethod`, `property`, `lru_cache`, `dataclass`), and a mental model. Ended by offering to go deeper on class-based decorators, decorating classes, and closures.
-2. **"Can you show me an example with a timing decorator?"** â Provided: a basic `timer` using `time.perf_counter()`, usage with args/return values, a `try/finally` version so timing prints even on exceptions, a configurable version `timer(label=None, log=False)` (requires parentheses), an `async_timer` for coroutines, a step-by-step call flow, and a note pointing to `timeit` for serious benchmarking.
-3. **"How would I make a decorator that takes arguments?"** â Provided: the three-layer pattern (factory â decorator â wrapper), the desugaring `@repeat(3)` = `repeat(3)(func)`, closures as the reason inner layers see outer args, a `require_role` access-control example, an optional-parentheses pattern (`func=None, *, times=2`), common mistakes (missing parentheses, missing returns, omitting `wraps`), and a class-based alternative (`__init__` stores args, `__call__` takes the function).
+1. **"Help me understand how Python decorators work"** – Covered: functions as first-class objects, nested/returned functions, manual decoration (`greet = shout(greet)`), `@` syntax as sugar, `*args/**kwargs` wrappers, `functools.wraps`, decorators with arguments (brief), a timing example, stacking order (`@a @b def f` = `a(b(f))`), a table of common built-in decorators (`staticmethod`, `classmethod`, `property`, `lru_cache`, `dataclass`), and a mental model. Ended by offering to go deeper on class-based decorators, decorating classes, and closures.
+2. **"Can you show me an example with a timing decorator?"** – Provided: a basic `timer` using `time.perf_counter()`, usage with args/return values, a `try/finally` version so timing prints even on exceptions, a configurable version `timer(label=None, log=False)` (requires parentheses), an `async_timer` for coroutines, a step-by-step call flow, and a note pointing to `timeit` for serious benchmarking.
+3. **"How would I make a decorator that takes arguments?"** – Provided: the three-layer pattern (factory → decorator → wrapper), the desugaring `@repeat(3)` = `repeat(3)(func)`, closures as the reason inner layers see outer args, a `require_role` access-control example, an optional-parentheses pattern (`func=None, *, times=2`), common mistakes (missing parentheses, missing returns, omitting `wraps`), and a class-based alternative (`__init__` stores args, `__call__` takes the function).
 
 ### 3. Important Discoveries / Decisions
 - Consistent teaching approach: build from first principles, show the desugared equivalent, then give practical examples.
@@ -861,8 +861,8 @@ While automatic context compaction is powerful, there are important limitations 
 
 **In ticket processing**:
 
-- â **Retained**: Ticket IDs, categories, priorities, teams, outcomes, progress status
-- â **Lost**: Full knowledge base article text, complete drafted response text, detailed classification reasoning
+- ✅ **Retained**: Ticket IDs, categories, priorities, teams, outcomes, progress status
+- ❌ **Lost**: Full knowledge base article text, complete drafted response text, detailed classification reasoning
 
 This is usually acceptable, you don't need every KB article and full response text in perpetuity, just the completion records.
 
@@ -884,7 +884,7 @@ Avoid compaction for:
 
 Compaction is ideal for:
 
-1. **Sequential processing**: Like our ticket workflowâprocess multiple items one after another
+1. **Sequential processing**: Like our ticket workflow—process multiple items one after another
 2. **Multi-phase workflows**: Where each phase can summarize progress before moving on
 3. **Iterative data processing**: Processing large datasets in chunks or entities one at a time
 4. **Extended analysis sessions**: Analyzing data across many entities

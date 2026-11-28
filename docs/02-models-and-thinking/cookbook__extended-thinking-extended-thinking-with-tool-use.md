@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/extended-thinking-extended-thi
 fetched_from: "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use"
 category: "02-models-and-thinking"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "f999331657f31ef5c9d8853da55d49f90d8576619ae6c5332a88aa8daf6bbc6a"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "eb4bd936f65316ee6613ed95ed84fb4284b9e334ff60a1090db0ce829c017bc1"
 ---
 
 # Extended Thinking with Tool Use
@@ -47,17 +47,17 @@ def print_thinking_response(response):
 print("\n==== FULL RESPONSE ====")
 for block in response.content:
 if block.type == "thinking":
-print("\nð§  THINKING BLOCK:")
+print("\n🧠 THINKING BLOCK:")
 # Show truncated thinking for readability
 print(block.thinking[:500] + "..." if len(block.thinking) > 500 else block.thinking)
 print(f"\n[Signature available: {bool(getattr(block, 'signature', None))}]")
 if hasattr(block, "signature") and block.signature:
 print(f"[Signature (first 50 chars): {block.signature[:50]}...]")
 elif block.type == "redacted_thinking":
-print("\nð REDACTED THINKING BLOCK:")
+print("\n🔒 REDACTED THINKING BLOCK:")
 print(f"[Data length: {len(block.data) if hasattr(block, 'data') else 'N/A'}]")
 elif block.type == "text":
-print("\nâ FINAL ANSWER:")
+print("\n✓ FINAL ANSWER:")
 print(block.text)
 print("\n==== END RESPONSE ====")
 def count_tokens(messages, tools=None):
@@ -174,7 +174,7 @@ print(f"Follow-up response received. Stop reason: {response.stop_reason}")
 print_thinking_response(response)
 # Run the example
 tool_use_with_thinking()
-î
+
 
 ```
 === INITIAL RESPONSE ===
@@ -209,26 +209,26 @@ Follow-up response received. Stop reason: end_turn
 
 ==== FULL RESPONSE ====
 
-ð§  THINKING BLOCK:
-The data I got back is pretty sparseâjust 65Â°F and rainy, no forecast details or timing. I'll be upfront about those limits while still giving a practical recommendation, like suggesting a covered or indoor option as a safe bet given the current rain.
+🧠 THINKING BLOCK:
+The data I got back is pretty sparse—just 65°F and rainy, no forecast details or timing. I'll be upfront about those limits while still giving a practical recommendation, like suggesting a covered or indoor option as a safe bet given the current rain.
 
 [Signature available: True]
 [Signature (first 50 chars): CAQSzAgKEAgSGAI4AUIIdGhpbmtpbmcSDClkCAxutjspaB5bxx...]
 
-â FINAL ANSWER:
+✓ FINAL ANSWER:
 **Recommendation: move the dinner indoors.** If you can't, only keep it outside if you have solid covered space.
 
 **What the tool showed**
 - The condition in Paris is **rainy**.
-- The temperature is **65Â°F (about 18Â°C)**. The tool gave no unit, but only Fahrenheit makes sense for 65 in Paris.
+- The temperature is **65°F (about 18°C)**. The tool gave no unit, but only Fahrenheit makes sense for 65 in Paris.
 
 **Why I'd move it**
 - **Rain is the main problem.** It's raining now, and the tool gave no sign that it will stop by this evening. Wet seating, soggy food, and guests dashing for cover are hard to fix once dinner has started.
-- **The temperature won't help.** 65Â°F is mild now, but it will probably drop after sunset. Rain with a cooler evening feels colder than the number suggests, especially for people sitting still for a couple of hours.
+- **The temperature won't help.** 65°F is mild now, but it will probably drop after sunset. Rain with a cooler evening feels colder than the number suggests, especially for people sitting still for a couple of hours.
 - **Moving late costs more.** Moving indoors now is easy. Moving mid-meal means carrying food, plates, and candles through the rain.
 
 **What I couldn't check**
-The tool only gave current conditions. I have no hourly forecast, rain chances, wind, or timing for this evening. If the rain is a passing shower and your dinner is several hours away, the evening could clear up. Look at a radar or hourly forecast, such as MÃ©tÃ©o-France, to see.
+The tool only gave current conditions. I have no hourly forecast, rain chances, wind, or timing for this evening. If the rain is a passing shower and your dinner is several hours away, the evening could clear up. Look at a radar or hourly forecast, such as Météo-France, to see.
 
 **If you want to stay outside**
 Only do it if both of these are true:
@@ -421,7 +421,7 @@ print("No tool_use block found in response.")
 break
 # Run the example
 multiple_tool_calls_with_thinking()
-î
+
 
 ```
 === INITIAL RESPONSE ===
@@ -472,11 +472,11 @@ Stop reason: end_turn
 Content blocks: 2 blocks
 
 Block 1: Type = thinking
-Thinking content preview: This weather data I have is current conditions, 62Â°F and cloudy, not actually a forecast for tomorro...
+Thinking content preview: This weather data I have is current conditions, 62°F and cloudy, not actually a forecast for tomorro...
 
 Block 2: Type = text
 Text content preview: ## What the tools returned
-- **Weather (London):** 62Â°F (about 17Â°C) and cloudy.
+- **Weather (London):** 62°F (about 17°C) and cloudy.
 - **News ("outdoor ...
 === END FOLLOW-UP RESPONSE (ITERATION 1) ===
 
@@ -484,15 +484,15 @@ Text content preview: ## What the tools returned
 
 ==== FULL RESPONSE ====
 
-ð§  THINKING BLOCK:
-This weather data I have is current conditions, 62Â°F and cloudy, not actually a forecast for tomorrow evening, so I should be upfront about that limitation rather than pretend it's predictive. I'll give my recommendation but flag that the info is approximate.
+🧠 THINKING BLOCK:
+This weather data I have is current conditions, 62°F and cloudy, not actually a forecast for tomorrow evening, so I should be upfront about that limitation rather than pretend it's predictive. I'll give my recommendation but flag that the info is approximate.
 
 [Signature available: True]
 [Signature (first 50 chars): CAQSpgcKEAgSGAI4AUIIdGhpbmtpbmcSDGBMkNBxX+VByEIp0x...]
 
-â FINAL ANSWER:
+✓ FINAL ANSWER:
 ## What the tools returned
-- **Weather (London):** 62Â°F (about 17Â°C) and cloudy.
+- **Weather (London):** 62°F (about 17°C) and cloudy.
 - **News ("outdoor tech"):** The headlines were about a new AI breakthrough, a new smartphone release, and a quantum computing milestone. None of them is specific to outdoor tech.
 
 ## Limits of this data
@@ -501,7 +501,7 @@ This weather data I have is current conditions, 62Â°F and cloudy, not actually
 
 ## Recommendation on moving indoors
 **Keep it outdoors, but only if you have a cover or a fallback, and check an hourly forecast tomorrow morning.**
-- 62Â°F and cloudy is comfortable. Cloud also helps if people are looking at laptops or phone screens, because there's no glare.
+- 62°F and cloudy is comfortable. Cloud also helps if people are looking at laptops or phone screens, because there's no glare.
 - The evening will be cooler, so tell attendees to bring a layer.
 - I can't see rain risk. Check the Met Office or BBC Weather hourly forecast tomorrow morning. If rain is likely during your event window, or if you have no cover for equipment, move indoors or have a booked backup space.
 - Because it's a tech meetup, think about power, Wi-Fi, and keeping the AV kit dry. Those are good reasons to go indoors even in marginal weather.
@@ -686,7 +686,7 @@ print(
 )
 # Run the example
 thinking_block_preservation_example()
-î
+
 
 ```
 === INITIAL RESPONSE ===
@@ -716,9 +716,9 @@ Second response contains:
 - 1 thinking blocks
 - 1 text blocks
 
-Final answer: **Yes, leave extra time. I'd add about 10â15 minutes, or more if your route is long or goes through busy areas.**
+Final answer: **Yes, leave extra time. I'd add about 10–15 minutes, or more if your route is long or goes through busy areas.**
 
-The tool reports Berlin as **foggy at 60 degrees**. It gave no unit, but 60 is only a plausible temperature in Â°F, which is about 16Â°C. That's mild, so cold isn't the problem.
+The tool reports Berlin as **foggy at 60 degrees**. It gave no unit, but 60 is only a plausible temperature in °F, which is about 16°C. That's mild, so cold isn't the problem.
 
 **Why the fog matters**
 - **Visibility:** You'll see junctions, tram tracks, turning vehicles and pedestrians later, and drivers will see you later too. You'll probably ride more slowly and cautiously, especially on shared roads and at crossings.

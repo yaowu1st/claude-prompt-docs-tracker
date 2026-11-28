@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/tool-use-context-engineering-c
 fetched_from: "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "856765ff29a51122bf4ddc81835a2c531c36736733591033be9eb65e3838f43a"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "61af185ee2e34152f2e07c939e68a488b9af54c6444439ee59e122c48379544d"
 ---
 
 # Context Engineering for AI Agents: Memory vs. Compaction vs. Tool Clearing
@@ -69,7 +69,7 @@ f"research_corpus.py not found in {Path.cwd()}. It should be alongside this note
 client = anthropic.Anthropic()
 MODEL = "claude-sonnet-5-5"
 print(f"anthropic SDK {anthropic.__version__}, model {MODEL}")
-î
+
 
 ```
 anthropic SDK 0.109.0, model claude-sonnet-5-5
@@ -90,7 +90,7 @@ model=MODEL, messages=[{"role": "user", "content": text}]
 return _token_cache[text]
 print(f"CORPUS is a dict of {len(CORPUS)} synthetic documents held in Python memory.")
 print("When the agent calls read_file, the content is served from this dict and")
-print("lands directly in the agent's context window â no disk I/O involved.\n")
+print("lands directly in the agent's context window — no disk I/O involved.\n")
 _total_tokens = 0
 for path, content in CORPUS.items():
 n_tok = count_tokens(content)
@@ -105,12 +105,12 @@ assert _total_tokens > 250_000, (
 f"Corpus is only {_total_tokens:,} tokens; expected >250K. "
 "Restart the kernel and re-run, or verify research_corpus.py is current."
 )
-î
+
 
 ```
 CORPUS is a dict of 8 synthetic documents held in Python memory.
 When the agent calls read_file, the content is served from this dict and
-lands directly in the agent's context window â no disk I/O involved.
+lands directly in the agent's context window — no disk I/O involved.
 
   celegans_review.md         ~41,260 tokens
   drosophila_review.md       ~41,200 tokens
@@ -142,7 +142,7 @@ Each API targets a different kind of context growth. Understanding which kind yo
 
 **Compaction** is the practice of taking a conversation nearing the context window limit, summarizing its contents, and reinitiating with that summary. It aims to distill the context window in a high-fidelity manner so the agent can continue with minimal performance degradation. The art of compaction lies in what to keep versus what to discard: overly aggressive compaction can lose subtle but critical context whose importance only becomes apparent later. The summary preserves architectural decisions, unresolved questions, and key facts while discarding redundant content; it's lossy by design, but handles all context growth, not just tool results. Compaction is a *whole-transcript* operation: user messages, assistant messages, tool calls, tool results, even prior compaction blocks are all flattened into the summary.
 
-**Tool-result clearing**, by contrast, is a *sub-transcript* operation. It walks the message list and surgically replaces `tool_result` content blocks, leaving everything else â user messages, assistant reasoning, the `tool_use` record â untouched. When an agent calls tools, the results become part of the conversation history and count against the context budget on every subsequent turn. Much of that content is re-fetchable: file contents the agent can re-read, API responses it can re-request. Clearing replaces old `tool_result` blocks with a short placeholder, keeping the `tool_use` record so the model still knows it made the call, but dropping the bulky payload. Once a tool has been called deep in the message history, the agent rarely needs to see the raw result again; clearing is one of the safest, lightest-touch ways to recover that space. If the agent does need the data, it just calls the tool again.
+**Tool-result clearing**, by contrast, is a *sub-transcript* operation. It walks the message list and surgically replaces `tool_result` content blocks, leaving everything else — user messages, assistant reasoning, the `tool_use` record — untouched. When an agent calls tools, the results become part of the conversation history and count against the context budget on every subsequent turn. Much of that content is re-fetchable: file contents the agent can re-read, API responses it can re-request. Clearing replaces old `tool_result` blocks with a short placeholder, keeping the `tool_use` record so the model still knows it made the call, but dropping the bulky payload. Once a tool has been called deep in the message history, the agent rarely needs to see the raw result again; clearing is one of the safest, lightest-touch ways to recover that space. If the agent does need the data, it just calls the tool again.
 
 **Memory**, or structured note-taking, is a technique where the agent regularly writes notes persisted outside the context window, then pulls them back in at later times. This provides persistent memory with minimal overhead: the agent tracks progress across complex tasks, maintaining critical context that would otherwise be lost across dozens of tool calls or across context resets. After a reset (a new session, or after compaction), the agent reads its own notes and continues. You implement the storage backend, so you control what's stored and for how long.
 
@@ -170,7 +170,7 @@ A rough mental model for prioritizing: compaction compresses the whole window wh
 
 Before exploring each primitive, we set up the agent itself: tool schemas, tool execution, and an agent loop that can be run with or without any context-management configuration. Everything is inline so you can see the full loop.
 
-# ââ Tool schemas âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+# ── Tool schemas ─────────────────────────────────────────────────────────
 RESEARCH_TASK = """Compare the model organisms in /research/ on three dimensions:
 1. Lifespan and experimental throughput (how fast can you get a lifespan result?)
 2. Genetic tractability (what tools exist for manipulation and screening?)
@@ -225,7 +225,7 @@ MEMORY_TOOL_SPEC = {"type": "memory_20250818", "name": "memory"}
 SYSTEM_PROMPT = """You are a biology research analyst writing a comparative review of model organisms for aging research.
 Work systematically: search and read review documents, take notes on key facts (lifespans, genetic tools, translational strengths and caveats), and build a comparative picture.
 Be concise in your reasoning text; the goal is notes, not essays."""
-# ââ Tool execution âââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+# ── Tool execution ───────────────────────────────────────────────────────
 def execute_research_tool(name: str, tool_input: dict, notes: list[str]) -> str:
 if name == "search_files":
 query = tool_input.get("query", "").lower()
@@ -236,7 +236,7 @@ for path, content in CORPUS.items():
 if query in path.lower() or query in content.lower():
 for line in content.split("\n"):
 if query in line.lower():
-hits.append(f"  {path}\n    â {line.strip()[:120]}")
+hits.append(f"  {path}\n    → {line.strip()[:120]}")
 break
 else:
 hits.append(f"  {path}")
@@ -256,7 +256,7 @@ finding = tool_input.get("finding", "")
 notes.append(finding)
 return f"Finding #{len(notes)} recorded (session-local)."
 return f"Error: unknown tool '{name}'"
-# ââ Session result container âââââââââââââââââââââââââââââââââââââââââââââ
+# ── Session result container ─────────────────────────────────────────────
 SessionResult = namedtuple(
 "SessionResult",
 [
@@ -285,7 +285,7 @@ cmd = tool_input.get("command", "?")
 path = tool_input.get("path", tool_input.get("old_path", ""))
 return f"{cmd} {path}"
 return str(tool_input)[:60]
-# ââ Agent loop âââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+# ── Agent loop ───────────────────────────────────────────────────────────
 def run_research_session(
 initial_prompt: str,
 *,
@@ -309,7 +309,7 @@ file_reads: list[tuple[int, str]] = []  # (turn, path) for each read_file
 hit_limit = False
 final_text = ""
 if verbose:
-print(f"ââ [{label}]")
+print(f"┌─ [{label}]")
 for turn in range(1, max_turns + 1):
 kwargs: dict = dict(
 model=MODEL,
@@ -332,8 +332,8 @@ except anthropic.BadRequestError as e:
 # Context window exceeded (or similar input-too-large error)
 hit_limit = True
 if verbose:
-print(f"â  â  CONTEXT WINDOW LIMIT REACHED at turn {turn} (API rejected)")
-print(f"â    {str(e)[:200]}")
+print(f"│  ⚠ CONTEXT WINDOW LIMIT REACHED at turn {turn} (API rejected)")
+print(f"│    {str(e)[:200]}")
 break
 # Track TOTAL context size: uncached + cache-read + cache-created.
 # usage.input_tokens alone excludes cached tokens, which makes the
@@ -361,10 +361,10 @@ events.append(
 )
 if verbose:
 print(
-f"â  â CLEARING (turn {turn}): {cleared_uses or '?'} tool results cleared, "
+f"│  ✂ CLEARING (turn {turn}): {cleared_uses or '?'} tool results cleared, "
 f"~{cleared_toks:,} tokens freed"
 if cleared_toks
-else f"â  â CLEARING (turn {turn}): applied"
+else f"│  ✂ CLEARING (turn {turn}): applied"
 )
 # Serialize assistant content, track tool calls and compaction
 serialized: list[dict] = []
@@ -401,13 +401,13 @@ events.append({"turn": turn, "kind": "compaction", "summary": block.content})
 compaction_this_turn = True
 if verbose:
 print(
-f"â  â COMPACTION (turn {turn}): "
+f"│  ⊟ COMPACTION (turn {turn}): "
 f"~{count_tokens(block.content):,}-token summary replaces prior turns"
 )
 messages.append({"role": "assistant", "content": serialized})
 if not tool_calls:
 if verbose and not compaction_this_turn:
-print(f"â  turn {turn:2d}  ctx={total_in:>7,}  (final answer)")
+print(f"│  turn {turn:2d}  ctx={total_in:>7,}  (final answer)")
 break
 # Execute tools, collecting result sizes so the verbose print
 # can show how much each call added to context
@@ -431,20 +431,20 @@ if verbose and not compaction_this_turn:
 # Header with context size, then one line per tool call with
 # its argument and approximate result size (so you can see
 # which calls are responsible for the next turn's ctx jump)
-print(f"â  turn {turn:2d}  ctx={total_in:>7,}")
+print(f"│  turn {turn:2d}  ctx={total_in:>7,}")
 for (name, tinput), rsize in zip(turn_tool_calls, result_sizes, strict=False):
-size_note = f"  â ~{rsize // 4:,} tok" if rsize > 200 else ""
-print(f"â            {name:<16} {_format_tool_arg(name, tinput)}{size_note}")
+size_note = f"  → ~{rsize // 4:,} tok" if rsize > 200 else ""
+print(f"│            {name:<16} {_format_tool_arg(name, tinput)}{size_note}")
 if verbose:
 if token_trajectory:
 peak = max(t for _, t in token_trajectory)
-status = "â  HIT CONTEXT LIMIT" if hit_limit else "completed"
+status = "⚠ HIT CONTEXT LIMIT" if hit_limit else "completed"
 print(
-f"ââ {status}: {len(token_trajectory)} turns, peak ctx {peak:,}, "
+f"└─ {status}: {len(token_trajectory)} turns, peak ctx {peak:,}, "
 f"final ctx {token_trajectory[-1][1]:,}, {len(events)} context event(s)\n"
 )
 else:
-print("ââ HIT CONTEXT LIMIT on first turn: 0 turns completed\n")
+print("└─ HIT CONTEXT LIMIT on first turn: 0 turns completed\n")
 return SessionResult(
 messages, notes, token_trajectory, events, tool_counts, file_reads, hit_limit, final_text
 )
@@ -492,7 +492,7 @@ print(f"Total file reads across session: {total}")
 print(f"Last clearing event fired at turn {last_clear_turn} (keep={keep})")
 print(f"\nReads cleared from context: {len(cleared_reads)}")
 for turn, path in cleared_reads[:12]:
-print(f"  â turn {turn:2d}: {path}")
+print(f"  ✗ turn {turn:2d}: {path}")
 if len(cleared_reads) > 12:
 print(f"  ... and {len(cleared_reads) - 12} more")
 print(
@@ -500,10 +500,10 @@ f"\nReads still in context (within the keep={keep} window or after "
 f"the last clearing): {len(surviving_reads)}"
 )
 for turn, path in surviving_reads[:6]:
-print(f"  â turn {turn:2d}: {path}")
+print(f"  ✓ turn {turn:2d}: {path}")
 if len(surviving_reads) > 6:
 print(f"  ... and {len(surviving_reads) - 6} more")
-# ââ Plot helpers âââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+# ── Plot helpers ─────────────────────────────────────────────────────────
 def plot_trajectories(
 results: dict[str, SessionResult],
 title: str = "Context size per turn",
@@ -637,32 +637,32 @@ n_turns = len(baseline.token_trajectory)
 print(f"Peak context: {peak:,} tokens across {n_turns} turns")
 print(f"File reads: {baseline.tool_counts.get('read_file', 0)}, Notes: {len(baseline.notes)}")
 if baseline.hit_limit:
-print("\nâ  This run hit the 1M hard limit.")
+print("\n⚠ This run hit the 1M hard limit.")
 else:
 print(
 "\nThe run stayed within the 1M window. The dotted line projects "
 "where continued growth at the same rate would land, capped at 1M."
 )
-î
+
 
 ```
-ââ [baseline]
-â  turn  1  ctx=  1,058
-â            read_file        /research/celegans_review.md  â ~27,465 tok
-â            read_file        /research/drosophila_review.md  â ~27,435 tok
-â            read_file        /research/yeast_review.md  â ~27,320 tok
-â            read_file        /research/killifish_review.md  â ~27,349 tok
-â  turn  2  ctx=166,043
-â            record_finding   "## BATCH 1 NOTES: High-Throughput Model Organisms ..."
-â  turn  3  ctx=168,242
-â            read_file        /research/mouse_review.md  â ~27,390 tok
-â            read_file        /research/zebrafish_review.md  â ~27,363 tok
-â            read_file        /research/nmr_review.md  â ~27,287 tok
-â            read_file        /research/rhesus_review.md  â ~27,285 tok
-â  turn  4  ctx=332,821
-â            record_finding   "## BATCH 2 NOTES: Low-Throughput Model Organisms â..."
-â  turn  5  ctx=335,279  (final answer)
-ââ completed: 5 turns, peak ctx 335,279, final ctx 335,279, 0 context event(s)
+┌─ [baseline]
+│  turn  1  ctx=  1,058
+│            read_file        /research/celegans_review.md  → ~27,465 tok
+│            read_file        /research/drosophila_review.md  → ~27,435 tok
+│            read_file        /research/yeast_review.md  → ~27,320 tok
+│            read_file        /research/killifish_review.md  → ~27,349 tok
+│  turn  2  ctx=166,043
+│            record_finding   "## BATCH 1 NOTES: High-Throughput Model Organisms ..."
+│  turn  3  ctx=168,242
+│            read_file        /research/mouse_review.md  → ~27,390 tok
+│            read_file        /research/zebrafish_review.md  → ~27,363 tok
+│            read_file        /research/nmr_review.md  → ~27,287 tok
+│            read_file        /research/rhesus_review.md  → ~27,285 tok
+│  turn  4  ctx=332,821
+│            record_finding   "## BATCH 2 NOTES: Low-Throughput Model Organisms —..."
+│  turn  5  ctx=335,279  (final answer)
+└─ completed: 5 turns, peak ctx 335,279, final ctx 335,279, 0 context event(s)
 
 Peak context: 335,279 tokens across 5 turns
 File reads: 8, Notes: 2
@@ -670,7 +670,7 @@ File reads: 8, Notes: 2
 The run stayed within the 1M window. The dotted line projects where continued growth at the same rate would land, capped at 1M.
 ```
 
-# ââ What's actually sitting in the context window at the end of the run ââ
+# ── What's actually sitting in the context window at the end of the run ──
 # Walk the message list and bucket everything by type. This is what the
 # model has to attend to on every turn: no hard wall stopped it, but the
 # pile keeps growing and every fact from early turns is buried deeper.
@@ -721,7 +721,7 @@ if baseline.file_reads:
 first_turn, first_path = baseline.file_reads[0]
 doc_name = first_path.split("/")[-1]
 print(f"\nFirst document read: {doc_name} at turn {first_turn}.")
-î
+
 
 ```
 ========================================================================
@@ -807,7 +807,7 @@ if isinstance(m.get("content"), list)
 for b in m["content"]
 if b.get("type") == "tool_use" and b.get("name") == "record_finding"
 )
-print("â  Baseline HIT THE CONTEXT WINDOW LIMIT.")
+print("⚠ Baseline HIT THE CONTEXT WINDOW LIMIT.")
 print(f"  Completed {last_turn} turns before the API rejected the next request.")
 print(f"  Last successful context: {last_ctx:,} tokens")
 print(f"  File reads attempted: {reads_done}")
@@ -817,10 +817,10 @@ print(
 "  The agent stopped mid-task. Without context management, it "
 "cannot continue past this point."
 )
-î
+
 
 ```
-â  Baseline HIT THE CONTEXT WINDOW LIMIT.
+⚠ Baseline HIT THE CONTEXT WINDOW LIMIT.
   Completed 3 turns before the API rejected the next request.
   Last successful context: 168,242 tokens
   File reads attempted: 8
@@ -835,7 +835,7 @@ The primitives below each address this by keeping the working set small enough t
 
 ## Compaction
 
-[Compaction(opens in new tab)](https://platform.claude.com/docs/en/build-with-claude/compaction) is a useful strategy for managing context in long-running conversations: it takes a conversation nearing the context window limit, summarizes its contents, and reinitiates with that summary. This addresses the agent's own reasoning text, user back-and-forth, and decisions made over the course of a session. The specific sequence of actions and exact wording from earlier turns won't be preserved, but the goals, decisions, and major discoveries the agent made are summarized â what the summary retains depends on your compaction prompt, which we cover below.
+[Compaction(opens in new tab)](https://platform.claude.com/docs/en/build-with-claude/compaction) is a useful strategy for managing context in long-running conversations: it takes a conversation nearing the context window limit, summarizes its contents, and reinitiates with that summary. This addresses the agent's own reasoning text, user back-and-forth, and decisions made over the course of a session. The specific sequence of actions and exact wording from earlier turns won't be preserved, but the goals, decisions, and major discoveries the agent made are summarized — what the summary retains depends on your compaction prompt, which we cover below.
 
 At its core, compaction distills the contents of a context window in a high-fidelity manner, enabling the agent to continue with minimal performance degradation. The trade-off is in choosing what the summary must retain versus what it can safely drop: overly aggressive compaction can lose subtle but critical context whose importance only becomes apparent later. The summary preserves key decisions and facts but may drop specific numbers or exact phrasing. It costs inference (the summarizer model runs), but handles all context growth, not just tool results.
 
@@ -858,11 +858,11 @@ bt = block.get("type", "?")
 if bt == "text":
 lines.append(f"[{role}] {block['text']}")
 elif bt == "tool_use":
-lines.append(f"[{role}âtool] {block['name']}({block.get('input', {})})")
+lines.append(f"[{role}→tool] {block['name']}({block.get('input', {})})")
 elif bt == "tool_result":
 body = block.get("content", "")
 body = body if isinstance(body, str) else json.dumps(body)
-lines.append(f"[tool_result] {body[:200]}{'â¦' if len(body) > 200 else ''}")
+lines.append(f"[tool_result] {body[:200]}{'…' if len(body) > 200 else ''}")
 transcript = "\n".join(lines)
 resp = client.messages.create(
 model=model,
@@ -885,11 +885,11 @@ demo_convo = []
 organisms = [
 (
 "C. elegans",
-"18-day median lifespan at 20Â°C. Survival curve takes 4-6 weeks. Automated platforms handle thousands of animals. Genome-wide RNAi by feeding, fast CRISPR knock-ins. ~40% human orthology, no adaptive immunity, post-mitotic soma.",
+"18-day median lifespan at 20°C. Survival curve takes 4-6 weeks. Automated platforms handle thousands of animals. Genome-wide RNAi by feeding, fast CRISPR knock-ins. ~40% human orthology, no adaptive immunity, post-mitotic soma.",
 ),
 (
 "Drosophila",
-"60-80 day median lifespan at 25Â°C. Survival curves take 3-4 months. GAL4/UAS tissue-specific expression, FLP/FRT mosaic analysis, mature CRISPR. ~60% human disease gene orthology. Good for cardiac aging and neurodegeneration models.",
+"60-80 day median lifespan at 25°C. Survival curves take 3-4 months. GAL4/UAS tissue-specific expression, FLP/FRT mosaic analysis, mature CRISPR. ~60% human disease gene orthology. Good for cardiac aging and neurodegeneration models.",
 ),
 (
 "Mouse",
@@ -922,18 +922,18 @@ before_tokens = count_tokens(json.dumps(demo_convo))
 compacted = demo_compact(client, demo_convo, MODEL)
 after_tokens = count_tokens(json.dumps(compacted))
 print(
-f"Conversation size: ~{before_tokens:,} â ~{after_tokens:,} tokens "
+f"Conversation size: ~{before_tokens:,} → ~{after_tokens:,} tokens "
 f"({(before_tokens - after_tokens) / before_tokens:.0%} reduction)"
 if after_tokens < before_tokens
-else f"Conversation size: ~{before_tokens:,} â ~{after_tokens:,} tokens"
+else f"Conversation size: ~{before_tokens:,} → ~{after_tokens:,} tokens"
 )
 print(f"\nSummary produced:\n{compacted[0]['content'][:800]}")
 if len(compacted[0]["content"]) > 800:
 print("...")
-î
+
 
 ```
-Conversation size: ~741 â ~449 tokens (39% reduction)
+Conversation size: ~741 → ~449 tokens (39% reduction)
 
 Summary produced:
 [conversation summary]
@@ -942,15 +942,15 @@ Summary produced:
 ### Key Facts Learned
 | Organism | Lifespan | Study Duration | Human Orthology | Standout Feature |
 |---|---|---|---|---|
-| *C. elegans* | 18-day median | 4â6 weeks | ~40% | Genome-wide RNAi; high throughput |
-| *Drosophila* | 60â80 days | 3â4 months | ~60% | Tissue-specific genetics; cardiac/neuro models |
-| Mouse | 24â30 months | ~3 years | ~85% | Best translational predictor; expensive ($100K+/cohort) |
-| Killifish | 4â6 months | <1 year | ~70% | Shortest-lived vertebrate; thin toolkit |
-| Yeast | ~25 divisions | 1â2 weeks | ~30% | Mechanistic screening; poor translation |
-| Naked mole-rat | >37 years | N/A | â | Negligible senescence; no genetic control |
+| *C. elegans* | 18-day median | 4–6 weeks | ~40% | Genome-wide RNAi; high throughput |
+| *Drosophila* | 60–80 days | 3–4 months | ~60% | Tissue-specific genetics; cardiac/neuro models |
+| Mouse | 24–30 months | ~3 years | ~85% | Best translational predictor; expensive ($100K+/cohort) |
+| Killifish | 4–6 months | <1 year | ~70% | Shortest-lived vertebrate; thin toolkit |
+| Yeast | ~25 divisions | 1–2 weeks | ~30% | Mechanistic screening; poor translation |
+| Naked mole-rat | >37 years | N/A | — | Negligible senescence; no genetic control |
 
 ### Core Tradeoff
-**Throughput â Translational relevance** â
+**Throughput ↔ Translational relevance** —
 ...
 ```
 
@@ -960,9 +960,9 @@ The sample above demonstrates the mechanism: the model produces a condensed vers
 
 Our API provides this natively as the `compact_20260112` context edit. It triggers automatically at a token threshold (minimum 50K), returns a typed `compaction` content block that slots into the conversation natively, and handles tool-use pairing across the summary boundary. When compaction fires, you serialize the compaction block back (`{"type": "compaction", "content": block.content}`) and the API drops everything before it on the next request.
 
-**API Documentation:** [Compaction â platform.claude.com(opens in new tab)](https://platform.claude.com/docs/en/build-with-claude/compaction)
+**API Documentation:** [Compaction — platform.claude.com(opens in new tab)](https://platform.claude.com/docs/en/build-with-claude/compaction)
 
-Here's the research agent running with compaction configured. We set the trigger at 180K so the first batch of reads (~165K) stays under it: the compaction trajectory tracks the baseline through that batch, then diverges when the second batch pushes context past the trigger. Watch for `â COMPACTION` lines in the output and the drop on the plot where the summary replaces the earlier conversation.
+Here's the research agent running with compaction configured. We set the trigger at 180K so the first batch of reads (~165K) stays under it: the compaction trajectory tracks the baseline through that batch, then diverges when the second batch pushes context past the trigger. Watch for `⊟ COMPACTION` lines in the output and the drop on the plot where the summary replaces the earlier conversation.
 
 COMPACTION_TRIGGER = 180_000  # above batch-1's ~165K so the rise is visible before compaction fires
 compaction_run = run_research_session(
@@ -1005,40 +1005,40 @@ f"  Compaction #{i} at turn {ev['turn']}: ~{count_tokens(ev['summary']):,}-token
 baseline_peak = max(t for _, t in baseline.token_trajectory)
 compaction_peak = max(t for _, t in compaction_run.token_trajectory)
 print(
-f"\nâ Baseline climbed to {baseline_peak:,} tokens; compaction kept "
+f"\n→ Baseline climbed to {baseline_peak:,} tokens; compaction kept "
 f"the peak at {compaction_peak:,}. On a smaller context window the "
 f"baseline would have been cut off mid-task; here it completed, but "
 f"every turn paid to process the full pile."
 )
-î
+
 
 ```
-ââ [compaction]
-â  turn  1  ctx=  1,129
-â            read_file        /research/celegans_review.md  â ~27,465 tok
-â            read_file        /research/drosophila_review.md  â ~27,435 tok
-â            read_file        /research/yeast_review.md  â ~27,320 tok
-â            read_file        /research/killifish_review.md  â ~27,349 tok
-â  turn  2  ctx=166,103
-â            record_finding   "## BATCH 1 DETAILED NOTE: High-Throughput Model Or..."
-â  turn  3  ctx=169,164
-â            read_file        /research/mouse_review.md  â ~27,390 tok
-â            read_file        /research/zebrafish_review.md  â ~27,363 tok
-â            read_file        /research/nmr_review.md  â ~27,287 tok
-â            read_file        /research/rhesus_review.md  â ~27,285 tok
-â  â COMPACTION (turn 4): ~2,783-token summary replaces prior turns
-â  turn  5  ctx=  5,635
-â            search_files     'comparative aging model organisms synthesis pipeline translational'
-â  turn  6  ctx=  5,751
-â            search_files     'aging model organism review'
-â  turn  7  ctx=  5,829  (final answer)
-ââ completed: 7 turns, peak ctx 169,164, final ctx 5,829, 1 context event(s)
+┌─ [compaction]
+│  turn  1  ctx=  1,129
+│            read_file        /research/celegans_review.md  → ~27,465 tok
+│            read_file        /research/drosophila_review.md  → ~27,435 tok
+│            read_file        /research/yeast_review.md  → ~27,320 tok
+│            read_file        /research/killifish_review.md  → ~27,349 tok
+│  turn  2  ctx=166,103
+│            record_finding   "## BATCH 1 DETAILED NOTE: High-Throughput Model Or..."
+│  turn  3  ctx=169,164
+│            read_file        /research/mouse_review.md  → ~27,390 tok
+│            read_file        /research/zebrafish_review.md  → ~27,363 tok
+│            read_file        /research/nmr_review.md  → ~27,287 tok
+│            read_file        /research/rhesus_review.md  → ~27,285 tok
+│  ⊟ COMPACTION (turn 4): ~2,783-token summary replaces prior turns
+│  turn  5  ctx=  5,635
+│            search_files     'comparative aging model organisms synthesis pipeline translational'
+│  turn  6  ctx=  5,751
+│            search_files     'aging model organism review'
+│  turn  7  ctx=  5,829  (final answer)
+└─ completed: 7 turns, peak ctx 169,164, final ctx 5,829, 1 context event(s)
 
 Baseline:    completed turn 5, peak 335,279 tokens
 Compaction:  completed turn 7, peak 169,164 tokens, 1 compaction event(s)
   Compaction #1 at turn 4: ~2,783-token summary
 
-â Baseline climbed to 335,279 tokens; compaction kept the peak at 169,164. On a smaller context window the baseline would have been cut off mid-task; here it completed, but every turn paid to process the full pile.
+→ Baseline climbed to 335,279 tokens; compaction kept the peak at 169,164. On a smaller context window the baseline would have been cut off mid-task; here it completed, but every turn paid to process the full pile.
 ```
 
 # What compaction costs: check the summary text directly for a MIX of
@@ -1052,7 +1052,7 @@ print("=" * 70)
 if not compaction_events:
 print("(Compaction did not fire this run; probe skipped)")
 else:
-# Use the last compaction summary â it covers the most history.
+# Use the last compaction summary — it covers the most history.
 last_ev = compaction_events[-1]
 summary_text = last_ev["summary"]
 n_tok = count_tokens(summary_text)
@@ -1075,12 +1075,12 @@ for label, expect in [
 ("HIGH-LEVEL FACTS (expected to survive)", True),
 ("OBSCURE SPECIFICS (expected to be lost)", False),
 ]:
-print(f"ââ {label} ââ")
+print(f"── {label} ──")
 for q, key, exp, surv in results:
 if exp != expect:
 continue
-status = "â in summary" if surv else "â not in summary"
-print(f"  {status:<18} looking for '{key}' â {q}")
+status = "✓ in summary" if surv else "✗ not in summary"
+print(f"  {status:<18} looking for '{key}' — {q}")
 print()
 hl_survived = sum(1 for _, _, e, s in results if e and s)
 hl_total = sum(1 for _, _, e, _ in results if e)
@@ -1096,11 +1096,11 @@ print("=" * 70)
 # the compression directly.
 excerpt = summary_text.strip()
 if len(excerpt) > 600:
-excerpt = excerpt[:600] + "â¦"
+excerpt = excerpt[:600] + "…"
 print("\nExcerpt from the summary (first ~600 chars):\n")
 for line in excerpt.splitlines():
 print(f"  {line}")
-î
+
 
 ```
 ======================================================================
@@ -1110,15 +1110,15 @@ Last compaction at turn 4 produced a ~2,783-token summary. The file content read
 
 Checking the summary text directly for six details: three HIGH-LEVEL facts (central to the task, likely summarized) and three OBSCURE specifics (appendix table cells, unlikely to make the cut).
 
-ââ HIGH-LEVEL FACTS (expected to survive) ââ
-  â in summary       looking for '18' â What is the approximate median lifespan of C. elegans at 20Â°C?
-  â in summary       looking for 'killifish' â Which model organism is the shortest-lived vertebrate used in aging research?
-  â in summary       looking for '60' â Roughly what percentage of human disease genes have Drosophila orthologs?
+── HIGH-LEVEL FACTS (expected to survive) ──
+  ✓ in summary       looking for '18' — What is the approximate median lifespan of C. elegans at 20°C?
+  ✓ in summary       looking for 'killifish' — Which model organism is the shortest-lived vertebrate used in aging research?
+  ✓ in summary       looking for '60' — Roughly what percentage of human disease genes have Drosophila orthologs?
 
-ââ OBSCURE SPECIFICS (expected to be lost) ââ
-  â not in summary   looking for '61' â In the appendix Table A5, what is the I-squared heterogeneity value for the NAD+ precursor intervention?
-  â not in summary   looking for '55' â In appendix Table A2, what was the effect magnitude for the IIS reduction intervention in cohort 2?
-  â not in summary   looking for '0.72' â In appendix Table A7, what is the PhenoAge-like epigenetic clock acceleration ratio under DR for liver tissue?
+── OBSCURE SPECIFICS (expected to be lost) ──
+  ✗ not in summary   looking for '61' — In the appendix Table A5, what is the I-squared heterogeneity value for the NAD+ precursor intervention?
+  ✗ not in summary   looking for '55' — In appendix Table A2, what was the effect magnitude for the IIS reduction intervention in cohort 2?
+  ✗ not in summary   looking for '0.72' — In appendix Table A7, what is the PhenoAge-like epigenetic clock acceleration ratio under DR for liver tissue?
 
 ======================================================================
 RESULT: high-level 3/3 preserved, obscure 0/3 preserved
@@ -1129,15 +1129,15 @@ Excerpt from the summary (first ~600 chars):
   ## Task Overview
   I am a biology research analyst writing a comparative review of model organisms for aging research. The task has three phases:
   1. **BATCH 1 (DONE):** Read and record a note on four high-throughput models (C. elegans, Drosophila, yeast, killifish)
-  2. **BATCH 2 (IN PROGRESS):** Read four low-throughput models (mouse, zebrafish, NMR, rhesus) and record a single note â **FILES HAVE BEEN READ, NOTE NOT YET RECORDED**
+  2. **BATCH 2 (IN PROGRESS):** Read four low-throughput models (mouse, zebrafish, NMR, rhesus) and record a single note — **FILES HAVE BEEN READ, NOTE NOT YET RECORDED**
   3. **FINAL:** Write a comprehensive comparative synthesis contrasting both batches
   
   ---
   
   ## Current State
   
-  ### Batch 1 â COMPLETE
-  - All four files read: `celegans_reviâ¦
+  ### Batch 1 — COMPLETE
+  - All four files read: `celegans_revi…
 ```
 
 ### Analysis
@@ -1154,7 +1154,7 @@ The `instructions` parameter lets you replace the default summarization prompt e
 
 > You have written a partial transcript for the initial task above. Please write a summary of the transcript. The purpose of this summary is to provide continuity so you can continue to make progress towards solving the task in a future context, where the raw history above may not be accessible and will be replaced with this summary. Write down anything that would be helpful, including the state, next steps, learnings etc. You must wrap your summary in a <summary></summary> block.
 
-This helps give you a place to start. However, custom `instructions` don't supplement this prompt â they completely replace it. So if you provide your own, you're responsible for the full framing. The docs' example for a coding context is `"Focus on preserving code snippets, variable names, and technical decisions."`
+This helps give you a place to start. However, custom `instructions` don't supplement this prompt — they completely replace it. So if you provide your own, you're responsible for the full framing. The docs' example for a coding context is `"Focus on preserving code snippets, variable names, and technical decisions."`
 
 For this cookbook's research agent, you might write something that names the specific details the probe above showed are at risk of being lost:
 
@@ -1220,7 +1220,7 @@ cleared = demo_clear_tool_results(demo, keep=1)
 after_tokens = count_tokens(json.dumps(demo))
 print(f"Cleared {cleared} of 3 tool results (keep=1 leaves the most recent)")
 print(
-f"Message-list size: ~{before_tokens:,} â ~{after_tokens:,} tokens "
+f"Message-list size: ~{before_tokens:,} → ~{after_tokens:,} tokens "
 f"({(before_tokens - after_tokens) / before_tokens:.0%} reduction)"
 )
 print()
@@ -1234,23 +1234,23 @@ print(f"\n  [tool_use]  read_file({block['input']['path']})")
 elif block.get("type") == "tool_result":
 body = block["content"]
 if body == "[cleared to save context]":
-print(f"  [tool_result] {body!r}  (â cleared)")
+print(f"  [tool_result] {body!r}  (← cleared)")
 else:
 preview = body[:80].replace("\n", " ")
 print(f"  [tool_result] {preview!r}... (~{count_tokens(body):,} tokens retained)")
-î
+
 
 ```
 Cleared 2 of 3 tool results (keep=1 leaves the most recent)
-Message-list size: ~128,740 â ~43,060 tokens (67% reduction)
+Message-list size: ~128,740 → ~43,060 tokens (67% reduction)
 
 What each tool_result looks like now:
 
   [tool_use]  read_file(/research/celegans_review.md)
-  [tool_result] '[cleared to save context]'  (â cleared)
+  [tool_result] '[cleared to save context]'  (← cleared)
 
   [tool_use]  read_file(/research/drosophila_review.md)
-  [tool_result] '[cleared to save context]'  (â cleared)
+  [tool_result] '[cleared to save context]'  (← cleared)
 
   [tool_use]  read_file(/research/mouse_review.md)
   [tool_result] '# Model Organism Review: Mus musculus in Aging Research  The laboratory mouse is'... (~41,155 tokens retained)
@@ -1264,9 +1264,9 @@ Our API provides this natively as the `clear_tool_uses_20250919` context edit. I
 
 > There's also clear_thinking_20251015 for extended-thinking blocks. Same config shape, different type . It must be the first entry in the edits array if you're using both.
 
-**API Documentation:** [Context editing â platform.claude.com(opens in new tab)](https://platform.claude.com/docs/en/build-with-claude/context-editing)
+**API Documentation:** [Context editing — platform.claude.com(opens in new tab)](https://platform.claude.com/docs/en/build-with-claude/context-editing)
 
-Here's the research agent running with clearing enabled. The baseline's context climbed with every file read; clearing keeps this run bounded by dropping old tool results whenever context climbs past the trigger. Watch for `â CLEARING` lines in the output; dashed vertical lines on the plot mark each firing.
+Here's the research agent running with clearing enabled. The baseline's context climbed with every file read; clearing keeps this run bounded by dropping old tool results whenever context climbs past the trigger. Watch for `✂ CLEARING` lines in the output; dashed vertical lines on the plot mark each firing.
 
 CLEARING_KEEP = 4  # How many most-recent tool results survive each clearing
 clearing_run = run_research_session(
@@ -1304,7 +1304,7 @@ f"turn {clearing_turns}, peak {max(t for _, t in clearing_run.token_trajectory):
 baseline_peak = max(t for _, t in baseline.token_trajectory)
 clearing_peak = max(t for _, t in clearing_run.token_trajectory)
 print(
-f"\nâ Baseline climbed to {baseline_peak:,} tokens; clearing kept "
+f"\n→ Baseline climbed to {baseline_peak:,} tokens; clearing kept "
 f"the peak at {clearing_peak:,}. On a smaller context window the "
 f"baseline would have been cut off; here both completed, but the "
 f"baseline was attending to far more on every turn."
@@ -1314,39 +1314,39 @@ print(
 f"File reads: baseline={baseline.tool_counts.get('read_file', 0)}, "
 f"clearing={clearing_run.tool_counts.get('read_file', 0)}"
 )
-î
+
 
 ```
-ââ [clearing]
-â  turn  1  ctx=  1,058
-â            read_file        /research/celegans_review.md  â ~27,465 tok
-â            read_file        /research/drosophila_review.md  â ~27,435 tok
-â            read_file        /research/yeast_review.md  â ~27,320 tok
-â            read_file        /research/killifish_review.md  â ~27,349 tok
-â  turn  2  ctx=166,043
-â            record_finding   "## BATCH 1 NOTES: High-Throughput Model Organisms ..."
-â  turn  3  ctx=169,211
-â            read_file        /research/mouse_review.md  â ~27,390 tok
-â            read_file        /research/zebrafish_review.md  â ~27,363 tok
-â            read_file        /research/nmr_review.md  â ~27,287 tok
-â            read_file        /research/rhesus_review.md  â ~27,285 tok
-â  â CLEARING (turn 4): 4 tool results cleared, ~163,817 tokens freed
-â  turn  4  ctx=169,174
-â            record_finding   ""
-â  â CLEARING (turn 5): 4 tool results cleared, ~163,811 tokens freed
-â  turn  5  ctx=169,255
-â            record_finding   ""
-â  â CLEARING (turn 6): 4 tool results cleared, ~163,807 tokens freed
-â  turn  6  ctx=169,313
-â            record_finding   "## BATCH 2 NOTES: Low-Throughput Model Organisms (..."
-â  â CLEARING (turn 7): 4 tool results cleared, ~162,930 tokens freed
-â  turn  7  ctx=173,137  (final answer)
-ââ completed: 7 turns, peak ctx 173,137, final ctx 173,137, 4 context event(s)
+┌─ [clearing]
+│  turn  1  ctx=  1,058
+│            read_file        /research/celegans_review.md  → ~27,465 tok
+│            read_file        /research/drosophila_review.md  → ~27,435 tok
+│            read_file        /research/yeast_review.md  → ~27,320 tok
+│            read_file        /research/killifish_review.md  → ~27,349 tok
+│  turn  2  ctx=166,043
+│            record_finding   "## BATCH 1 NOTES: High-Throughput Model Organisms ..."
+│  turn  3  ctx=169,211
+│            read_file        /research/mouse_review.md  → ~27,390 tok
+│            read_file        /research/zebrafish_review.md  → ~27,363 tok
+│            read_file        /research/nmr_review.md  → ~27,287 tok
+│            read_file        /research/rhesus_review.md  → ~27,285 tok
+│  ✂ CLEARING (turn 4): 4 tool results cleared, ~163,817 tokens freed
+│  turn  4  ctx=169,174
+│            record_finding   ""
+│  ✂ CLEARING (turn 5): 4 tool results cleared, ~163,811 tokens freed
+│  turn  5  ctx=169,255
+│            record_finding   ""
+│  ✂ CLEARING (turn 6): 4 tool results cleared, ~163,807 tokens freed
+│  turn  6  ctx=169,313
+│            record_finding   "## BATCH 2 NOTES: Low-Throughput Model Organisms (..."
+│  ✂ CLEARING (turn 7): 4 tool results cleared, ~162,930 tokens freed
+│  turn  7  ctx=173,137  (final answer)
+└─ completed: 7 turns, peak ctx 173,137, final ctx 173,137, 4 context event(s)
 
 Baseline:  completed turn 5, peak 335,279 tokens
 Clearing:  completed turn 7, peak 173,137 tokens
 
-â Baseline climbed to 335,279 tokens; clearing kept the peak at 173,137. On a smaller context window the baseline would have been cut off; here both completed, but the baseline was attending to far more on every turn.
+→ Baseline climbed to 335,279 tokens; clearing kept the peak at 173,137. On a smaller context window the baseline would have been cut off; here both completed, but the baseline was attending to far more on every turn.
 
 Clearing events: 4
 File reads: baseline=8, clearing=8
@@ -1363,7 +1363,7 @@ print(
 "information is re-fetchable, but the original read is no longer "
 "visible in context."
 )
-î
+
 
 ```
 ============================================================
@@ -1373,16 +1373,16 @@ Total file reads across session: 8
 Last clearing event fired at turn 7 (keep=4)
 
 Reads cleared from context: 7
-  â turn  1: /research/celegans_review.md
-  â turn  1: /research/drosophila_review.md
-  â turn  1: /research/yeast_review.md
-  â turn  1: /research/killifish_review.md
-  â turn  3: /research/mouse_review.md
-  â turn  3: /research/zebrafish_review.md
-  â turn  3: /research/nmr_review.md
+  ✗ turn  1: /research/celegans_review.md
+  ✗ turn  1: /research/drosophila_review.md
+  ✗ turn  1: /research/yeast_review.md
+  ✗ turn  1: /research/killifish_review.md
+  ✗ turn  3: /research/mouse_review.md
+  ✗ turn  3: /research/zebrafish_review.md
+  ✗ turn  3: /research/nmr_review.md
 
 Reads still in context (within the keep=4 window or after the last clearing): 1
-  â turn  3: /research/rhesus_review.md
+  ✓ turn  3: /research/rhesus_review.md
 
 The cleared reads above are gone from the conversation. If the agent needs that content again, it must call read_file again; the information is re-fetchable, but the original read is no longer visible in context.
 ```
@@ -1435,7 +1435,7 @@ store.save(
 # In "session 2", you'd inject these into the first prompt:
 preamble = "\n".join(f"- {k}: {store.load(k)}" for k in store.keys())
 print(f"Session-2 opening prompt would include:\n\nPrior research notes:\n{preamble}")
-î
+
 
 ```
 Session-2 opening prompt would include:
@@ -1451,7 +1451,7 @@ The sample above shows the pattern, but it puts you in charge of deciding what t
 
 Our API provides this natively as the `memory_20250818` tool. The model decides what and when to save as part of its tool-use loop, an auto-injected system prompt establishes the protocol ("always view your memory directory before doing anything else"), and the tool offers full file operations rather than key-value. This is a client-side tool: the API provides the protocol, you implement the file backend.
 
-**API Documentation:** [Memory tool â platform.claude.com(opens in new tab)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
+**API Documentation:** [Memory tool — platform.claude.com(opens in new tab)](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)
 
 Here's a complete handler implementing all six commands.
 
@@ -1539,7 +1539,7 @@ def _rename(self, old_path: str, new_path: str) -> str:
 old_p, new_p = self._resolve(old_path), self._resolve(new_path)
 new_p.parent.mkdir(parents=True, exist_ok=True)
 old_p.rename(new_p)
-return f"Renamed {old_path} â {new_path}"
+return f"Renamed {old_path} → {new_path}"
 > Security note: the _resolve method guards against path traversal ( ../../etc/passwd ). In production you'd also want to cap file sizes and total directory size. See the Memory Cookbook (opens in new tab) for deeper memory patterns.
 
 ### Demonstrating the benefit
@@ -1570,55 +1570,55 @@ print("What Session 1 wrote to /memories:")
 print("=" * 60)
 for f in sorted(memory.base.iterdir()):
 content = f.read_text()
-print(f"\nâ¸ {f.name} (~{count_tokens(content):,} tokens)")
+print(f"\n▸ {f.name} (~{count_tokens(content):,} tokens)")
 for line in content.split("\n")[:10]:
 print(f"  {line}")
 if len(content.split("\n")) > 10:
 print("  ...")
-î
+
 
 ```
-ââ [memory/s1]
-â  turn  1  ctx=  1,941
-â            memory           view /memories
-â  turn  2  ctx=  2,025
-â            search_files     'C. elegans aging lifespan'
-â            search_files     'mouse aging model organism'
-â            search_files     'killifish aging'
-â            search_files     'yeast aging replicative chronological'
-â  turn  3  ctx=  2,386
-â            search_files     'aging model organism review'
-â            search_files     'lifespan genetics'
-â  turn  4  ctx=  2,576
-â            search_files     'review'  â ~205 tok
-â            search_files     'organism'  â ~205 tok
-â  turn  5  ctx=  3,296
-â            read_file        /research/celegans_review.md  â ~27,465 tok
-â            read_file        /research/mouse_review.md  â ~27,390 tok
-â            read_file        /research/killifish_review.md  â ~27,349 tok
-â            read_file        /research/yeast_review.md  â ~27,320 tok
-â  turn  6  ctx=168,218
-â            memory           create /memories/aging_model_organisms_comparison.md
-â  turn  7  ctx=171,354
-â            record_finding   "Four aging model organism reviews fully read and s..."
-â  turn  8  ctx=171,935  (final answer)
-ââ completed: 8 turns, peak ctx 171,935, final ctx 171,935, 0 context event(s)
+┌─ [memory/s1]
+│  turn  1  ctx=  1,941
+│            memory           view /memories
+│  turn  2  ctx=  2,025
+│            search_files     'C. elegans aging lifespan'
+│            search_files     'mouse aging model organism'
+│            search_files     'killifish aging'
+│            search_files     'yeast aging replicative chronological'
+│  turn  3  ctx=  2,386
+│            search_files     'aging model organism review'
+│            search_files     'lifespan genetics'
+│  turn  4  ctx=  2,576
+│            search_files     'review'  → ~205 tok
+│            search_files     'organism'  → ~205 tok
+│  turn  5  ctx=  3,296
+│            read_file        /research/celegans_review.md  → ~27,465 tok
+│            read_file        /research/mouse_review.md  → ~27,390 tok
+│            read_file        /research/killifish_review.md  → ~27,349 tok
+│            read_file        /research/yeast_review.md  → ~27,320 tok
+│  turn  6  ctx=168,218
+│            memory           create /memories/aging_model_organisms_comparison.md
+│  turn  7  ctx=171,354
+│            record_finding   "Four aging model organism reviews fully read and s..."
+│  turn  8  ctx=171,935  (final answer)
+└─ completed: 8 turns, peak ctx 171,935, final ctx 171,935, 0 context event(s)
 
 ============================================================
 What Session 1 wrote to /memories:
 ============================================================
 
-â¸ aging_model_organisms_comparison.md (~2,999 tokens)
+▸ aging_model_organisms_comparison.md (~2,999 tokens)
   # Comparative Notes: Four Model Organisms in Aging Research
   ## Source files read: /research/celegans_review.md, mouse_review.md, killifish_review.md, yeast_review.md
-  ## Session status: COMPLETE â all four reviews read, notes synthesised
+  ## Session status: COMPLETE — all four reviews read, notes synthesised
   
   ---
   
   ## 1. C. elegans (Caenorhabditis elegans)
   
   ### Lifespan
-  - Wild-type median: ~18 days at 20Â°C (N2 strain)
+  - Wild-type median: ~18 days at 20°C (N2 strain)
   ...
 ```
 
@@ -1639,42 +1639,42 @@ memory_handler=empty_memory,
 max_turns=12,
 label="memory/s2-without",
 )
-î
+
 
 ```
-ââ [memory/s2-without]
-â  turn  1  ctx=  1,952
-â            memory           view /memories
-â  turn  2  ctx=  2,056
-â            search_files     'C. elegans aging model organism'
-â            search_files     'Drosophila aging model organism'
-â            search_files     'yeast aging model organism'
-â            search_files     'killifish aging model organism'
-â  turn  3  ctx=  2,415
-â            search_files     'aging model organism lifespan'
-â            search_files     'mouse aging research'
-â            search_files     'naked mole-rat longevity'
-â            search_files     'rhesus macaque aging'
-â  turn  4  ctx=  2,755
-â            search_files     'model organism'  â ~205 tok
-â            search_files     'aging research review'
-â            search_files     'lifespan genetics'
-â  turn  5  ctx=  3,277
-â            read_file        /research/celegans_review.md  â ~27,465 tok
-â            read_file        /research/drosophila_review.md  â ~27,435 tok
-â            read_file        /research/yeast_review.md  â ~27,320 tok
-â            read_file        /research/killifish_review.md  â ~27,349 tok
-â  turn  6  ctx=168,250
-â            read_file        /research/mouse_review.md  â ~27,390 tok
-â            read_file        /research/zebrafish_review.md  â ~27,363 tok
-â            read_file        /research/nmr_review.md  â ~27,287 tok
-â            read_file        /research/rhesus_review.md  â ~27,285 tok
-â  turn  7  ctx=332,824
-â            memory           create /memories/organism_notes.md
-â  turn  8  ctx=333,872
-â            record_finding   "All 8 organism review documents read and key facts..."
-â  turn  9  ctx=333,977  (final answer)
-ââ completed: 9 turns, peak ctx 333,977, final ctx 333,977, 0 context event(s)
+┌─ [memory/s2-without]
+│  turn  1  ctx=  1,952
+│            memory           view /memories
+│  turn  2  ctx=  2,056
+│            search_files     'C. elegans aging model organism'
+│            search_files     'Drosophila aging model organism'
+│            search_files     'yeast aging model organism'
+│            search_files     'killifish aging model organism'
+│  turn  3  ctx=  2,415
+│            search_files     'aging model organism lifespan'
+│            search_files     'mouse aging research'
+│            search_files     'naked mole-rat longevity'
+│            search_files     'rhesus macaque aging'
+│  turn  4  ctx=  2,755
+│            search_files     'model organism'  → ~205 tok
+│            search_files     'aging research review'
+│            search_files     'lifespan genetics'
+│  turn  5  ctx=  3,277
+│            read_file        /research/celegans_review.md  → ~27,465 tok
+│            read_file        /research/drosophila_review.md  → ~27,435 tok
+│            read_file        /research/yeast_review.md  → ~27,320 tok
+│            read_file        /research/killifish_review.md  → ~27,349 tok
+│  turn  6  ctx=168,250
+│            read_file        /research/mouse_review.md  → ~27,390 tok
+│            read_file        /research/zebrafish_review.md  → ~27,363 tok
+│            read_file        /research/nmr_review.md  → ~27,287 tok
+│            read_file        /research/rhesus_review.md  → ~27,285 tok
+│  turn  7  ctx=332,824
+│            memory           create /memories/organism_notes.md
+│  turn  8  ctx=333,872
+│            record_finding   "All 8 organism review documents read and key facts..."
+│  turn  9  ctx=333,977  (final answer)
+└─ completed: 9 turns, peak ctx 333,977, final ctx 333,977, 0 context event(s)
 ```
 
 # Session 2 WITH memory: same follow-up task, but with access to Session 1's files
@@ -1704,38 +1704,38 @@ result = block.get("content", "")
 if isinstance(result, str) and len(result) > 20:
 # Show a preview of what was read
 preview = result[:350].replace("\n", "\n  ")
-print(f"  â {preview}{'...' if len(result) > 350 else ''}")
-î
+print(f"  └ {preview}{'...' if len(result) > 350 else ''}")
+
 
 ```
-ââ [memory/s2-with]
-â  turn  1  ctx=  1,952
-â            memory           view /memories
-â  turn  2  ctx=  2,043
-â            memory           view /memories/aging_model_organisms_comparison.md  â ~2,707 tok
-â  turn  3  ctx=  5,737
-â            read_file        /research/drosophila_review.md  â ~27,435 tok
-â            read_file        /research/zebrafish_review.md  â ~27,363 tok
-â            read_file        /research/nmr_review.md  â ~27,287 tok
-â            read_file        /research/rhesus_review.md  â ~27,285 tok
-â  turn  4  ctx=170,401
-â            memory           str_replace /memories/aging_model_organisms_comparison.md
-â  turn  5  ctx=172,415
-â            record_finding   "All eight model organism reviews fully read and sy..."
-â  turn  6  ctx=172,623  (final answer)
-ââ completed: 6 turns, peak ctx 172,623, final ctx 172,623, 0 context event(s)
+┌─ [memory/s2-with]
+│  turn  1  ctx=  1,952
+│            memory           view /memories
+│  turn  2  ctx=  2,043
+│            memory           view /memories/aging_model_organisms_comparison.md  → ~2,707 tok
+│  turn  3  ctx=  5,737
+│            read_file        /research/drosophila_review.md  → ~27,435 tok
+│            read_file        /research/zebrafish_review.md  → ~27,363 tok
+│            read_file        /research/nmr_review.md  → ~27,287 tok
+│            read_file        /research/rhesus_review.md  → ~27,285 tok
+│  turn  4  ctx=170,401
+│            memory           str_replace /memories/aging_model_organisms_comparison.md
+│  turn  5  ctx=172,415
+│            record_finding   "All eight model organism reviews fully read and sy..."
+│  turn  6  ctx=172,623  (final answer)
+└─ completed: 6 turns, peak ctx 172,623, final ctx 172,623, 0 context event(s)
 
 ============================================================
 What Session 2 (with memory) read from /memories:
 ============================================================
 
 [memory view] /memories
-  â aging_model_organisms_comparison.md
+  └ aging_model_organisms_comparison.md
 
 [memory view] /memories/aging_model_organisms_comparison.md
-  â    1	# Comparative Notes: Four Model Organisms in Aging Research
+  └    1	# Comparative Notes: Four Model Organisms in Aging Research
      2	## Source files read: /research/celegans_review.md, mouse_review.md, killifish_review.md, yeast_review.md
-     3	## Session status: COMPLETE â all four reviews read, notes synthesised
+     3	## Session status: COMPLETE — all four reviews read, notes synthesised
      4	
      5	---
      6	
@@ -1743,25 +1743,25 @@ What Session 2 (with memory) read from /memories:
      8	
      9	### Lifespan
     10	-...
-  â # Model Organism Review: Drosophila melanogaster in Aging Research
+  └ # Model Organism Review: Drosophila melanogaster in Aging Research
   
   Drosophila melanogaster, the common fruit fly, has been a genetic model for
   over a century and an aging model since Pearl's demographic work in the
   1920s. It occupies a useful middle ground: more complex than C. elegans
   (tissue diversity, a functional heart, behavioral repertoire) ...
-  â # Model Organism Review: Danio rerio (Zebrafish) in Aging Research
+  └ # Model Organism Review: Danio rerio (Zebrafish) in Aging Research
   
   Zebrafish are a vertebrate model with particular strengths in developmental
   biology and regeneration that have been increasingly adopted for aging
   research over the past decade. Their transparent larvae and high fecundity
   make them competitive with invertebrates for some screening ...
-  â # Model Organism Review: Heterocephalus glaber (Naked Mole-Rat)
+  └ # Model Organism Review: Heterocephalus glaber (Naked Mole-Rat)
   
   The naked mole-rat is an eusocial rodent from East African burrows with a
   maximum lifespan exceeding 30 years, roughly ten times that of a similarly
   sized mouse. It is studied as a model of exceptional longevity rather than
   as a general aging model: the question is what makes it long-...
-  â # Model Organism Review: Macaca mulatta (Rhesus Macaque)
+  └ # Model Organism Review: Macaca mulatta (Rhesus Macaque)
   
   Rhesus macaques are the primary non-human primate model for aging research.
   With a maximum lifespan of ~40 years and physiology closely mirroring human,
@@ -1797,17 +1797,17 @@ f"peak ctx {max(t for _, t in memory_s2.token_trajectory):,}"
 if s2_with_reads < s2_without_reads:
 saved = s2_without_reads - s2_with_reads
 print(
-f"\nâ Memory saved {saved} file read(s): the agent pulled Session 1's "
+f"\n→ Memory saved {saved} file read(s): the agent pulled Session 1's "
 "findings from /memories instead of re-reading the source documents."
 )
 elif s2_with_reads == 0 and s2_with_mem > 0:
 print(
-"\nâ Session 2 with memory completed using only /memories; "
+"\n→ Session 2 with memory completed using only /memories; "
 "no source-document re-reads needed."
 )
 else:
 print(
-"\nâ Read counts are similar this run. The benefit depends on how "
+"\n→ Read counts are similar this run. The benefit depends on how "
 "comprehensive Session 1's notes were and how the agent chose to use them."
 )
 print(
@@ -1816,14 +1816,14 @@ print(
 "notes, Session 2 would fall back to re-reading source documents. "
 "Memory's value depends on the agent's judgment about what to write."
 )
-î
+
 
 ```
 Session 2 comparison:
   Without memory: 8 file reads, 2 memory ops, peak ctx 333,977
   With memory:    4 file reads, 3 memory ops, peak ctx 172,623
 
-â Memory saved 4 file read(s): the agent pulled Session 1's findings from /memories instead of re-reading the source documents.
+→ Memory saved 4 file read(s): the agent pulled Session 1's findings from /memories instead of re-reading the source documents.
 
 This comparison shows memory working well because Session 1's notes were comprehensive. If Session 1 had saved sparse or poorly organized notes, Session 2 would fall back to re-reading source documents. Memory's value depends on the agent's judgment about what to write.
 ```
@@ -1879,7 +1879,7 @@ ev_parts.append(f"{n_clear} clearing")
 if n_compact:
 ev_parts.append(f"{n_compact} compaction")
 print(f"  {name:<18} {status:<18} {', '.join(ev_parts) if ev_parts else 'none'}")
-î
+
 
 ```
 Run                  Status             Context events
@@ -1941,52 +1941,52 @@ memory_handler=combo_memory,
 max_turns=20,
 label="all-three",
 )
-î
+
 
 ```
-ââ [all-three]
-â  turn  1  ctx=  2,106
-â            memory           view /memories
-â  turn  2  ctx=  2,206
-â            read_file        /research/celegans_review.md  â ~27,465 tok
-â            read_file        /research/drosophila_review.md  â ~27,435 tok
-â            read_file        /research/yeast_review.md  â ~27,320 tok
-â            read_file        /research/killifish_review.md  â ~27,349 tok
-â  turn  3  ctx=167,185
-â            memory           create /memories/batch1_notes.md
-â  turn  4  ctx=169,938
-â            read_file        /research/mouse_review.md  â ~27,390 tok
-â            read_file        /research/zebrafish_review.md  â ~27,363 tok
-â            read_file        /research/nmr_review.md  â ~27,287 tok
-â            read_file        /research/rhesus_review.md  â ~27,285 tok
-â  â CLEARING (turn 5): 2 tool results cleared, ~81,993 tokens freed
-â  â COMPACTION (turn 5): ~2,839-token summary replaces prior turns
-â  â CLEARING (turn 6): 2 tool results cleared, ~81,810 tokens freed
-â  turn  6  ctx=  4,901
-â            memory           view /memories/batch1_notes.md  â ~2,370 tok
-â  â CLEARING (turn 7): 2 tool results cleared, ~81,683 tokens freed
-â  turn  7  ctx=  8,121
-â            memory           create /memories/batch2_notes.md
-â  â CLEARING (turn 8): 2 tool results cleared, ~81,508 tokens freed
-â  turn  8  ctx= 10,524
-â            memory           create /memories/comparative_summary.md
-â  â CLEARING (turn 9): 2 tool results cleared, ~81,413 tokens freed
-â  turn  9  ctx= 12,799
-â            search_files     'translational relevance aging pipeline'
-â            search_files     'lifespan maximum cohort size intervention'
-â  â CLEARING (turn 10): 4 tool results cleared, ~162,379 tokens freed
-â  turn 10  ctx= 13,096
-â            search_files     'yeast replicative lifespan'
-â            search_files     'rhesus macaque caloric restriction'
-â  â CLEARING (turn 11): 4 tool results cleared, ~162,371 tokens freed
-â  turn 11  ctx= 13,290
-â            record_finding   "All 8 model organisms reviewed and compared. Notes..."
-â  â CLEARING (turn 12): 4 tool results cleared, ~162,337 tokens freed
-â  turn 12  ctx= 13,461
-â            memory           str_replace /memories/comparative_summary.md
-â  â CLEARING (turn 13): 4 tool results cleared, ~162,331 tokens freed
-â  turn 13  ctx= 13,749  (final answer)
-ââ completed: 13 turns, peak ctx 169,938, final ctx 13,749, 10 context event(s)
+┌─ [all-three]
+│  turn  1  ctx=  2,106
+│            memory           view /memories
+│  turn  2  ctx=  2,206
+│            read_file        /research/celegans_review.md  → ~27,465 tok
+│            read_file        /research/drosophila_review.md  → ~27,435 tok
+│            read_file        /research/yeast_review.md  → ~27,320 tok
+│            read_file        /research/killifish_review.md  → ~27,349 tok
+│  turn  3  ctx=167,185
+│            memory           create /memories/batch1_notes.md
+│  turn  4  ctx=169,938
+│            read_file        /research/mouse_review.md  → ~27,390 tok
+│            read_file        /research/zebrafish_review.md  → ~27,363 tok
+│            read_file        /research/nmr_review.md  → ~27,287 tok
+│            read_file        /research/rhesus_review.md  → ~27,285 tok
+│  ✂ CLEARING (turn 5): 2 tool results cleared, ~81,993 tokens freed
+│  ⊟ COMPACTION (turn 5): ~2,839-token summary replaces prior turns
+│  ✂ CLEARING (turn 6): 2 tool results cleared, ~81,810 tokens freed
+│  turn  6  ctx=  4,901
+│            memory           view /memories/batch1_notes.md  → ~2,370 tok
+│  ✂ CLEARING (turn 7): 2 tool results cleared, ~81,683 tokens freed
+│  turn  7  ctx=  8,121
+│            memory           create /memories/batch2_notes.md
+│  ✂ CLEARING (turn 8): 2 tool results cleared, ~81,508 tokens freed
+│  turn  8  ctx= 10,524
+│            memory           create /memories/comparative_summary.md
+│  ✂ CLEARING (turn 9): 2 tool results cleared, ~81,413 tokens freed
+│  turn  9  ctx= 12,799
+│            search_files     'translational relevance aging pipeline'
+│            search_files     'lifespan maximum cohort size intervention'
+│  ✂ CLEARING (turn 10): 4 tool results cleared, ~162,379 tokens freed
+│  turn 10  ctx= 13,096
+│            search_files     'yeast replicative lifespan'
+│            search_files     'rhesus macaque caloric restriction'
+│  ✂ CLEARING (turn 11): 4 tool results cleared, ~162,371 tokens freed
+│  turn 11  ctx= 13,290
+│            record_finding   "All 8 model organisms reviewed and compared. Notes..."
+│  ✂ CLEARING (turn 12): 4 tool results cleared, ~162,337 tokens freed
+│  turn 12  ctx= 13,461
+│            memory           str_replace /memories/comparative_summary.md
+│  ✂ CLEARING (turn 13): 4 tool results cleared, ~162,331 tokens freed
+│  turn 13  ctx= 13,749  (final answer)
+└─ completed: 13 turns, peak ctx 169,938, final ctx 13,749, 10 context event(s)
 ```
 
 # Build a timeline showing when each primitive activated over the session
@@ -2009,11 +2009,11 @@ mem_call_turns.add(turn)
 for t, ctx in combo_run.token_trajectory:
 markers = []
 if t in clear_turns:
-markers.append("â CLEARING")
+markers.append("✂ CLEARING")
 if t in compact_turns:
-markers.append("â COMPACTION")
+markers.append("⊟ COMPACTION")
 if t in mem_call_turns:
-markers.append("â memory")
+markers.append("◇ memory")
 marker_str = "  " + "  ".join(markers) if markers else ""
 print(f"  turn {t:2d}  ctx={ctx:>7,}{marker_str}")
 # Summary of what each primitive did
@@ -2021,39 +2021,39 @@ n_clearing = len(clear_turns)
 n_compaction = len(compact_turns)
 n_memory_calls = combo_run.tool_counts.get("memory", 0)
 mem_files = sorted(combo_memory.base.iterdir())
-print("\n" + "â" * 70)
+print("\n" + "─" * 70)
 print("What each primitive did this session:")
-print(f"\n  â Tool-result clearing fired {n_clearing} time(s)")
+print(f"\n  ✂ Tool-result clearing fired {n_clearing} time(s)")
 print(
-f"    â Dropped old tool results to keep context capped at ~{max(t for _, t in combo_run.token_trajectory):,} tokens"
+f"    → Dropped old tool results to keep context capped at ~{max(t for _, t in combo_run.token_trajectory):,} tokens"
 )
 print(
-f"    â {combo_run.tool_counts.get('read_file', 0)} file reads total "
+f"    → {combo_run.tool_counts.get('read_file', 0)} file reads total "
 f"(vs baseline's {baseline.tool_counts.get('read_file', 0)}); some were re-fetches after context was reset"
 )
 if n_compaction > 0:
-print(f"\n  â Compaction fired {n_compaction} time(s)")
+print(f"\n  ⊟ Compaction fired {n_compaction} time(s)")
 for ev in combo_run.events:
 if ev["kind"] == "compaction":
 print(
-f"    â At turn {ev['turn']}: replaced prior conversation with ~{count_tokens(ev['summary']):,}-token summary"
+f"    → At turn {ev['turn']}: replaced prior conversation with ~{count_tokens(ev['summary']):,}-token summary"
 )
 else:
 print(
-f"\n  â Compaction did not fire (clearing kept context below the {COMBO_COMPACTION_TRIGGER:,} trigger)"
+f"\n  ⊟ Compaction did not fire (clearing kept context below the {COMBO_COMPACTION_TRIGGER:,} trigger)"
 )
 print(
-f"\n  â Memory tool called {n_memory_calls} time(s), wrote {len(mem_files)} file(s) to /memories"
+f"\n  ◇ Memory tool called {n_memory_calls} time(s), wrote {len(mem_files)} file(s) to /memories"
 )
 for f in mem_files:
 content = f.read_text()
-print(f"    â {f.name} (~{count_tokens(content):,} tokens)")
+print(f"    → {f.name} (~{count_tokens(content):,} tokens)")
 lines = content.split("\n")
 for line in lines[:6]:
 print(f"        {line}")
 if len(lines) > 6:
 print("        ...")
-print("\n" + "â" * 70)
+print("\n" + "─" * 70)
 print(
 f"Peak context: {max(t for _, t in combo_run.token_trajectory):,} tokens "
 f"(vs baseline's {max(t for _, t in baseline.token_trajectory):,})"
@@ -2063,54 +2063,54 @@ print(
 f"Session {'completed' if not combo_run.hit_limit else 'HIT LIMIT'} "
 f"in {len(combo_run.token_trajectory)} turns"
 )
-î
+
 
 ```
 ======================================================================
 SESSION TIMELINE: all three primitives active
 ======================================================================
-  turn  1  ctx=  2,106  â memory
+  turn  1  ctx=  2,106  ◇ memory
   turn  2  ctx=  2,206
-  turn  3  ctx=167,185  â memory
+  turn  3  ctx=167,185  ◇ memory
   turn  4  ctx=169,938
-  turn  5  ctx=  4,798  â CLEARING  â COMPACTION  â memory
-  turn  6  ctx=  4,901  â CLEARING  â memory
-  turn  7  ctx=  8,121  â CLEARING  â memory
-  turn  8  ctx= 10,524  â CLEARING  â memory
-  turn  9  ctx= 12,799  â CLEARING
-  turn 10  ctx= 13,096  â CLEARING
-  turn 11  ctx= 13,290  â CLEARING
-  turn 12  ctx= 13,461  â CLEARING  â memory
-  turn 13  ctx= 13,749  â CLEARING
+  turn  5  ctx=  4,798  ✂ CLEARING  ⊟ COMPACTION  ◇ memory
+  turn  6  ctx=  4,901  ✂ CLEARING  ◇ memory
+  turn  7  ctx=  8,121  ✂ CLEARING  ◇ memory
+  turn  8  ctx= 10,524  ✂ CLEARING  ◇ memory
+  turn  9  ctx= 12,799  ✂ CLEARING
+  turn 10  ctx= 13,096  ✂ CLEARING
+  turn 11  ctx= 13,290  ✂ CLEARING
+  turn 12  ctx= 13,461  ✂ CLEARING  ◇ memory
+  turn 13  ctx= 13,749  ✂ CLEARING
 
-ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+──────────────────────────────────────────────────────────────────────
 What each primitive did this session:
 
-  â Tool-result clearing fired 9 time(s)
-    â Dropped old tool results to keep context capped at ~169,938 tokens
-    â 8 file reads total (vs baseline's 8); some were re-fetches after context was reset
+  ✂ Tool-result clearing fired 9 time(s)
+    → Dropped old tool results to keep context capped at ~169,938 tokens
+    → 8 file reads total (vs baseline's 8); some were re-fetches after context was reset
 
-  â Compaction fired 1 time(s)
-    â At turn 5: replaced prior conversation with ~2,839-token summary
+  ⊟ Compaction fired 1 time(s)
+    → At turn 5: replaced prior conversation with ~2,839-token summary
 
-  â Memory tool called 7 time(s), wrote 3 file(s) to /memories
-    â batch1_notes.md (~2,610 tokens)
-        # Batch 1: High-Throughput Model Organisms â Notes
+  ◇ Memory tool called 7 time(s), wrote 3 file(s) to /memories
+    → batch1_notes.md (~2,610 tokens)
+        # Batch 1: High-Throughput Model Organisms — Notes
         
         ## 1. C. elegans (Caenorhabditis elegans)
         
         ### Lifespan
-        - Wild-type median: ~18 days at 20Â°C (N2 strain)
+        - Wild-type median: ~18 days at 20°C (N2 strain)
         ...
-    â batch2_notes.md (~2,254 tokens)
-        # Batch 2: Vertebrate & Exceptional Longevity Models â Notes
+    → batch2_notes.md (~2,254 tokens)
+        # Batch 2: Vertebrate & Exceptional Longevity Models — Notes
         
         ## 5. Mus musculus (Mouse)
         
         ### Lifespan
-        - Median: ~24â30 months (C57BL/6J); max ~4.5 yrs (Ames dwarf + CR)
+        - Median: ~24–30 months (C57BL/6J); max ~4.5 yrs (Ames dwarf + CR)
         ...
-    â comparative_summary.md (~2,173 tokens)
+    → comparative_summary.md (~2,173 tokens)
         # Comparative Summary: Model Organisms for Aging Research
         
         ## Quick Reference Table
@@ -2119,7 +2119,7 @@ What each primitive did this session:
         |---|---|---|---|---|---|---|
         ...
 
-ââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââââ
+──────────────────────────────────────────────────────────────────────
 Peak context: 169,938 tokens (vs baseline's 335,279)
 Final context: 13,749 tokens
 Session completed in 13 turns

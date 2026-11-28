@@ -1,12 +1,13 @@
 {
-  "schema_version": "1.0",
-  "last_updated_utc": "2026-11-28T10:34:57Z",
+  "schema_version": "1.1",
+  "last_updated_utc": "2026-11-28T11:09:14Z",
   "canonical_llms_txt": "https://platform.claude.com/llms.txt",
   "summary": {
     "total_synced_docs": 165,
     "reference_portals_count": 6,
-    "added_in_last_sync": 165,
-    "updated_in_last_sync": 0,
+    "added_in_last_sync": 0,
+    "updated_in_last_sync": 12,
+    "not_modified_304_in_last_sync": 0,
     "purged_in_last_sync": 0,
     "skipped_inactive_model_pages_count": 10
   },
@@ -17,9 +18,19 @@
       "source": "model-deprecations#status"
     },
     {
+      "model_id": "claude-opus-4-5",
+      "status": "Deprecated",
+      "source": "model-deprecations#alias"
+    },
+    {
       "model_id": "claude-opus-4-5-20251101",
       "status": "Deprecated",
       "source": "model-deprecations#status"
+    },
+    {
+      "model_id": "claude-sonnet-4-5",
+      "status": "Deprecated",
+      "source": "model-deprecations#alias"
     },
     {
       "model_id": "claude-sonnet-4-5-20250929",
@@ -347,8 +358,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics",
       "category": "01-prompt-engineering",
       "sync_mode": "html_article",
-      "content_sha256": "326c698fd5b6c5c5de66ffee0ddb3ec34227c80bb6da2bf61b54b08248600c0d",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "db6720d47717ce41eb797be942c76e3b5b23e60a2b75e5e2fd91ff4e8b0dfb42",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"3fd69c2392247c1cbd795aee27ac10ea\""
     },
     "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5-1.md": {
       "rel_path": "docs/01-prompt-engineering/release-notes__system-prompts__claude-fable-5-1.md",
@@ -757,8 +769,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use",
       "category": "02-models-and-thinking",
       "sync_mode": "html_article",
-      "content_sha256": "f999331657f31ef5c9d8853da55d49f90d8576619ae6c5332a88aa8daf6bbc6a",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "eb4bd936f65316ee6613ed95ed84fb4284b9e334ff60a1090db0ce829c017bc1",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"dcdc0e8d13d1af7dfa65b90d3e918eb5\""
     },
     "docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking.md": {
       "rel_path": "docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking.md",
@@ -767,8 +780,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/extended-thinking-extended-thinking",
       "category": "02-models-and-thinking",
       "sync_mode": "html_article",
-      "content_sha256": "f975fa6824325b4f72511f1a5e4a49e98a3b50904bff9986f9854e23dae326c5",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "93b137c09750474ad24c45684e2826420aee08a9fd17bacad0014746579dcb97",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"f5fd54d025f1f76d83d5fa38a022dd3b\""
     },
     "docs/02-models-and-thinking/models__fable-5-2__migration-guide.md": {
       "rel_path": "docs/02-models-and-thinking/models__fable-5-2__migration-guide.md",
@@ -1537,8 +1551,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/misc-prompt-caching",
       "category": "03-context-and-agents",
       "sync_mode": "html_article",
-      "content_sha256": "60f894ddd1ae8ca78ff0656e4b8fa08713388944e0add9a0c8a3caca81053e18",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "9ea1dcca88234addd217ae896cd98fb686c339a983dc8b98184f89156f68120e",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"ed66321589039dcdda66714da6099f33\""
     },
     "docs/03-context-and-agents/cookbook__misc-session-memory-compaction.md": {
       "rel_path": "docs/03-context-and-agents/cookbook__misc-session-memory-compaction.md",
@@ -1547,8 +1562,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/misc-session-memory-compaction",
       "category": "03-context-and-agents",
       "sync_mode": "html_article",
-      "content_sha256": "522f383ee4610f3bd7e54011dfb7e32803fa4ed9c28267f2a98fea70759f5951",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "32cc08a005e136ce96386d0f7e6876ffe6101cac36af3a4b70144aa4c42d021d",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"eeb808132346e8ad66d4739c4a50d48a\""
     },
     "docs/03-context-and-agents/cookbook__misc-speculative-prompt-caching.md": {
       "rel_path": "docs/03-context-and-agents/cookbook__misc-speculative-prompt-caching.md",
@@ -1557,8 +1573,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/misc-speculative-prompt-caching",
       "category": "03-context-and-agents",
       "sync_mode": "html_article",
-      "content_sha256": "2f41df6edcc3a88d96446bc3f116ea7068eba94102eeb90f8a07b2d11d168860",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "0cf6f9cb2e388b5e6b04db1be0d5ba0398b95457ab7c62c8cc6089225d4a01dd",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"e39a283fea4e45dab861038e9fc38b3f\""
     },
     "docs/03-context-and-agents/cookbook__tool-use-automatic-context-compaction.md": {
       "rel_path": "docs/03-context-and-agents/cookbook__tool-use-automatic-context-compaction.md",
@@ -1567,8 +1584,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction",
       "category": "03-context-and-agents",
       "sync_mode": "html_article",
-      "content_sha256": "18dee5ff3a43f972be1f5e6005fc9e594045c2c259f29d7905d9193f66bba001",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "e76898df8b10e3074658ef94f403bd55f2a9b0b9318749c43f6ce4428c56490b",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"2aa5f81545566a391edd4828acbfd2e3\""
     },
     "docs/03-context-and-agents/cookbook__tool-use-context-engineering-context-engineering-tools.md": {
       "rel_path": "docs/03-context-and-agents/cookbook__tool-use-context-engineering-context-engineering-tools.md",
@@ -1577,8 +1595,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools",
       "category": "03-context-and-agents",
       "sync_mode": "html_article",
-      "content_sha256": "856765ff29a51122bf4ddc81835a2c531c36736733591033be9eb65e3838f43a",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "61af185ee2e34152f2e07c939e68a488b9af54c6444439ee59e122c48379544d",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"838a53f49c02f77bc83bf78aff1446ee\""
     },
     "docs/03-context-and-agents/managed-agents__agent-setup.md": {
       "rel_path": "docs/03-context-and-agents/managed-agents__agent-setup.md",
@@ -1737,8 +1756,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/managed-agents-cma-prompt-versioning-and-rollback",
       "category": "04-tools-and-tutorials",
       "sync_mode": "html_article",
-      "content_sha256": "54c9d51b8f378c86384bdcd297faeb708ae872aba75a0fd5c8debbab8ad61b15",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "8c88e10a440595879c83ed6f4c057fb7a0b4c9684e6bed524c509ef6ec045ca7",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"efb4f1c4409a06fb6dcfef13d1dce343\""
     },
     "docs/04-tools-and-tutorials/cookbook__misc-building-evals.md": {
       "rel_path": "docs/04-tools-and-tutorials/cookbook__misc-building-evals.md",
@@ -1747,8 +1767,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/misc-building-evals",
       "category": "04-tools-and-tutorials",
       "sync_mode": "html_article",
-      "content_sha256": "f14b30c26296b77966ca6cfdf1b604f1f85ed49eaabd945424e8fed680b39227",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "0328de5319eea1b406603b8caded394d5f6bf48bc7371e5a8523d8554d37545a",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"a15d043be2253f9d66cd13ee3611517f\""
     },
     "docs/04-tools-and-tutorials/cookbook__misc-generate-test-cases.md": {
       "rel_path": "docs/04-tools-and-tutorials/cookbook__misc-generate-test-cases.md",
@@ -1757,8 +1778,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/misc-generate-test-cases",
       "category": "04-tools-and-tutorials",
       "sync_mode": "html_article",
-      "content_sha256": "91f93336a105f1a90efa0bb62a53dccca72a0362cb71bb06a6a208da907115f9",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "35963eecf5acabdcf6d8c58f366f60258c9498deb4afb1bf2420e9c4e806f9de",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"64ce5fbdcbeffda3365b38c56a2edd52\""
     },
     "docs/04-tools-and-tutorials/cookbook__misc-metaprompt.md": {
       "rel_path": "docs/04-tools-and-tutorials/cookbook__misc-metaprompt.md",
@@ -1768,7 +1790,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "html_article",
       "content_sha256": "b3293402a78fb50e3ae3b07503a656e0b0004d01ed1bfac14784348cab30099f",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"68a743f7bb0957107e8d048a277d0c3a\""
     },
     "docs/04-tools-and-tutorials/cookbook__tool-evaluation-tool-evaluation.md": {
       "rel_path": "docs/04-tools-and-tutorials/cookbook__tool-evaluation-tool-evaluation.md",
@@ -1777,8 +1800,9 @@
       "fetch_url": "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation",
       "category": "04-tools-and-tutorials",
       "sync_mode": "html_article",
-      "content_sha256": "a4eb1ad792fc6686ca722bd3e62466a6f8da22f15cad703026ae0ef75e883fc4",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "e0e241cdc14d6a90d5375f722aa9508c9e04008710ce521e24065c402b6e782a",
+      "last_synced_utc": "2026-11-28T11:09:14Z",
+      "etag": "W/\"a3c6ebd7bcea43053f1be5807e0f6f1d\""
     },
     "docs/04-tools-and-tutorials/github__anthropics__claude-cookbooks.md": {
       "rel_path": "docs/04-tools-and-tutorials/github__anthropics__claude-cookbooks.md",
@@ -1788,7 +1812,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "github_readme",
       "content_sha256": "35dfc4069d4fc33da8b27904c551f5b82c0f8cced456311da1ef014b2630a1fa",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"4ecb53dbbf7ddc315e56fad0bca8170080fe84646623d6d9fa5e528491e6a4b4\""
     },
     "docs/04-tools-and-tutorials/github__anthropics__claude-quickstarts.md": {
       "rel_path": "docs/04-tools-and-tutorials/github__anthropics__claude-quickstarts.md",
@@ -1798,7 +1823,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "github_readme",
       "content_sha256": "be9d1a4fef2010f663b54a54809a468263509068e1c1741a5ffd3b4e8fd964ae",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"a0ceb1146f3caffc419cca32c15d6af0cd581d7da76ac66b1cf162616ffadb3c\""
     },
     "docs/04-tools-and-tutorials/github__anthropics__courses.md": {
       "rel_path": "docs/04-tools-and-tutorials/github__anthropics__courses.md",
@@ -1808,7 +1834,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "github_readme",
       "content_sha256": "cc97b27ed317aee87d7f09c01a9cc7ffdd8449232653672d01ab8d88be1ca14b",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"fefb273b30b93bf01b06245a4840a9fc9f5c12d79cd815ff307da099fbb49ed2\""
     },
     "docs/04-tools-and-tutorials/github__anthropics__evals.md": {
       "rel_path": "docs/04-tools-and-tutorials/github__anthropics__evals.md",
@@ -1818,7 +1845,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "github_readme",
       "content_sha256": "ea96dc62559d8c6e773061c7cf2a5f53c111dd90d3c79b833900c59c93fd1847",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"8b6c3d77b37034de10f93295cf70eabe8de25dc87b69214bf81ea1ae60410300\""
     },
     "docs/04-tools-and-tutorials/github__anthropics__prompt-eng-interactive-tutorial.md": {
       "rel_path": "docs/04-tools-and-tutorials/github__anthropics__prompt-eng-interactive-tutorial.md",
@@ -1828,7 +1856,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "github_readme",
       "content_sha256": "5bcb6cfec749c1c59d1fef0eff330e9debf2fe88e462e50ebc22793181b4e1c8",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"28937cd8e183e21829af1859bfee2863668c3c890d36cb8ed6a2b5076498cb31\""
     },
     "docs/04-tools-and-tutorials/github__anthropics__skills.md": {
       "rel_path": "docs/04-tools-and-tutorials/github__anthropics__skills.md",
@@ -1838,7 +1867,8 @@
       "category": "04-tools-and-tutorials",
       "sync_mode": "github_readme",
       "content_sha256": "d4cff78b844276a6998fad3bea7469b83f8b70a0277349f34127431c3929bbe3",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "last_synced_utc": "2026-11-28T10:34:57Z",
+      "etag": "W/\"0e448013eb89c3af514e76289a5695f628bf0b30b12dac35069e8a2ec42d41e3\""
     },
     "docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md": {
       "rel_path": "docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md",

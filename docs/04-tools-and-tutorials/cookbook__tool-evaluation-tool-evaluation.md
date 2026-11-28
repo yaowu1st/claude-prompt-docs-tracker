@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluatio
 fetched_from: "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "a4eb1ad792fc6686ca722bd3e62466a6f8da22f15cad703026ae0ef75e883fc4"
+last_synced_utc: "2026-11-28T11:09:14Z"
+content_sha256: "e0e241cdc14d6a90d5375f722aa9508c9e04008710ce521e24065c402b6e782a"
 ---
 
 # Tool Evaluation
@@ -201,11 +201,11 @@ Args:
 eval_path: Path to XML evaluation file
 tools: List of tool definitions to use for evaluation
 """
-print("ð Starting Evaluation")
+print("🚀 Starting Evaluation")
 eval_file = Path(eval_path)
 # Parse evaluation tasks
 tasks = parse_evaluation_file(eval_file)
-print(f"ð Loaded {len(tasks)} evaluation tasks")
+print(f"📋 Loaded {len(tasks)} evaluation tasks")
 # Simple loop to run all tasks
 results = []
 for i, task in enumerate(tasks):
@@ -231,7 +231,7 @@ TASK_TEMPLATE.format(
 prompt=task["prompt"],
 expected_response=task["response"],
 actual_response=result["actual"],
-correct_indicator="â" if result["score"] else "â",
+correct_indicator="✅" if result["score"] else "❌",
 total_duration=result["total_duration"],
 tool_calls=json.dumps(result["tool_calls"], indent=2),
 summary=result["summary"] or "N/A",
@@ -275,20 +275,20 @@ tools = [calculator_tool]
 ## Run Evaluation
 
 # Run evaluation
-print("â Using calculator tool")
+print("✅ Using calculator tool")
 report = run_evaluation(eval_path="evaluation.xml", tools=tools)
 print(report)
-î
+
 
 ```
-â Using calculator tool
-ð Starting Evaluation
-ð Loaded 8 evaluation tasks
+✅ Using calculator tool
+🚀 Starting Evaluation
+📋 Loaded 8 evaluation tasks
 Processing task 1/8
 Task 1: Running task with prompt: Calculate the compound interest on $10,000 invested at 5% annual interest rate, compounded monthly for 3 years. What is the final amount in dollars (rounded to 2 decimal places)?
 
 Processing task 2/8
-Task 2: Running task with prompt: A projectile is launched at a 45-degree angle with an initial velocity of 50 m/s. Calculate the total distance (in meters) it has traveled from the launch point after 2 seconds, assuming g=9.8 m/sÂ². Round to 2 decimal places.
+Task 2: Running task with prompt: A projectile is launched at a 45-degree angle with an initial velocity of 50 m/s. Calculate the total distance (in meters) it has traveled from the launch point after 2 seconds, assuming g=9.8 m/s². Round to 2 decimal places.
 
 Processing task 3/8
 Task 3: Running task with prompt: A sphere has a volume of 500 cubic meters. Calculate its surface area in square meters. Round to 2 decimal places.
@@ -297,16 +297,16 @@ Processing task 4/8
 Task 4: Running task with prompt: Calculate the population standard deviation of this dataset: [12, 15, 18, 22, 25, 30, 35]. Round to 2 decimal places.
 
 Processing task 5/8
-Task 5: Running task with prompt: Calculate the pH of a solution with a hydrogen ion concentration of 3.5 Ã 10^-5 M. Round to 2 decimal places.
+Task 5: Running task with prompt: Calculate the pH of a solution with a hydrogen ion concentration of 3.5 × 10^-5 M. Round to 2 decimal places.
 
 Processing task 6/8
 Task 6: Running task with prompt: Calculate the monthly payment for a $200,000 mortgage at 4.5% annual interest rate for 30 years (360 months). Use the standard mortgage payment formula. Round to 2 decimal places.
 
 Processing task 7/8
-Task 7: Running task with prompt: Calculate the energy in joules of a photon with wavelength 550 nanometers. Use h = 6.626 Ã 10^-34 JÂ·s and c = 3 Ã 10^8 m/s. Express the answer in scientific notation with 2 significant figures after the decimal (e.g., 3.61e-19).
+Task 7: Running task with prompt: Calculate the energy in joules of a photon with wavelength 550 nanometers. Use h = 6.626 × 10^-34 J·s and c = 3 × 10^8 m/s. Express the answer in scientific notation with 2 significant figures after the decimal (e.g., 3.61e-19).
 
 Processing task 8/8
-Task 8: Running task with prompt: Find the larger real root of the quadratic equation 3xÂ² - 7x + 2 = 0. Give the exact value.
+Task 8: Running task with prompt: Find the larger real root of the quadratic equation 3x² - 7x + 2 = 0. Give the exact value.
 
 # Evaluation Report
 
@@ -324,7 +324,7 @@ Task 8: Running task with prompt: Find the larger real root of the quadratic equ
 **Prompt**: Calculate the compound interest on $10,000 invested at 5% annual interest rate, compounded monthly for 3 years. What is the final amount in dollars (rounded to 2 decimal places)?
 **Ground Truth Response**: `11614.72`
 **Actual Response**: `11614.72`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 6.71s
 **Tool Calls**: {
   "calculator": {
@@ -354,10 +354,10 @@ The calculator tool has a clear name, but its description is missing. It doesn't
 
 ### Task
 
-**Prompt**: A projectile is launched at a 45-degree angle with an initial velocity of 50 m/s. Calculate the total distance (in meters) it has traveled from the launch point after 2 seconds, assuming g=9.8 m/sÂ². Round to 2 decimal places.
+**Prompt**: A projectile is launched at a 45-degree angle with an initial velocity of 50 m/s. Calculate the total distance (in meters) it has traveled from the launch point after 2 seconds, assuming g=9.8 m/s². Round to 2 decimal places.
 **Ground Truth Response**: `87.25`
 **Actual Response**: `87.25`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 6.49s
 **Tool Calls**: {
   "calculator": {
@@ -373,15 +373,15 @@ The calculator tool has a clear name, but its description is missing. It doesn't
 I took "distance from the launch point" to mean the straight-line distance between the launch point and the projectile's position at t = 2 s. This is the magnitude of the displacement, not the length of the curved path.
 
 1. I first called the calculator with sqrt and trig functions. It returned the error "name 'sqrt' is not defined".
-2. I called it again using `**0.5` for the square root and `2**0.5/2` for cos 45Â° and sin 45Â°.
+2. I called it again using `**0.5` for the square root and `2**0.5/2` for cos 45° and sin 45°.
    - Input: `((50*2**0.5/2*2)**2 + (50*2**0.5/2*2 - 0.5*9.8*4)**2)**0.5`
    - Output: 87.24850381381181
 
 The components at t = 2 s are:
-- x = 50Â·cos45Â°Â·2 = 70.71 m
-- y = 50Â·sin45Â°Â·2 â Â½Â·9.8Â·2Â² = 70.71 â 19.6 = 51.11 m
+- x = 50·cos45°·2 = 70.71 m
+- y = 50·sin45°·2 − ½·9.8·2² = 70.71 − 19.6 = 51.11 m
 
-The distance is â(70.71Â² + 51.11Â²) â 87.25 m.
+The distance is √(70.71² + 51.11²) ≈ 87.25 m.
 
 **Feedback**
 The calculator tool is named clearly. Its description and parameter documentation don't say which functions are supported. My first call failed because `sqrt` is undefined, and the docs gave no hint of that. Please list the supported functions and constants (sqrt, sin, cos, pi) and the syntax, for example that Python-style `**` is expected. The error message could also suggest alternatives, such as "use **0.5".
@@ -393,7 +393,7 @@ The calculator tool is named clearly. Its description and parameter documentatio
 **Prompt**: A sphere has a volume of 500 cubic meters. Calculate its surface area in square meters. Round to 2 decimal places.
 **Ground Truth Response**: `304.65`
 **Actual Response**: `304.65`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 5.69s
 **Tool Calls**: {
   "calculator": {
@@ -408,7 +408,7 @@ The calculator tool is named clearly. Its description and parameter documentatio
 **Summary**
 I first called the calculator with the expression 4*pi*(3*500/(4*pi))^(2/3). It returned the error "name 'pi' is not defined". I then retried with a numeric value of pi (3.141592653589793) and ** for the exponent. That call returned 304.6473892689777.
 
-The calculation uses V = (4/3)ÏrÂ³, so r = (3V/(4Ï))^(1/3). The surface area is A = 4ÏrÂ² = 4Ï(3V/(4Ï))^(2/3). With V = 500, this gives about 304.65 mÂ².
+The calculation uses V = (4/3)πr³, so r = (3V/(4π))^(1/3). The surface area is A = 4πr² = 4π(3V/(4π))^(2/3). With V = 500, this gives about 304.65 m².
 
 **Feedback**
 The calculator tool's name is clear. The description and parameter docs are missing, though. It does not say which syntax is supported (for example, whether ^ or ** is used for powers) or which constants are defined. The `pi` constant was not recognized, which caused an error. Supporting `pi` and `e`, or listing the supported constants and functions in the description, would help. The "expression" parameter would also benefit from an example.
@@ -420,7 +420,7 @@ The calculator tool's name is clear. The description and parameter docs are miss
 **Prompt**: Calculate the population standard deviation of this dataset: [12, 15, 18, 22, 25, 30, 35]. Round to 2 decimal places.
 **Ground Truth Response**: `7.61`
 **Actual Response**: `7.61`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 5.33s
 **Tool Calls**: {
   "calculator": {
@@ -433,7 +433,7 @@ The calculator tool's name is clear. The description and parameter docs are miss
 }
 
 **Summary**
-Steps: I called the calculator to compute the population standard deviation. The mean is 157/7 â 22.43.
+Steps: I called the calculator to compute the population standard deviation. The mean is 157/7 ≈ 22.43.
 1. First call: the expression used `sqrt(...)` with the mean written as a decimal. It returned the error "name 'sqrt' is not defined".
 2. Second call: I replaced sqrt with `**0.5` and used the exact mean 157/7. The expression was (sum of squared deviations / 7)**0.5. It returned 7.61309291112813.
 Rounded to 2 decimal places, that is 7.61.
@@ -445,10 +445,10 @@ The tool is named clearly, but its description doesn't say which functions and s
 
 ### Task
 
-**Prompt**: Calculate the pH of a solution with a hydrogen ion concentration of 3.5 Ã 10^-5 M. Round to 2 decimal places.
+**Prompt**: Calculate the pH of a solution with a hydrogen ion concentration of 3.5 × 10^-5 M. Round to 2 decimal places.
 **Ground Truth Response**: `4.46`
 **Actual Response**: `4.46`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 14.60s
 **Tool Calls**: {
   "calculator": {
@@ -467,10 +467,10 @@ The tool is named clearly, but its description doesn't say which functions and s
 }
 
 **Summary**
-I needed pH = -log10[Hâº] with [Hâº] = 3.5 Ã 10â»âµ M.
+I needed pH = -log10[H⁺] with [H⁺] = 3.5 × 10⁻⁵ M.
 1. I called the calculator with `-log10(3.5e-5)`. It returned an error because `log10` isn't defined.
 2. I tried `math.log10`, `log(x, 10)`, `np.log10`, `ln`, and `__import__('math')`. Each one failed with a "name not defined" error.
-3. I then rewrote the problem as pH = 5 â log10(3.5). I computed ln(3.5) with the atanh series 2Â·Î£ x^(2k+1)/(2k+1), where x = 2.5/4.5 = 5/9. I divided by ln(10) = 2.302585093.
+3. I then rewrote the problem as pH = 5 − log10(3.5). I computed ln(3.5) with the atanh series 2·Σ x^(2k+1)/(2k+1), where x = 2.5/4.5 = 5/9. I divided by ln(10) = 2.302585093.
 4. A first attempt using `sum` and `range` failed because `sum` isn't defined. Writing out the series terms explicitly worked and returned 4.45593.
 5. Rounded to 2 decimal places, that is 4.46.
 
@@ -487,7 +487,7 @@ The calculator tool has no documentation of which functions it supports. Every s
 **Prompt**: Calculate the monthly payment for a $200,000 mortgage at 4.5% annual interest rate for 30 years (360 months). Use the standard mortgage payment formula. Round to 2 decimal places.
 **Ground Truth Response**: `1013.37`
 **Actual Response**: `1013.37`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 4.65s
 **Tool Calls**: {
   "calculator": {
@@ -500,7 +500,7 @@ The calculator tool has no documentation of which functions it supports. Every s
 }
 
 **Summary**
-1. I called the calculator with the standard mortgage formula, M = PÂ·rÂ·(1+r)^n / ((1+r)^n â 1). The inputs were P = 200000, r = 0.045/12 and n = 360. I wrapped the expression in `round(..., 2)`. The tool returned the error "name 'round' is not defined".
+1. I called the calculator with the standard mortgage formula, M = P·r·(1+r)^n / ((1+r)^n − 1). The inputs were P = 200000, r = 0.045/12 and n = 360. I wrapped the expression in `round(..., 2)`. The tool returned the error "name 'round' is not defined".
 2. I ran the same expression again without `round`. It returned 1013.3706196517716.
 3. I rounded that result to 2 decimal places by hand, which gives 1013.37.
 
@@ -511,10 +511,10 @@ The tool name "calculator" is clear. The parameter description for `expression` 
 
 ### Task
 
-**Prompt**: Calculate the energy in joules of a photon with wavelength 550 nanometers. Use h = 6.626 Ã 10^-34 JÂ·s and c = 3 Ã 10^8 m/s. Express the answer in scientific notation with 2 significant figures after the decimal (e.g., 3.61e-19).
+**Prompt**: Calculate the energy in joules of a photon with wavelength 550 nanometers. Use h = 6.626 × 10^-34 J·s and c = 3 × 10^8 m/s. Express the answer in scientific notation with 2 significant figures after the decimal (e.g., 3.61e-19).
 **Ground Truth Response**: `3.61e-19`
 **Actual Response**: `3.61e-19`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 2.77s
 **Tool Calls**: {
   "calculator": {
@@ -526,7 +526,7 @@ The tool name "calculator" is clear. The parameter description for `expression` 
 }
 
 **Summary**
-I used the calculator tool once. The input was the expression 6.626e-34 * 3e8 / 550e-9, which is E = hc/Î» with Î» = 550 nm = 550e-9 m. The output was 3.614181818181818e-19 J. Rounding to 2 digits after the decimal point gives 3.61e-19.
+I used the calculator tool once. The input was the expression 6.626e-34 * 3e8 / 550e-9, which is E = hc/λ with λ = 550 nm = 550e-9 m. The output was 3.614181818181818e-19 J. Rounding to 2 digits after the decimal point gives 3.61e-19.
 
 **Feedback**
 The calculator tool worked without errors. Its name is clear. The description of the `expression` parameter is empty, so it doesn't say which syntax is supported (for example, whether scientific notation like 1e-9 is accepted). A short description with example expressions would help. The output was accurate, with full precision.
@@ -535,10 +535,10 @@ The calculator tool worked without errors. Its name is clear. The description of
 
 ### Task
 
-**Prompt**: Find the larger real root of the quadratic equation 3xÂ² - 7x + 2 = 0. Give the exact value.
+**Prompt**: Find the larger real root of the quadratic equation 3x² - 7x + 2 = 0. Give the exact value.
 **Ground Truth Response**: `2`
 **Actual Response**: `2`
-**Correct**: â
+**Correct**: ✅
 **Duration**: 5.18s
 **Tool Calls**: {
   "calculator": {
@@ -551,10 +551,10 @@ The calculator tool worked without errors. Its name is clear. The description of
 }
 
 **Summary**
-I wanted to compute the larger root with the quadratic formula, x = (7 + â(49 â 24)) / 6. The discriminant is 49 â 4Â·3Â·2 = 25.
+I wanted to compute the larger root with the quadratic formula, x = (7 + √(49 − 24)) / 6. The discriminant is 49 − 4·3·2 = 25.
 1. I called the calculator with "(7 + sqrt(49 - 24)) / 6". It returned the error "name 'sqrt' is not defined".
 2. I called it again with "(7 + (49 - 24)**0.5) / 6". It returned 2.0.
-The discriminant is a perfect square, so the roots are (7 Â± 5)/6, which gives 2 and 1/3. The larger root is exactly 2. Factoring confirms this: 3xÂ² â 7x + 2 = (3x â 1)(x â 2).
+The discriminant is a perfect square, so the roots are (7 ± 5)/6, which gives 2 and 1/3. The larger root is exactly 2. Factoring confirms this: 3x² − 7x + 2 = (3x − 1)(x − 2).
 
 **Feedback**
 The calculator tool's name is clear. The `expression` parameter has no description, so I couldn't tell which functions or syntax are supported. My first call failed because `sqrt` isn't defined, and I only found that out by trying it. The tool description should list the supported functions (for example sqrt, pow) and the expected syntax. Documenting the evaluator, such as Python-style with `**`, would also help. Supporting `sqrt` would be a useful addition.
