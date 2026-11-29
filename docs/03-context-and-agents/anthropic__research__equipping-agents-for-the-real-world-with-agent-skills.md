@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/equipping-agents-for-the-real-wo
 fetched_from: "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "c8a4566830021f0538f0da6802d8d1860eca32899677a0bfc4d3e7e044c64266"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "bbb4de7fed35641df730daa6245e606a863ec03e0fa971776f06da818055d38c"
 ---
 
 # Equipping agents for the real world with Agent Skills
@@ -21,10 +21,6 @@ Topics
 - [Tool use](/search?topic=tool-use)
 - [Claude Code](/search?topic=claude-code)
 
-Related articles
-- EngineeringFeb 5, 2026[Building a C compiler with a team of parallel Claudes](/research/building-c-compiler)
-
-View more
 - Dec 18, 2025UpdateWe've published Agent Skills as an open standard for cross-platform portability.[View more](https://agentskills.io/)
 
 As model capabilities improve, we can now build general-purpose agents that interact with full-fledged computing environments. [Claude Code](https://claude.com/product/claude-code), for example, can accomplish complex tasks across domains using local code execution and filesystems. But as these agents become more powerful, we need more composable, scalable, and portable ways to equip them with domain-specific expertise.

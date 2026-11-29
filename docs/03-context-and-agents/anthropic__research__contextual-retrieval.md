@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/contextual-retrieval"
 fetched_from: "https://www.anthropic.com/research/contextual-retrieval"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "387a2285e9d169500eec1bd3279da7e5ba5c986fc3e8e8bcaaf018dae1276a1a"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "4d244b2741d0deb06e362d0fc9c69a732092434a56fd23ec822e4c14c02998bf"
 ---
 
 # Introducing Contextual Retrieval
@@ -19,10 +19,6 @@ Topics
 - [Claude Developer Platform](/search?topic=claude-developer-platform)
 - [Benchmarks](/search?topic=benchmarks)
 
-Related articles
-- EngineeringNov 26, 2025[Effective harnesses for long-running agents](/research/effective-harnesses-for-long-running-agents)
-
-View more
 For an AI model to be useful in specific contexts, it often needs access to background knowledge. For example, customer support chatbots need knowledge about the specific business they're being used for, and legal analyst bots need to know about a vast array of past cases.
 
 Developers typically enhance an AI model's knowledge using Retrieval-Augmented Generation (RAG). RAG is a method that retrieves relevant information from a knowledge base and appends it to the user's prompt, significantly enhancing the model's response. The problem is that traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information from the knowledge base.

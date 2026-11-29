@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "f1207b435ca46ad94d412dddbc2e35c8acfd8055d73ebeb182c37069c7acd425"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "1edf4c49e0ea4f14928b77da95c5c35007988c095cd11819dd09c654306c255e"
 ---
 
 # Improving frontend design through Skills
@@ -196,12 +196,6 @@ For frontend development, this means Claude can generate distinctive interfaces 
 Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Alexander Bricken, alongside our marketing partners Molly Vorwerck and Ryan Whitehead.
 
 ‍
-
-### Agent Skills
-
-Start using Skills with Claude to build more powerful applications today.
-
-Get started
 
 ## Related articles
 

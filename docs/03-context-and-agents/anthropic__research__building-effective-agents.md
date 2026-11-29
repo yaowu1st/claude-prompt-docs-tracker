@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/building-effective-agents"
 fetched_from: "https://www.anthropic.com/research/building-effective-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "c04b60b330ca69e230f2abd143d46e3aad780d932f65bd340649a7e1bf47aabf"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "662ebf2b654fe25f1d47940ec4820abc688a63703916a2c6c024500353e21158"
 ---
 
 # Building effective agents
@@ -20,10 +20,6 @@ Topics
 - [Claude Developer Platform](/search?topic=claude-developer-platform)
 - [Coding](/search?topic=coding)
 
-Related articles
-- EngineeringNov 25, 2026[Migrating our Messages API to Rust](/research/migrating-api-to-rust)
-
-View more
 *Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see [**how we built Claude Managed Agents**](https://www.anthropic.com/engineering/managed-agents)* *and the [**Managed Agents documentation**.](https://platform.claude.com/docs/en/managed-agents/overview)*
 
 Over the past year, we've worked with dozens of teams building large language model (LLM) agents across industries. Consistently, the most successful implementations weren't using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.

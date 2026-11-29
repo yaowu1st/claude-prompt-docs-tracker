@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/effective-context-engineering-fo
 fetched_from: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "b2200a1cd3e1d57005209fe94a19f5bd262063757b9b04fb711e056421f462d1"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "7010401bdf36c18ab60733a8dafb8b887758c148f9fa11d95058056ce70f3056"
 ---
 
 # Effective context engineering for AI agents
@@ -19,10 +19,6 @@ Topics
 - [Agents](/search?topic=agents)
 - [Tool use](/search?topic=tool-use)
 
-Related articles
-- EngineeringNov 4, 2025[Code execution with MCP: Building more efficient agents](/research/code-execution-with-mcp)
-
-View more
 After a few years of prompt engineering being the focus of attention in applied AI, a new term has come to prominence: **context engineering**. Building with language models is becoming less about finding the right words and phrases for your prompts, and more about answering the broader question of “what configuration of context is most likely to generate our model’s desired behavior?"
 
 **Context** refers to the set of tokens included when sampling from a large-language model (LLM). The **engineering** problem at hand is optimizing the utility of those tokens against the inherent constraints of LLMs in order to consistently achieve a desired outcome. Effectively wrangling LLMs often requires *thinking in context*— in other words: considering the holistic state available to the LLM at any given time and what potential behaviors that state might yield.

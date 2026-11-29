@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/multi-agent-research-system"
 fetched_from: "https://www.anthropic.com/research/multi-agent-research-system"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6712ec25884fc9f769022a86408038b58ddd2fb1fd011fec17c16b5f9440c4dd"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "6b1c2fe4d2791c3544bd543a6c6f77b4fe6a2adca4b91f430f9295c67fec423e"
 ---
 
 # How we built our multi-agent research system
@@ -21,10 +21,6 @@ Topics
 - [Context engineering](/search?topic=context-engineering)
 - [Benchmarks](/search?topic=benchmarks)
 
-Related articles
-- EngineeringNov 4, 2025[Code execution with MCP: Building more efficient agents](/research/code-execution-with-mcp)
-
-View more
 Claude now has [Research capabilities](https://www.anthropic.com/news/research) that allow it to search across the web, Google Workspace, and any integrations to accomplish complex tasks.
 
 The journey of this multi-agent system from prototype to production taught us critical lessons about system architecture, tool design, and prompt engineering. A multi-agent system consists of multiple agents (LLMs autonomously using tools in a loop) working together. Our Research feature involves an agent that plans a research process based on user queries, and then uses tools to create parallel agents that search for information simultaneously. Systems with multiple agents introduce new challenges in agent coordination, evaluation, and reliability.

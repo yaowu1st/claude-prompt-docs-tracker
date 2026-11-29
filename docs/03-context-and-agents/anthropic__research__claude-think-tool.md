@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/claude-think-tool"
 fetched_from: "https://www.anthropic.com/research/claude-think-tool"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "e6a2b2100a09c24a6d4debad484a3c8e623b830f2b91896cf820f49202bfbc6f"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "2256d8ad6f69e5b9a52f23cfaf43f0b88dd2218633c7b30ac8ca0442ddb52fe2"
 ---
 
 # **The "think" tool :**Enabling Claude to stop and think in complex tool use situations
@@ -21,10 +21,6 @@ Topics
 - [Benchmarks](/search?topic=benchmarks)
 - [Context engineering](/search?topic=context-engineering)
 
-Related articles
-- EngineeringNov 4, 2025[Code execution with MCP: Building more efficient agents](/research/code-execution-with-mcp)
-
-View more
 - Dec 15, 2025Extended thinking updateExtended thinking capabilities have improved since its initial release, such that we recommend using that feature instead of a dedicated think tool in most cases. Extended thinking provides similar benefits—giving Claude space to reason through complex problems—with better integration and performance. See our extended thinking documentation for implementation details.
 
 As we continue to enhance Claude's complex problem-solving abilities, we've discovered a particularly effective approach: a "think" tool that creates dedicated space for structured thinking during complex tasks.

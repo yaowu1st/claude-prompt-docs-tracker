@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/components-of-agent-memory"
 fetched_from: "https://www.anthropic.com/research/components-of-agent-memory"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "3178e826668bfd12852e2d2808737c4bbb683fe523b90428337a8ec8ef469c3b"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "fc6193c35e2bc8fa831c184c04d31a6c5fcaae1212f53b648a8af7f09339cdfa"
 ---
 
 # The components of agent memory
@@ -19,10 +19,6 @@ Topics
 - [Context engineering](/search?topic=context-engineering)
 - [Agent memory](/search?topic=agent-memory)
 
-Related articles
-- EngineeringMar 24, 2026[Harness design for long-running application development](/research/harness-design-long-running-apps)
-
-View more
 Søren Kierkegaard wrote that life can only be understood *backward*, but it must be lived *forward*. We’ve encountered a similar bind when designing memory for AI agents.
 
 As humans, we encode memory constantly as we go about our lives. [The hippocampus](https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf) plays a central role in this, capturing experiences in the moment so that memories form quickly and are immediately available. But only [some experiences](https://www.science.org/doi/10.1126/science.adk8261?referrer=https%3A%2F%2Fwww.google.com%2F) are consolidated into long-term knowledge.

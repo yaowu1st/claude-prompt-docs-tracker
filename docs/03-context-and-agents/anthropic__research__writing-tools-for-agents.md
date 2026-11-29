@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/writing-tools-for-agents"
 fetched_from: "https://www.anthropic.com/research/writing-tools-for-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "5e9bd757c9104cd6cf99c54feb4a1d5277408c97c8c9b2deee62f482c835a9e5"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "b9171fd4d5d9521c487833b98f2c63fb560610cd282b00d6d0bc57aa314cb678"
 ---
 
 # Writing effective tools for agents — with agents
@@ -22,10 +22,6 @@ Topics
 - [Context engineering](/search?topic=context-engineering)
 - [Measurement and mitigation](/search?topic=measurement-and-mitigation)
 
-Related articles
-- EngineeringJan 9, 2026[Demystifying evals for AI agents](/research/demystifying-evals-for-ai-agents)
-
-View more
 The [Model Context Protocol (MCP)](https://modelcontextprotocol.io/docs/getting-started/intro) can empower LLM agents with potentially hundreds of tools to solve real-world tasks. But how do we make those tools maximally effective?
 
 In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems1.

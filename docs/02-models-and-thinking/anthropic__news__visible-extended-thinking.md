@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/news/visible-extended-thinking"
 fetched_from: "https://www.anthropic.com/news/visible-extended-thinking"
 category: "02-models-and-thinking"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "358bc502ae8e068e151e39f4eb4fe8ebdee85fd74f53be1a7a7e32298063d7ee"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "f78e9d5854d224e6a16fc7135ff67df1f972828936c7180ae9a261edb4e21e42"
 ---
 
 # Claude’s extended thinking
@@ -21,10 +21,6 @@ Topics
 - [Agents](/search?topic=agents)
 - [Computer use](/search?topic=computer-use)
 
-Related articles
-- AnnouncementsFeb 25, 2026[Anthropic acquires Vercept to advance Claude's computer use capabilities](/news/acquires-vercept)
-
-View more
 Some things come to us nearly instantly: “what day is it today?” Others take much more mental stamina, like solving a cryptic crossword or debugging a complex piece of code. We can choose to apply more or less cognitive effort depending on the task at hand.
 
 Now, Claude has that same flexibility. With the new [Claude 3.7 Sonnet](https://www.anthropic.com/news/claude-3-7-sonnet), users can toggle “extended thinking mode” on or off, directing the model to think more deeply about trickier questions[1](#footnote-1). And developers can even set a “thinking budget” to control precisely how long Claude spends on a problem.

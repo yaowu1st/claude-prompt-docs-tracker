@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/news/prompt-engineering-for-business-perf
 fetched_from: "https://www.anthropic.com/news/prompt-engineering-for-business-performance"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "12aa19323700a2a8f9d561f56fffeae030c14eb7eeb2bcb344d31ab81f500ac4"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "b7311546a6bbe01464a5c7a34aaeee31d42db7dcf89b4d0aae6cd4a795084d4d"
 ---
 
 # Prompt engineering for business performance
@@ -19,11 +19,6 @@ Topics
 - [Productivity](/search?topic=productivity)
 - [Hallucination](/search?topic=hallucination)
 - [Claude for Enterprise](/search?topic=claude-for-enterprise)
-
-Related articles
-- AnnouncementsMay 27, 2026[Anthropic opens Milan office to support Italian enterprise, research, and developers](/news/milan-office-opening)
-
-View more
 
 ## Executive summary
 

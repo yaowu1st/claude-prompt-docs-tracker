@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/news/prompting-long-context"
 fetched_from: "https://www.anthropic.com/news/prompting-long-context"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6be0d65f2368759b20bda6ed1ca7546a1ac992dadfa4b28c4c3069ab3180d9a5"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "b6b4f159bb8fcb69eaeeac017b55d630803dbdae1c1c95034bc4fbbcae23bbb6"
 ---
 
 # Prompt engineering for Claude's long context window
@@ -20,10 +20,6 @@ Topics
 - [Benchmarks](/search?topic=benchmarks)
 - [Claude Developer Platform](/search?topic=claude-developer-platform)
 
-Related articles
-- EngineeringNov 26, 2025[Effective harnesses for long-running agents](/research/effective-harnesses-for-long-running-agents)
-
-View more
 Claude’s [100,000 token long context window](/news/100k-context-windows) enables the model to operate over hundreds of pages of technical documentation, or even an [entire book](https://twitter.com/AnthropicAI/status/1656700156518060033). As we continue to scale the Claude API, we’re seeing increased demand for prompting guidance on how to maximize Claude’s potential. Today, we’re pleased to share a quantitative case study on two techniques that can improve Claude’s recall over long contexts:
 
 1. Extracting reference quotes relevant to the question before answering

@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/effective-harnesses-for-long-run
 fetched_from: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "d09cb5f3431d762b68c797b70400ac9fed30992a2a722e21c31768fa1b266264"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "9aacadcda1da707ae60784ff5c54da772986c374dcdd6afaff32d53e315f9bfb"
 ---
 
 # Effective harnesses for long-running agents
@@ -20,10 +20,6 @@ Topics
 - [Coding](/search?topic=coding)
 - [Claude Developer Platform](/search?topic=claude-developer-platform)
 
-Related articles
-- EngineeringNov 25, 2026[Migrating our Messages API to Rust](/research/migrating-api-to-rust)
-
-View more
 As AI agents become more capable, developers are increasingly asking them to take on complex tasks requiring work that spans hours, or even days. However, getting agents to make consistent progress across multiple context windows remains an open problem.
 
 The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before. Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory of what happened on the previous shift. Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions.

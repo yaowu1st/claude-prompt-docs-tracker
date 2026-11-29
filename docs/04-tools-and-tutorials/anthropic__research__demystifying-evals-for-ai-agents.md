@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents
 fetched_from: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "3c3c775e06e1a5fe5bad1d1eabc0cf576fd5767f53d8d1500987d746cc0e76a5"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "8241f6fa5702f5a8952e88c294ed2ab920eb888889a3fcb23338209942b2c858"
 ---
 
 # Demystifying evals for AI agents
@@ -20,11 +20,6 @@ Topics
 - [Benchmarks](/search?topic=benchmarks)
 - [Claude Code](/search?topic=claude-code)
 - [Tool use](/search?topic=tool-use)
-
-Related articles
-- Frontier Red TeamApr 9, 2026[Trustworthy agents in practice](/research/trustworthy-agents)
-
-View more
 
 ## Introduction
 

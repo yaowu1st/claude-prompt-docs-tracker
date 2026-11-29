@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/1m-context-ga"
 fetched_from: "https://claude.com/resources/articles/1m-context-ga"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "b464158c5c176a546af6d930929b1e277d48809b4d7a9f3e3134cd0157ce41d7"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "e695cf6bcbd2e99b2b981076f07d322bd320d6e036b69f55bbf43800e1723330"
 ---
 
 # 1M context is now generally available for Opus 4.6 and Sonnet 4.6
@@ -38,15 +38,6 @@ A million tokens of context only matters if the model can recall the right detai
 Claude Opus 4.6 and Sonnet 4.6 maintain accuracy across the full 1M window. Long context retrieval has improved with each model generation.
 That means you can load an entire codebase, thousands of pages of contracts, or the full trace of a long-running agent — tool calls, observations, intermediate reasoning — and use it directly. The engineering work, lossy summarization, and context clearing that long-context work previously required are no longer needed. The full conversation stays intact.
 
-> “Large-scale production systems have endless context, and production incidents can get very complex. With Claude's 1M context window, we are able to keep every entity, signal, and working theory in view from first alert to remediation without having to repeatedly compact or compromise the nuances of these systems.”
-
-Mayank Agarwal, Founder & CTO
-> “We raised our Opus context window from 200k to 500k and the agent runs more efficiently — it actually uses fewer tokens overall. Less overhead, more focus on the goal at hand.”
-
-Izzy Miller, AI Research Lead
-> “Real-world spreadsheet tasks require deep research and complex multi-step plans. Claude's 1M context window lets us maintain task adherence and attention to detail.”
-
-Tarun Amasa, CEO
 > “Claude Code can burn 100K+ tokens searching Datadog, Braintrust, databases, and source code. Then compaction kicks in. Details vanish. You're debugging in circles. With 1M context, I search, re-search, aggregate edge cases, and propose fixes — all in one window.”
 
 Anton Biryukov, Software Engineer
@@ -74,15 +65,6 @@ Izzy Miller, AI Research Lead
 > “Real-world spreadsheet tasks require deep research and complex multi-step plans. Claude's 1M context window lets us maintain task adherence and attention to detail.”
 
 Tarun Amasa, CEO
-> “Claude Code can burn 100K+ tokens searching Datadog, Braintrust, databases, and source code. Then compaction kicks in. Details vanish. You're debugging in circles. With 1M context, I search, re-search, aggregate edge cases, and propose fixes — all in one window.”
-
-Anton Biryukov, Software Engineer
-> “Before Opus 4.6's 1M context window, we had to compact context as soon as users loaded large PDFs, datasets, or images — losing fidelity on exactly the work that mattered most. We've seen a 15% decrease in compaction events. Now our agents hold it all and run for hours without forgetting what they read on page one.”
-
-Jon Bell, CPO
-> “Opus 4.6 with 1M context window made our Devin Review agent significantly more effective. Large diffs didn't fit in a 200K context window so the agent had to chunk context, leading to more passes and loss of cross-file dependencies. With 1M context, we feed the full diff and get higher-quality reviews out of a simpler, more token-efficient harness.”
-
-Adhyyan Sekhsaria, Founding Engineer
 1
 /
 9

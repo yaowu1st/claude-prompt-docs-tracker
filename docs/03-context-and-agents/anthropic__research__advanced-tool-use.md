@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/advanced-tool-use"
 fetched_from: "https://www.anthropic.com/research/advanced-tool-use"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "8dd91c73190226458c43fb789df6cff02a86fc1b56c647af1af044a583067e29"
+last_synced_utc: "2026-11-29T01:05:41Z"
+content_sha256: "c064c414274e74e3c903644c5208f1180d5aa99a8b70806108ad4e04ff88516b"
 ---
 
 # Introducing advanced tool use on the Claude Developer Platform
@@ -21,10 +21,6 @@ Topics
 - [Agents](/search?topic=agents)
 - [Model Context Protocol](/search?topic=model-context-protocol)
 
-Related articles
-- AnnouncementsMay 18, 2026[Anthropic acquires Stainless](/news/anthropic-acquires-stainless)
-
-View more
 The future of AI agents is one where models work seamlessly across hundreds or thousands of tools. An IDE assistant that integrates git operations, file manipulation, package managers, testing frameworks, and deployment pipelines. An operations coordinator that connects Slack, GitHub, Google Drive, Jira, company databases, and dozens of MCP servers simultaneously.
 
 To [build effective agents](https://www.anthropic.com/research/building-effective-agents), they need to work with unlimited tool libraries without stuffing every definition into context upfront. Our blog article on using [code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) discussed how tool results and definitions can sometimes consume 50,000+ tokens before an agent reads a request. Agents should discover and load tools on-demand, keeping only what's relevant for the current task.
