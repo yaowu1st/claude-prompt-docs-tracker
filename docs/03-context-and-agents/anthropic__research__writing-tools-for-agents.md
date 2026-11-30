@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/writing-tools-for-agents"
 fetched_from: "https://www.anthropic.com/research/writing-tools-for-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "b9171fd4d5d9521c487833b98f2c63fb560610cd282b00d6d0bc57aa314cb678"
+last_synced_utc: "2026-11-30T01:51:21Z"
+content_sha256: "67842238c3dace9fef669308db2ecfb86d98f36847f50061fa83daa54dd35849"
 ---
 
 # Writing effective tools for agents — with agents
@@ -240,6 +240,6 @@ In the future, we expect the specific mechanisms through which agents interact w
 
 ### Acknowledgements
 
-Written by Ken Aizawa with valuable contributions from colleagues across Research (Barry Zhang, Zachary Witten, Daniel Jiang, Sami Al-Sheikh, Matt Bell, Maggie Vo), MCP (Theodora Chu, John Welsh, David Soria Parra, Adam Jones), Product Engineering (Santiago Seira), Marketing (Molly Vorwerck), Design (Drew Roper), and Applied AI (Christian Ryan, Alexander Bricken).
+Written by Ken A with valuable contributions from colleagues across Research (Barry Zhang, Zachary Witten, Daniel Jiang, Matt Bell, Maggie Vo), MCP (Theodora Chu, John Welsh, David Soria Parra, Adam Jones), Product Engineering (Santiago Seira), Marketing (Molly Vorwerck), Design (Drew Roper), and Applied AI (Christian Ryan, Alexander Bricken).
 
 1Beyond training the underlying LLMs themselves.
