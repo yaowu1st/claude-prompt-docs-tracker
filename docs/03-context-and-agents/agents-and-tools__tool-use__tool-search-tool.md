@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "2970304a6f29c58764775d3437752d67b4f95a4b4418eb6190e6d6bea0e30bda"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "67a279e0cb6431698cf8453bfa864a4fd0ba870d378795fa215a79f35fbec2b3"
 ---
 
 # Tool search tool
@@ -58,7 +58,7 @@ Both tool search variants are available on the following models:
 
 Claude Opus 4.1 and earlier models don’t support the tool search tool.
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 
 ## How tool search works
 

@@ -1,11 +1,11 @@
 ---
-title: "Managed Agents tutorial: prompt versioning and rollback"
+title: "Prompt Versioning and Rollback"
 source_url: "https://platform.claude.com/cookbook/managed-agents-cma-prompt-versioning-and-rollback"
 fetched_from: "https://platform.claude.com/cookbook/managed-agents-cma-prompt-versioning-and-rollback"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "8c88e10a440595879c83ed6f4c057fb7a0b4c9684e6bed524c509ef6ec045ca7"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "b76e4cb86b5c44b1a6df3b13e4cfa053da620ea542dd5d2f6588c6a4a140e728"
 ---
 
 # Prompt Versioning and Rollback
@@ -66,7 +66,6 @@ system=V1_SYSTEM,
 )
 AGENT_ID = agent.id
 print(f"env={ENV_ID}  agent={AGENT_ID} v{agent.version}")
-
 
 ```
 env=env_017FKqTdU6dFgEe6zbbVQvE5  agent=agent_011CZo6t9Cr6Eg5TeFFPWPpi v1
@@ -82,7 +81,6 @@ fixture = Path("example_data/prompt_versioning_and_rollback/support_tickets.json
 tickets = [json.loads(line) for line in fixture.read_text().splitlines()]
 teams = sorted({t["team"] for t in tickets})
 print(f"{len(tickets)} tickets across {len(teams)} teams: {teams}")
-
 
 ```
 20 tickets across 4 teams: ['api-platform', 'auth', 'billing', 'dashboard']
@@ -135,7 +133,6 @@ v1_scores = score(version=1)
 print("v1 results:")
 for team, (correct, total) in sorted(v1_scores.items()):
 print(f"  {team:14s} {correct}/{total}")
-
 
 ```
 v1 results:
@@ -158,7 +155,6 @@ V2_SYSTEM = V1_SYSTEM + (
 )
 agent = client.beta.agents.update(AGENT_ID, version=agent.version, system=V2_SYSTEM)
 print(f"agent {AGENT_ID} now at v{agent.version}")
-
 
 ```
 agent agent_011CZo6t9Cr6Eg5TeFFPWPpi now at v2
@@ -184,7 +180,6 @@ flag = "  <-- regressed" if c2 < c1 else ""
 print(team)
 print(f"  v1: {c1}/{n1}")
 print(f"  v2: {c2}/{n2}{flag}")
-
 
 ```
 api-platform
@@ -208,7 +203,6 @@ Billing regressed. Version 1 is still sitting on the server. Rolling back isn't 
 billing = [t for t in tickets if t["team"] == "billing"]
 rerun = [triage(version=1, ticket=t).get("team") for t in billing]
 print(f"billing tickets via version=1: {rerun.count('billing')}/{len(billing)} correct")
-
 
 ```
 billing tickets via version=1: 4/5 correct
@@ -221,7 +215,6 @@ Since versions live server-side, v2 is still there if the PM wants to keep itera
 client.beta.agents.archive(AGENT_ID)
 client.beta.environments.archive(ENV_ID)
 print("archived")
-
 
 ```
 archived

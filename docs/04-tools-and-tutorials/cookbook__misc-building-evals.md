@@ -1,11 +1,11 @@
 ---
-title: "Building evals"
+title: "Building Evals"
 source_url: "https://platform.claude.com/cookbook/misc-building-evals"
 fetched_from: "https://platform.claude.com/cookbook/misc-building-evals"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "0328de5319eea1b406603b8caded394d5f6bf48bc7371e5a8523d8554d37545a"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "f90ea9c9394221ffb1bf512719921770e0fe883731ed907fb4738a9dcb6e16ad"
 ---
 
 # Building Evals
@@ -80,7 +80,6 @@ for output, question in zip(outputs, eval, strict=False):
 print(
 f"Animal Statement: {question['animal_statement']}\nGolden Answer: {question['golden_answer']}\nOutput: {output}\n"
 )
-
 
 ```
 Animal Statement: The animal is a human.
@@ -106,7 +105,6 @@ grade_completion(output, question["golden_answer"])
 for output, question in zip(outputs, eval, strict=False)
 ]
 print(f"Score: {sum(grades) / len(grades) * 100}%")
-
 
 ```
 Score: 100.0%
@@ -150,7 +148,6 @@ for output, question in zip(outputs, eval, strict=False):
 print(
 f"Question: {question['question']}\nGolden Answer: {question['golden_answer']}\nOutput: {output}\n"
 )
-
 
 ```
 Question: Please design me a workout for today that features at least 50 reps of pulling leg exercises, at least 50 reps of pulling arm exercises, and ten minutes of core.
@@ -239,7 +236,6 @@ grade_completion(output, question["golden_answer"])
 for output, question in zip(outputs, eval, strict=False)
 ]
 print(f"Score: {grades.count('correct') / len(grades) * 100}%")
-
 
 ```
 Score: 66.66666666666666%

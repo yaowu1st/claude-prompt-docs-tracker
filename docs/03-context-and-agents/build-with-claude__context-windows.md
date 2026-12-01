@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/context-windo
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/context-windows.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "852b36195f24325b706a1c427aab9f6740b72750489281b408e2d9b943bde5e5"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "569197fd8fb375c3723838f3fe12aa7bc635922b03f35e83aaba478bf3a10e76"
 ---
 
 # Context windows
@@ -139,7 +139,7 @@ Only Claude Sonnet 4.5 and Claude Haiku 4.5 have **context awareness:** these mo
 
 No other model receives these tags. To give a model an explicit budget, use [task budgets](https://platform.claude.com/docs/en/build-with-claude/task-budgets) on a [model that supports them](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-support). Task budgets are in beta.
 
-Claude Sonnet 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). For its retirement date and recommended replacement, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
+Claude Sonnet 4.5 is retired on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). For its retirement date and recommended replacement, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 
 ### How it works
 

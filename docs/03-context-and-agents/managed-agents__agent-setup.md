@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/agent-setup"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/agent-setup.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "15c474080b3f2cf14134a426ba2e24c1e9a8941268da52e9ffbee4fbbce150a8"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "fd7932599944701a659cfeea5b3190442f45f6eadc8b1c1e58b18e2d620f0681"
 ---
 
 # Define your agent
@@ -188,7 +188,7 @@ The response echoes your configuration and adds `id`, `type`, `version`, `create
 The `default_config` on the toolset shows its default [permission policy](https://platform.claude.com/docs/en/managed-agents/permission-policies), `always_allow`, which applies unless you configure one.
 
 <Tip>
-  To use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), pass `model` (csharp, go: `Model`) as an object, for example: `{"id": "claude-opus-5-5", "speed": "fast"}`. Fast mode on Claude Opus 4.8 is deprecated. See the fast mode page’s [supported models](https://platform.claude.com/docs/en/build-with-claude/fast-mode#supported-models) for the models that support it on Claude Managed Agents.
+  To use [fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "speed": "fast"}`. See [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) for the models that support it on Claude Managed Agents.
 </Tip>
 
 <Tip>

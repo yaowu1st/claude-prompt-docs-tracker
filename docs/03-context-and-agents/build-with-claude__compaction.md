@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "fdb812d92e8499c680b67cb5ec8d5449e7c9105576c3b42771909b473fd13e4b"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "6efa81ce1435f4f7222a58772b7a17b63e83d98d38a64cd0e6523e608196f12a"
 ---
 
 # Compaction overview
@@ -48,6 +48,7 @@ Find these topics on other pages:
 * When no summary comes back: see [Handle a missing summary or an error](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#when-no-summary-comes-back) on Compaction on demand.
 * How it fits with the rest of the API: see [Limits and interactions with other features](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#how-it-fits-with-the-rest-of-the-api) on Compaction on demand.
 * Understanding usage: see [Count compaction usage](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#understanding-usage) for on-demand compaction, or [Understanding usage](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#understanding-usage) for threshold compaction.
+* Message threads: see [Message threads](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#message-threads) on Compaction at a token threshold. Compaction on demand is not available with threads.
 * Compatibility: each kind has its own beta header, so each page has its own section: [API support for on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#availability-feature-support) and [API support for threshold compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold#availability-feature-support).
 
 Threshold compaction has its own page: [Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold).

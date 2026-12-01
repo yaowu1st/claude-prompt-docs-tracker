@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orche
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "12ef5689ee70b1c1c12f0daee801f9404cad7227bb3e7a59623dfb38180d3b2d"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "160f8b9bb0051c5c3531198d26579ceb9aa5cefd64f2f74da2cf7e3474145fd9"
 ---
 
 # Multiagent orchestration
@@ -838,6 +838,11 @@ With dynamic workflows, an agent can take on work with many pieces, such as revi
 * **How a run starts:** You describe the work in a `user.message`. From that, the agent determines whether and when to start a run, so there’s no additional API call. Instead, you influence the agent’s determination by describing when to use a run in `user.message` or in the agent’s system prompt. (Permission policies apply to the tools that a run’s agents call, not to starting the run.)
 * **Which agents it uses:** [Inline agents](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#predefined-and-inline-agents) that the workflow defines, predefined agents that you list in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `workflows` (csharp, go: `Workflows`), or both. If you list none, the workflow defines them all. An inline agent uses the model of the agent that the session runs. To let a run use another model for some of its agents, create them as agents and list them in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `workflows` (csharp, go: `Workflows`).
 * **How you follow it:** Run events arrive on the session’s event stream, and each agent in the run works in a [session thread](https://platform.claude.com/docs/en/managed-agents/session-threads) that you can list, read, and stream. See [Workflow runs](https://platform.claude.com/docs/en/managed-agents/workflow-runs) for the events, interrupts, [limits](https://platform.claude.com/docs/en/managed-agents/workflow-runs#limits), and [what a run’s threads show](https://platform.claude.com/docs/en/managed-agents/workflow-runs#a-runs-threads).
+
+These complete examples use dynamic workflows:
+
+* In the [Knowledge wiki with a dynamic workflow](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki) quickstart on GitHub, a workflow run builds a wiki in a [memory store](https://platform.claude.com/docs/en/managed-agents/memory) from source documents.
+* In the [Dreaming with a dynamic workflow](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow) recipe in the Claude Cookbook, a workflow run distills past session transcripts into a memory store.
 
 ### Turn on dynamic workflows
 

@@ -1,11 +1,11 @@
 ---
-title: "Extended thinking"
+title: "Extended Thinking"
 source_url: "https://platform.claude.com/cookbook/extended-thinking-extended-thinking"
 fetched_from: "https://platform.claude.com/cookbook/extended-thinking-extended-thinking"
 category: "02-models-and-thinking"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "93b137c09750474ad24c45684e2826420aee08a9fd17bacad0014746579dcb97"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "77fcdf043d710113288448100d17d86738bb695b88edd50aee7bd2f00adfedfc"
 ---
 
 # Extended Thinking
@@ -85,7 +85,6 @@ messages=[
 )
 print_thinking_response(response)
 basic_thinking_example()
-
 
 ```
 ==== FULL RESPONSE ====
@@ -172,7 +171,6 @@ current_block_type = None
 elif event.type == "message_stop":
 print("\n--- Message complete ---")
 streaming_with_thinking()
-
 
 ```
 --- Starting thinking block ---
@@ -283,7 +281,6 @@ print(f"Thinking summary length: {summary_chars} characters")
 print(f"Final answer preview: {answer[:120]}...")
 # Uncomment to run the example
 token_counting_example()
-
 
 ```
 Base token count (input only): 102
@@ -384,7 +381,6 @@ print("\nFinal text response:")
 print(text_blocks[0].text)
 # Uncomment to run the example
 redacted_thinking_example()
-
 
 ```
 [RedactedThinkingBlock(data='CAQSlgcKEAgSGAI4AUIIdGhpbmtpbmcSDAvmF1hXsbzdc6DDlRoMIy9+bFB/la3LWaH1IjC+I73fnh6GNH2OQ+TidhopDIDmbIW4mmtPmzkCaQ8UTME/PoGMzIXaO/eVST+TaIoqswZLLsrmRNXVM/3MhNxyw8jVP+FUnkD7uGtVa42A2hGhP9K3EULP3DSzs1CO/iPrA/4LJChjLBrcwxnQEfHQW5zPbhujyTxBQtmM6jGXhZCD1O941b2NVBz35R2EPIcLMIO23k6F1p3g8UtucM8AvfbJ8qyO+JMK1/lAKsRjEuE+w0HUzYV1J526sVbUuqCYlHDsVnNHdVTPm802tuEZJo6NdR3On14JGpl4jmq0auTenXRSFCqgyiAefctT6uTFKzvzUYgYiaHGTxfxtHrN6/JPWwGhCBDPdqF8tr1dk4pzYhTY5a4cmmHGi4f++OMknWHM0Vp7OKWZZRbVvrbnm2Quwcv1gjDP2/+cUWyVg5urBpy39bU6mPNasiQkrPg0yjB/VpBLOjQ5EE+zAZILCEo4zLY7K2WD1+UHfmTi59+mfnDcqaFLjhVRK3mqY5Ut0C9IO5JFKYXyZGITljOhADq3amYPthG4ES+wgh3I4HAVNj9wo0kh2KiS7h1HDh20vF1o+Q4RpF9XPKL3OYcLPQDHxX7ZHzHLGzERnTsNGDQnxYAy95AAzn1lcnOk/rPDK+q+uqptheVgraDCxqXPtZrYyI/P7qlirMGbCoDmyi4IzAC4n1ej09Li0G0pGe8B9C49nSwn5Czn1L23/BSX7XLzddaf+/aEHOhAD7h7w+ru/NI0WBBmbyiXh8XrzRwtFmRfhhSrWAGOnFc2VtCHUijFz4XTGf6CNG0QLTw7XlT6fS+02kai2aNcIjqhhcD32cEmo8Hj9ZRDhWvfPJuHAAv9PVF14W9F+tFGSc6iW/PyQqMRRVDc4yBSUJv/va3UpBXm8Sopl3ayXgdK/OtU/dvp0FB2L+zgaFheVFARV7Y8xx4nWlSzIygix0nhPyh7+tLREn8aAfFQl3as4loRV8kcVbAI0r3KiRZzzUWshhZNfpAmnv+LGqi0dZ+dTpJPCoxPV4gt4U5fInVs/coz3Q5Yepa9SLfAvbusvwN3NoC/swXfY6pro5+6N6PKGPRSZcnj8HCVN7+SHM4LILMRuRicwBA+eJtzYmbDraTAiPg7tvpI202sh3yTgu/9PHFdQN/eQ4oYAQ==', type='redacted_thinking'), TextBlock(citations=None, text="That message looks like a test string or placeholder, not a question or request. It doesn't trigger any special behavior on my end.\n\nWhat would you like to talk about or work on? I can help with writing, coding, analysis, brainstorming, or answering questions.", type='text')]
@@ -442,7 +438,6 @@ except Exception as e:
 print(f"\nError from exceeding context window: {e}")
 # Run the common error examples
 demonstrate_common_errors()
-
 
 ```
 Error with legacy budget_tokens thinking config: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': '"thinking.type.enabled" is not supported for this model. Use "thinking.type.adaptive" and "output_config.effort" to control thinking behavior.'}, 'request_id': 'req_011Cfdh4WYGPktVi5kjF5NAt'}

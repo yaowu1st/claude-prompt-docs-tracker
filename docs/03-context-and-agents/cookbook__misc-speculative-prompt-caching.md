@@ -1,11 +1,11 @@
 ---
-title: "Speculative prompt caching"
+title: "Speculative Prompt Caching"
 source_url: "https://platform.claude.com/cookbook/misc-speculative-prompt-caching"
 fetched_from: "https://platform.claude.com/cookbook/misc-speculative-prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "0cf6f9cb2e388b5e6b04db1be0d5ba0398b95457ab7c62c8cc6089225d4a01dd"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "c0e61059534d5b2f48a91fe415fc352d728058909d2afa63b619b2d527ba277f"
 ---
 
 # Speculative Prompt Caching
@@ -30,7 +30,6 @@ This cookbook demonstrates "Speculative Prompt Caching" - a pattern that reduces
 First, let's install the required packages:
 
 %pip install anthropic httpx --quiet
-
 
 ```
 Note: you may need to restart the kernel to use updated packages.
@@ -158,7 +157,6 @@ print_query_statistics(response, "Standard Caching")
 return first_token_time, total_time
 # Run the standard demo
 standard_ttft, standard_total = await standard_prompt_caching_demo()
-
 
 ```
 Downloading SQLite source files...
@@ -231,7 +229,6 @@ print_query_statistics(response, "Speculative Caching")
 return first_token_time, total_time
 # Run the speculative caching demo
 speculative_ttft, speculative_total = await speculative_prompt_caching_demo()
-
 
 ```
 Downloading SQLite source files...
@@ -277,7 +274,6 @@ f"  TTFT Improvement: {ttft_improvement:.1f}% ({standard_ttft - speculative_ttft
 print(
 f"  Total Time Improvement: {total_improvement:.1f}% ({standard_total - speculative_total:.2f}s faster)"
 )
-
 
 ```
 ============================================================

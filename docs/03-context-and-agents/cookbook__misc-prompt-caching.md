@@ -1,11 +1,11 @@
 ---
-title: "Prompt caching through the Claude API"
+title: "Prompt caching with the Claude API"
 source_url: "https://platform.claude.com/cookbook/misc-prompt-caching"
 fetched_from: "https://platform.claude.com/cookbook/misc-prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "9ea1dcca88234addd217ae896cd98fb686c339a983dc8b98184f89156f68120e"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "22fdf7f5e07b0c8812d4e0c3b074510bbaec1983042c6cc3f75a737b3d093ef2"
 ---
 
 # Prompt caching with the Claude API
@@ -22,7 +22,6 @@ This cookbook demonstrates both approaches, starting with the simpler automatic 
 ## Setup
 
 %pip install --upgrade 'anthropic>=0.83.0' bs4 requests python-dotenv --quiet
-
 
 ```
 Note: you may need to restart the kernel to use updated packages.
@@ -55,7 +54,6 @@ book_content = fetch_article_content(book_url)
 print(f"Fetched {len(book_content)} characters from the book.")
 print("First 500 characters:")
 print(book_content[:500])
-
 
 ```
 Fetched 737526 characters from the book.
@@ -120,7 +118,6 @@ messages=[
 baseline_time = time.time() - start
 print(f"Response: {response_text(baseline_response)}")
 print_usage(baseline_response, baseline_time)
-
 
 ```
 Response: Pride and Prejudice
@@ -152,7 +149,6 @@ messages=[
 write_time = time.time() - start
 print(f"Response: {response_text(write_response)}")
 print_usage(write_response, write_time)
-
 
 ```
 Response: Pride and Prejudice
@@ -192,7 +188,6 @@ print(f"No caching:     {baseline_time:.2f}s")
 print(f"Cache write:    {write_time:.2f}s")
 print(f"Cache hit:      {hit_time:.2f}s")
 print(f"Speedup:        {baseline_time / hit_time:.1f}x")
-
 
 ```
 Response: Pride and Prejudice
@@ -247,7 +242,6 @@ conversation.append({"role": "assistant", "content": assistant_reply})
 print(f"\nAssistant: {assistant_reply[:200]}{'...' if len(assistant_reply) > 200 else ''}")
 print()
 print_usage(response, elapsed)
-
 
 ```
 ==================================================
@@ -369,7 +363,6 @@ conv.add_assistant(assistant_reply)
 print(f"\nAssistant: {assistant_reply[:200]}{'...' if len(assistant_reply) > 200 else ''}")
 print()
 print_usage(response, elapsed)
-
 
 ```
 ==================================================

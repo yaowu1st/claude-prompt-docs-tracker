@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/evaluate-prompts"
 fetched_from: "https://claude.com/resources/articles/evaluate-prompts"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "dc471667564f60dc67fe056e767c9de466b64a9af4fb33149aa8d07dec79d03a"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "46dcac763eb3e30fa3cc6ea12af6187fabdf63fb86d382298b4b2a94a4ade378"
 ---
 
 # Evaluate prompts in the developer console
@@ -49,6 +49,21 @@ Test case generation and output comparison features are available to all users o
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Nov 30, 2026
+
+### Claude projects are now in beta on Team and Enterprise plans
+
+Start one conversation, and Claude runs the work in parallel threads.
+
+Article
+Nov 30, 2026
+
+### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
+
+Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
+
+Claude Platform
+Article
 Nov 24, 2026
 
 ### Turn artifacts into Mac and Windows apps
@@ -63,17 +78,3 @@ Nov 24, 2026
 
 Claude apps
 Claude Platform
-Article
-Nov 23, 2026
-
-### Zero data retention with Enterprise Frontier Safeguards is now in beta
-
-Claude Platform
-Article
-Nov 23, 2026
-
-### Introducing Claude Ship
-
-Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.
-
-Claude Ship

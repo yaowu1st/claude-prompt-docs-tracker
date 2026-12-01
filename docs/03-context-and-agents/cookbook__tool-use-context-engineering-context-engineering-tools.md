@@ -1,11 +1,11 @@
 ---
-title: "Context engineering: memory, compaction, and tool clearing"
+title: "Context Engineering for AI Agents: Memory vs. Compaction vs. Tool Clearing"
 source_url: "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
 fetched_from: "https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "61af185ee2e34152f2e07c939e68a488b9af54c6444439ee59e122c48379544d"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "94166cb09706ae7e87badafcadc079bc46021294619ffa169ccdd175848b451c"
 ---
 
 # Context Engineering for AI Agents: Memory vs. Compaction vs. Tool Clearing
@@ -69,7 +69,6 @@ f"research_corpus.py not found in {Path.cwd()}. It should be alongside this note
 client = anthropic.Anthropic()
 MODEL = "claude-sonnet-5-5"
 print(f"anthropic SDK {anthropic.__version__}, model {MODEL}")
-
 
 ```
 anthropic SDK 0.109.0, model claude-sonnet-5-5
@@ -105,7 +104,6 @@ assert _total_tokens > 250_000, (
 f"Corpus is only {_total_tokens:,} tokens; expected >250K. "
 "Restart the kernel and re-run, or verify research_corpus.py is current."
 )
-
 
 ```
 CORPUS is a dict of 8 synthetic documents held in Python memory.
@@ -643,7 +641,6 @@ print(
 "\nThe run stayed within the 1M window. The dotted line projects "
 "where continued growth at the same rate would land, capped at 1M."
 )
-
 
 ```
 ┌─ [baseline]
@@ -721,7 +718,6 @@ if baseline.file_reads:
 first_turn, first_path = baseline.file_reads[0]
 doc_name = first_path.split("/")[-1]
 print(f"\nFirst document read: {doc_name} at turn {first_turn}.")
-
 
 ```
 ========================================================================
@@ -817,7 +813,6 @@ print(
 "  The agent stopped mid-task. Without context management, it "
 "cannot continue past this point."
 )
-
 
 ```
 ⚠ Baseline HIT THE CONTEXT WINDOW LIMIT.
@@ -930,7 +925,6 @@ else f"Conversation size: ~{before_tokens:,} → ~{after_tokens:,} tokens"
 print(f"\nSummary produced:\n{compacted[0]['content'][:800]}")
 if len(compacted[0]["content"]) > 800:
 print("...")
-
 
 ```
 Conversation size: ~741 → ~449 tokens (39% reduction)
@@ -1010,7 +1004,6 @@ f"the peak at {compaction_peak:,}. On a smaller context window the "
 f"baseline would have been cut off mid-task; here it completed, but "
 f"every turn paid to process the full pile."
 )
-
 
 ```
 ┌─ [compaction]
@@ -1100,7 +1093,6 @@ excerpt = excerpt[:600] + "…"
 print("\nExcerpt from the summary (first ~600 chars):\n")
 for line in excerpt.splitlines():
 print(f"  {line}")
-
 
 ```
 ======================================================================
@@ -1238,7 +1230,6 @@ print(f"  [tool_result] {body!r}  (← cleared)")
 else:
 preview = body[:80].replace("\n", " ")
 print(f"  [tool_result] {preview!r}... (~{count_tokens(body):,} tokens retained)")
-
 
 ```
 Cleared 2 of 3 tool results (keep=1 leaves the most recent)
@@ -1314,7 +1305,6 @@ print(
 f"File reads: baseline={baseline.tool_counts.get('read_file', 0)}, "
 f"clearing={clearing_run.tool_counts.get('read_file', 0)}"
 )
-
 
 ```
 ┌─ [clearing]
@@ -1363,7 +1353,6 @@ print(
 "information is re-fetchable, but the original read is no longer "
 "visible in context."
 )
-
 
 ```
 ============================================================
@@ -1435,7 +1424,6 @@ store.save(
 # In "session 2", you'd inject these into the first prompt:
 preamble = "\n".join(f"- {k}: {store.load(k)}" for k in store.keys())
 print(f"Session-2 opening prompt would include:\n\nPrior research notes:\n{preamble}")
-
 
 ```
 Session-2 opening prompt would include:
@@ -1575,7 +1563,6 @@ for line in content.split("\n")[:10]:
 print(f"  {line}")
 if len(content.split("\n")) > 10:
 print("  ...")
-
 
 ```
 ┌─ [memory/s1]
@@ -1639,7 +1626,6 @@ memory_handler=empty_memory,
 max_turns=12,
 label="memory/s2-without",
 )
-
 
 ```
 ┌─ [memory/s2-without]
@@ -1705,7 +1691,6 @@ if isinstance(result, str) and len(result) > 20:
 # Show a preview of what was read
 preview = result[:350].replace("\n", "\n  ")
 print(f"  └ {preview}{'...' if len(result) > 350 else ''}")
-
 
 ```
 ┌─ [memory/s2-with]
@@ -1816,7 +1801,6 @@ print(
 "notes, Session 2 would fall back to re-reading source documents. "
 "Memory's value depends on the agent's judgment about what to write."
 )
-
 
 ```
 Session 2 comparison:
@@ -1879,7 +1863,6 @@ ev_parts.append(f"{n_clear} clearing")
 if n_compact:
 ev_parts.append(f"{n_compact} compaction")
 print(f"  {name:<18} {status:<18} {', '.join(ev_parts) if ev_parts else 'none'}")
-
 
 ```
 Run                  Status             Context events
@@ -1941,7 +1924,6 @@ memory_handler=combo_memory,
 max_turns=20,
 label="all-three",
 )
-
 
 ```
 ┌─ [all-three]
@@ -2063,7 +2045,6 @@ print(
 f"Session {'completed' if not combo_run.hit_limit else 'HIT LIMIT'} "
 f"in {len(combo_run.token_trajectory)} turns"
 )
-
 
 ```
 ======================================================================

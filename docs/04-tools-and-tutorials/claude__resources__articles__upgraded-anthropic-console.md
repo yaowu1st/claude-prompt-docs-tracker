@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "dcf2789a50f1d232c56442fe5a5937e28e61b7d044f0df2490ec04da1c4467c7"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "4ccf46293b7cd1abc7491337670c834122a8931eb9e1a93170568a6afa125776"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -54,6 +54,21 @@ The upgraded Anthropic Console is now available to all users. [Log in](https://c
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Nov 30, 2026
+
+### Claude projects are now in beta on Team and Enterprise plans
+
+Start one conversation, and Claude runs the work in parallel threads.
+
+Article
+Nov 30, 2026
+
+### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
+
+Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
+
+Claude Platform
+Article
 Nov 24, 2026
 
 ### Turn artifacts into Mac and Windows apps
@@ -68,17 +83,3 @@ Nov 24, 2026
 
 Claude apps
 Claude Platform
-Article
-Nov 23, 2026
-
-### Zero data retention with Enterprise Frontier Safeguards is now in beta
-
-Claude Platform
-Article
-Nov 23, 2026
-
-### Introducing Claude Ship
-
-Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.
-
-Claude Ship

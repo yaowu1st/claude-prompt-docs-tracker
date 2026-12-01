@@ -1,11 +1,11 @@
 ---
-title: "Extended thinking with tool use"
+title: "Extended Thinking with Tool Use"
 source_url: "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use"
 fetched_from: "https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use"
 category: "02-models-and-thinking"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "eb4bd936f65316ee6613ed95ed84fb4284b9e334ff60a1090db0ce829c017bc1"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "e1f4059834b24d3d23e311f32a6c9b7f2cbe1bfef3782c7d83235dd12bb477ef"
 ---
 
 # Extended Thinking with Tool Use
@@ -174,7 +174,6 @@ print(f"Follow-up response received. Stop reason: {response.stop_reason}")
 print_thinking_response(response)
 # Run the example
 tool_use_with_thinking()
-
 
 ```
 === INITIAL RESPONSE ===
@@ -421,7 +420,6 @@ print("No tool_use block found in response.")
 break
 # Run the example
 multiple_tool_calls_with_thinking()
-
 
 ```
 === INITIAL RESPONSE ===
@@ -686,7 +684,6 @@ print(
 )
 # Run the example
 thinking_block_preservation_example()
-
 
 ```
 === INITIAL RESPONSE ===

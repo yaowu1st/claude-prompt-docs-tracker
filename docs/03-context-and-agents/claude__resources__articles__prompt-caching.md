@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-caching"
 fetched_from: "https://claude.com/resources/articles/prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "662656327b74f16d957e037f96cc6b1e6cd96436ce8e02c8cca5e10c38c6d529"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "d01d81b4ab25ff8f9341be4237deede20c075cccd858fbf9d5329858fbbe47c8"
 ---
 
 # Prompt caching with Claude
@@ -67,6 +67,21 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Nov 30, 2026
+
+### Claude projects are now in beta on Team and Enterprise plans
+
+Start one conversation, and Claude runs the work in parallel threads.
+
+Article
+Nov 30, 2026
+
+### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
+
+Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
+
+Claude Platform
+Article
 Nov 24, 2026
 
 ### Turn artifacts into Mac and Windows apps
@@ -81,17 +96,3 @@ Nov 24, 2026
 
 Claude apps
 Claude Platform
-Article
-Nov 23, 2026
-
-### Zero data retention with Enterprise Frontier Safeguards is now in beta
-
-Claude Platform
-Article
-Nov 23, 2026
-
-### Introducing Claude Ship
-
-Open a pull request and get back to building. Claude can now review pull requests, fix them, and approve the ones that a team's policy allows.
-
-Claude Ship

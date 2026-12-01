@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "c9753d4aadb5abbb90ef043040c4e05aa94b9e9a6baffac3c978a766bd4ca01a"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "6ee16562bb34eccf4d77c0f7a870ee9635d22181753672d6a3fdde29cd9f33a0"
 ---
 
 # Thinking
@@ -1245,7 +1245,6 @@ Each model accepts `max_tokens` up to the ceiling listed here. On the [Message B
 | Claude Sonnet 5.5 | 128K | 300K |
 | Claude Sonnet 5 | 128K | 300K |
 | Claude Sonnet 4.6 | 128K | 300K |
-| Claude Sonnet 4.5 | 64K | Not available |
 | Claude Haiku 5.5 | 128K | 300K |
 | Claude Haiku 4.5 | 64K | Not available |
 

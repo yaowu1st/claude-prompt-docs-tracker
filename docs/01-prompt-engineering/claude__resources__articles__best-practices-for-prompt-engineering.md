@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "3d1206c26ca6cf20356f03331a15608024292aec504752c93898563f40a8e286"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "40cd7a1e670c2b39cf21147708575b344aa88e9615b59a68e484e6d4dcab62f9"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -442,6 +442,15 @@ In fact, prompt engineering is a fundamental building block within context engin
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Nov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+(opens in new tab)
+Article
 Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
@@ -468,11 +477,3 @@ How end-to-end, property and differential tests let coding agents verify their w
 
 Claude Code
 (opens in new tab)
-Article
-Nov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform

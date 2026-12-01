@@ -1,11 +1,11 @@
 ---
-title: "Session memory compaction"
+title: "Session Memory Compaction"
 source_url: "https://platform.claude.com/cookbook/misc-session-memory-compaction"
 fetched_from: "https://platform.claude.com/cookbook/misc-session-memory-compaction"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "32cc08a005e136ce96386d0f7e6876ffe6101cac36af3a4b70144aa4c42d021d"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "d5768ea438ba9a9e81add0b10df51ce2c81117a5c4816a166591acc7f4ccf2c0"
 ---
 
 # Session Memory Compaction
@@ -303,7 +303,6 @@ for _i, message in enumerate(messages, 1):
 turn_count += 1
 print(f"==============================================\nTurn {turn_count}:\n")
 response, usage = session.chat(message)
-
 
 ```
 Starting conversation...
@@ -466,7 +465,6 @@ Compaction: by turn 6 the conversation had crossed our 10K context window limit,
 Whenever a turn starts above the 10K limit, the user waits for compaction before getting an answer; in the run above that happened on turn 6. The next turn carries on from the compacted session memory:
 
 response, usage = session.chat("Propose a title for the book")
-
 
 ```
 User: Propose a title for the book
@@ -494,7 +492,6 @@ You'll notice above that it took **over 25 seconds** for the agent to compact th
 Below you can see the result of the compaction. It captures the key elements of the conversation in roughly 3K tokens.
 
 print(session.summary)
-
 
 ```
 ## User Intent
@@ -884,7 +881,6 @@ if background_status:
 print(f"\n  [Background] Proactively {background_status} session memory...")
 print(f"  Context window: {session.current_context_window_tokens:,} tokens")
 print()
-
 
 ```
 Starting conversation with instant compacting chat session...
@@ -1027,7 +1023,6 @@ print(f"  ✓ Cache hit! {cache_pct:.0f}% of input from cache")
 # The last turn may have kicked off another background memory update. Wait for it so the
 # notebook doesn't finish with the daemon thread still mid-request.
 session.wait_for_background_update()
-
 
 ```
 User: What did we just talk about? Give me one sentence
@@ -1118,7 +1113,7 @@ The background updates can be made **~10x cheaper** by using prompt caching. The
 
 | Scenario | Cost per background update | Notes |
 | --- | --- | --- |
-| No caching | Full input cost | 5,000 tokens × 3/M=3/M = 3/M=0.015 |
+| No caching | Full input cost | 5,000 tokens × 3/M=3/M = 0.015 |
 | With caching | ~10% of input cost | 500 new + 4,500 cached = $0.003 |
 | **Savings** | **~80%** | Compounds over many updates |
 
@@ -1152,8 +1147,8 @@ system=[{
 
 **Cost math:**
 
-- Without caching: 5,000 tokens × 3.00/1M=3.00/1M = 3.00/1M=0.015 per update
-- With caching: 500 new tokens × 3.00/1M+4,500cached×3.00/1M + 4,500 cached × 3.00/1M+4,500cached×0.30/1M = $0.00285
+- Without caching: 5,000 tokens × 3.00/1M=3.00/1M = 0.015 per update
+- With caching: 500 new tokens × 3.00/1M+4,500cached×3.00/1M + 4,500 cached × 0.30/1M = $0.00285
 - **Savings: ~80%** on background summarization costs
 
 ## Conclusion

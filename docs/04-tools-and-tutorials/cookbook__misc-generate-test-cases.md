@@ -1,11 +1,11 @@
 ---
-title: "Generate synthetic test data for your prompt template"
+title: "Generate Synthetic Test Data for Your Prompt Template"
 source_url: "https://platform.claude.com/cookbook/misc-generate-test-cases"
 fetched_from: "https://platform.claude.com/cookbook/misc-generate-test-cases"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "35963eecf5acabdcf6d8c58f366f60258c9498deb4afb1bf2420e9c4e806f9de"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "5bd782cd6f10e656f872ff4567d0e2843b34d78a1c82b3775d063adc810b75f0"
 ---
 
 # Generate Synthetic Test Data for Your Prompt Template
@@ -218,7 +218,6 @@ variables = extract_variables(prompt_template)
 print("\nIdentified variables:")
 for var in variables:
 print(f"- {var}")
-
 
 ```
 Identified variables:
@@ -254,7 +253,6 @@ for var, value in extracted_variables.items():
 print(f"{var}:\n{value}\n")
 print("~~~~~~~~~~~\nPlanning:\n~~~~~~~~~~~")
 print(planning_text)
-
 
 ```
 ~~~~~~~~~~~
@@ -342,7 +340,6 @@ for var, value in extracted_variables.items():
 print(f"{var}:\n{value}\n")
 print("~~~~~~~~~~~\nPlanning:\n~~~~~~~~~~~")
 print(planning_text)
-
 
 ```
 ~~~~~~~~~~~
@@ -436,7 +433,6 @@ for var, value in extracted_variables.items():
 print(f"{var}:\n{value}\n")
 print("~~~~~~~~~~~\nPlanning:\n~~~~~~~~~~~")
 print(planning_text)
-
 
 ```
 ~~~~~~~~~~~

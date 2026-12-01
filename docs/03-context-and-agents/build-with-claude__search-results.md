@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/search-result
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/search-results.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6ec840aeef264177506d76136258f868b255e05ede9e429ba8c5003670372123"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "807559e7a8016ba8870f614d34b924e8df626a2b609ed30fffe7f233c2c873de"
 ---
 
 # Search results
@@ -835,7 +835,7 @@ You can also provide search results directly in user messages. This is useful fo
               "content": [
                 {
                   "type": "text",
-                  "text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                  "text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
                 }
               ],
               "citations": {
@@ -877,8 +877,8 @@ You can also provide search results directly in user messages. This is useful fo
             - type: text
               text: >-
                 To get started: 1) Sign up for an account, 2) Generate an API
-                key from the dashboard, 3) Install our SDK using pip install
-                company-sdk, 4) Initialize the client with your API key.
+                key from the dashboard, 3) Install our SDK, 4) Initialize the
+                client with your API key.
           citations:
             enabled: true
         - type: text
@@ -920,7 +920,7 @@ You can also provide search results directly in user messages. This is useful fo
                       content=[
                           TextBlockParam(
                               type="text",
-                              text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+                              text="To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
                           )
                       ],
                       citations={"enabled": True},
@@ -967,7 +967,7 @@ You can also provide search results directly in user messages. This is useful fo
             content: [
               {
                 type: "text" as const,
-                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
               }
             ],
             citations: { enabled: true }
@@ -1009,7 +1009,7 @@ You can also provide search results directly in user messages. This is useful fo
                   {
                       Source = "https://docs.company.com/quickstart",
                       Title = "Getting Started Guide",
-                      Content = [new() { Text = "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key." }],
+                      Content = [new() { Text = "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key." }],
                       Citations = new() { Enabled = true },
                   }),
                   new ContentBlockParam(new TextBlockParam { Text = "Based on these search results, how do I authenticate API requests and what are the rate limits?" }),
@@ -1039,7 +1039,7 @@ You can also provide search results directly in user messages. This is useful fo
   			}},
   			anthropic.ContentBlockParamUnion{OfSearchResult: &anthropic.SearchResultBlockParam{
   				Content: []anthropic.TextBlockParam{
-  					{Text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."},
+  					{Text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."},
   				},
   				Source:    "https://docs.company.com/quickstart",
   				Title:     "Getting Started Guide",
@@ -1090,7 +1090,7 @@ You can also provide search results directly in user messages. This is useful fo
                       .title("Getting Started Guide")
                       .content(List.of(
                           TextBlockParam.builder()
-                              .text("To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.")
+                              .text("To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.")
                               .build()
                       ))
                       .citations(CitationsConfigParam.builder()
@@ -1139,7 +1139,7 @@ You can also provide search results directly in user messages. This is useful fo
                       'content' => [
                           [
                               'type' => 'text',
-                              'text' => 'To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.'
+                              'text' => 'To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.'
                           ]
                       ],
                       'citations' => ['enabled' => true]
@@ -1186,7 +1186,7 @@ You can also provide search results directly in user messages. This is useful fo
             content: [
               {
                 type: "text",
-                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key."
+                text: "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key."
               }
             ],
             citations: { enabled: true }
@@ -1233,11 +1233,11 @@ Regardless of how search results are provided, Claude automatically includes cit
     },
     {
       "type": "text",
-      "text": "sign up for an account, generate an API key from the dashboard, install the SDK using `pip install company-sdk`, and initialize the client with your API key.",
+      "text": "sign up for an account, generate an API key from the dashboard, install the SDK, and initialize the client with your API key.",
       "citations": [
         {
           "type": "search_result_location",
-          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK using pip install company-sdk, 4) Initialize the client with your API key.",
+          "cited_text": "To get started: 1) Sign up for an account, 2) Generate an API key from the dashboard, 3) Install our SDK, 4) Initialize the client with your API key.",
           "source": "https://docs.company.com/quickstart",
           "title": "Getting Started Guide",
           "search_result_index": 1,

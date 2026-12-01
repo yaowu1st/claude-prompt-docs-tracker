@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "1edf4c49e0ea4f14928b77da95c5c35007988c095cd11819dd09c654306c255e"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "f007e79f5523d0d5de6d5f160d0f95c4deabf7e311e63d23dd9a8ee1d2d2463d"
 ---
 
 # Improving frontend design through Skills
@@ -202,6 +202,15 @@ Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Ale
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Nov 25, 2026
+
+### Migrating our Messages API to Rust
+
+How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
+
+Claude Platform
+(opens in new tab)
+Article
 Nov 23, 2026
 
 ### The enterprise guide to securing coding agents
@@ -228,11 +237,3 @@ How end-to-end, property and differential tests let coding agents verify their w
 
 Claude Code
 (opens in new tab)
-Article
-Nov 13, 2026
-
-### Building always-on agents
-
-Always-on agents run indefinitely, deciding how and when to act across many sessions. This guide walks through their core primitives and how they fit together.
-
-Claude Platform

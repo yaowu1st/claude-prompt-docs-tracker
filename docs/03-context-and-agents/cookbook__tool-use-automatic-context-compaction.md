@@ -1,11 +1,11 @@
 ---
-title: "Automatic context compaction"
+title: "Automatic Context Compaction"
 source_url: "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction"
 fetched_from: "https://platform.claude.com/cookbook/tool-use-automatic-context-compaction"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "e76898df8b10e3074658ef94f403bd55f2a9b0b9318749c43f6ce4428c56490b"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "11f43667ee0da9c4402c379a8f715c64e0ffe20e453697a4bea1d18eec3978d5"
 ---
 
 # Automatic Context Compaction
@@ -180,7 +180,6 @@ print(f"Input tokens:  {total_input:,}")
 print(f"Output tokens: {total_output:,}")
 print(f"Total tokens:  {total_input + total_output:,}")
 print(f"{'=' * 60}")
-
 
 ```
 Turn  1: Input=  1,732 tokens | Output=   30 tokens | Messages= 1 | Cumulative In=   1,732
@@ -234,7 +233,6 @@ This leads to high token consumption and potential context limits being reached 
 Let's review Claude's final response after processing all 5 tickets without compaction:
 
 print("".join(block.text for block in message.content if block.type == "text"))
-
 
 ```
 I processed all 5 tickets, and the queue is now empty. Each one was classified, prioritized, routed, given a draft response and marked complete.
@@ -349,7 +347,6 @@ print(f"Input tokens:  {total_input_compact:,}")
 print(f"Output tokens: {total_output_compact:,}")
 print(f"Total tokens:  {total_input_compact + total_output_compact:,}")
 print(f"{'=' * 60}")
-
 
 ```
 Turn  1: Input=  1,732 tokens | Output=   30 tokens | Messages= 1 | Cumulative In=   1,732
@@ -453,7 +450,6 @@ Compared to the baseline, the run uses far fewer input tokens (the comparison ta
 Let's look at the final response after processing all 5 tickets with compaction enabled.
 
 print("".join(block.text for block in message.content if block.type == "text"))
-
 
 ```
 All 5 tickets are processed and the queue is empty.
@@ -507,7 +503,6 @@ savings_percent = (
 (token_savings / (total_input + total_output)) * 100 if (total_input + total_output) > 0 else 0
 )
 print(f"\n💰 Token Savings: {token_savings:,} tokens ({savings_percent:.1f}% reduction)")
-
 
 ```
 ======================================================================
@@ -712,7 +707,6 @@ print("1 message")
 print(f"{'=' * 60}\n")
 print(f"Final conversation messages: {messages[-1].get('content')}")
 print("\nDemo complete! In a real application, this loop would continue with user input.")
-
 
 ```
 Chat with Claude (type 'quit' to exit, or just hit Enter to continue)

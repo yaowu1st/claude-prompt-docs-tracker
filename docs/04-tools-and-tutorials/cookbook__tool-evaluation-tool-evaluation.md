@@ -1,11 +1,11 @@
 ---
-title: "Tool evaluation"
+title: "Tool Evaluation"
 source_url: "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation"
 fetched_from: "https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "e0e241cdc14d6a90d5375f722aa9508c9e04008710ce521e24065c402b6e782a"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "b22fd9f1386df188f17303653d264ec5608fe3cf9c4ecfc5ed33fa004b73e0fa"
 ---
 
 # Tool Evaluation
@@ -278,7 +278,6 @@ tools = [calculator_tool]
 print("✅ Using calculator tool")
 report = run_evaluation(eval_path="evaluation.xml", tools=tools)
 print(report)
-
 
 ```
 ✅ Using calculator tool

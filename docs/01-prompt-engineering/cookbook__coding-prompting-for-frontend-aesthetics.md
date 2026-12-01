@@ -1,11 +1,11 @@
 ---
-title: "Prompting for frontend aesthetics"
+title: "Frontend Aesthetics: A Prompting Guide"
 source_url: "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics"
 fetched_from: "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-28T11:09:14Z"
-content_sha256: "db6720d47717ce41eb797be942c76e3b5b23e60a2b75e5e2fd91ff4e8b0dfb42"
+last_synced_utc: "2026-12-01T09:18:49Z"
+content_sha256: "73a2192c3f39fbd32de7e3c935cca2875a5974c1327b4bd8ae5305293046ba47"
 ---
 
 # Frontend Aesthetics: A Prompting Guide
@@ -166,7 +166,6 @@ Our parser depends on this format - do not deviate from it!
 USER_PROMPT = "Create a SaaS landing page for a project management tool"
 # Generate with distilled aesthetics prompt
 generate_html_with_claude(BASE_SYSTEM_PROMPT + "\n\n" + DISTILLED_AESTHETICS_PROMPT, USER_PROMPT)
-
 
 ```
 🚀 Generating HTML...
