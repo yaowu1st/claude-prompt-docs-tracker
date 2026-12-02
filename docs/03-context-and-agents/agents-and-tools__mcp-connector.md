@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "d7fdbe0325d3a924b946970882f2abd65697e6bb564590b35802cc6288756c87"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "fb244dc2f0bd61f01f0b5690d21806d3b1bfd716f89c5d9e2e2105ebe68a408c"
 ---
 
 # MCP connector
@@ -1283,8 +1283,8 @@ Install both the Anthropic SDK and the MCP SDK:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.15.0")
-        implementation("com.anthropic:anthropic-java-mcp:3.15.0")
+        implementation("com.anthropic:anthropic-java:3.16.0")
+        implementation("com.anthropic:anthropic-java-mcp:3.16.0")
         ```
       </Tab>
 
@@ -1293,12 +1293,12 @@ Install both the Anthropic SDK and the MCP SDK:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-mcp</artifactId>
-            <version>3.15.0</version>
+            <version>3.16.0</version>
         </dependency>
         ```
       </Tab>
@@ -2131,7 +2131,7 @@ MCP connector is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Required beta headers
 

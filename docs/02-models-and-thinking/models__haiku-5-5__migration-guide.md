@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guid
 fetched_from: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "da6972b0f7b1b576291b3e15e2784152ca09add2c68584d66bdef242d0730dff"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "8ac162e5760a5a28201fd4c06e519b22ea01bc7e2241a2c9aa39ca2631807bd1"
 ---
 
 # Claude Haiku 5.5 migration guide
@@ -61,13 +61,14 @@ Replace the Claude Haiku 4.5 model ID with the Claude Haiku 5.5 ID for your plat
 | Platform | Claude Haiku 4.5 | Claude Haiku 5.5 |
 | ----- | ----- | ----- |
 | Claude API | `claude-haiku-4-5-20251001` or `claude-haiku-4-5` | `claude-haiku-5-5` |
-| Amazon Bedrock | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-runtime`) | `global.anthropic.claude-haiku-4-5-20251001-v1:0` | `global.anthropic.claude-haiku-5-5` |
+| Amazon Bedrock (`bedrock-mantle`) | `anthropic.claude-haiku-4-5` | `anthropic.claude-haiku-5-5` |
 | Claude Platform on AWS | `claude-haiku-4-5` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Anthropic managed) | `claude-haiku-4-5-20251001` | `claude-haiku-5-5` |
 | Claude Models on Google Cloud (Google managed) | `claude-haiku-4-5@20251001` | `claude-haiku-5-5` |
 | Microsoft Foundry | `claude-haiku-4-5` | `claude-haiku-5-5` |
 
-`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias.
+`claude-haiku-5-5` is a fixed model ID with no date suffix and no separate alias. On `bedrock-runtime`, both models also take [regional prefixes](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#api-model-ids) in place of `global.`. For the regions where each Amazon Bedrock endpoint serves Claude Haiku 5.5, see [AWS’s model card for Claude Haiku 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-haiku-5-5.html).
 
 ## Recount tokens
 
@@ -167,7 +168,7 @@ For the changes that trigger the error and what to do instead, see [If your code
 
 ## Migrating to Claude Haiku 5.5 from Claude Haiku 3.5 and earlier Haiku models
 
-Claude Haiku 3.5 is retired on the Claude API, Amazon Bedrock, and Claude Models on Google Cloud (Google managed). Claude Haiku 3 is retired on the Claude API and Claude Models on Google Cloud (Google managed). See [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
+Claude Haiku 3.5 and Claude Haiku 3 are retired on the Claude API, Amazon Bedrock, and Claude Models on Google Cloud (Google managed). See [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).
 
 From either model, first apply every preceding section, then these changes:
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-cachin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "22f222e0a1d439743e34b1f045fddcdd6d8db5a38804794af2cd535360906669"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "4d0eab69cba23c8dd7985e61f8aca348d80854046312f6129e5b9d8120bfd76c"
 ---
 
 # Prompt caching
@@ -246,7 +246,7 @@ Prompt caching has its own pricing. The following table shows the price per mill
 | Claude Sonnet 5 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.20 / MTok | $10 / MTok |
 | Claude Sonnet 4.6 | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
-| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
+| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | $3 / MTok | $3.75 / MTok | $6 / MTok | $0.30 / MTok | $15 / MTok |
 | Claude Haiku 5.5 (for prompts up to 100,000 tokens) | $0.10 / MTok | $0.125 / MTok | $0.20 / MTok | $0.01 / MTok | $0.50 / MTok |
 | Claude Haiku 5.5 (for prompts over 100,000 tokens) | $0.50 / MTok | $0.625 / MTok | $1 / MTok | $0.05 / MTok | $2.50 / MTok |
 | Claude Haiku 4.5 | $1 / MTok | $1.25 / MTok | $2 / MTok | $0.10 / MTok | $5 / MTok |
@@ -3489,7 +3489,7 @@ Prompt caching is available or in beta, depending on the API, and eligible for z
 
 | Status | Cloud platforms | Models |
 | ----- | ----- | ----- |
-| Beta | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

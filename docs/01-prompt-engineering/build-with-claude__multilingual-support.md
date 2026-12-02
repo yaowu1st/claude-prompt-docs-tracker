@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/multilingual-
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "2047974ba6f1ea4a1a2ec79b95467bbf0722229d2fe56738086675c9003b2e10"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "690f900428587746fae423ba22da360b233c3e0a67a9790650c01a9cf8c27440"
 ---
 
 # Multilingual support
@@ -243,4 +243,4 @@ Multilingual support is available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

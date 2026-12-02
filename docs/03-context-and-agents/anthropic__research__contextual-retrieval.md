@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/contextual-retrieval"
 fetched_from: "https://www.anthropic.com/research/contextual-retrieval"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "4d244b2741d0deb06e362d0fc9c69a732092434a56fd23ec822e4c14c02998bf"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "db1f76484cbb2ba57d1a9e51b8fb3f4ed0ff3b704c05e89125305848d1dac090"
 ---
 
 # Introducing Contextual Retrieval
@@ -185,8 +185,6 @@ See [Appendix II](https://assets.anthropic.com/m/1632cded0a125333/original/Conte
 
 1 minus recall @ 20 results across data sets and embedding providers.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Research and writing by Daniel Ford. Thanks to Orowa Sikder, Gautam Mittal, and Kenneth Lien for critical feedback, Samuel Flamini for implementing the cookbooks, Lauren Polansky for project coordination and Alex Albert, Susan Payne, Stuart Ritchie, and Brad Abrams for shaping this blog post.

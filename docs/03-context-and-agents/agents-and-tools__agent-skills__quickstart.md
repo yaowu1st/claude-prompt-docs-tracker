@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/q
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "f4fd4a173b9202bf45baf4849a68a0b82c072d6617035bc4631b714be3633a8e"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "4bb9f0b11219492f97f33b1696588d37f70fd73e7621b9794878216037f2ab8b"
 ---
 
 # Get started with Agent Skills in the API
@@ -47,7 +47,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.14.1
+        VERSION=2.15.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -122,7 +122,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.14.1
+    VERSION=2.15.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

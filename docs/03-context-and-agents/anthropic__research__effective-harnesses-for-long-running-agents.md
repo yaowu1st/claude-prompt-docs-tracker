@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/effective-harnesses-for-long-run
 fetched_from: "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "9aacadcda1da707ae60784ff5c54da772986c374dcdd6afaff32d53e315f9bfb"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "91aabd25424544ae3eca6371df6ae8018cb8e95068f8e43a393d6d25127cecf2"
 ---
 
 # Effective harnesses for long-running agents
@@ -164,9 +164,7 @@ Additionally, this demo is optimized for full-stack web app development. A futur
 
 01We refer to these as separate agents in this context only because they have different initial user prompts. The system prompt, set of tools, and overall agent harness was otherwise identical.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Justin Young. Special thanks to David Hershey, Prithvi Rajasakeran, Jeremy Hadfield, Naia Bouscal, Michael Tingley, Jesse Mu, Jake Eaton, Marius Buleandara, Maggie Vo, Pedram Navid, Nadine Yasser, and Alex Notov for their contributions.
 

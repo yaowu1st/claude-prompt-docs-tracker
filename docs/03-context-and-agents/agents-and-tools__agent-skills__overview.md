@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/o
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "4bd8f5b054fcce5bf3f381b33599c8da78519d185fd824540b6ab69d0d123984"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "40d4a19f32d3e9f2aeb91a66fb97e609cd3d7fee3dd61966bfa660a46f7eea63"
 ---
 
 # Agent Skills
@@ -365,7 +365,7 @@ Agent Skills are available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

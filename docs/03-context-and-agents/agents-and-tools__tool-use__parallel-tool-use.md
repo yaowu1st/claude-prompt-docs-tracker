@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/paral
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "a3f67ce767bae97717a991638a2e823dbbe09fdbc2ce3e94cd854af837172c94"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "b30064dce5c1aeeb00b3b8a3d94462309ede697f091d5297f1d8a161da3b2fec"
 ---
 
 # Parallel tool use
@@ -1621,4 +1621,4 @@ Parallel tool use is available or in beta, depending on the API.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

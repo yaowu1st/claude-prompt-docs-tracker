@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/dreams"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/dreams.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "8eb106365322fbe76b261e459f8afbff7062b216335b639bddffb985bbd74f2a"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "2d31e04e47031dc06b5ffe9f15ff95c20aaf15180cd5804d474e565c93e1d5d6"
 ---
 
 # Dreams
@@ -672,7 +672,7 @@ Dream endpoints require the `dreaming-2026-04-21` beta header. The `managed-agen
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
 | Status | Not eligible | Not eligible |
-| Details | Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
 
 Applicable endpoints:
 

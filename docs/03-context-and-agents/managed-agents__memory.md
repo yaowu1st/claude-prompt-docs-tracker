@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/memory"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/memory.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "23355c168536531a81c3cd8e7c90fbc0ecad77d38585d565c2dde31bf82a51aa"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "6a5a63f40fe5b268a949f8dea259f6317c9ce6b4aa7435a5b3ec3c8537e91fae"
 ---
 
 # Using agent memory
@@ -15,7 +15,7 @@ content_sha256: "23355c168536531a81c3cd8e7c90fbc0ecad77d38585d565c2dde31bf82a51a
 Each Managed Agents session starts with a fresh context by default. When a session ends, any state the agent built up is gone. Memory stores let the agent carry information across sessions: user preferences, project conventions, prior mistakes, and domain context.
 
 <Note>
-  Don’t combine `agent-memory-2026-07-22` with `managed-agents-2026-04-01` on a memory store request: sending both returns a `400` error. If your code sets beta headers explicitly, replace `managed-agents-2026-04-01` with `agent-memory-2026-07-22` on memory store calls rather than adding a second beta. Session endpoints, including attaching a memory store to a session, still use `managed-agents-2026-04-01`.
+  Don’t combine `agent-memory-2026-07-22` with `managed-agents-2026-04-01` on a memory store request: sending both returns a `400` error. If your code sets beta headers explicitly, replace `managed-agents-2026-04-01` with `agent-memory-2026-07-22` on memory store calls rather than adding a second beta. Session endpoints, including attaching a memory store to a session, use `managed-agents-2026-04-01`. On Amazon Bedrock, memory store requests use `managed-agents-2026-04-01` too. Don’t send `agent-memory-2026-07-22` there.
 
   `GET /v1/memory_stores/{memory_store_id}/memories` behaves the same under either header: results come back in a stable, server-defined order, and `path_prefix` and `depth` apply the same way.
 </Note>
@@ -1356,10 +1356,12 @@ Memory stores are in beta on every model.
 | Beta<sup>1</sup> | Claude API |
 | Beta<sup>2</sup> | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
 | Beta<sup>3</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta<sup>4</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
 
 1. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
 2. On Claude Platform on AWS, sessions on self-hosted environments can’t attach memory stores. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
 3. On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported for sessions on self-hosted environments. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
+4. On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
 
 ### Required beta headers
 
@@ -1367,7 +1369,10 @@ Memory stores are in beta on every model.
 
 Beta headers allow you to access experimental features and new model capabilities before they become part of the standard API.
 
-* `agent-memory-2026-07-22`
+| Header | Cloud platforms |
+| ----- | ----- |
+| `agent-memory-2026-07-22` | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| `managed-agents-2026-04-01` | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
 
 ### Data handling
 
@@ -1376,7 +1381,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
 | Status | Not eligible | Not eligible |
-| Details | Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
 
 Applicable endpoints:
 

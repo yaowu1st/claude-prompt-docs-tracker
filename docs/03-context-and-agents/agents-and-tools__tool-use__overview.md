@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overv
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "215402826db9a32ca3863534e0ed318a84ece77053e312de2c3f06ff42b1fced"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "01fe883388b13496d14e42559afbba417846f7984840cd425f92794044083e30"
 ---
 
 # Tool use with Claude
@@ -784,7 +784,7 @@ When you use `tools`, the API also automatically includes a special system promp
 | Claude Sonnet 5 | 354 tokens | 474 tokens |
 | Claude Sonnet 4.6 | 497 tokens | 589 tokens |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 496 tokens | 588 tokens |
-| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
+| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/about-claude/model-deprecations)) | 313 tokens | 315 tokens |
 | Claude Haiku 5.5 | 286 tokens | 406 tokens |
 | Claude Haiku 4.5 | 496 tokens | 588 tokens |
 

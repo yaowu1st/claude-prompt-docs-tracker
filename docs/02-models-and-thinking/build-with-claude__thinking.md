@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "6ee16562bb34eccf4d77c0f7a870ee9635d22181753672d6a3fdde29cd9f33a0"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "ac0845b7e22df736fcf58cc7afef8e765de5ae28430aea723b7e4c25f185c013"
 ---
 
 # Thinking
@@ -1300,7 +1300,7 @@ Thinking is available on every model and eligible for zero data retention and HI
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

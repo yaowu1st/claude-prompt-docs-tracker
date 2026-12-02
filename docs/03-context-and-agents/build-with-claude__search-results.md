@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/search-result
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/search-results.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "807559e7a8016ba8870f614d34b924e8df626a2b609ed30fffe7f233c2c873de"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "e0a803e8bbce1873238c7d12af5155dbcfdaf5d2db5179cd8f519838ee487df2"
 ---
 
 # Search results
@@ -2207,7 +2207,7 @@ Search results are available on every model and eligible for zero data retention
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
 
 ### Data handling
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orche
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "160f8b9bb0051c5c3531198d26579ceb9aa5cefd64f2f74da2cf7e3474145fd9"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "3d080ebc46a12795b57f3ca7dfbc39f9edfe6aa4216775b52837498e874ff57a"
 ---
 
 # Multiagent orchestration
@@ -622,7 +622,7 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
   			Subagents: anthropic.BetaManagedAgentsMultiagentSubagentsParamsUnion{
   				OfEnabled: &anthropic.BetaManagedAgentsMultiagentSubagentsEnabledParams{
   					PredefinedAgents: []anthropic.BetaManagedAgentsMultiagentPredefinedAgentParamsUnion{{
-  						OfBetaManagedAgentsAgents: &anthropic.BetaManagedAgentsAgentParams{
+  						OfBetaManagedAgentsAgent: &anthropic.BetaManagedAgentsAgentParams{
   							ID: researcher.ID,
   						},
   					}},
@@ -1369,7 +1369,10 @@ Multiagent orchestration is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | All supported platforms |
+| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. On Amazon Bedrock, the agent’s `multiagent` block takes only the `coordinator` type. The `multiagent_20261001` type and advisor models are not available.
 
 ### Required beta headers
 
@@ -1386,7 +1389,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
 | Status | Not eligible | Not eligible |
-| Details | Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
 
 Applicable endpoints:
 

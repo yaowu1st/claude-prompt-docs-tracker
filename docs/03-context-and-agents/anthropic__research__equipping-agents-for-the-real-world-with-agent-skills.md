@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/equipping-agents-for-the-real-wo
 fetched_from: "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "bbb4de7fed35641df730daa6245e606a863ec03e0fa971776f06da818055d38c"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "96a56117ce7427e570e074b93a4104bce076751d388d6d23dbb5a061dee26016"
 ---
 
 # Equipping agents for the real world with Agent Skills
@@ -98,8 +98,6 @@ Skills are a simple concept with a correspondingly simple format. This simplicit
 
 We’re excited to see what people build with Skills. Get started today by checking out our Skills [docs](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) and [cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/skills).
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Barry Zhang, Keith Lazuka, and Mahesh Murag, who all really like folders. Special thanks to the many others across Anthropic who championed, supported, and built Skills.

@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/effective-context-engineering-fo
 fetched_from: "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "7010401bdf36c18ab60733a8dafb8b887758c148f9fa11d95058056ce70f3056"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "1ce307231ff9aeb89da0e5fb1a4c7617f8f621d888ce4f5a113f2eb6dbb6594b"
 ---
 
 # Effective context engineering for AI agents
@@ -140,8 +140,6 @@ The techniques we've outlined will continue evolving as models improve. We're al
 
 Get started with context engineering in the Claude Developer Platform today, and access helpful tips and best practices via our [memory and context management](https://platform.claude.com/cookbook/tool-use-memory-cookbook) cookbook.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Ethan Dixon, Carly Ryan, and Jeremy Hadfield, with contributions from team members Rafi Ayub, Hannah Moran, Cal Rueb, and Connor Jennings. Special thanks to Molly Vorwerck, Stuart Ritchie, and Maggie Vo for their support.

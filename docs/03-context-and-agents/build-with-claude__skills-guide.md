@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/skills-guide.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "72e750efe262280eff0836a97a45a7618d93217797e6143de3f00187dfb0abe5"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "2aa043cf16b48b32afdc387b0eab1d3df5cf923789e02c6b97e29a701e42c472"
 ---
 
 # Using Agent Skills with the API
@@ -4553,7 +4553,7 @@ For ZDR eligibility across all features, see [API and data retention](https://pl
 
 ## Audit logging
 
-If your organization has the [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) enabled, its [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) records the creation and deletion of Skills and Skill versions made with a Claude API key or from the Claude Console. Operations that occur while the Compliance API is off are not recorded and cannot be recovered later, so [set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access) before you rely on this audit trail.
+When your organization’s [Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api) is on, its [Activity Feed](https://platform.claude.com/docs/en/manage-claude/compliance-activity-feed) records the creation and deletion of Skills and Skill versions. This covers changes from the Claude Console, a [CLI sign-in](https://platform.claude.com/docs/en/manage-claude/authentication#sign-in-with-the-cli), or a [Developer API key](https://platform.claude.com/docs/en/manage-claude/api-keys). Operations that occur while the Compliance API is off aren’t recorded and can’t be recovered. [Set up the Compliance API](https://platform.claude.com/docs/en/manage-claude/compliance-api-access) before you rely on this audit trail.
 
 On the following platforms, turn on the cloud provider’s logs to audit Skills API requests:
 

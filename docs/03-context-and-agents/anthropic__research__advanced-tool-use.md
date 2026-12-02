@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/advanced-tool-use"
 fetched_from: "https://www.anthropic.com/research/advanced-tool-use"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "c064c414274e74e3c903644c5208f1180d5aa99a8b70806108ad4e04ff88516b"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "996c8c6e8636ee7d034d4ee4c6a09a31470d481e07003b57f061aff0ff5d8c90"
 ---
 
 # Introducing advanced tool use on the Claude Developer Platform
@@ -549,8 +549,6 @@ These features move tool use from simple function calling toward intelligent orc
 
 We're excited to see what you build.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Bin Wu, with contributions from Adam Jones, Artur Renault, Henry Tay, Jake Noble, Noah Picard, Sam Jiang, and the Claude Developer Platform team. This work builds on foundational research by Chris Gorgolewski, Daniel Jiang, Jeremy Fox and Mike Lambert. We also drew inspiration from across the AI ecosystem, including [Joel Pobar's LLMVM](https://github.com/9600dev/llmvm), [Cloudflare's Code Mode](https://blog.cloudflare.com/code-mode/) and [Code Execution as MCP](https://www.anthropic.com/engineering/code-execution-with-mcp). Special thanks to Andy Schumeister, Hamish Kerr, Keir Bradwell, Matt Bleifer and Molly Vorwerck for their support.

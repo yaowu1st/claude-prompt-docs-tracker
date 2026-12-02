@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/writing-tools-for-agents"
 fetched_from: "https://www.anthropic.com/research/writing-tools-for-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-30T01:51:21Z"
-content_sha256: "67842238c3dace9fef669308db2ecfb86d98f36847f50061fa83daa54dd35849"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "3c112f1b48982bae3a75c5d4bd2f3f8c2b4a59ca8491fd441e621a4baffc35cb"
 ---
 
 # Writing effective tools for agents — with agents
@@ -236,9 +236,7 @@ Through the iterative, evaluation-driven process we’ve described in this post,
 
 In the future, we expect the specific mechanisms through which agents interact with the world to evolve—from updates to the MCP protocol to upgrades to the underlying LLMs themselves. With a systematic, evaluation-driven approach to improving tools for agents, we can ensure that as agents become more capable, the tools they use will evolve alongside them.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Ken A with valuable contributions from colleagues across Research (Barry Zhang, Zachary Witten, Daniel Jiang, Matt Bell, Maggie Vo), MCP (Theodora Chu, John Welsh, David Soria Parra, Adam Jones), Product Engineering (Santiago Seira), Marketing (Molly Vorwerck), Design (Drew Roper), and Applied AI (Christian Ryan, Alexander Bricken).
 

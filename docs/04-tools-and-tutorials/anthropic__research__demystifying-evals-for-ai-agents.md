@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents
 fetched_from: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "8241f6fa5702f5a8952e88c294ed2ab920eb888889a3fcb23338209942b2c858"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "f31b2aedb6133a02efaada20a05d918a09d9366bb48294464d4759f07b90956b"
 ---
 
 # Demystifying evals for AI agents
@@ -483,8 +483,6 @@ Several open-source and commercial frameworks can help teams implement agent eva
 
 Many teams combine multiple tools, roll their own eval framework, or just use simple evaluation scripts as a starting point. We find that while frameworks can be a valuable way to accelerate progress and standardize, they’re only as good as the eval tasks you run through them. It’s often best to quickly pick a framework that fits your workflow, then invest your energy in the evals themselves by iterating on high-quality test cases and graders.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares, and Jiri De Jonghe. We're also grateful to David Hershey, Gian Segato, Mike Merrill, Alex Shaw, Nicholas Carlini, Ethan Dixon, Pedram Navid, Jake Eaton, Alyssa Baum, Lina Tawfik, Karen Zhou, Alexander Bricken, Sam Kennedy, Robert Ying, and others for their contributions. Special thanks to the customers and partners we have learned from through collaborating on evals, including iGent, Cognition, Bolt, Sierra, Vals.ai, Macroscope, PromptLayer, Stripe, Shopify, the Terminal Bench team, and more. This work reflects the collective efforts of several teams who helped develop the practice of evaluations at Anthropic.

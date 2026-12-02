@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/components-of-agent-memory"
 fetched_from: "https://www.anthropic.com/research/components-of-agent-memory"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "fc6193c35e2bc8fa831c184c04d31a6c5fcaae1212f53b648a8af7f09339cdfa"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "9643801a0daa49d436cee02da8658a377ce5ac7c267af799d2c6c97d9e47e68c"
 ---
 
 # The components of agent memory
@@ -174,8 +174,6 @@ Even though Claude’s judgment about salience has improved, no model can really
 
 See our cookbooks for [getting started with dreaming](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow) and [knowledge wikis](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki).
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Lance Martin with editorial guidance from Caitlin Love, Tom Chivers, Rebecca Hiscott, Jake Eaton, and Blake Wilson. We’re grateful to Barry Zhang, Theodora Chu, Daliang Li, Mahesh Murag, Jake Noble, Ravi Trivedi, Tina Vachovsky, Brad Abrams, Henry de Valence, Jeremy Fox, Matt Bell, Allen Li, Chris Gorgolewski, Eugene Yan, Artur Renault, Wei Zhang, and Kevin Chen for helpful discussions and contributions, and to David Hershey for Claude Plays Pokémon. Figures by Monika Tuchowska.

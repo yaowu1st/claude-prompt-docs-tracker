@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/defin
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6cff46d60d01f899264430ebe2d8bca363a918bc76ea1f54dbcbe9ab86224ee3"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "da3c0606cc3c3da11d41e3b7cd191283eca318a85e7a1289a79601e1df777bf9"
 ---
 
 # Define tools
@@ -942,4 +942,4 @@ Custom tools are available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| Available | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |

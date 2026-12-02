@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/tools"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "35a822549696d09729f9252d6bc8710c539369cef342a534ae0e8642e19e7f65"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "31829efff9976d61c742de4a2baa95fa475b4dca53f52aaea4383a91bd84232b"
 ---
 
 # Tools
@@ -517,6 +517,9 @@ Agent toolset is in beta on every model.
 | Status | Cloud platforms |
 | ----- | ----- |
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+
+1. On Amazon Bedrock, the web fetch and web search tools are not available.
 
 ### Required beta headers
 
@@ -533,7 +536,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
 | Status | Not eligible | Not eligible |
-| Details | Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
+| Details | Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them. [Learn more](https://platform.claude.com/docs/en/managed-agents/self-hosted-data-and-access#how-long-data-is-kept) | Not eligible for HIPAA. Applies to all Managed Agents sub-features. |
 
 Applicable endpoints:
 

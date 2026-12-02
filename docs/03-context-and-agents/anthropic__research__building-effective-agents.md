@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/building-effective-agents"
 fetched_from: "https://www.anthropic.com/research/building-effective-agents"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "662ebf2b654fe25f1d47940ec4820abc688a63703916a2c6c024500353e21158"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "58ddff975fc4181a37b80e0de8bdad8fb32a95fdfa2915bd5bfa71919a817f49"
 ---
 
 # Building effective agents
@@ -215,8 +215,6 @@ One rule of thumb is to think about how much effort goes into human-computer int
 
 While building our agent for [SWE-bench](https://www.anthropic.com/research/swe-bench-sonnet), we actually spent more time optimizing our tools than the overall prompt. For example, we found that the model would make mistakes with tools using relative filepaths after the agent had moved out of the root directory. To fix this, we changed the tool to always require absolute filepaths—and we found that the model used this method flawlessly.
 
-## Authors & acknowledgements
-
-### Acknowledgements
+## Acknowledgments
 
 Written by Erik S. and Barry Zhang. This work draws upon our experiences building agents at Anthropic and the valuable insights shared by our customers, for which we're deeply grateful.

@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/multi-agent-research-system"
 fetched_from: "https://www.anthropic.com/research/multi-agent-research-system"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-11-29T01:05:41Z"
-content_sha256: "6b1c2fe4d2791c3544bd543a6c6f77b4fe6a2adca4b91f430f9295c67fec423e"
+last_synced_utc: "2026-12-02T15:59:13Z"
+content_sha256: "01d92d37ad94f9316034b907e57a75eb2774d9957b552537b3aeba90e6c6ef61"
 ---
 
 # How we built our multi-agent research system
@@ -119,12 +119,12 @@ Below are some additional miscellaneous tips for multi-agent systems.
 
 Explore courses
 
-## Authors & acknowledgements
+## Acknowledgments
 
 ### Contributors
 
 Written by Jeremy Hadfield, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, and Daniel Ford.
 
-### Acknowledgements
+### Acknowledgments
 
 This work reflects the collective efforts of several teams across Anthropic who made the Research feature possible. Special thanks go to the Anthropic apps engineering team, whose dedication brought this complex multi-agent system to production. We're also grateful to our early users for their excellent feedback.
