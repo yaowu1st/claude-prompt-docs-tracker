@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2",
-  "last_updated_utc": "2026-12-02T15:59:13Z",
+  "last_updated_utc": "2026-12-03T20:28:49Z",
   "canonical_llms_txt": "https://platform.claude.com/llms.txt",
   "summary": {
     "total_synced_docs": 165,
     "reference_portals_count": 6,
     "added_in_last_sync": 0,
-    "updated_in_last_sync": 44,
+    "updated_in_last_sync": 18,
     "not_modified_304_in_last_sync": 19,
     "preserved_on_error_in_last_sync": 0,
     "purged_in_last_sync": 0,
@@ -351,9 +351,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md",
       "category": "01-prompt-engineering",
       "sync_mode": "platform_md",
-      "content_sha256": "32f249406ccecc204fd75e49c8ffd3d58c5f770630057c0821c8d2e5febb9ca8",
-      "body_sha256": "d7469ca66062507f244265c70302cf2959c626d24ed0a0dd5dad4a5d1c8aa2a4",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "e36e2fd5eed4256026fd99eec6413c694c18a63178dc9909bfabeb185f2da59c",
+      "body_sha256": "01c48cd51edb44f6737e7cb0437abe2840fa29ad05da29b8fdf5b00b2246e43f",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/01-prompt-engineering/claude__resources__articles__best-practices-for-prompt-engineering.md": {
       "rel_path": "docs/01-prompt-engineering/claude__resources__articles__best-practices-for-prompt-engineering.md",
@@ -539,9 +539,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "bbe330ae394f64c9e1eee29691c5b054e1b8f8bd1d3cad07728a94f915498e98",
-      "body_sha256": "83603733ce8cdfb06cfe9b09cfbbc8ec1f8e5c8bd6aa02f793af4230b3307223",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "0064d027c7941c7219b03da438ee105cf81c7d4365fcec4db94c15b948c754b0",
+      "body_sha256": "3bba1a70986d736b82b350b2f0635afcab687278ea2b44ffe8cfb28f55bf2b41",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/about-claude__models__migration-guide.md": {
       "rel_path": "docs/02-models-and-thinking/about-claude__models__migration-guide.md",
@@ -627,9 +627,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "4ff06fcf0c479f34d316b0dbdaf2c8d6fe4b4f536a0b63182ea331ce294999a6",
-      "body_sha256": "f7ec0fa3816645effcc3547a083f4b0838ad80839850e02f2acb2015ffedad6d",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "6820d9578cfc2108a654bb78cce33d65bc0839d3b7b0d4c8e4b5d2e442b694a8",
+      "body_sha256": "1348f6337df7631ddb3b04e8e336d84e8cd5f5d29ca302307d60259d514c6987",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/build-with-claude__preserved-thinking__change-tools-or-instructions.md": {
       "rel_path": "docs/02-models-and-thinking/build-with-claude__preserved-thinking__change-tools-or-instructions.md",
@@ -660,9 +660,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "fd23db9dce9260f6ea035d291e2c27baa858288857ff7bff39c098c00ce5c94b",
-      "body_sha256": "84f5d948e68875c39f2af61c70e485e4e4a75a8b6247e39d387ad6aa573b5d80",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "df20d7eefa915255427b08e2c05f56c4ad9be1532b85b18e051b8c88169b7d0f",
+      "body_sha256": "f23d0a30bcedc004577120cded8e2a9697952f9eb2bf7ee18b9d8ff5e544a363",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-1.md": {
       "rel_path": "docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-1.md",
@@ -849,9 +849,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "240b46df34d3395ae79e321d8f7eaaf385e94070921673e2cf695ae808244196",
-      "body_sha256": "702a51a9c92d7000d2e649b1afd3b40405be7487b1600fb2202fbf73ec5a5544",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "054ec3156f7fe7ae0fad87463065569d364bdd0f1407cb2ac854285828d85d5f",
+      "body_sha256": "1283a2732dba41ae2d408fc3e9dec04b6ceadb2a752066b1c20d5075da3de965",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/models__haiku-5-5__migration-guide.md": {
       "rel_path": "docs/02-models-and-thinking/models__haiku-5-5__migration-guide.md",
@@ -860,9 +860,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "8ac162e5760a5a28201fd4c06e519b22ea01bc7e2241a2c9aa39ca2631807bd1",
-      "body_sha256": "6f845b1d9b0af1c4b47eb3e3647f0054fc832432f9f318f7fcb53361768e00d1",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "6c5e27bde04b3684d326c95d44ffd36e8c7979cbf4cbae8dc4e62cd3878c52cc",
+      "body_sha256": "183997264641989db11af425c9e4946f322fdb9403f88737cb52c22900efa660",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/models__opus-5-5__migration-guide.md": {
       "rel_path": "docs/02-models-and-thinking/models__opus-5-5__migration-guide.md",
@@ -871,9 +871,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "af0684416da547127890fbab725bbc5d83485ae52544ddcf09f118bb658b0099",
-      "body_sha256": "5a04a873d245e937d5bf745b5f56952f7a659b30bde02721b5400b0c72c08920",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "4e92053b8f67779896553b28b8a84289105e179fd0c6abc6da653e47494898d1",
+      "body_sha256": "9560144a37cf13d092c51e1986a7bee85a92ea02a8a5405afd2e2ed1e263911b",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md": {
       "rel_path": "docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md",
@@ -882,9 +882,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "fe499967c79f1fa4b72597ffdfaac02e556f327a0329f0e31ccb77374d89c9fa",
-      "body_sha256": "0a410a13f797b413c58a4fabcc3932bb071502bac9ffbffa02b414a5d925ed96",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "5b34a34e7c8f47116d919870f65abc308775a6f8e78fe40e1c0f98ac1aaddd37",
+      "body_sha256": "97ea0d845f3225f7b540309e0ad7085ff72d54f213cbd05e4d360cb2d97a211b",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md": {
       "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md",
@@ -1003,9 +1003,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "4bb9f0b11219492f97f33b1696588d37f70fd73e7621b9794878216037f2ab8b",
-      "body_sha256": "dbbda64968d87b8cf3ceefb11a2d998df900a09acf94038bd0be8535220ceac2",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "958a2dc976473cf13096fcc0ec9d25d209284d4a0b45a5a7c7b432c4d48bead1",
+      "body_sha256": "cbd13f8be5b18cbb53498553d8e18edc84223a73cba9803f921456ea64986ab3",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/agents-and-tools__mcp-connector.md": {
       "rel_path": "docs/03-context-and-agents/agents-and-tools__mcp-connector.md",
@@ -1014,9 +1014,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "fb244dc2f0bd61f01f0b5690d21806d3b1bfd716f89c5d9e2e2105ebe68a408c",
-      "body_sha256": "0490b26091ce64fdda3294fb4f7749cd5e633e1c98db77dedf0e38f503d6ccbd",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "7d388c61129adac88e876a36e711ee9fb70ea1a5ffc60d14d10d0f233aa288fe",
+      "body_sha256": "d5397f5d7c392331df7ccf3c6a004fa334b4482e782c2f1f46f28ab005aacd13",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md": {
       "rel_path": "docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md",
@@ -1322,9 +1322,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "5e6d861318e0de5c6fc638920d605f4cd4dfe24f9326d876a06fec2d0c7d2e95",
-      "body_sha256": "f2109498e861e0cfc55957b82fb30ae7d7f7ed42dc0bf721c124deeb73b295d4",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "e4810ec4da63c4b1d3e711281d5588eaccc6d214e6c174dbf9cd4057d0cf54e3",
+      "body_sha256": "9fc9accdbfb896be2381a5ecd3ad0f7e8c2f26ef8118da67a5ec54128baf3b2b",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/anthropic__research__advanced-tool-use.md": {
       "rel_path": "docs/03-context-and-agents/anthropic__research__advanced-tool-use.md",
@@ -1746,9 +1746,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/managed-agents/agent-setup.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "a8a5cdf9f511d93be1b689458d5fa7662faf6f94c5dce65b35196ce464cfb304",
-      "body_sha256": "ab6cd88bd4dca3261b6cb40dfea46f38864b61085833491ead10831371d92f9d",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "f3098299ae4b85c6b321fecf62f251e7fdea535f218baed9154a38813a7ff335",
+      "body_sha256": "f7c656c621a6be518cd4942d21291cad3804088212ec24454b6ba61630deb6a6",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/managed-agents__define-outcomes.md": {
       "rel_path": "docs/03-context-and-agents/managed-agents__define-outcomes.md",
@@ -1779,9 +1779,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/managed-agents/memory.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "6a5a63f40fe5b268a949f8dea259f6317c9ce6b4aa7435a5b3ec3c8537e91fae",
-      "body_sha256": "4c9e830aa8d27e26df00cbe62c664724df01a6259c598ca7a8334a143fc43fbd",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "ecb9aaa859ba3976b3b4e1c8feadfd30471a1d3becc76f42e806f74d168cacc2",
+      "body_sha256": "01b41d8628574093be0cc6317e33fd0e85170394481dfa64b704803ac25bcf71",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/managed-agents__multiagent-orchestration.md": {
       "rel_path": "docs/03-context-and-agents/managed-agents__multiagent-orchestration.md",
@@ -1790,9 +1790,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "3d080ebc46a12795b57f3ca7dfbc39f9edfe6aa4216775b52837498e874ff57a",
-      "body_sha256": "bba4e79fef5e7490bb99a1e17ced1ffa2adc7a82329a2111f3205652e1620d73",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "526b1c2cabfaf5ce2fb1a8f3082c25acea878eb22101b0dbb339054cb785c4ae",
+      "body_sha256": "66f4ff9e7131ac0579879c2edffc3143bc5c29b81b9e71993d52f9dd177b5730",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/managed-agents__overview.md": {
       "rel_path": "docs/03-context-and-agents/managed-agents__overview.md",
@@ -1801,9 +1801,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/managed-agents/overview.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "ad054f5056a31b0d0ca7dfcd7f89f441ba4418eb006372a147fcda7dddbd4390",
-      "body_sha256": "ad0b0ad47629f45f54ece8e9807b1e50368c7c7dc903e397931c1d800873fe7a",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "185c124c1352f26377cf188f099b23108e0ade9569ec1bf6b9c0613eef541792",
+      "body_sha256": "cedb36e5c60e1ad6ffe25f289efe41346a8ad464914bfa92698b178911155b10",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/managed-agents__skills.md": {
       "rel_path": "docs/03-context-and-agents/managed-agents__skills.md",
@@ -1812,9 +1812,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/managed-agents/skills.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "b58ddd97ded6883cf3bb64775e342b3ed8b79a77c8b26869c431eb41a115f883",
-      "body_sha256": "7a43235aa2b2def3da93a1139d272fe79c11c5d694b51e6ec13ecaadfb40a79e",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "29e518a556b0b378ef0e83943a2a396d94b996229dc44732b22b0945848f53f4",
+      "body_sha256": "41c619c0f33f0c0e1175f69156484426ab93c754c6de8e4c7737e7d5af8d1083",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/03-context-and-agents/managed-agents__tools.md": {
       "rel_path": "docs/03-context-and-agents/managed-agents__tools.md",
@@ -1823,9 +1823,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/managed-agents/tools.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "31829efff9976d61c742de4a2baa95fa475b4dca53f52aaea4383a91bd84232b",
-      "body_sha256": "c876c88270ded8f148cbff465b90d98072afe65d07ac4473ffca1ae830d7284a",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "content_sha256": "d12bf9abf735ace5cbf38884337717da68268a6c580c6eb43ffb184f11cebe3f",
+      "body_sha256": "586c5bb61ce5112445aba2b12e923b2e0b51282bf815322ff741e5486777000e",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/04-tools-and-tutorials/about-claude__additional-resources.md": {
       "rel_path": "docs/04-tools-and-tutorials/about-claude__additional-resources.md",
@@ -1880,7 +1880,8 @@
       "sync_mode": "html_article",
       "content_sha256": "1aa074a1701bd33083203ac9f4f46b7e828ac76dcfb11e69dd476b3e49fc668d",
       "body_sha256": "d847a6919e7192bb2b147780e4a47b1a039bd6baa0ce0c3a439c89e8d08157b2",
-      "last_synced_utc": "2026-12-02T15:59:13Z"
+      "last_synced_utc": "2026-12-02T15:59:13Z",
+      "last_modified": "Thu, 03 Dec 2026 20:26:41 GMT"
     },
     "docs/04-tools-and-tutorials/claude__resources__articles__upgraded-anthropic-console.md": {
       "rel_path": "docs/04-tools-and-tutorials/claude__resources__articles__upgraded-anthropic-console.md",
@@ -1900,9 +1901,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/claude_api_primer.md",
       "category": "04-tools-and-tutorials",
       "sync_mode": "platform_md",
-      "content_sha256": "0b1f3787902f3f588616afeef28c74e380ca0f67ad22795a771d7ea5ef05aae2",
-      "body_sha256": "8ca59f36e5aeb9fdaec88e4dcfff500d9de614118394cc30da81125c5c3de461",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "7d9108493e669e56cc074b200fbe5afe56eb11f15f5f39eaef691c57cb7a3130",
+      "body_sha256": "bcd07f0ba9f04fb8d509f33e4e8afa7353602fe08ee0ea6cf34006adf7903c02",
+      "last_synced_utc": "2026-12-03T20:28:49Z"
     },
     "docs/04-tools-and-tutorials/cookbook__managed-agents-cma-prompt-versioning-and-rollback.md": {
       "rel_path": "docs/04-tools-and-tutorials/cookbook__managed-agents-cma-prompt-versioning-and-rollback.md",

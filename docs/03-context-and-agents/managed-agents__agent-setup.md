@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/agent-setup"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/agent-setup.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "a8a5cdf9f511d93be1b689458d5fa7662faf6f94c5dce65b35196ce464cfb304"
+last_synced_utc: "2026-12-03T20:28:49Z"
+content_sha256: "f3098299ae4b85c6b321fecf62f251e7fdea535f218baed9154a38813a7ff335"
 ---
 
 # Define your agent
@@ -151,6 +151,17 @@ The examples use curl, the `ant` CLI, or the SDK. If you haven’t set one up, [
     system_: "You are a helpful coding agent.",
     tools: [{type: "agent_toolset_20260401"}]
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name   = "Coding Assistant"
+    model  = { id = "claude-opus-5-5" }
+    system = "You are a helpful coding agent."
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+  }
   ```
 </CodeGroup>
 
@@ -329,6 +340,21 @@ The following example pins an agent to US inference. The response carries the `i
 
   puts "Inference geo: #{agent.model.inference_geo}"
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "geo_pinned_assistant" {
+    name = "Geo-pinned assistant"
+    model = {
+      id            = "claude-opus-5-5"
+      inference_geo = "us"
+    }
+    system = "You are a helpful assistant."
+  }
+
+  output "inference_geo" {
+    value = anthropic_beta_agent.geo_pinned_assistant.model.inference_geo
+  }
+  ```
 </CodeGroup>
 
 To change or clear the pin later, update the agent’s `model` (csharp, go: `Model`) object. Supplying `model` (csharp, go: `Model`) without `inference_geo` (java, php: `inferenceGeo`; csharp, go: `InferenceGeo`) clears the pin, as described under [Update semantics](https://platform.claude.com/docs/en/managed-agents/agent-setup#update-semantics).
@@ -450,6 +476,17 @@ To move an agent off a retiring model, see [When a model is retired](https://pla
   )
 
   puts "New version: #{updated_agent.version}"
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "coding_assistant" {
+    name   = "Coding Assistant"
+    model  = { id = "claude-opus-5-5" }
+    system = "You are a helpful coding agent. Always write tests."
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+  }
   ```
 </CodeGroup>
 

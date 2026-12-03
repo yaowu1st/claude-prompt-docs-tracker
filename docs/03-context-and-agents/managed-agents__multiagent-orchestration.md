@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/multiagent-orche
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "3d080ebc46a12795b57f3ca7dfbc39f9edfe6aa4216775b52837498e874ff57a"
+last_synced_utc: "2026-12-03T20:28:49Z"
+content_sha256: "526b1c2cabfaf5ce2fb1a8f3082c25acea878eb22101b0dbb339054cb785c4ae"
 ---
 
 # Multiagent orchestration
@@ -334,6 +334,41 @@ When [defining your agent](https://platform.claude.com/docs/en/managed-agents/ag
       }
     }
   )
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "reviewer" {
+    name   = "reviewer"
+    model  = { id = "claude-haiku-5-5" }
+    system = "You are a code reviewer."
+  }
+
+  resource "anthropic_beta_agent" "test_writer" {
+    name   = "test-writer"
+    model  = { id = "claude-haiku-5-5" }
+    system = "You write unit tests."
+  }
+
+  resource "anthropic_beta_agent" "engineering_lead" {
+    name  = "Engineering Lead"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+    multiagent = {
+      multiagent_20261001 = {
+        subagents = {
+          enabled = {
+            predefined_agents = [
+              { agent = { id = anthropic_beta_agent.reviewer.id, version = anthropic_beta_agent.reviewer.version } },
+              { agent = { id = anthropic_beta_agent.test_writer.id, version = anthropic_beta_agent.test_writer.version } },
+            ]
+          }
+        }
+      }
+    }
+    system = "You coordinate engineering work. Delegate code review to the reviewer agent and test writing to the test agent."
+  }
   ```
 </CodeGroup>
 
@@ -726,6 +761,42 @@ Create the researcher, which declares the GitHub MCP server, and the agent that 
     }
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "researcher" {
+    name  = "researcher"
+    model = { id = "claude-haiku-5-5" }
+    mcp_servers = [
+      { url = { name = "github", url = "https://api.githubcopilot.com/mcp/" } },
+    ]
+    tools = [
+      {
+        mcp_toolset = {
+          mcp_server_name = "github"
+        }
+      },
+    ]
+  }
+
+  resource "anthropic_beta_agent" "lead" {
+    name  = "lead"
+    model = { id = "claude-opus-5-5" }
+    tools = [
+      { agent_toolset_20260401 = {} },
+    ]
+    multiagent = {
+      multiagent_20261001 = {
+        subagents = {
+          enabled = {
+            predefined_agents = [
+              { agent = { id = anthropic_beta_agent.researcher.id, version = anthropic_beta_agent.researcher.version } },
+            ]
+          }
+        }
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 Then create the session with the vault that holds the GitHub credential:
@@ -1055,6 +1126,29 @@ This example also disables web search and web fetch, because reviewing contracts
     multiagent: {type: "multiagent_20261001", workflows: {type: "enabled"}}
   )
   ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "contract_reviewer" {
+    name   = "Contract Reviewer"
+    model  = { id = "claude-opus-5-5" }
+    system = "You review contracts. When you're asked to review more than a few contracts, start a workflow run that reads them in parallel and combines the findings. Review one or two contracts yourself, without a run."
+    tools = [
+      {
+        agent_toolset_20260401 = {
+          configs = [
+            { web_search = { enabled = false } },
+            { web_fetch = { enabled = false } },
+          ]
+        }
+      },
+    ]
+    multiagent = {
+      multiagent_20261001 = {
+        workflows = { enabled = {} }
+      }
+    }
+  }
+  ```
 </CodeGroup>
 
 To let a workflow use agents you’ve already created, list them in `workflows.predefined_agents`. The `subagents` and `advisor` settings go in the same `multiagent` block. To list subagents, see [Delegate to subagents](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#delegate-to-subagents). To set an advisor, see [Give the session an advisor](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration#give-the-session-an-advisor). This agent lets a workflow use one agent you created, lists two subagents, and has an advisor:
@@ -1276,6 +1370,23 @@ An enabled `advisor` (csharp, go: `Advisor`) setting in the agent’s `multiagen
     }
   )
   puts agent.id
+  ```
+
+  ```hcl Terraform
+  resource "anthropic_beta_agent" "backend_engineer" {
+    name   = "Backend engineer"
+    model  = { id = "claude-sonnet-5" }
+    system = "You implement backend features end to end. Consult the advisor before major backend design decisions."
+    multiagent = {
+      multiagent_20261001 = {
+        advisor = {
+          enabled = {
+            model = "claude-opus-5-5"
+          }
+        }
+      }
+    }
+  }
   ```
 </CodeGroup>
 

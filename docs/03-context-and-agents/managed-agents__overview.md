@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/overview"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/overview.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "ad054f5056a31b0d0ca7dfcd7f89f441ba4418eb006372a147fcda7dddbd4390"
+last_synced_utc: "2026-12-03T20:28:49Z"
+content_sha256: "185c124c1352f26377cf188f099b23108e0ade9569ec1bf6b9c0613eef541792"
 ---
 
 # Claude Managed Agents overview
@@ -105,7 +105,7 @@ See [Tools](https://platform.claude.com/docs/en/managed-agents/tools) for the fu
 
 To get started, you need:
 
-1. A [Claude API key](https://platform.claude.com/settings/keys) from the Claude Console.
+1. A [Claude API key](https://platform.claude.com/keys/api-keys) from the Claude Console.
 2. The `managed-agents-2026-04-01` beta header on all requests.
 3. Access to Claude Managed Agents (enabled by default for all API accounts).
 

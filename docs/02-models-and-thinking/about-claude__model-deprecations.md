@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/model-deprecations
 fetched_from: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "bbe330ae394f64c9e1eee29691c5b054e1b8f8bd1d3cad07728a94f915498e98"
+last_synced_utc: "2026-12-03T20:28:49Z"
+content_sha256: "0064d027c7941c7219b03da438ee105cf81c7d4365fcec4db94c15b948c754b0"
 ---
 
 # Model deprecations
@@ -47,7 +47,7 @@ Before a model retires, Anthropic announces the retirement on this page. Anthrop
 
 To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
 
-1. Go to the [Usage](https://platform.claude.com/usage) page in Claude Console.
+1. Go to the [Usage](https://platform.claude.com/spending/api-usage) page in Claude Console.
 2. Click **Export**.
 3. Review the downloaded CSV to see usage broken down by API key and model.
 
