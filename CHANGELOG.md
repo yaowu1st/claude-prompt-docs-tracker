@@ -2,6 +2,40 @@
 
 本文件由 `scripts/sync_docs.py` 自动维护，记录每次增量新增、内容更新及已下线/已弃用模型文档的自动清除明细。
 
+## [2026-12-05T02:20:11Z] 自动同步审计记录
+- **新增文档**：0 篇
+- **内容更新**：14 篇
+- **清理下线/过期本地残留文档**：0 篇
+- **抓取阶段拦截已退役/已弃用模型专属页**：10 篇
+
+### 更新文档明细
+- `docs/01-prompt-engineering/build-with-claude__structured-outputs.md`
+- `docs/01-prompt-engineering/build-with-claude__working-with-messages.md`
+- `docs/02-models-and-thinking/build-with-claude__mid-conversation-effort-example.md`
+- `docs/03-context-and-agents/agents-and-tools__agent-skills__quickstart.md`
+- `docs/03-context-and-agents/agents-and-tools__mcp-connector.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__build-a-tool-using-agent.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__text-editor-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__tool-runner.md`
+- `docs/03-context-and-agents/build-with-claude__prompt-caching.md`
+- `docs/03-context-and-agents/build-with-claude__skills-guide.md`
+- `docs/03-context-and-agents/build-with-claude__token-counting.md`
+- `docs/03-context-and-agents/managed-agents__define-outcomes.md`
+- `docs/03-context-and-agents/managed-agents__dreams.md`
+- `docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md`
+
+### 动态拦截的已退役/已弃用模型专属页
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3` -> 命中模型 `claude-haiku-3`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3-5` -> 命中模型 `claude-haiku-3-5`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-3` -> 命中模型 `claude-opus-3`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4` -> 命中模型 `claude-opus-4`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-1` -> 命中模型 `claude-opus-4-1`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-5` -> 命中模型 `claude-opus-4-5`（官方状态：`Deprecated`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-5` -> 命中模型 `claude-sonnet-3-5`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-7` -> 命中模型 `claude-sonnet-3-7`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4` -> 命中模型 `claude-sonnet-4`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-5` -> 命中模型 `claude-sonnet-4-5`（官方状态：`Retired`）
+
 ## [2026-12-03T20:28:49Z] 自动同步审计记录
 - **新增文档**：0 篇
 - **内容更新**：18 篇

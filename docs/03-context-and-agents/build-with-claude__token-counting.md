@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/token-countin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/token-counting.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "f1e005b70a5b4f965a62334664a4bfe3f8b76540bc9a59adff996689cd6d8bfb"
+last_synced_utc: "2026-12-05T02:20:11Z"
+content_sha256: "b27b1df4a6a46d5f0c73889ab96b5a6f893e2061309cc83c4f2c5e58c03a95eb"
 ---
 
 # Token counting
@@ -482,8 +482,6 @@ All [active models](https://platform.claude.com/docs/en/models/overview) support
 
 <CodeGroup>
   ```bash cURL
-  #!/bin/sh
-
   IMAGE_BASE64=$(curl -s "https://platform.claude.com/docs/images/vision-example.jpg" | base64 | tr -d '\n')
 
   curl https://api.anthropic.com/v1/messages/count_tokens \

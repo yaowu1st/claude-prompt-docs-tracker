@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "7d388c61129adac88e876a36e711ee9fb70ea1a5ffc60d14d10d0f233aa288fe"
+last_synced_utc: "2026-12-05T02:20:11Z"
+content_sha256: "497d2eeb384895d7533624203bc05d01f27c0a7396915996ef1696589c94485d"
 ---
 
 # MCP connector
@@ -583,7 +583,7 @@ The following example sends one request with an unpinned toolset, copies the ret
 
 <CodeGroup>
   ```bash cURL
-  # First request: the toolset isn't pinned, so the API asks the server for
+  # First request: the toolset is not pinned, so the API asks the server for
   # its tools and the response starts with an mcp_tool_listing block.
   curl https://api.anthropic.com/v1/messages \
     -H "content-type: application/json" \
@@ -615,9 +615,9 @@ The following example sends one request with an unpinned toolset, copies the ret
       ]
     }'
 
-  # Pin the list: copy the block's tools into the toolset. The API uses
-  # exactly these entries and doesn't ask the server again, so the response
-  # has no mcp_tool_listing block.
+  # Pin the list: replace the tools in this toolset with the tools from that block.
+  # The API uses exactly these entries and does not ask the server for its tools
+  # again, so the response has no mcp_tool_listing block.
   curl https://api.anthropic.com/v1/messages \
     -H "content-type: application/json" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
@@ -661,7 +661,7 @@ The following example sends one request with an unpinned toolset, copies the ret
   ```
 
   ```bash CLI
-  # First request: the toolset isn't pinned, so the API asks the server for
+  # First request: the toolset is not pinned, so the API asks the server for
   # its tools and the response starts with an mcp_tool_listing block.
   ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
   model: claude-opus-5-5
@@ -679,9 +679,9 @@ The following example sends one request with an unpinned toolset, copies the ret
       content: What tools do you have available?
   YAML
 
-  # Pin the list: copy the block's tools into the toolset. The API uses
-  # exactly these entries and doesn't ask the server again, so the response
-  # has no mcp_tool_listing block.
+  # Pin the list: replace the tools in this toolset with the tools from that block.
+  # The API uses exactly these entries and does not ask the server for its tools
+  # again, so the response has no mcp_tool_listing block.
   ant beta:messages create --beta mcp-client-2026-09-15 <<'YAML'
   model: claude-opus-5-5
   max_tokens: 1024

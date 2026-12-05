@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/dreams"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/dreams.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "2d31e04e47031dc06b5ffe9f15ff95c20aaf15180cd5804d474e565c93e1d5d6"
+last_synced_utc: "2026-12-05T02:20:11Z"
+content_sha256: "d0261cc1ad64f0bbda913cf48ecf668956f6de687176cff915e87139a6e8adca"
 ---
 
 # Dreams
@@ -300,7 +300,7 @@ When `status` (csharp, go: `Status`) reaches `completed`, the `memory_store` ent
 
 <CodeGroup>
   ```bash cURL
-  # $output_store_id is the memory_store_id of the completed dream's memory_store output
+  # Retrieve the completed dream, then set output_store_id to the memory_store_id in its outputs
   curl -s https://api.anthropic.com/v1/sessions \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -316,7 +316,7 @@ When `status` (csharp, go: `Status`) reaches `completed`, the `memory_store` ent
   ```
 
   ```bash CLI
-  # $output_store_id is the memory_store_id of the completed dream's memory_store output
+  # Retrieve the completed dream, then set output_store_id to the memory_store_id in its outputs
   ant beta:sessions create <<YAML
   agent: $agent_id
   environment_id: $environment_id

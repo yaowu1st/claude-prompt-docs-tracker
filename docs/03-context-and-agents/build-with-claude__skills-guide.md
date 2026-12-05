@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/skills-guide.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "2aa043cf16b48b32afdc387b0eab1d3df5cf923789e02c6b97e29a701e42c472"
+last_synced_utc: "2026-12-05T02:20:11Z"
+content_sha256: "d297a773cf258b82a20319c4937289a0fc23715effe07ad83457abcd4436c784"
 ---
 
 # Using Agent Skills with the API
@@ -700,7 +700,7 @@ To provide input files for Skills to work on, [upload them with the Files API](h
 <CodeGroup>
   ```bash cURL
   # Get file metadata
-  curl "https://api.anthropic.com/v1/files/$FILE_ID" \
+  curl "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
 
@@ -710,7 +710,7 @@ To provide input files for Skills to work on, [upload them with the Files API](h
     -H "anthropic-version: 2026-10-21"
 
   # Delete a file
-  curl -X DELETE "https://api.anthropic.com/v1/files/$FILE_ID" \
+  curl -X DELETE "https://api.anthropic.com/v1/files/file_011CNha8iCJcU1wXNR6q4V8w" \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21"
   ```

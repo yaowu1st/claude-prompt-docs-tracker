@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/mid-conversat
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-effort-example.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "91ae0ad84c5617c5dab5ccc24123d2b0b83c6ffa1b6482ba88d10adf6f2677d4"
+last_synced_utc: "2026-12-05T02:20:11Z"
+content_sha256: "5282d1d1b21a34da8991d8109257caa8eb4c9ffbb6de6fcbe2637a4581e6912c"
 ---
 
 # Build an orchestration mode
@@ -73,7 +73,7 @@ The example is a single file. The constants control the effort level, the fan-ou
   ```
 
   ```typescript TypeScript
-  import { exec } from "node:child_process";
+  import { execFile } from "node:child_process";
   import { createHash } from "node:crypto";
   import { mkdtempDisposable, readFile, rename, writeFile } from "node:fs/promises";
   import { tmpdir } from "node:os";
@@ -931,9 +931,11 @@ The bash handler runs the requested command with a timeout, captures combined st
   def run_bash(command: str) -> tuple[str, bool]:
       """Run a shell command and return (output, is_error). No sandbox: example code only."""
       print(f"[bash] {command}", file=sys.stderr)
+      # Unset the API credentials and skip ~/.bashrc, which could export them again.
+      without_keys = ["env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"]
       try:
           proc = subprocess.run(
-              ["bash", "-c", command],
+              [*without_keys, "bash", "--norc", "-c", command],
               cwd=WORK_DIR,
               capture_output=True,
               text=True,
@@ -985,14 +987,16 @@ The bash handler runs the requested command with a timeout, captures combined st
   // Run a shell command and return its output. No sandbox: example code only.
   function runBash(command: string): Promise<ToolOutcome> {
     console.error(`[bash] ${command}`);
+    // Unset the API credentials and skip ~/.bashrc, which could export them again.
+    const withoutKeys = ["-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN"];
+    const args = [...withoutKeys, "bash", "--norc", "-c", command];
     const options = {
-      shell: "/bin/bash",
       cwd: WORK_DIR,
       timeout: BASH_TIMEOUT_SECONDS * 1000,
       maxBuffer: 16 * 1024 * 1024
     };
     return new Promise((resolve) => {
-      exec(command, options, (error, stdout, stderr) => {
+      execFile("env", args, options, (error, stdout, stderr) => {
         if (error?.killed) {
           resolve({ output: `command timed out after ${BASH_TIMEOUT_SECONDS}s`, isError: true });
           return;
@@ -1050,9 +1054,10 @@ The bash handler runs the requested command with a timeout, captures combined st
   async Task<(string Output, bool IsError)> RunBash(string command)
   {
       Console.Error.WriteLine($"[bash] {command}");
-      using var process = Process.Start(new ProcessStartInfo("bash")
+      // Unset the API credentials and skip ~/.bashrc, which could export them again.
+      using var process = Process.Start(new ProcessStartInfo("/usr/bin/env")
       {
-          ArgumentList = { "-c", command },
+          ArgumentList = { "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN", "bash", "--norc", "-c", command },
           WorkingDirectory = workDir,
           RedirectStandardOutput = true,
           RedirectStandardError = true,
@@ -1144,7 +1149,9 @@ The bash handler runs the requested command with a timeout, captures combined st
   	fmt.Fprintf(os.Stderr, "[bash] %s\n", command)
   	ctx, cancel := context.WithTimeout(ctx, bashTimeoutSeconds*time.Second)
   	defer cancel()
-  	cmd := exec.CommandContext(ctx, "bash", "-c", command)
+  	// Unset the API credentials and skip ~/.bashrc, which could export them again.
+  	cmd := exec.CommandContext(ctx, "env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+  		"bash", "--norc", "-c", command)
   	cmd.Dir = workDir
   	combined, err := cmd.CombinedOutput()
   	if errors.Is(ctx.Err(), context.DeadlineExceeded) {
@@ -1223,7 +1230,9 @@ The bash handler runs the requested command with a timeout, captures combined st
       System.err.println("[bash] " + command);
       Process process;
       try {
-          process = new ProcessBuilder("bash", "-c", command)
+          // Unset the API credentials and skip ~/.bashrc, which could export them again.
+          process = new ProcessBuilder("env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+                  "bash", "--norc", "-c", command)
               .directory(WORK_DIR.toFile())
               .redirectErrorStream(true)
               .start();
@@ -1308,9 +1317,11 @@ The bash handler runs the requested command with a timeout, captures combined st
   {
       fwrite(STDERR, "[bash] {$command}\n");
       // Requires GNU coreutils 'timeout'. On macOS: brew install coreutils, or replace with gtimeout.
+      // Unset the API credentials and skip ~/.bashrc, which could export them again.
       exec(
           'cd ' . escapeshellarg(WORK_DIR) . ' && timeout ' . BASH_TIMEOUT_SECONDS
-              . ' bash -c ' . escapeshellarg($command) . ' 2>&1',
+              . ' env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN'
+              . ' bash --norc -c ' . escapeshellarg($command) . ' 2>&1',
           $outputLines,
           $exitCode,
       );
@@ -1375,7 +1386,11 @@ The bash handler runs the requested command with a timeout, captures combined st
   def run_bash(command)
     warn "[bash] #{command}"
     begin
-      stdin, stdout_and_stderr, wait_thr = Open3.popen2e("bash", "-c", command, pgroup: true, chdir: WORK_DIR)
+      # Unset the API credentials and skip ~/.bashrc, which could export them again.
+      stdin, stdout_and_stderr, wait_thr = Open3.popen2e(
+        "env", "-u", "ANTHROPIC_API_KEY", "-u", "ANTHROPIC_AUTH_TOKEN",
+        "bash", "--norc", "-c", command, pgroup: true, chdir: WORK_DIR
+      )
       stdin.close
       reader = Thread.new { stdout_and_stderr.read.scrub }
       # Enforce the time limit with a monotonic-clock deadline so a timed-out command is
@@ -2941,11 +2956,9 @@ The agent appends the user’s message first, then any system messages that are 
 
 <CodeGroup>
   ```bash cURL
-  # One orchestration-mode turn: the mode reminder rides in the messages array as a
-  # {"role": "system"} entry placed after the user turn it applies to. The response
-  # stops at the first tool call. The agent loop that executes tool calls and fans
-  # out subagents is shown in the SDK tabs; the Workflow description is condensed
-  # here, the SDK examples carry the full standing-consent text.
+  # One turn with the mode on. The response stops at the first tool call. This request
+  # shortens the Workflow description and leaves out the agent loop that runs tool calls
+  # and fans out subagents. To run the full example, use the Anthropic SDK.
   curl --fail-with-body -sS https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -2987,11 +3000,9 @@ The agent appends the user’s message first, then any system messages that are 
   ```
 
   ```bash CLI
-  # One orchestration-mode turn: the mode reminder rides in the messages array as a
-  # system-role entry placed after the user turn it applies to. The response stops
-  # at the first tool call. The agent loop that executes tool calls and fans out
-  # subagents is shown in the SDK tabs; the Workflow description is condensed here,
-  # the SDK examples carry the full standing-consent text.
+  # One turn with the mode on. The response stops at the first tool call. This request
+  # shortens the Workflow description and leaves out the agent loop that runs tool calls
+  # and fans out subagents. To run the full example, use the Anthropic SDK.
   ant messages create <<'YAML'
   model: claude-opus-5-5
   max_tokens: 64000

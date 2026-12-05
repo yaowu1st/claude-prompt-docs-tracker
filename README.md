@@ -76,7 +76,7 @@ python scripts/sync_docs.py
 ## Latest Sync Summary
 
 <!-- SYNC_STATS_START -->
-- **Last Synced (UTC)**: `2026-12-03T20:28:49Z`
+- **Last Synced (UTC)**: `2026-12-05T02:20:11Z`
 - **Active Local Markdown Docs**: **165** (across 4 categories)
 - **Interactive Reference Portals (Direct Links)**: **6**
 - **Skipped Retired / Deprecated Model Pages**: **10**

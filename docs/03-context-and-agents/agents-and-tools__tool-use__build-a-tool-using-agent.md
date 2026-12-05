@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "ad88808bd6b2465ebf7401ee04b4311d7ecc0753514a23d8e850c77cd9a9eb0a"
+last_synced_utc: "2026-12-05T02:20:11Z"
+content_sha256: "2064d994f1ecd8d824db83979af592f15f6229280b87529f6ccaf49af8bcb460"
 ---
 
 # Tutorial: Build a tool-using agent
@@ -3700,13 +3700,15 @@ The SDK provides a helper that turns an ordinary function into a runnable tool a
   import com.anthropic.models.messages.Model;
   import com.fasterxml.jackson.annotation.JsonClassDescription;
   import com.fasterxml.jackson.annotation.JsonPropertyDescription;
+  import io.swagger.v3.oas.annotations.media.Schema;
   import java.util.List;
+  import java.util.Optional;
   import java.util.function.Supplier;
 
   // Define each tool as a class: the fields describe the input schema, and the
   // get() method holds the implementation. Throwing an exception sends the
   // message back to Claude as a tool result with is_error set.
-  @JsonClassDescription("Create a calendar event with attendees.")
+  @JsonClassDescription("Create a calendar event with attendees and optional recurrence.")
   static class CreateCalendarEvent implements Supplier<String> {
       @JsonPropertyDescription("Event title")
       public String title;
@@ -3720,6 +3722,10 @@ The SDK provides a helper that turns an ordinary function into a runnable tool a
       @JsonPropertyDescription("Email addresses to invite")
       public List<String> attendees;
 
+      // The schema marks every field as required. Optional lets Claude send null.
+      @JsonPropertyDescription("Optional recurrence rule")
+      public Optional<Recurrence> recurrence;
+
       @Override
       public String get() {
           if (attendees != null && attendees.size() > 10) {
@@ -3727,6 +3733,16 @@ The SDK provides a helper that turns an ordinary function into a runnable tool a
           }
           return "{\"event_id\": \"evt_123\", \"status\": \"created\", \"title\": \"" + title + "\"}";
       }
+  }
+
+  static class Recurrence {
+      // allowableValues becomes the field's enum in the schema.
+      @JsonPropertyDescription("How often the event repeats")
+      @Schema(allowableValues = {"daily", "weekly", "monthly"})
+      public String frequency;
+
+      @JsonPropertyDescription("Number of occurrences")
+      public int count;
   }
 
   @JsonClassDescription("List all calendar events on a given date.")
@@ -3750,7 +3766,6 @@ The SDK provides a helper that turns an ordinary function into a runnable tool a
           .toolRunner(MessageCreateParams.builder()
               .model(Model.CLAUDE_OPUS_5_5)
               .maxTokens(1024)
-              .addBeta("structured-outputs-2025-11-13")
               .addUserMessage("Check what I have on Monday, March 30, 2026, then schedule a one-hour planning session that day that avoids any conflicts.")
               .addTool(CreateCalendarEvent.class)
               .addTool(ListCalendarEvents.class)
