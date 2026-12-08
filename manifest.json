@@ -1,12 +1,12 @@
 {
   "schema_version": "1.2",
-  "last_updated_utc": "2026-12-05T02:20:11Z",
+  "last_updated_utc": "2026-12-08T06:41:45Z",
   "canonical_llms_txt": "https://platform.claude.com/llms.txt",
   "summary": {
     "total_synced_docs": 165,
     "reference_portals_count": 6,
     "added_in_last_sync": 0,
-    "updated_in_last_sync": 14,
+    "updated_in_last_sync": 4,
     "not_modified_304_in_last_sync": 19,
     "preserved_on_error_in_last_sync": 0,
     "purged_in_last_sync": 0,
@@ -362,9 +362,9 @@
       "fetch_url": "https://claude.com/resources/articles/best-practices-for-prompt-engineering",
       "category": "01-prompt-engineering",
       "sync_mode": "html_article",
-      "content_sha256": "40cd7a1e670c2b39cf21147708575b344aa88e9615b59a68e484e6d4dcab62f9",
-      "body_sha256": "004576c91085b1cb40983202eae8ce9ed5148f912acd1227f4ced3533539ca8c",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "ab86b2f9a9dc5d095b8ba9684bd7c7747f597f9ec0347b1e8c19c0a76f750509",
+      "body_sha256": "f15d8df36b5a4c82adfaadaa4e477f6dbe8029a7440f39de10b3284260e062dc",
+      "last_synced_utc": "2026-12-08T06:41:45Z"
     },
     "docs/01-prompt-engineering/cookbook__coding-prompting-for-frontend-aesthetics.md": {
       "rel_path": "docs/01-prompt-engineering/cookbook__coding-prompting-for-frontend-aesthetics.md",
@@ -1003,9 +1003,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "a97d09dadf1b68adba073c16ffbc4f0f79faa952f521b99d8aa5ae464bf8a48c",
-      "body_sha256": "a66c598bd2f0143c4aae3c007d5f44ede198939daa995ded7e09d95535c5d0fc",
-      "last_synced_utc": "2026-12-05T02:20:11Z"
+      "content_sha256": "990944603578ea710e4b30e7f605c56926a53cd920cbd813523ea29f0cbc35cf",
+      "body_sha256": "faf4ce1dfb3d44477ffe37ba4374f7e2f1c19fbec179084a89288bc1a8c71f88",
+      "last_synced_utc": "2026-12-08T06:41:45Z"
     },
     "docs/03-context-and-agents/agents-and-tools__mcp-connector.md": {
       "rel_path": "docs/03-context-and-agents/agents-and-tools__mcp-connector.md",
@@ -1014,9 +1014,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "497d2eeb384895d7533624203bc05d01f27c0a7396915996ef1696589c94485d",
-      "body_sha256": "cb93f5f717da0330b99c445b676cb6d9d82ded04e8505291e781cee4b5898540",
-      "last_synced_utc": "2026-12-05T02:20:11Z"
+      "content_sha256": "6ff780ef644022701d5bfa5d002c07b69795100297f70b725da69527c523f1eb",
+      "body_sha256": "2b3b6a81ad906a3f21842bf62130250cfb78e6c72a8281cd1121eb361d15b6a0",
+      "last_synced_utc": "2026-12-08T06:41:45Z"
     },
     "docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md": {
       "rel_path": "docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md",
@@ -1633,7 +1633,7 @@
       "content_sha256": "f3a775f0f525ee838f640f864e90acaab2a7aefe36dca5111d85080d7315d921",
       "body_sha256": "4c4fba77b9f5550cd24108b20f5a2074c378dde77be515172aac578f321f5c39",
       "last_synced_utc": "2026-12-02T15:59:13Z",
-      "last_modified": "Wed, 02 Dec 2026 15:53:08 GMT"
+      "last_modified": "Tue, 08 Dec 2026 06:37:27 GMT"
     },
     "docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md": {
       "rel_path": "docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md",
@@ -1642,9 +1642,9 @@
       "fetch_url": "https://claude.com/resources/articles/improving-frontend-design-through-skills",
       "category": "03-context-and-agents",
       "sync_mode": "html_article",
-      "content_sha256": "f007e79f5523d0d5de6d5f160d0f95c4deabf7e311e63d23dd9a8ee1d2d2463d",
-      "body_sha256": "9ac5edd0b578d2ea907bc9e9636cc5cd4e1ebcc339cc14fadd3bcd359e721170",
-      "last_synced_utc": "2026-12-01T09:18:49Z"
+      "content_sha256": "c30b6c430b0e44a4877eb0ba5ff4877a1e3a48ed0323d237a44d4f03157c3746",
+      "body_sha256": "e2b120e29374bd4cf41256465ad1d11a3a90121dec5525b7a47bed421d71117c",
+      "last_synced_utc": "2026-12-08T06:41:45Z"
     },
     "docs/03-context-and-agents/claude__resources__articles__prompt-caching.md": {
       "rel_path": "docs/03-context-and-agents/claude__resources__articles__prompt-caching.md",

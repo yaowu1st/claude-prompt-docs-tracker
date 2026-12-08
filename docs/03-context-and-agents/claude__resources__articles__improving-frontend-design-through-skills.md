@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "f007e79f5523d0d5de6d5f160d0f95c4deabf7e311e63d23dd9a8ee1d2d2463d"
+last_synced_utc: "2026-12-08T06:41:45Z"
+content_sha256: "c30b6c430b0e44a4877eb0ba5ff4877a1e3a48ed0323d237a44d4f03157c3746"
 ---
 
 # Improving frontend design through Skills
@@ -202,6 +202,14 @@ Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Ale
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 7, 2026
+
+### How Anthropic's engineers turn ideas into AI agents
+
+The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
+
+Claude Platform
+Article
 Nov 25, 2026
 
 ### Migrating our Messages API to Rust
@@ -227,13 +235,4 @@ How Claude spent two weeks load testing a staging cluster, breaking the Claude D
 
 Claude Code
 Claude apps
-(opens in new tab)
-Article
-Nov 16, 2026
-
-### How the Claude Code team thinks about verification
-
-How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.
-
-Claude Code
 (opens in new tab)

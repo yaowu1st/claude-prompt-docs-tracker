@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "40cd7a1e670c2b39cf21147708575b344aa88e9615b59a68e484e6d4dcab62f9"
+last_synced_utc: "2026-12-08T06:41:45Z"
+content_sha256: "ab86b2f9a9dc5d095b8ba9684bd7c7747f597f9ec0347b1e8c19c0a76f750509"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -442,6 +442,14 @@ In fact, prompt engineering is a fundamental building block within context engin
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 7, 2026
+
+### How Anthropic's engineers turn ideas into AI agents
+
+The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
+
+Claude Platform
+Article
 Nov 25, 2026
 
 ### Migrating our Messages API to Rust
@@ -467,13 +475,4 @@ How Claude spent two weeks load testing a staging cluster, breaking the Claude D
 
 Claude Code
 Claude apps
-(opens in new tab)
-Article
-Nov 16, 2026
-
-### How the Claude Code team thinks about verification
-
-How end-to-end, property and differential tests let coding agents verify their work with evidence, and what the Claude Code team does to keep its verifiers honest.
-
-Claude Code
 (opens in new tab)
