@@ -4,18 +4,18 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-08T06:41:45Z"
-content_sha256: "ab86b2f9a9dc5d095b8ba9684bd7c7747f597f9ec0347b1e8c19c0a76f750509"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "0ea9780fec9a62644bc3e2ad7890d16011e738c59b5a5c916653c6774132fdc9"
 ---
 
 # Best practices for prompt engineering for 2026
 
 Get better AI results with prompt engineering techniques from the team behind Claude.
 
-- Category[Best practices](/resources/best-practices)
-- ProductClaude apps
-- DateNovember 10, 2025
-- Reading time20 min
+- Category [Best practices](/resources/best-practices)
+- Product Claude apps
+- Date November 10, 2025
+- Reading time 20 min
 - Share
 
 ## What is prompt engineering?

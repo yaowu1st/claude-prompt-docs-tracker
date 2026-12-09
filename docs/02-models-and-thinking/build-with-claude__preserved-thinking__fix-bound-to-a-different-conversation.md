@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "3c8255efa5be9c48579b3723b288fb101701553a929338939dbab9548bd63acc"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "4eef08b4c47c25f8d2b01887c77eb43dc7cf414955c17f07224071a972155cce"
 ---
 
 # Fix a thinking block bound to a different conversation
@@ -67,6 +67,37 @@ When something changes on every turn, every turn loses the thinking from earlier
 
 <Frame>
   ![Four requests after a change: the first is rejected; the next three drop the old thinking and keep each new block](https://platform.claude.com/docs/images/preserved-thinking-drop-block-loss.svg)
+
+  * Four requests
+    * Request 1
+      * Thinking in request 1, changed
+        * thinking 1
+        * thinking 2
+      * 400 error
+    * with drop\_block
+    * Request 2
+      * Thinking in request 2
+        * thinking 1, dropped
+        * thinking 2, dropped
+        * thinking 3, new
+    * Request 3
+      * Thinking in request 3
+        * thinking 1, dropped
+        * thinking 2, dropped
+        * thinking 3, kept
+        * thinking 4, new
+    * Request 4
+      * Thinking in request 4
+        * thinking 1, dropped
+        * thinking 2, dropped
+        * thinking 3, kept
+        * thinking 4, kept
+        * thinking 5, new
+  * Key
+    * thinking, dropped
+    * thinking, kept
+    * new
+    * a change by your code
 </Frame>
 
 Use `"drop_block"` to keep existing conversations going while they hold a change you’re fixing, and for a planned drop, such as [after your own summary](https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks#own-summary). Don’t leave it on to hide a change your code keeps making. You can [stop sending it](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost-details) once the invalid blocks are out of the history.

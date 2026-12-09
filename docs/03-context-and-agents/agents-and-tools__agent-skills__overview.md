@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/o
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "40d4a19f32d3e9f2aeb91a66fb97e609cd3d7fee3dd61966bfa660a46f7eea63"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "6c2270904a84a34ab725a35eacdb0dce52e35e14acad6d4cf1c2918954f7c945"
 ---
 
 # Agent Skills
@@ -124,6 +124,58 @@ Skills run in a code execution environment where Claude has filesystem access, b
 
 <Frame>
   ![Agent Skills architecture, showing how Skills integrate with the agent's configuration and virtual machine](https://platform.claude.com/docs/images/agent-skills-architecture.svg)
+
+  * Agent + Skills + Computer
+  * Agent configuration
+    * Core system prompt
+    * Equipped Skills
+      * bigquery
+      * docx
+      * nda-review
+      * pdf
+      * pptx
+      * and more
+      * xlsx
+    * Equipped MCP servers
+      * MCP server 1
+      * MCP server 2
+      * MCP server 3
+    * The equipped MCP servers connect to the remote MCP servers
+  * Remote MCP servers (elsewhere on the internet)
+    * MCP server 1
+    * MCP server 2
+    * MCP server 3
+  * use computer
+  * From Agent configuration to Agent virtual machine
+  * Agent virtual machine
+    * Bash
+    * Python
+    * Nodejs
+    * Contents of Skill directories live in the agent computer’s file system
+      * Describes the Skill directories that follow
+      * File system
+        * skills/bigquery/
+          * Contents of skills/bigquery/
+            * SKILL.md
+            * datasources.md
+            * rules.md
+        * skills/docx/
+          * Contents of skills/docx/
+            * SKILL.md
+            * ooxml/
+              * Contents of skills/docx/ooxml/
+                * spec.md
+                * editing.md
+        * skills/nda-review/
+          * Contents of skills/nda-review/
+            * SKILL.md
+        * skills/pdf/
+          * Contents of skills/pdf/
+            * SKILL.md
+            * forms.md
+            * reference.md
+            * extract\_fields.py
+        * and more
 </Frame>
 
 **How Claude accesses Skill content:**
@@ -148,6 +200,35 @@ Here’s how Claude loads and uses the custom `pdf-processing` Skill from the ea
 
 <Frame>
   ![Skills loading into the context window: the progressive loading of Skill metadata and content](https://platform.claude.com/docs/images/agent-skills-context-window.svg)
+
+  * Skills and the context window
+  * Context window, from top to bottom
+    * System prompt
+      * \<...contents of the agent’s core system prompt...>
+      * Short snippets from each Skill appended to the system prompt
+        * Describes the Skill snippets that follow
+        * Skills
+          * bigquery
+          * docx
+          * nda-review
+          * pdf
+          * pptx
+          * and more
+          * xlsx
+    * Conversation, in order
+      * Initial message from user
+        * Describes the message that follows
+        * User: Fill out this PDF based on what you know about me
+        * Attached: /mnt/uploads/order\_form.pdf
+      * Claude decides to “trigger” the PDF Skill by reading it
+        * Describes the message that follows
+        * Claude: Certainly! I’ll use the PDF Skill to help
+        * Tool use: Bash (”cat /mnt/skills/pdf/SKILL.md”)
+      * Tool result: \{stdout: “...contents of the SKILL.md file...”}
+      * Claude decides to follow the reference from the SKILL.md to the forms.md file
+        * Describes the tool use that follows
+        * Tool use: Bash (”cat /mnt/skills/pdf/forms.md”)
+      * Tool result: \{stdout: “...contents of the forms.md file...”}
 </Frame>
 
 ## Where Skills work

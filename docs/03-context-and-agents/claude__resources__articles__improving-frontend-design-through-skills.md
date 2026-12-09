@@ -4,18 +4,18 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-08T06:41:45Z"
-content_sha256: "c30b6c430b0e44a4877eb0ba5ff4877a1e3a48ed0323d237a44d4f03157c3746"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "76271cc6433de130c0b9f544e732eebf288769f2e1a5bd690a6dc2e84bf82aab"
 ---
 
 # Improving frontend design through Skills
 
 Best practices for building richer, more customized frontend design with Claude and Skills.
 
-- Category[Best practices](/resources/best-practices)
-- ProductClaude apps
-- DateNovember 12, 2025
-- Reading time13 min
+- Category [Best practices](/resources/best-practices)
+- Product Claude apps
+- Date November 12, 2025
+- Reading time 13 min
 - Share
 
 You might notice that when you ask an LLM to build a landing page without guidance, it will almost always conform to Inter fonts, purple gradients on white backgrounds, and minimal animations.

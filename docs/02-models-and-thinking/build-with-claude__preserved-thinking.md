@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "6820d9578cfc2108a654bb78cce33d65bc0839d3b7b0d4c8e4b5d2e442b694a8"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "252aeaa27e481061394e6a75b8002620b5ffde72449c3793f314cd58e326c0c4"
 ---
 
 # Preserved thinking
@@ -34,6 +34,39 @@ On a [model with preserved thinking](https://platform.claude.com/docs/en/build-w
 
 <Frame>
   ![One history sent to Claude Fable 5.1, Claude Opus 5.5, then Claude Fable 5.1: its blocks are dropped once, then read again](https://platform.claude.com/docs/images/preserved-thinking-switch-and-back.svg)
+
+  * Three requests
+    * On Claude Fable 5.1
+      * On Claude Fable 5.1
+        * message 1
+          * thinking 1, read
+        * message 2
+          * thinking 2, new
+    * Switch to Claude Opus 5.5
+      * Switch to Claude Opus 5.5
+        * message 1
+          * thinking 1, not read
+        * message 2
+          * thinking 2, not read
+        * message 3
+          * thinking 3, new
+      * not read, no error
+    * Back on Claude Fable 5.1
+      * Back on Claude Fable 5.1
+        * message 1
+          * thinking 1, read
+        * message 2
+          * thinking 2, read
+        * message 3
+          * thinking 3, read
+        * message 4
+          * thinking 4, new
+      * read again
+  * Key
+    * your message
+    * thinking, read
+    * new on this turn
+    * thinking, not read
 </Frame>
 
 Claude Opus 5.5 can’t read Claude Fable 5.1’s blocks, so the API drops them for its request. Back on Claude Fable 5.1, they’re read again, because the API never changes your `messages`. On a switch, reasoning is lost permanently only if your code removes it. So don’t remove thinking, and don’t keep a separate history for each model.

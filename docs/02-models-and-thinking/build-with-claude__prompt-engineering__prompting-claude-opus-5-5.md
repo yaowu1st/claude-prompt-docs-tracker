@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6affae1a4667aff7461513adebd88e79104a27f7a7bf366465e803c3b1d166b4"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "1a68f568c838556db344d649c3179727f53e5ba16a4aa8bb413244b1e7a00b4f"
 ---
 
 # Prompting Claude Opus 5.5
@@ -88,6 +88,7 @@ Claude Opus 5.5 runs safety classifiers, including for biology, cybersecurity, a
 
 * **Biology:** The biology safeguards are the same as Claude Fable 5.1’s, and Claude Opus 5 doesn’t have them. Everyday health and educational questions are unaffected. If the biology classifier blocks your organization’s life sciences work, apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * **Cybersecurity:** Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity activities are not. If the cybersecurity classifier blocks your organization’s legitimate security work, apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
+* **Cryptography:** A narrow safeguard can return a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
 * **Reasoning extraction:** Requests that push the model to reproduce its internal reasoning in the response text might be declined with the `reasoning_extraction` category. If your prompts ask the model to write its reasoning in the response, remove those instructions, set `display: "summarized"`, and read the summarized reasoning from the thinking blocks instead; see [Prompts written for thinking disabled](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#prompts-written-for-thinking-disabled). You can still ask for a short explanation of the answer or a summary of the actions taken; see [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 
 A classifier decline arrives as a normal response with `stop_reason: "refusal"` and a `stop_details` object naming the category. You can have the request retried automatically on a fallback model, except for `reasoning_extraction` declines, which server-side fallback returns to you instead of retrying; see [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback).

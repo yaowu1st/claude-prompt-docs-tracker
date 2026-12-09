@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-improver"
 fetched_from: "https://claude.com/resources/articles/prompt-improver"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "1aa074a1701bd33083203ac9f4f46b7e828ac76dcfb11e69dd476b3e49fc668d"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "872158fa10c4cbf607646635fdfba6491299320adbf9f82bd8d003027645748a"
 ---
 
 # Improve your prompts in the developer console
@@ -14,10 +14,10 @@ Claude can now automatically refine prompts in the developer console using techn
 
 ‍
 
-- Category[Product updates](/resources/product-updates)
-- ProductClaude Platform
-- DateOctober 14, 2024
-- Reading time5 min
+- Category [Product updates](/resources/product-updates)
+- Product Claude Platform
+- Date October 14, 2024
+- Reading time 5 min
 - Share
 
 Today, we're introducing the ability to improve prompts and manage examples directly in the [Anthropic Console](https://console.anthropic.com/). These features make it easier to leverage prompt engineering best practices and build more reliable AI applications.
@@ -81,6 +81,29 @@ To learn more about how to improve and evaluate prompts with Claude, check out o
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+Article
+Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents
+Claude Tag
+Article
+Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+Article
 Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
@@ -88,26 +111,3 @@ Dec 2, 2026
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-Article
-Dec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-Article
-Nov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-Article
-Nov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform

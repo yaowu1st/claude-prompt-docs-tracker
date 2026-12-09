@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "df20d7eefa915255427b08e2c05f56c4ad9be1532b85b18e051b8c88169b7d0f"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "33d9229fcec99ff688db86db424f1d2f42e7d80f9ede0e51a559d6eb893ae1b2"
 ---
 
 # Prefix checks on thinking blocks
@@ -43,6 +43,49 @@ Take an app that puts today’s date in its system prompt. At midnight the date 
 
 <Frame>
   ![An update at the end keeps all thinking valid; a change to turn 2, or to system, invalidates the thinking after it](https://platform.claude.com/docs/images/preserved-thinking-add-or-change.svg)
+
+  * Three versions of the conversation
+    * Add an update at the end
+      * Add an update at the end
+        * system
+          * tools
+        * message 1
+          * thinking 1, valid
+        * message 2
+          * thinking 2, valid
+        * message 3
+          * thinking 3, valid
+        * message 4, added
+          * thinking 4, valid
+    * Change turn 2’s message
+      * Change turn 2’s message
+        * system
+          * tools
+        * message 1
+          * thinking 1, valid
+        * message 2, changed
+          * thinking 2, invalid
+        * message 3
+          * thinking 3, invalid
+        * message 4
+          * thinking 4, valid
+    * Change system or tools
+      * Change system or tools
+        * system
+          * tools
+        * message 1
+          * thinking 1, invalid
+        * message 2
+          * thinking 2, invalid
+        * message 3
+          * thinking 3, invalid
+        * message 4
+          * thinking 4, valid
+  * Key
+    * your message
+    * thinking, valid
+    * changed or added
+    * thinking, invalid
 </Frame>
 
 A change makes only the thinking that already follows it invalid. The thinking before it and the thinking Claude produces afterward stay valid.

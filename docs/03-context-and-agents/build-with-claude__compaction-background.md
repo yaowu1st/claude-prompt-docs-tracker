@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-ba
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-background.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "c80d166a0dc31406abcde1de8492e3a9daf1469eb68e9c61f7b177ce71b7be26"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "f341b721eb296baab64c18552bab9601b642a8f293db0d88839f44c78d20c3e2"
 ---
 
 # Compaction in the background
@@ -27,6 +27,36 @@ For example, if the compaction request held messages 1 to 5 and the conversation
 
 <Frame>
   ![Messages 6 to 8 join the full history while messages 1 to 5 are summarized; the arriving block then replaces messages 1 to 5](https://platform.claude.com/docs/images/compaction-background-timeline.svg)
+
+  * The message history at three moments
+    * Request sent
+      * messages 1–5
+      * Messages of the request
+        * 1
+        * 2
+        * 3
+        * 4
+        * 5
+    * While it runs
+      * 6–8 arrive
+      * History while the request runs
+        * 1
+        * 2
+        * 3
+        * 4
+        * 5
+        * 6
+        * 7
+        * 8
+      * In the background
+        * compaction request: 1–5
+    * After the swap
+      * block, then 6–8
+      * History after the swap
+        * compaction block
+        * 6
+        * 7
+        * 8
 </Frame>
 
 If the response has any other `stop_reason`, no summary was produced, which counts as a failure in step 2. Keep the full history; [Handle a missing summary or an error](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#when-no-summary-comes-back) lists the causes and what to do for each.

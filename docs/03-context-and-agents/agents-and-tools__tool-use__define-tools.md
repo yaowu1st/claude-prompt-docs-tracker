@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/defin
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "da3c0606cc3c3da11d41e3b7cd191283eca318a85e7a1289a79601e1df777bf9"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "e2b98bc6fb892b350eaaa7324c2ba6f8ab2805869c4fb28be75560305a7d449c"
 ---
 
 # Define tools
@@ -862,6 +862,29 @@ This diagram shows how the `auto`, `any`, and `tool` options work:
 
 <Frame>
   ![Diagram of three tool\_choice options: auto (a tool or a plain response), any (one of the tools), and tool (the named tool)](https://platform.claude.com/docs/images/tool_choice.svg)
+
+  * Tool choice
+  * tool\_choice options
+    * \{"type": "auto"}
+      * Claude picks one of these
+        * get\_order\_info
+        * send\_email
+        * create\_invoice
+        * respond without calling a tool
+    * \{"type": "any"}
+      * Claude must call one of these tools
+        * get\_order\_info
+        * send\_email
+        * create\_invoice
+      * Not allowed
+        * respond without calling a tool
+    * \{"type": "tool", "name": "send\_email"}
+      * Claude must call this tool
+        * send\_email
+      * Not allowed
+        * get\_order\_info
+        * create\_invoice
+        * respond without calling a tool
 </Frame>
 
 When `tool_choice` is `any` or `tool`, the API makes Claude’s response start with a tool call. As a result, Claude doesn’t emit a natural-language response or explanation before `tool_use` content blocks, even if you ask it to.

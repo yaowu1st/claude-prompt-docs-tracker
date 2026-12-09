@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests.md"
 category: "04-tools-and-tutorials"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "4e70993ac4b45f873b26774e70b400e7b67e707e20d276df38b39061db286d51"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "50e00c2eed33ef674083ef994b5c38e320ca349c4c2ce824b182291006cca695"
 ---
 
 # Define success criteria and build evaluations
@@ -16,6 +16,18 @@ Building a successful LLM-based application starts with clearly defining your su
 
 <Frame>
   ![Flowchart of prompt engineering: test cases, preliminary prompt, iterative testing and refinement, final validation, ship](https://platform.claude.com/docs/images/how-to-prompt-eng.svg)
+
+  * Steps, in order
+    * Develop test cases
+      * Note
+        * Don’t forget edge cases!
+    * Engineer preliminary prompt
+    * Test prompt against cases
+    * Refine prompt
+      * This step and the one before it repeat in a loop
+      * EVALS!
+    * Test against held-out evals
+    * Ship polished prompt
 </Frame>
 
 ## Define your success criteria

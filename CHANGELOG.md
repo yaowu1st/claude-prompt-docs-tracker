@@ -2,6 +2,56 @@
 
 本文件由 `scripts/sync_docs.py` 自动维护，记录每次增量新增、内容更新及已下线/已弃用模型文档的自动清除明细。
 
+## [2026-12-09T04:37:29Z] 自动同步审计记录
+- **新增文档**：0 篇
+- **内容更新**：30 篇
+- **清理下线/过期本地残留文档**：0 篇
+- **抓取阶段拦截已退役/已弃用模型专属页**：10 篇
+
+### 更新文档明细
+- `docs/01-prompt-engineering/claude__resources__articles__best-practices-for-prompt-engineering.md`
+- `docs/02-models-and-thinking/build-with-claude__preserved-thinking.md`
+- `docs/02-models-and-thinking/build-with-claude__preserved-thinking__fix-bound-to-a-different-conversation.md`
+- `docs/02-models-and-thinking/build-with-claude__preserved-thinking__prefix-checks.md`
+- `docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-2.md`
+- `docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5-5.md`
+- `docs/02-models-and-thinking/build-with-claude__refusals-and-fallback.md`
+- `docs/02-models-and-thinking/build-with-claude__thinking.md`
+- `docs/03-context-and-agents/agents-and-tools__agent-skills__best-practices.md`
+- `docs/03-context-and-agents/agents-and-tools__agent-skills__claude-api-skill.md`
+- `docs/03-context-and-agents/agents-and-tools__agent-skills__overview.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-sdk.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__computer-use-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__define-tools.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-background.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-on-demand.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-threshold.md`
+- `docs/03-context-and-agents/build-with-claude__context-windows.md`
+- `docs/03-context-and-agents/build-with-claude__prompt-caching.md`
+- `docs/03-context-and-agents/claude__resources__articles__1m-context-ga.md`
+- `docs/03-context-and-agents/claude__resources__articles__context-management.md`
+- `docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md`
+- `docs/03-context-and-agents/claude__resources__articles__prompt-caching.md`
+- `docs/03-context-and-agents/managed-agents__agent-setup.md`
+- `docs/04-tools-and-tutorials/claude__resources__articles__evaluate-prompts.md`
+- `docs/04-tools-and-tutorials/claude__resources__articles__prompt-generator.md`
+- `docs/04-tools-and-tutorials/claude__resources__articles__prompt-improver.md`
+- `docs/04-tools-and-tutorials/claude__resources__articles__upgraded-anthropic-console.md`
+- `docs/04-tools-and-tutorials/test-and-evaluate__develop-tests.md`
+
+### 动态拦截的已退役/已弃用模型专属页
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3` -> 命中模型 `claude-haiku-3`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3-5` -> 命中模型 `claude-haiku-3-5`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-3` -> 命中模型 `claude-opus-3`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4` -> 命中模型 `claude-opus-4`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-1` -> 命中模型 `claude-opus-4-1`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-5` -> 命中模型 `claude-opus-4-5`（官方状态：`Deprecated`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-5` -> 命中模型 `claude-sonnet-3-5`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-7` -> 命中模型 `claude-sonnet-3-7`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4` -> 命中模型 `claude-sonnet-4`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-5` -> 命中模型 `claude-sonnet-4-5`（官方状态：`Retired`）
+
 ## [2026-12-08T06:41:45Z] 自动同步审计记录
 - **新增文档**：0 篇
 - **内容更新**：4 篇

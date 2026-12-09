@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-cachin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "cc9ad6573418e4c848746ee05df456f6b3e829f5eab16feb00c290cb34c91113"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "17b3bb22bc96e577f802fb224a311079579ffd85b60d90acfd11d430e4eaccd7"
 ---
 
 # Prompt caching
@@ -874,6 +874,54 @@ Here are three example requests, each with different cache hits and cache misses
 
 <Frame>
   ![Three requests with different cache hits and misses: A, B, and C mark where reads, 1-hour writes, and 5-minute writes end](https://platform.claude.com/docs/images/prompt-cache-mixed-ttl.svg)
+
+  * Three example requests
+    * Input tokens of the first request, in order
+      * Cache Read
+      * 1h Cache Write
+      * 5m Cache Write
+      * Rest of the prompt
+    * Cache breakpoints of the first request, in order
+      * 1h hit
+        * (A)
+        * Breakpoint where Cache Read ends
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * (B)
+        * Breakpoint where 1h Cache Write ends
+      * 5m miss
+        * (C)
+        * Breakpoint where 5m Cache Write ends
+    * Input tokens of the second request, in order
+      * 1h Cache Write
+      * 5m Cache Write
+      * Rest of the prompt
+    * (A is zero)
+    * Cache breakpoints of the second request, in order
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * Breakpoint inside 1h Cache Write
+      * 1h miss
+        * (B)
+        * Breakpoint where 1h Cache Write ends
+      * 5m miss
+        * (C)
+        * Breakpoint where 5m Cache Write ends
+    * Input tokens of the third request, in order
+      * Cache Read
+      * Rest of the prompt
+    * Cache breakpoints of the third request, in order
+      * 1h miss
+        * Breakpoint inside Cache Read
+      * 5m hit
+        * (A, B, C)
+        * Breakpoint where Cache Read ends
 </Frame>
 
 ***

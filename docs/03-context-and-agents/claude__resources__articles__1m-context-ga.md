@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/1m-context-ga"
 fetched_from: "https://claude.com/resources/articles/1m-context-ga"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "11fd382a0d7c9aa3db50c0cf40f1c55d1af5664c240f653fa2df0119f8f01450"
+last_synced_utc: "2026-12-09T04:37:29Z"
+content_sha256: "17fe7eb7f46dd4c31173c5429989be4654813a05550966049b0b101f8b65a33f"
 ---
 
 # 1M context is now generally available for Opus 4.6 and Sonnet 4.6
@@ -14,10 +14,10 @@ Standard pricing now applies across the full 1M window for both models, with no 
 
 ‍
 
-- Category[Product updates](/resources/product-updates)
-- ProductClaude Platform, Claude Code
-- DateMarch 13, 2026
-- Reading time3 min
+- Category [Product updates](/resources/product-updates)
+- Product Claude Platform, Claude Code
+- Date March 13, 2026
+- Reading time 3 min
 - Share
 
 Claude Opus 4.6 and Sonnet 4.6 now include the full 1M context window at standard pricing on the Claude Platform. Standard pricing applies across the full window — $5/$25 per million tokens for Opus 4.6 and $3/$15 for Sonnet 4.6. There's no multiplier: a 900K-token request is billed at the same per-token rate as a 9K one.
@@ -82,6 +82,29 @@ See our [documentation](https://platform.claude.com/docs/en/build-with-claude/co
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 8, 2026
+
+### Claude Tag is now generally available in Slack
+
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+
+Claude Tag
+Article
+Dec 8, 2026
+
+### Workload Authorization Grant: an open standard for secure agent access
+
+Claude Managed Agents
+Claude Tag
+Article
+Dec 8, 2026
+
+### Bringing QuickBooks Financial Platform into Claude
+
+Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
+
+Claude
+Article
 Dec 2, 2026
 
 ### Claude Managed Agents for Amazon Bedrock is now available in public preview
@@ -89,26 +112,3 @@ Dec 2, 2026
 Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
 
 Claude Managed Agents
-Article
-Dec 2, 2026
-
-### Run Claude on premises via AWS AI Factories
-
-Access Claude’s family of models in your own data center, on infrastructure built and operated by AWS.
-
-Claude Platform
-Article
-Nov 30, 2026
-
-### Claude projects are now in beta on Team and Enterprise plans
-
-Start one conversation, and Claude runs the work in parallel threads.
-
-Article
-Nov 30, 2026
-
-### Verified U.S. public sector cyber defenders can now find and fix hidden vulnerabilities with Claude Mythos in AWS GovCloud
-
-Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5, and Sonnet 5.5 for cyber defense, available in AWS GovCloud (US).
-
-Claude Platform
