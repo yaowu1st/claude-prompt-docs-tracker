@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handl
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "6f9bc51db5d662c515c22b66fbfb8ddf768a3cf4a003ef718bf0bbc5aa7bad08"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "46f6670dfd151f9a7829729cf52b368b19f2973c8a45079cb0310d496f5e284f"
 ---
 
 # Handle tool calls
@@ -80,12 +80,14 @@ For example, a successful tool result looks like this:
 }
 ```
 
+A `tool_result` block can also have an optional `status` field. With it, you answer a slow custom tool’s call before the tool finishes and send its result in a later `tool_result` block. See [Make tool calls async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async) for the field’s values and for what else the request and your loop need.
+
 A `tool_result` that answers a computer use or browser use member block must also echo the same `toolset_name` value as the `tool_use` block; a member result that omits it is rejected. Its `content` is also narrower: a member result may contain only `text` and `image` blocks, and a browser use result may add one [`browser_state`](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#track-tabs-and-page-state) block (the [tab-management members](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#tab-management-results) return only that block).
 
 <Note>
   **Important formatting requirements:**
 
-  * Tool result blocks must immediately follow their corresponding tool use blocks in the message history. You cannot include any messages between the assistant’s tool use message and the user’s tool result message.
+  * Tool result blocks must immediately follow their corresponding tool use blocks in the message history. You cannot include any messages between the assistant’s tool use message and the user’s tool result message. With async tools, this rule applies to a call’s first `tool_result` block. Later blocks for that call go in later messages: see [Send a late result](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#send-a-late-result) in Make tool calls async.
   * In the user message containing tool results, the `tool_result` blocks must come FIRST in the content array. Any text must come AFTER all tool results.
   * If the assistant turn also called a [server tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools) that has no result block yet, the user message must contain only `tool_result` blocks. Text after the results ends the turn early; for a server tool Claude called directly, the request then fails with a 400 error that names the unresolved server tool. See [Stop reasons and fallback](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#tool-use).
 

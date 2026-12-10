@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide
 fetched_from: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "4e92053b8f67779896553b28b8a84289105e179fd0c6abc6da653e47494898d1"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "4a9c4714f917f99ac8e7a4b912103b7f4bf9e9d67ae47b6735f00fdb12cd850e"
 ---
 
 # Claude Opus 5.5 migration guide
@@ -1186,7 +1186,7 @@ To restore the updates, set a `display` value and read their summaries from `thi
 
 ### Safety classifiers and fallback
 
-Claude Opus 5.5 can return `stop_reason: "refusal"` with a `stop_details` category. Its classifiers cover a broader set of categories than Claude Opus 5’s, so expect `stop_details.category` values such as `"bio"` in addition to `"cyber"` and `"reasoning_extraction"`; see the [refusal category table](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response). Handle refusals and configure [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) or your own retry (server-side fallback doesn’t retry requests declined with `"reasoning_extraction"`; that refusal is returned to you); see [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) and [Safeguard refusals](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals).
+Claude Opus 5.5 can return `stop_reason: "refusal"` with a `stop_details` category. Its classifiers cover a broader set of categories than Claude Opus 5’s. Expect `stop_details.category` values such as `"bio"` and `"cryptanalysis"` in addition to `"cyber"` and `"reasoning_extraction"`. See the [refusal category table](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response). Handle refusals and configure [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) or your own retry. Server-side fallback is in beta on the Claude API and Claude Models on Google Cloud (Anthropic managed). With `fallbacks: "default"`, the API doesn’t retry `"reasoning_extraction"` declines and returns them to you. See [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) and [Safeguard refusals](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#safeguard-refusals).
 
 ### Recommended changes
 

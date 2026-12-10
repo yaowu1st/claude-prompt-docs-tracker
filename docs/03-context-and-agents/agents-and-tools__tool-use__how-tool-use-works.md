@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-t
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "255a74b56f32627403b72887af939f9ecd83912115827d063f76608d983dcd6a"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "7c12c8c1091d11f7483168dbd8f7495e20c6b9371ca06438a405a94c48ee76dc"
 ---
 
 # How tool use works
@@ -55,6 +55,8 @@ The canonical shape is a `while` loop keyed on `stop_reason`:
 5. Repeat from step 2 while `stop_reason` is `"tool_use"`.
 
 In practice this reads as: while `stop_reason == "tool_use"`, run the tools and continue the conversation. The loop exits on any other stop reason (`"end_turn"`, `"max_tokens"`, `"stop_sequence"`, or `"refusal"`), which means Claude has either produced a final answer or stopped for another reason that your application should handle.
+
+[Async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) are an optional way to handle a slow user-defined tool. Answer the call with a `tool_result` block before the tool finishes, and send its output later. If you use them, change this loop as [Make tool calls async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async) describes.
 
 For the mechanics of building requests, handling parallel tool calls, and formatting results, see [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls).
 

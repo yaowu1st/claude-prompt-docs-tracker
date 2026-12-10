@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-09T04:37:29Z"
-content_sha256: "76271cc6433de130c0b9f544e732eebf288769f2e1a5bd690a6dc2e84bf82aab"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "1167d3aa663cd1f1d85629a986804115cc60314141044d91c0cf0fcec495ba9b"
 ---
 
 # Improving frontend design through Skills
@@ -202,6 +202,25 @@ Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Ale
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 8, 2026
+
+### Our PRs doubled every 45 days. Here's how code review kept up.
+
+How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.
+
+Claude Code
+(opens in new tab)
+Article
+Dec 8, 2026
+
+### Unhobbling agent harnesses
+
+Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
+
+Claude Platform
+Claude Code
+(opens in new tab)
+Article
 Dec 7, 2026
 
 ### How Anthropic's engineers turn ideas into AI agents
@@ -217,22 +236,4 @@ Nov 25, 2026
 How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
 
 Claude Platform
-(opens in new tab)
-Article
-Nov 23, 2026
-
-### The enterprise guide to securing coding agents
-
-How security and technical leaders can understand and bound risk as they scale Claude Code
-
-Claude Code
-Article
-Nov 17, 2026
-
-### Using a "chaos loop" to harden the Claude Docs launch: 60 server errors across billions of requests
-
-How Claude spent two weeks load testing a staging cluster, breaking the Claude Docs service on purpose and fixing what fell over before launch, and what made the service legible enough for Claude to close the loop.
-
-Claude Code
-Claude apps
 (opens in new tab)

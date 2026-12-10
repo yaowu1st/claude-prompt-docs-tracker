@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-trou
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "d6d5c019fa2f49c9345659d90712584788b51dd624dcdf34159a5bf4c5ce4f1c"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "68a282e49d78f6e93286b29dd81b721916301ada92136258da2ec51ce0d8fcf1"
 ---
 
 # Troubleshooting thinking
@@ -182,6 +182,9 @@ A replayed thinking block passes the prefix check only while the `system` prompt
 * A per-turn reminder that was injected and later removed
 * A rebuilt `system` prompt or `tools` array
 * Client-side compaction that kept recent turns and their thinking verbatim
+* An [async tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) running during [compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) and later edited or removed (see [Preserved thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#preserved-thinking) in Async tools with other features)
+
+For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
 
 Server-side [compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) and [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) never trigger this error. With [on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), thinking in the turns you keep after the summary triggers it when one of the [conditions for kept thinking](https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) doesn’t hold. For requests that don’t set `thinking.block_binding.prefix_mismatch_behavior`, see [Which models run the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#enforcement).
 

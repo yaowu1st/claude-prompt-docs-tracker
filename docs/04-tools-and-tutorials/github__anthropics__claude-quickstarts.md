@@ -4,8 +4,8 @@ source_url: "https://github.com/anthropics/claude-quickstarts"
 fetched_from: "https://raw.githubusercontent.com/anthropics/claude-quickstarts/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "be9d1a4fef2010f663b54a54809a468263509068e1c1741a5ffd3b4e8fd964ae"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "827399e3194201a800131dc7de4adaeeda1b9c279c7bfde6b450376af64556c7"
 ---
 
 # Claude Quickstarts
@@ -65,6 +65,12 @@ The minimal VNC example of Claude's computer toolset (`computer_toolset_20260801
 An autonomous coding agent powered by the Claude Agent SDK. This project demonstrates a two-agent pattern (initializer + coding agent) that can build complete applications over multiple sessions, with progress persisted via git and a feature list that the agent works through incrementally.
 
 [Go to Autonomous Coding Agent Quickstart](./autonomous-coding)
+
+### Pull Request Review Crew
+
+A crew of agents on the Claude Agent SDK that reviews each pull request. This project demonstrates how to split code review into steps with their own agents and prompts (find, prove, fix and review), while plain code decides what stands: every finding needs a failing test that the crew's code runs, and every fix must pass it. The crew rates each change's risk, leaves one comment with its fixes, and runs in GitHub Actions or from the command line.
+
+[Go to Pull Request Review Crew Quickstart](./pr-review-crew)
 
 ### Managed Agents: Chat SDK
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/handling-stop
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "0824657160ad4e112455310c4d9c832fcf2eec16705b49342a5cf352e4a8c1ae"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "3e4070139fd92d6ec7ac6283f3cbdb4ac172b63c0ea4307e3e0a62e58fbbcb18"
 ---
 
 # Stop reasons and fallback
@@ -20,7 +20,7 @@ For the full response schema, see the [Messages API reference](https://platform.
 
 | Value | When it occurs | What to do |
 | ----- | ----- | ----- |
-| [`end_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#end-turn) | Claude completed its response naturally. | Use the response. |
+| [`end_turn`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#end-turn) | Claude completed its response naturally. | Use the response. With async tools, a tool call can still be running: [send the call’s result when it’s ready](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn). |
 | [`max_tokens`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#max-tokens) | The response reached your `max_tokens` limit. | Raise `max_tokens` or [continue the response](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#ensuring-complete-responses). |
 | [`stop_sequence`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#stop-sequence) | Claude emitted one of your `stop_sequences`. | Read `stop_sequence` to see which one fired. |
 | [`tool_use`](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#tool-use) | Claude is calling a tool. | Run the tool and return the result. A server tool call still missing its result block completes in a later response. |
@@ -212,6 +212,8 @@ The most common stop reason. Indicates Claude completed its response naturally.
   end
   ```
 </CodeGroup>
+
+If you use [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), Claude can end its turn while a tool call that you answered with `status: "running"` hasn’t finished. The samples on this page don’t wait for such a call, so follow [Continue after Claude ends its turn](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#continue-after-claude-ends-its-turn) in Make tool calls async instead.
 
 <Accordion title="Empty responses with end_turn">
   Sometimes Claude returns an empty response (exactly 2–3 tokens with no content) with `stop_reason: "end_turn"`. This typically occurs when Claude determines that the assistant turn is complete, particularly after tool results.
@@ -540,6 +542,8 @@ The most common stop reason. Indicates Claude completed its response naturally.
     ]
     ```
   </CodeGroup>
+
+  If you use async tools and a tool call is still running, don’t use the continuation prompt that follows. Instead, see [If the response is empty](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#if-the-response-is-empty) in Make tool calls async.
 
   If you still get empty responses after fixing the message structure, add a continuation prompt in a new user message rather than retrying with the empty response:
 
@@ -3115,6 +3119,8 @@ When using streaming, `stop_reason` is:
 <Tip>
   **Simpler with tool runner:** The following example shows manual tool handling. For most use cases, the [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) automatically handles tool execution with much less code.
 </Tip>
+
+Neither the following loop nor the tool runner supports async tools. The loop ends at the first response whose `stop_reason` isn’t `tool_use`, and a tool call can still be running then. For a loop that supports them, see [Build an async tool loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop).
 
 <CodeGroup exclude="shell">
   ```python Python

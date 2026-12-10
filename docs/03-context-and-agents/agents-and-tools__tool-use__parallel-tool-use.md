@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/paral
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "b30064dce5c1aeeb00b3b8a3d94462309ede697f091d5297f1d8a161da3b2fec"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "5a15f348aac06f28cc41e0ce8b3f31513bda331f7eae5b720d04b3e61fd27481"
 ---
 
 # Parallel tool use
@@ -32,6 +32,8 @@ Whichever strategy you use, return one `tool_result` for each `tool_use` block, 
 ```
 
 The [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#batch-actions) and the [browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool#batch-actions) are stricter. When Claude returns several of their member tool calls in one turn (a batch action), run them sequentially in the order they appear and stop at the first failure; each tool defines the exact text to return for the calls you skip.
+
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), an optional feature for slow custom tools, a call’s `tool_result` block in the next user message can have `status: "running"`. Send the tool’s output in later messages.
 
 ## Test parallel tool calls
 
@@ -1431,6 +1433,8 @@ Specifically for parallel tool use:
 
 * **Wrong:** a separate user message for each tool result
 * **Correct:** all tool results together in a single user message
+
+With [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), this rule applies to each call’s first `tool_result` block. The later blocks of a running call go in later messages.
 
 ```json
 // Wrong: separate user messages reduce parallel tool use

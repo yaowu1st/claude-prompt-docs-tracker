@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/context-management"
 fetched_from: "https://claude.com/resources/articles/context-management"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-09T04:37:29Z"
-content_sha256: "4898b075cd125b2a7d185cbca7c21d955e3b195aaea368c45f3eda61763a2c13"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "592ee93d74ad9c09c8d505b431b86e6a6bfcc2cc18afabf0866d4e9241b0e817"
 ---
 
 # Managing context on the Claude Developer Platform
@@ -64,6 +64,28 @@ These capabilities are available today in public beta on the Claude Developer Pl
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 9, 2026
+
+### Keep agents working while they wait for tools
+
+Claude Platform
+Claude Managed Agents
+Article
+Dec 9, 2026
+
+### Find and build on artifacts your coworkers share
+
+A new Explore page helps your team find what coworkers share, plus a public page for ideas
+
+Claude apps
+Article
+Dec 9, 2026
+
+### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
+
+Claude Enterprise
+Claude apps
+Article
 Dec 8, 2026
 
 ### Claude Tag is now generally available in Slack
@@ -71,26 +93,3 @@ Dec 8, 2026
 Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
 
 Claude Tag
-Article
-Dec 8, 2026
-
-### Workload Authorization Grant: an open standard for secure agent access
-
-Claude Managed Agents
-Claude Tag
-Article
-Dec 8, 2026
-
-### Bringing QuickBooks Financial Platform into Claude
-
-Intuit’s QuickBooks and Accountant Suite plugins let businesses and accountants manage their books in Claude and review changes before they're saved.
-
-Claude
-Article
-Dec 2, 2026
-
-### Claude Managed Agents for Amazon Bedrock is now available in public preview
-
-Build and deploy agents with Claude under the AWS governance controls you already use on Bedrock.
-
-Claude Managed Agents

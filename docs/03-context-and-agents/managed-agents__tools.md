@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/tools"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "d12bf9abf735ace5cbf38884337717da68268a6c580c6eb43ffb184f11cebe3f"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "037e36a2e97e7d3fc8a2a048a765f6ab2685edfff4f3105528a4610c56655539"
 ---
 
 # Tools
@@ -32,6 +32,8 @@ The agent toolset includes the following tools. All are enabled by default when 
 | Web search | `web_search` | Search the web for information |
 
 When a tool output exceeds 100,000 characters (about 25,000 tokens), it is automatically written to a file in the [sandbox](https://platform.claude.com/docs/en/managed-agents/environments). The model receives a truncated preview with the file path and can read the full content from there.
+
+In a session with [async tools](https://platform.claude.com/docs/en/managed-agents/async-tools), the agent calls its tools from scripts, and several scripts can use the shell. See [Shell commands](https://platform.claude.com/docs/en/managed-agents/async-tools-rules#shell-commands).
 
 ## Configuring the toolset
 
@@ -539,6 +541,8 @@ The following example creates an agent with one custom tool, `get_weather`, and 
 New custom tool names can’t start with `mcp__` or `ant__`, or match the name of a built-in agent tool. A request that breaks this rule returns a 400 error. However, an existing custom tool might start with `ant__`. An agent with such a tool accepts an update only if the update sends `tools` (csharp, go: `Tools`) without that name, so rename or remove the tool in your next update. A new session is refused with a 400 error if such a tool is on its agent (after any [overrides](https://platform.claude.com/docs/en/managed-agents/sessions#override-agent-configuration-for-a-session)), on an agent in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `subagents` (csharp, go: `Subagents`), or on an agent in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `workflows` (csharp, go: `Workflows`). Sessions that already exist aren’t affected.
 
 The agent calls its custom tools during a session. To receive the calls and return results, see [Answer tool calls that pause the session](https://platform.claude.com/docs/en/managed-agents/events-and-streaming#handling-custom-tool-calls).
+
+To have the server check each call to a custom tool, set its `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) to `{"type": "auto"}` and [run only the calls that are allowed](https://platform.claude.com/docs/en/managed-agents/permission-policies#act-on-the-outcome-of-each-call).
 
 For sessions that run in a self-hosted sandbox, the environment worker can [serve custom tools from the sandbox](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes-custom-tools). These can include tools that wrap an MCP server inside your network.
 

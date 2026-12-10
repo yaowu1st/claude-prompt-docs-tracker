@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-09T04:37:29Z"
-content_sha256: "2d90564a7dce96a242e019576fb3e700c58bd0aead1fd3790fcdb574ad4e705f"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "30936f4dedc9c2a175eca556ccbf7b12e543f22ff459f12fd25c9e433425c71a"
 ---
 
 # Prompting Claude Fable 5.2
@@ -202,6 +202,7 @@ In Anthropic’s testing on agentic tasks, the text made final reports less dens
 Claude Fable 5.2 runs safety classifiers that can decline a request. A declined request returns `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response):
 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development.
+* `cryptanalysis`: the request could help with research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. This category also covers research aimed at solving the math problems that this cryptography relies on.
 * `bio`: the request could enable biological harm, such as dangerous lab methods.
 * `frontier_llm`: the request could assist the development of competing AI models.
 * `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
@@ -210,7 +211,7 @@ Claude Fable 5.2 runs safety classifiers that can decline a request. A declined 
 
 Benign cybersecurity and life sciences work can also trigger the `cyber` and `bio` classifiers. If that blocks your organization’s legitimate work, see Anthropic’s [Cyber Verification Program](https://support.claude.com/en/articles/14604842) and [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program). [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview) offers the same capabilities as Claude Fable 5.2 only to organizations verified through these programs.
 
-On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
+On Claude Fable 5.2 and Claude Mythos 5.2, a narrow safeguard can return a `cryptanalysis` or a `cyber` refusal for research aimed at breaking widely used cryptography deployed in real-world systems, including legacy or deprecated schemes. Some benign math research can get one too. This safeguard isn’t meant to decline using cryptography in software, though other safeguards might still apply. The Cyber Verification Program doesn’t lift it.
 
 If your prompts, skills, or tool descriptions ask the model to write out its reasoning in the response, remove those instructions. To see how the model reasoned, set `display: "summarized"` and read the thinking blocks. See [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks).
 

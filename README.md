@@ -76,8 +76,8 @@ python scripts/sync_docs.py
 ## Latest Sync Summary
 
 <!-- SYNC_STATS_START -->
-- **Last Synced (UTC)**: `2026-12-09T04:37:29Z`
-- **Active Local Markdown Docs**: **165** (across 4 categories)
+- **Last Synced (UTC)**: `2026-12-10T08:45:45Z`
+- **Active Local Markdown Docs**: **172** (across 4 categories)
 - **Interactive Reference Portals (Direct Links)**: **6**
 - **Skipped Retired / Deprecated Model Pages**: **10**
 <!-- SYNC_STATS_END -->
@@ -167,7 +167,7 @@ For the complete curated directory (including deep-link methodology anchors and 
 | [Reducing latency](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-latency.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency) |
 | [Reduce prompt leak](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-prompt-leak.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak) |
 
-### Category 3: Context Engineering, Prompt Caching, Agents & Tool Use (79 docs)
+### Category 3: Context Engineering, Prompt Caching, Agents & Tool Use (86 docs)
 
 | Local Archive | Official Source URL |
 | :--- | :--- |
@@ -179,6 +179,10 @@ For the complete curated directory (including deep-link methodology anchors and 
 | [MCP connector](docs/03-context-and-agents/agents-and-tools__mcp-connector.md) | [https://platform.claude.com/docs/en/agents-and-tools/mcp-connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) |
 | [Remote MCP servers](docs/03-context-and-agents/agents-and-tools__remote-mcp-servers.md) | [https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers](https://platform.claude.com/docs/en/agents-and-tools/remote-mcp-servers) |
 | [Advisor tool](docs/03-context-and-agents/agents-and-tools__tool-use__advisor-tool.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) |
+| [Async tool errors](docs/03-context-and-agents/agents-and-tools__tool-use__async-tool-errors.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors) |
+| [Build an async tool loop](docs/03-context-and-agents/agents-and-tools__tool-use__async-tool-loop.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop) |
+| [Async tools with other features](docs/03-context-and-agents/agents-and-tools__tool-use__async-tools-with-other-features.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features) |
+| [Async tools](docs/03-context-and-agents/agents-and-tools__tool-use__async-tools.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools) |
 | [Bash tool](docs/03-context-and-agents/agents-and-tools__tool-use__bash-tool.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) |
 | [Browser and computer use with the SDK toolsets](docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-sdk.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-sdk) |
 | [Browser use tool](docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-tool.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) |
@@ -187,8 +191,11 @@ For the complete curated directory (including deep-link methodology anchors and 
 | [Computer use tool](docs/03-context-and-agents/agents-and-tools__tool-use__computer-use-tool.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) |
 | [Define tools](docs/03-context-and-agents/agents-and-tools__tool-use__define-tools.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) |
 | [Fine-grained tool streaming](docs/03-context-and-agents/agents-and-tools__tool-use__fine-grained-tool-streaming.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming](https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming) |
+| [Handle async tool output safely](docs/03-context-and-agents/agents-and-tools__tool-use__handle-async-tool-output-safely.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-async-tool-output-safely) |
 | [Handle tool calls](docs/03-context-and-agents/agents-and-tools__tool-use__handle-tool-calls.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) |
 | [How tool use works](docs/03-context-and-agents/agents-and-tools__tool-use__how-tool-use-works.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works](https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works) |
+| [Make tool calls async](docs/03-context-and-agents/agents-and-tools__tool-use__make-tool-calls-async.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async) |
+| [Manage async tool calls](docs/03-context-and-agents/agents-and-tools__tool-use__manage-async-tool-calls.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls) |
 | [Manage tool context](docs/03-context-and-agents/agents-and-tools__tool-use__manage-tool-context.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context) |
 | [Memory tool](docs/03-context-and-agents/agents-and-tools__tool-use__memory-tool.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) |
 | [Tool use with Claude](docs/03-context-and-agents/agents-and-tools__tool-use__overview.md) | [https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) |

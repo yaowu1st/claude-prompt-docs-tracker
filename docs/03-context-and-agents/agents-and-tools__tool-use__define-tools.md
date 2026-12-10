@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/defin
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-09T04:37:29Z"
-content_sha256: "e2b98bc6fb892b350eaaa7324c2ba6f8ab2805869c4fb28be75560305a7d449c"
+last_synced_utc: "2026-12-10T08:45:45Z"
+content_sha256: "3f74c0e3e281ac5fca4278d6ed951d6ce2a88ba717b93661c6cd3180b4c6d6f9"
 ---
 
 # Define tools
@@ -961,7 +961,7 @@ Custom tools are available on every model.
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
 * Availability: Available
-* Usage: Declare them on the agent with `type` `"custom"`. Calls arrive as `agent.custom_tool_use` events, and you reply with `user.custom_tool_result` events.
+* Usage: Declare them on the agent with `type` `"custom"`. Calls arrive as `agent.custom_tool_use` events, and you reply to an allowed call with a `user.custom_tool_result` event.
 
 | Status | Cloud platforms |
 | ----- | ----- |
