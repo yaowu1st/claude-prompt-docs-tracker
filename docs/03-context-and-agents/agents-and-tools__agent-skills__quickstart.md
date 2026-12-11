@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/q
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "378edb41a7b53865a41c9e8c2dc2edc4839b363e5bb8a25f67d9537635037cf3"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "52eccb60b0c1e4f9736f3730cd504a543dd3551ec7582816225458a4073cbe31"
 ---
 
 # Get started with Agent Skills in the API
@@ -47,7 +47,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.18.0
+        VERSION=2.19.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -61,7 +61,7 @@ You need a [client SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/o
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -122,7 +122,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.18.0
+    VERSION=2.19.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;
@@ -136,7 +136,7 @@ To run the CLI examples, install the CLI:
   </Tab>
 
   <Tab title="go install">
-    You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+    You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
     ```bash
     go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest

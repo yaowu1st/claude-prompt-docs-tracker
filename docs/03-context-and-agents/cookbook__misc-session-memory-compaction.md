@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/cookbook/misc-session-memory-compaction
 fetched_from: "https://platform.claude.com/cookbook/misc-session-memory-compaction"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "d5768ea438ba9a9e81add0b10df51ce2c81117a5c4816a166591acc7f4ccf2c0"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "14bc6f30ab5336401c215f54d02883cd24ae8850c6bb9e5ded2a775fb5e3f098"
 ---
 
 # Session Memory Compaction
@@ -1113,7 +1113,7 @@ The background updates can be made **~10x cheaper** by using prompt caching. The
 
 | Scenario | Cost per background update | Notes |
 | --- | --- | --- |
-| No caching | Full input cost | 5,000 tokens × 3/M=3/M = 0.015 |
+| No caching | Full input cost | 5,000 tokens × $3/M = $0.015 |
 | With caching | ~10% of input cost | 500 new + 4,500 cached = $0.003 |
 | **Savings** | **~80%** | Compounds over many updates |
 
@@ -1147,8 +1147,8 @@ system=[{
 
 **Cost math:**
 
-- Without caching: 5,000 tokens × 3.00/1M=3.00/1M = 0.015 per update
-- With caching: 500 new tokens × 3.00/1M+4,500cached×3.00/1M + 4,500 cached × 0.30/1M = $0.00285
+- Without caching: 5,000 tokens × $3.00/1M = $0.015 per update
+- With caching: 500 new tokens × $3.00/1M + 4,500 cached × $0.30/1M = $0.00285
 - **Savings: ~80%** on background summarization costs
 
 ## Conclusion

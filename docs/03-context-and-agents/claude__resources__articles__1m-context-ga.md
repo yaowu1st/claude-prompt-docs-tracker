@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/1m-context-ga"
 fetched_from: "https://claude.com/resources/articles/1m-context-ga"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "74268572e917fddee42a83d9b852fbf19ca678b55f6db19ceeb3995950916ca9"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "d3fe984962c1af337ed267c2ede79943bd97673a94328147096bb54ddf6b202c"
 ---
 
 # 1M context is now generally available for Opus 4.6 and Sonnet 4.6
@@ -82,6 +82,14 @@ See our [documentation](https://platform.claude.com/docs/en/build-with-claude/co
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+Article
 Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -103,11 +111,3 @@ Dec 9, 2026
 
 Claude Enterprise
 Claude apps
-Article
-Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag

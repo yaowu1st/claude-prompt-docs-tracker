@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-improver"
 fetched_from: "https://claude.com/resources/articles/prompt-improver"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "f18096160e9f350ebbbb7005466a8be7388ce9b87ea73f24cb6aa96ee6c17ac7"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "cb88347201869602e784babc214fd93f357d31693bfe0d7aae2ac845e973267b"
 ---
 
 # Improve your prompts in the developer console
@@ -81,6 +81,14 @@ To learn more about how to improve and evaluate prompts with Claude, check out o
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+Article
 Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -102,11 +110,3 @@ Dec 9, 2026
 
 Claude Enterprise
 Claude apps
-Article
-Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag

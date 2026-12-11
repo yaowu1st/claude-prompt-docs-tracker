@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "d1cbe605172f3d64346d833408f7c5e5c33a3b568edea4730f186fd1684ea8c1"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "0206e238274681fcb940124ff2dbbef9ae8f4622955e703333c71765b37a4054"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -54,6 +54,14 @@ The upgraded Anthropic Console is now available to all users. [Log in](https://c
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+Article
 Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -75,11 +83,3 @@ Dec 9, 2026
 
 Claude Enterprise
 Claude apps
-Article
-Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag

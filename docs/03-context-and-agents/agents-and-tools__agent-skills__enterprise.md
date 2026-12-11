@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/e
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "63a53226318e0ee603067702e8e4befd0441e216d4c7f97d6933c211ba6ac060"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "ea645ac0eaa48e073149c02109e53ea902578750eb3814ebf96e985115662116"
 ---
 
 # Skills for enterprise
@@ -54,7 +54,7 @@ Before deploying any Skill from a third party or internal contributor, complete 
 
 ### Skill content scanning
 
-Claude Enterprise organizations can turn on automated security scanning for custom Skills in claude.ai and Claude Cowork. The setting is **Skill and plugin security scanning** at [claude.ai > Organization settings > Skills](https://claude.ai/admin-settings/skills).
+Claude Enterprise organizations can turn on automated security scanning for custom Skills in claude.ai and Claude Cowork. The **Plugin security scanning** setting is on the [Policy settings](https://claude.ai/admin-settings/plugins/policy) page under **Organization settings** in claude.ai.
 
 After you turn on the setting, scanning applies to Skills that members then upload or edit in claude.ai or Cowork. Each scan checks for signs of malicious behavior. These signs include hidden code execution, transfer of your data to an outside service, and instructions that tamper with Claude’s safeguards.
 

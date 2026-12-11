@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-caching"
 fetched_from: "https://claude.com/resources/articles/prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "a53b7ed1135f4dd85cbe2b50e69e32d27ddd6bc680695fd82cbd3d36b03aac8a"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "f478fa82be3f179db994b2d671217cb6b4c086dee6e6ebacffd688a639533b69"
 ---
 
 # Prompt caching with Claude
@@ -67,6 +67,14 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+Article
 Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -88,11 +96,3 @@ Dec 9, 2026
 
 Claude Enterprise
 Claude apps
-Article
-Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag

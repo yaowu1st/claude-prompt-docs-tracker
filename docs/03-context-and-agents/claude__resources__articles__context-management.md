@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/context-management"
 fetched_from: "https://claude.com/resources/articles/context-management"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "592ee93d74ad9c09c8d505b431b86e6a6bfcc2cc18afabf0866d4e9241b0e817"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "b44af38662465efa43740d90680f9783077b248cf1420abc3cfa8c2190b910bd"
 ---
 
 # Managing context on the Claude Developer Platform
@@ -64,6 +64,14 @@ These capabilities are available today in public beta on the Claude Developer Pl
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 10, 2026
+
+### Work has a new rhythm with Claude Duet
+
+Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
+
+Claude Duet
+Article
 Dec 9, 2026
 
 ### Keep agents working while they wait for tools
@@ -85,11 +93,3 @@ Dec 9, 2026
 
 Claude Enterprise
 Claude apps
-Article
-Dec 8, 2026
-
-### Claude Tag is now generally available in Slack
-
-Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
-
-Claude Tag

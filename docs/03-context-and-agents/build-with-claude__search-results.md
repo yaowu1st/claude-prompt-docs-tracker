@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/search-result
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/search-results.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "e0a803e8bbce1873238c7d12af5155dbcfdaf5d2db5179cd8f519838ee487df2"
+last_synced_utc: "2026-12-11T10:00:50Z"
+content_sha256: "12f96c820e3bae40439b33aa06b3747b1aa33f0e5104fb5015df4f11d5ab36d7"
 ---
 
 # Search results
@@ -15,7 +15,7 @@ content_sha256: "e0a803e8bbce1873238c7d12af5155dbcfdaf5d2db5179cd8f519838ee487df
 **API support**: Usage differs by product.
 
 * **Messages API**: Send `search_result` blocks in a tool result or directly in a user message.
-* **Managed Agents**: Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events.
+* **Managed Agents**: Accepted only in tool results. Set `citations.enabled` to `true` in each `search_result` block. `agent.message` events don’t include citations.
 
 Search result content blocks let Claude cite your own content the same way it cites web search results: each citation carries the source and title you provided. Use them in RAG (Retrieval-Augmented Generation) applications where Claude needs to attribute answers to your documents.
 
@@ -2203,7 +2203,7 @@ Search results are available on every model and eligible for zero data retention
 #### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
 
 * Availability: Available
-* Usage: Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events.
+* Usage: Accepted only in tool results, such as a `user.custom_tool_result` event, not in `user.message` events. Each `search_result` block must include `citations`. Set `enabled` to `true`. Even so, `agent.message` events don’t include citations.
 
 | Status | Cloud platforms |
 | ----- | ----- |
