@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "5ba5013fdbe8e213a7c20b7db9299b9e0a1cb7ac2424c102ecc8f32719766a14"
+last_synced_utc: "2026-12-12T10:28:05Z"
+content_sha256: "864ef03d59ca530f1fff63745a81b8a48d23a5d39cac2bcd5c322b05193ea2b7"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -442,6 +442,14 @@ In fact, prompt engineering is a fundamental building block within context engin
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 11, 2026
+
+### Giving defenders the advantage in the AI transition
+
+Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
+
+Claude Enterprise
+Article
 Dec 8, 2026
 
 ### Our PRs doubled every 45 days. Here's how code review kept up.
@@ -468,12 +476,3 @@ Dec 7, 2026
 The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
 
 Claude Platform
-Article
-Nov 25, 2026
-
-### Migrating our Messages API to Rust
-
-How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
-
-Claude Platform
-(opens in new tab)

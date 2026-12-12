@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "1167d3aa663cd1f1d85629a986804115cc60314141044d91c0cf0fcec495ba9b"
+last_synced_utc: "2026-12-12T10:28:05Z"
+content_sha256: "7d13e2fa8ee1611c9c3777e19b48efa24db5292472a4ec24714610d3716461ef"
 ---
 
 # Improving frontend design through Skills
@@ -202,6 +202,14 @@ Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Ale
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 11, 2026
+
+### Giving defenders the advantage in the AI transition
+
+Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
+
+Claude Enterprise
+Article
 Dec 8, 2026
 
 ### Our PRs doubled every 45 days. Here's how code review kept up.
@@ -228,12 +236,3 @@ Dec 7, 2026
 The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
 
 Claude Platform
-Article
-Nov 25, 2026
-
-### Migrating our Messages API to Rust
-
-How we used the existing Messages API to verify the new one, with teams of Claude agents tracking down and fixing differences between the Python and Rust versions.
-
-Claude Platform
-(opens in new tab)

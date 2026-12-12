@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "1cb387f2102b713bf043c98b986ecc0d5bed6cda064c8e40861f125ecf8a30a4"
+last_synced_utc: "2026-12-12T10:28:05Z"
+content_sha256: "c1b6580528a67870c3c98ab9964b513a14388f4302c8ee68b48410a63d68084b"
 ---
 
 # Tool runner (SDK)
@@ -272,7 +272,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
     )
 
     type GetWeatherInput struct {
-    	Location string `json:"location" jsonschema:"required,description=The city and state, e.g. San Francisco, CA"`
+    	Location string `json:"location" jsonschema:"required" jsonschema_description:"The city and state, for example, San Francisco, CA"`
     	Unit     string `json:"unit,omitempty" jsonschema:"enum=celsius,enum=fahrenheit,description=Temperature unit"`
     }
 

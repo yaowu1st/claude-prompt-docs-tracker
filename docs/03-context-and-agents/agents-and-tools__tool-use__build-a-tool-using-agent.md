@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/build-a-tool-using-agent.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "2064d994f1ecd8d824db83979af592f15f6229280b87529f6ccaf49af8bcb460"
+last_synced_utc: "2026-12-12T10:28:05Z"
+content_sha256: "fd2ebec2e92fe4ef723bbac98cbec2b7695a4aedc92c720f3e4bb0681375a148"
 ---
 
 # Tutorial: Build a tool-using agent
@@ -616,6 +616,8 @@ The request sends a `tools` array alongside the user message. When Claude determ
   <?php
 
   // Ring 1: Single tool, single turn.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Messages\ToolChoiceAuto;
@@ -1400,6 +1402,8 @@ The other change is conversation history. Instead of rebuilding the `messages` a
   <?php
 
   // Ring 2: The agentic loop.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Messages\ToolChoiceAuto;
@@ -2206,6 +2210,8 @@ When Claude has multiple independent tool calls to make, it might return several
   <?php
 
   // Ring 3: Multiple tools, parallel calls.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
 
@@ -3081,6 +3087,8 @@ Tools fail. A calendar API might reject an event with too many attendees, or a d
 
   // Ring 4: Error handling.
 
+  require 'vendor/autoload.php';
+
   use Anthropic\Client;
 
   $client = new Client();
@@ -3786,6 +3794,8 @@ The SDK provides a helper that turns an ordinary function into a runnable tool a
   <?php
 
   // Ring 5: The tool runner SDK abstraction.
+
+  require 'vendor/autoload.php';
 
   use Anthropic\Client;
   use Anthropic\Lib\Tools\BetaRunnableTool;
