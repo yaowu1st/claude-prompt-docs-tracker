@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/cu
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "30dd88152307c1cf916cefd8eb22ae697e8574c5cf3104f87a970f8240134dbc"
+last_synced_utc: "2026-12-13T08:25:22Z"
+content_sha256: "0c979a4dbbc42a1fe7ee749cc6eab7e052edfbba5a67b28ce991573583e0a921"
 ---
 
 # Customer support agent
@@ -111,11 +111,7 @@ Here are the key tasks associated with the example insurance interaction:
 
    * Provide information about electric vehicle coverage
      <Note>
-       This will require that Claude have the necessary information in its context, and might imply that a 
-
-       [RAG integration](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide)
-
-        is necessary.
+       This will require that Claude have the necessary information in its context, and might imply that a [RAG integration](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) is necessary.
      </Note>
    * Answer questions related to unique electric vehicle insurance needs
    * Answer follow-up questions about the quote or insurance details
@@ -211,15 +207,7 @@ insurance. You can also help customers get quotes for their insurance needs."""
 ```
 
 <Tip>
-  Although you might be tempted to put all your information inside a system prompt as a way to separate instructions from the user conversation, Claude actually works best with the bulk of its prompt content written inside the first 
-
-  `User`
-
-   turn (with the only exception being role prompting). Read more at 
-
-  [Giving Claude a role with a system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role)
-
-  .
+  Although you might be tempted to put all your information inside a system prompt as a way to separate instructions from the user conversation, Claude actually works best with the bulk of its prompt content written inside the first `User` turn (with the only exception being role prompting). Read more at [Giving Claude a role with a system prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#give-claude-a-role).
 </Tip>
 
 It’s best to break down complex prompts into subsections and write one part at a time. For each task, you might find greater success by following a step-by-step process to define the parts of the prompt Claude would need to do the task well. For this car insurance customer support example, you’ll be writing piecemeal all the parts for a prompt starting with the “Greeting and general guidance” task. This also makes debugging your prompt easier as you can more quickly adjust individual parts of the overall prompt.

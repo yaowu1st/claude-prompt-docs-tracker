@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/co
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "c162fd2432cd88879d363dbd367ccee7b7ce35c0e691ed997159c373ad2c8b07"
+last_synced_utc: "2026-12-13T08:25:22Z"
+content_sha256: "fe5661ba2b4eac470bc68315fdcbe4cecf4537d2df16570870503b3ec40e5314"
 ---
 
 # Content moderation
@@ -15,11 +15,7 @@ content_sha256: "c162fd2432cd88879d363dbd367ccee7b7ce35c0e691ed997159c373ad2c8b0
 > Visit the [content moderation recipe](https://platform.claude.com/cookbook/misc-building-moderation-filter) in the Claude Cookbook to see an example content moderation implementation using Claude.
 
 <Tip>
-  This guide is focused on moderating user-generated content within your application. If you’re looking for guidance on moderating interactions with Claude, refer to 
-
-  [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
-
-  .
+  This guide is focused on moderating user-generated content within your application. If you’re looking for guidance on moderating interactions with Claude, refer to [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks).
 </Tip>
 
 ## Before building with Claude
@@ -59,11 +55,7 @@ Here are some key indicators that you should use an LLM such as Claude instead o
 </AccordionGroup>
 
 <Note>
-  All Claude models are trained with built-in safety behaviors. This might result in Claude moderating content deemed particularly dangerous (in line with the 
-
-  [Usage Policy](https://www.anthropic.com/legal/aup)
-
-  ), regardless of the prompt used. For example, an adult website that wants to allow users to post explicit sexual content might find that Claude still flags explicit content as requiring moderation, even if they specify in their prompt not to moderate explicit sexual content. Consider reviewing the Usage Policy in advance of building a moderation solution.
+  All Claude models are trained with built-in safety behaviors. This might result in Claude moderating content deemed particularly dangerous (in line with the [Usage Policy](https://www.anthropic.com/legal/aup)), regardless of the prompt used. For example, an adult website that wants to allow users to post explicit sexual content might find that Claude still flags explicit content as requiring moderation, even if they specify in their prompt not to moderate explicit sexual content. Consider reviewing the Usage Policy in advance of building a moderation solution.
 </Note>
 
 ### Generate examples of content to moderate
@@ -362,15 +354,7 @@ When selecting a model, it’s important to consider the size of your data. If c
   * Monthly cost: $143,000 + $37,500 = $180,500 USD
 
 <Tip>
-  Actual costs might differ from these estimates. These estimates are based on the prompt highlighted in the section on 
-
-  [batch processing](https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation#consider-batch-processing)
-
-  . Output tokens can be reduced even further by removing the 
-
-  `explanation`
-
-   field from the response.
+  Actual costs might differ from these estimates. These estimates are based on the prompt highlighted in the section on [batch processing](https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation#consider-batch-processing). Output tokens can be reduced even further by removing the `explanation` field from the response.
 </Tip>
 
 ### Build a strong prompt

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "8bc1198e290c3b5f3f917d64ba038506dbaeb4163e9d481a0561364d2a236a3d"
+last_synced_utc: "2026-12-13T08:25:22Z"
+content_sha256: "e2124c84c6b10c4bba03d9135c60d08e288a1826e990aebd26dfd2dc98f6d01c"
 ---
 
 # Mitigate jailbreaks and prompt injections
@@ -163,15 +163,7 @@ Structure your application so that Claude can reliably distinguish untrusted con
 * **Red-team your own agent.** Before deploying, test your workflow with documents, emails, and tool outputs that deliberately contain injection attempts, and confirm that Claude ignores them and that your screening and confirmation steps catch the rest.
 
 <Note>
-  If you’re using the 
-
-  [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool)
-
-   or the 
-
-  [browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool)
-
-  , Anthropic runs additional classifiers on what the tools return, such as screenshots or page text. The classifiers scan this content for potential prompt injections and steer Claude to check whether the instruction really came from you before acting. See those pages for details and opt-out information.
+  If you’re using the [computer use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) or the [browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool), Anthropic runs additional classifiers on what the tools return, such as screenshots or page text. The classifiers scan this content for potential prompt injections and steer Claude to check whether the instruction really came from you before acting. See those pages for details and opt-out information.
 </Note>
 
 ## Continuous monitoring

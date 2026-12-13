@@ -1,6 +1,6 @@
 {
   "schema_version": "1.2",
-  "last_updated_utc": "2026-12-12T10:28:05Z",
+  "last_updated_utc": "2026-12-13T08:25:22Z",
   "canonical_llms_txt": "https://platform.claude.com/llms.txt",
   "summary": {
     "total_synced_docs": 172,
@@ -230,9 +230,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md",
       "category": "01-prompt-engineering",
       "sync_mode": "platform_md",
-      "content_sha256": "c162fd2432cd88879d363dbd367ccee7b7ce35c0e691ed997159c373ad2c8b07",
-      "body_sha256": "e3cf3a449d4fe0a4d91990e9bdb1fa953b31915f3b7d8ee27b76a33c6334952c",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "fe5661ba2b4eac470bc68315fdcbe4cecf4537d2df16570870503b3ec40e5314",
+      "body_sha256": "0a07c54ea5ab27dfd797875fbd61a3df3e34c32d541d39479c1b3e1a4ae731d0",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/01-prompt-engineering/about-claude__use-case-guides__customer-support-chat.md": {
       "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__customer-support-chat.md",
@@ -241,9 +241,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md",
       "category": "01-prompt-engineering",
       "sync_mode": "platform_md",
-      "content_sha256": "30dd88152307c1cf916cefd8eb22ae697e8574c5cf3104f87a970f8240134dbc",
-      "body_sha256": "ac6d707605c79af2f5cfc52fd87cb87aa6ccb21e8d6eefd91b5631875dc72d71",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "0c979a4dbbc42a1fe7ee749cc6eab7e052edfbba5a67b28ce991573583e0a921",
+      "body_sha256": "b6f358ef4060e40e58ab79a40a149f877b3f50f7cb961393d65f1c7fb60a004d",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/01-prompt-engineering/about-claude__use-case-guides__legal-summarization.md": {
       "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__legal-summarization.md",
@@ -252,9 +252,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md",
       "category": "01-prompt-engineering",
       "sync_mode": "platform_md",
-      "content_sha256": "052339032aa2b4b7e85325948fd31304ac6d4f72fca65bd0d7775831283ea00a",
-      "body_sha256": "07df5bf1cf89d67a8ca20700b14fe8ecf1399497d92ffd0147493e7f85bb7a25",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "f10929f53f7cec42eed957f09614515af8480a5c3475c0388f0b5dc16b267544",
+      "body_sha256": "2a7a8f097c3007784a43a73af62d4d9ce16916ef1fc49387d342e8c6eee71de7",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/01-prompt-engineering/about-claude__use-case-guides__overview.md": {
       "rel_path": "docs/01-prompt-engineering/about-claude__use-case-guides__overview.md",
@@ -364,7 +364,8 @@
       "sync_mode": "html_article",
       "content_sha256": "864ef03d59ca530f1fff63745a81b8a48d23a5d39cac2bcd5c322b05193ea2b7",
       "body_sha256": "599525826fe250fbc6963de6d1cb55c405684c75fa06c134caeb0f4a4109e5f8",
-      "last_synced_utc": "2026-12-12T10:28:05Z"
+      "last_synced_utc": "2026-12-12T10:28:05Z",
+      "last_modified": "Sun, 13 Dec 2026 08:16:21 GMT"
     },
     "docs/01-prompt-engineering/cookbook__coding-prompting-for-frontend-aesthetics.md": {
       "rel_path": "docs/01-prompt-engineering/cookbook__coding-prompting-for-frontend-aesthetics.md",
@@ -583,9 +584,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/build-with-claude/effort.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "6d3c51cc03888e2849fb399f5f692039465343b57eaa1b0dfe150732d969a7fc",
-      "body_sha256": "57b39646120130a8ac2d79b62f39f0e6fafceb54fba16a4bb7c26f3026823605",
-      "last_synced_utc": "2026-12-10T08:45:45Z"
+      "content_sha256": "b600ee2f67150fccd96a3a522fcd3902ba656cd64955136e5f046116cd6e0551",
+      "body_sha256": "11d81d572960b1bd32a98637756eb7112cc2ced09f585d720e26d3acd953ea8e",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/02-models-and-thinking/build-with-claude__extended-thinking.md": {
       "rel_path": "docs/02-models-and-thinking/build-with-claude__extended-thinking.md",
@@ -904,9 +905,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "945267bb533a31929a532257eee8beeb9caca35a879518ff7e8849c59439247f",
-      "body_sha256": "fd5f3f833980728219b5aecf4ebc1701381ba8dfdacf910d0f7aa95a1df1e233",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "4819a3f1edcb3b00a7b28dafaec35a8f05a3ab7e3ab010159e83ee13aa4caa2b",
+      "body_sha256": "4325b29e57c76eb79570ebbede423bb0f944905754eeb8ff8444f705070f3a8d",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__mitigate-jailbreaks.md": {
       "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__mitigate-jailbreaks.md",
@@ -915,9 +916,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "8bc1198e290c3b5f3f917d64ba038506dbaeb4163e9d481a0561364d2a236a3d",
-      "body_sha256": "9bb3d9c264a2fb27a0d2790087145a36a617981284aae88ec512e20f8d293ed5",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "e2124c84c6b10c4bba03d9135c60d08e288a1826e990aebd26dfd2dc98f6d01c",
+      "body_sha256": "8c96bfa7c3ae667f0c882d4dae885f584b1891240b654cebbab099265cef1729",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-hallucinations.md": {
       "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-hallucinations.md",
@@ -937,9 +938,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md",
       "category": "02-models-and-thinking",
       "sync_mode": "platform_md",
-      "content_sha256": "175b7806f658eb36c9c07ad5122dff9abf0ec885b364affdc446e834cd71228f",
-      "body_sha256": "b17c819b8499cff5a2066b02f02ebaacf6ce28d0da7d4cc84629d37b3073182f",
-      "last_synced_utc": "2026-11-28T10:34:57Z"
+      "content_sha256": "a098c445e9e37dee3681fb2d54160f7c54c6c3f6876a863826313b301e946080",
+      "body_sha256": "3e98ad60c69405db1a35f05248a4cebdd9bbab106fea63efb4e1def8469bd139",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-prompt-leak.md": {
       "rel_path": "docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-prompt-leak.md",
@@ -1344,9 +1345,9 @@
       "fetch_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md",
       "category": "03-context-and-agents",
       "sync_mode": "platform_md",
-      "content_sha256": "c1b6580528a67870c3c98ab9964b513a14388f4302c8ee68b48410a63d68084b",
-      "body_sha256": "d7365540722aa2f0ee31aff2af9924a89e8a506d1ce3ca8bfeb4a2be40d2ee4d",
-      "last_synced_utc": "2026-12-12T10:28:05Z"
+      "content_sha256": "a27ba2b38216de8d43f8e430e5348d5616ed7f8332717c0839fe37c7e492b2a8",
+      "body_sha256": "2e695f3a5201301ed3c5b5f9dec18f9dad298bfa7cad8c76180f1cc24754a427",
+      "last_synced_utc": "2026-12-13T08:25:22Z"
     },
     "docs/03-context-and-agents/agents-and-tools__tool-use__tool-search-tool.md": {
       "rel_path": "docs/03-context-and-agents/agents-and-tools__tool-use__tool-search-tool.md",
@@ -1710,7 +1711,7 @@
       "content_sha256": "b44af38662465efa43740d90680f9783077b248cf1420abc3cfa8c2190b910bd",
       "body_sha256": "2c4be961fd0a1465ddae7eedcc9107b256468a64c08354de39f9f061583e3e1e",
       "last_synced_utc": "2026-12-11T10:00:50Z",
-      "last_modified": "Fri, 11 Dec 2026 10:00:31 GMT"
+      "last_modified": "Sun, 13 Dec 2026 08:20:00 GMT"
     },
     "docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md": {
       "rel_path": "docs/03-context-and-agents/claude__resources__articles__improving-frontend-design-through-skills.md",

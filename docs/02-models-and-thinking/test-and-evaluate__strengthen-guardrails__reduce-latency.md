@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "175b7806f658eb36c9c07ad5122dff9abf0ec885b364affdc446e834cd71228f"
+last_synced_utc: "2026-12-13T08:25:22Z"
+content_sha256: "a098c445e9e37dee3681fb2d54160f7c54c6c3f6876a863826313b301e946080"
 ---
 
 # Reducing latency
@@ -215,19 +215,11 @@ Here are some tips to help you optimize your prompts and outputs:
 * **Be clear but concise:** Aim to convey your intent clearly and concisely in the prompt. Avoid unnecessary details or redundant information, while keeping in mind that [Claude lacks context](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#be-clear-and-direct) on your use case and might not make the intended inferences if instructions are unclear.
 * **Ask for shorter responses:** Ask Claude directly to be concise. If Claude is outputting unwanted length, ask Claude to [reduce its verbosity](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#communication-style-and-verbosity).
   <Tip>
-    Because of how LLMs count 
-
-    [tokens](https://platform.claude.com/docs/en/about-claude/glossary#tokens)
-
-     instead of words, asking for an exact word count or a word count limit is not as effective a strategy as asking for paragraph or sentence count limits.
+    Because of how LLMs count [tokens](https://platform.claude.com/docs/en/about-claude/glossary#tokens) instead of words, asking for an exact word count or a word count limit is not as effective a strategy as asking for paragraph or sentence count limits.
   </Tip>
 * **Set appropriate output limits:** Use the `max_tokens` parameter to set a hard limit on the maximum length of the generated response. This prevents Claude from generating overly long outputs.
   <Note>
-    When the response reaches 
-
-    `max_tokens`
-
-     tokens, the API cuts it off, perhaps mid-sentence or mid-word. This is a blunt technique that might require post-processing. It’s usually most appropriate for multiple-choice or short-answer responses where the answer comes right at the beginning.
+    When the response reaches `max_tokens` tokens, the API cuts it off, perhaps mid-sentence or mid-word. This is a blunt technique that might require post-processing. It’s usually most appropriate for multiple-choice or short-answer responses where the answer comes right at the beginning.
   </Note>
 
 Finding the right balance among prompt clarity, output quality, and token count might require some experimentation.
