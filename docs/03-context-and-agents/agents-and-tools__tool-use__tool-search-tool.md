@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "67a279e0cb6431698cf8453bfa864a4fd0ba870d378795fa215a79f35fbec2b3"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "6b3d0023c062533b5e21c8e37b596ec775689a26a3e93c90bbc3bfa7160ad72c"
 ---
 
 # Tool search tool
@@ -598,7 +598,7 @@ The computer use and browser use toolsets (`computer_toolset_20260801` and `brow
 
 Both tool search variants (`regex` and `bm25`) search tool names, descriptions, argument names, and argument descriptions.
 
-Internally, the API excludes deferred tools from the system-prompt prefix. When Claude discovers a deferred tool through tool search, the API appends a `tool_reference` block inline in the conversation, then expands it into the full tool definition before passing it to Claude. The grammar for [strict mode](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) (the rules that constrain tool-call output to match your schemas) builds from the full list of tools, so using `defer_loading` with strict mode doesn’t make the API recompile the grammar.
+Internally, the API excludes deferred tools from the system-prompt prefix. When Claude discovers a deferred tool through tool search, the API appends a `tool_reference` block inline in the conversation, then expands it into the full tool definition before passing it to Claude. The grammar for [strict mode](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) builds from the full list of tools, so using `defer_loading` with strict mode doesn’t make the API recompile the grammar.
 
 ## Response format
 

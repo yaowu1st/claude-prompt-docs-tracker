@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/working-with-
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "0bc867081bcbf9c96a0b0af196563030ec50c0aacb8e6f1336c383871de531b1"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "5ca1eb59f80bcac7d891af951374de770dc18f930d4a54b7f381c61708c50b26"
 ---
 
 # Using the Messages API
@@ -529,7 +529,7 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
+* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from its capitalization (see the [Invalid outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#invalid-outputs) section of that page).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](https://platform.claude.com/docs/en/api/messages/create#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
 * **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.

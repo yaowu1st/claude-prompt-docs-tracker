@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/context-management"
 fetched_from: "https://claude.com/resources/articles/context-management"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-11T10:00:50Z"
-content_sha256: "b44af38662465efa43740d90680f9783077b248cf1420abc3cfa8c2190b910bd"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "29560bb82ba7039953046c9579cbb50592d7bc676a295874df377a183dee3e10"
 ---
 
 # Managing context on the Claude Developer Platform
@@ -64,6 +64,21 @@ These capabilities are available today in public beta on the Claude Developer Pl
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise
+Claude apps
+Article
+Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+Article
 Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -78,18 +93,3 @@ Dec 9, 2026
 
 Claude Platform
 Claude Managed Agents
-Article
-Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-Article
-Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise
-Claude apps

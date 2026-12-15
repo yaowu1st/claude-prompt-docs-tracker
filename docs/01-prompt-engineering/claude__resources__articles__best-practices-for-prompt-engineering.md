@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-12T10:28:05Z"
-content_sha256: "864ef03d59ca530f1fff63745a81b8a48d23a5d39cac2bcd5c322b05193ea2b7"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "d3e2550830664438ac219f1d7c82a2cf9eeea3f465678f23d8fa2bbdf2398082"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -442,6 +442,14 @@ In fact, prompt engineering is a fundamental building block within context engin
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Don't let infrastructure slow down your agent build
+
+Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
+
+Claude Platform
+Article
 Dec 11, 2026
 
 ### Giving defenders the advantage in the AI transition
@@ -468,11 +476,3 @@ Common harness anti-patterns that hobble frontier models, and two commands in th
 Claude Platform
 Claude Code
 (opens in new tab)
-Article
-Dec 7, 2026
-
-### How Anthropic's engineers turn ideas into AI agents
-
-The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
-
-Claude Platform

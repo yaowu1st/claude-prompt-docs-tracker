@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-generator"
 fetched_from: "https://claude.com/resources/articles/prompt-generator"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-11T10:00:50Z"
-content_sha256: "10a9878b21e7ec1f90e7c0a473bf015d2e838cfd4efe45d88d6d1caa07e796ff"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "dce4b3b23b9772ec6b03b960f6255503d17c70ef4ef2bc235d1f34f64083d4d2"
 ---
 
 # Generate better prompts in the developer console
@@ -87,6 +87,21 @@ To get started building production-ready prompts with Claude, visit the [Anthrop
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise
+Claude apps
+Article
+Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+Article
 Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -101,18 +116,3 @@ Dec 9, 2026
 
 Claude Platform
 Claude Managed Agents
-Article
-Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-Article
-Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise
-Claude apps

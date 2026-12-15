@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-11T10:00:50Z"
-content_sha256: "0206e238274681fcb940124ff2dbbef9ae8f4622955e703333c71765b37a4054"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "b097b7536df7618aad4ff7272e5ae6d719183997e2ad6eb09324b6b78b7cc25c"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -54,6 +54,21 @@ The upgraded Anthropic Console is now available to all users. [Log in](https://c
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise
+Claude apps
+Article
+Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+Article
 Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -68,18 +83,3 @@ Dec 9, 2026
 
 Claude Platform
 Claude Managed Agents
-Article
-Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-Article
-Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise
-Claude apps

@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-improver"
 fetched_from: "https://claude.com/resources/articles/prompt-improver"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-11T10:00:50Z"
-content_sha256: "cb88347201869602e784babc214fd93f357d31693bfe0d7aae2ac845e973267b"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "e2d51d033d9b32a82ba02afb9196d22655d617162262294061f76bc31217292e"
 ---
 
 # Improve your prompts in the developer console
@@ -81,6 +81,21 @@ To learn more about how to improve and evaluate prompts with Claude, check out o
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise
+Claude apps
+Article
+Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+Article
 Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -95,18 +110,3 @@ Dec 9, 2026
 
 Claude Platform
 Claude Managed Agents
-Article
-Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-Article
-Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise
-Claude apps

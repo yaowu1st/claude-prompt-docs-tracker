@@ -4,15 +4,15 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/stric
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "adda78f0f3386157ea038c379a42cd036bea401a4bd08d3952f8219617114872"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "d60e340b4c81bbfd3499ee4f51ed5d6c1e0795bafbc1e5764cad2421de1828be"
 ---
 
 # Strict tool use
 
-> Enforce JSON Schema compliance on Claude's tool inputs with grammar-constrained sampling.
+> Enforce JSON Schema compliance on Claude's tool inputs.
 
-Setting `strict: true` on a tool definition guarantees Claude’s tool inputs match your JSON Schema by constraining the model’s token sampling to schema-valid outputs (a technique called grammar-constrained sampling). This page covers why strict mode matters for agents, how to enable it, and common use cases. For the supported JSON Schema subset, see [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations). For non-strict schema guidance, see [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools).
+Setting `strict: true` on a tool definition guarantees Claude’s tool inputs match your JSON Schema. This page covers why strict mode matters for agents, how to enable it, and common use cases. For the supported JSON Schema subset, see [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations). For non-strict schema guidance, see [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools).
 
 Strict tool use validates tool parameters, ensuring Claude calls your functions with correctly typed arguments. Use strict tool use when you need to:
 
@@ -1141,7 +1141,7 @@ Strict tool use is HIPAA eligible, but **protected health information (PHI) must
   </Card>
 
   <Card title="Structured outputs" icon="code-brackets" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">
-    Get validated JSON responses using the same grammar-constrained sampling.
+    Get validated JSON responses.
   </Card>
 
   <Card title="Define tools" icon="hammer" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools">

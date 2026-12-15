@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-12T10:28:05Z"
-content_sha256: "7d13e2fa8ee1611c9c3777e19b48efa24db5292472a4ec24714610d3716461ef"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "610c82be2bb12d79062be7c31b1e586ba55502ea99aa7e59240f08ac5d1b7ad9"
 ---
 
 # Improving frontend design through Skills
@@ -202,6 +202,14 @@ Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Ale
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Don't let infrastructure slow down your agent build
+
+Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
+
+Claude Platform
+Article
 Dec 11, 2026
 
 ### Giving defenders the advantage in the AI transition
@@ -228,11 +236,3 @@ Common harness anti-patterns that hobble frontier models, and two commands in th
 Claude Platform
 Claude Code
 (opens in new tab)
-Article
-Dec 7, 2026
-
-### How Anthropic's engineers turn ideas into AI agents
-
-The process our forward deployed engineers use to get agents through use case intake, design, evals, and sign-off, and into production in large enterprises.
-
-Claude Platform

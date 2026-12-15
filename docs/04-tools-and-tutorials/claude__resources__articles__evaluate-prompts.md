@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/evaluate-prompts"
 fetched_from: "https://claude.com/resources/articles/evaluate-prompts"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-11T10:00:50Z"
-content_sha256: "6305ab6469da25341f656189754c9442ee9cf8846c97ff3311dfc17714b1bd70"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "f939782ee7731fd8145a51e8201e09d36bd5cd2935274af2ee12cd18361c2dd0"
 ---
 
 # Evaluate prompts in the developer console
@@ -49,6 +49,21 @@ Test case generation and output comparison features are available to all users o
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 14, 2026
+
+### Introducing a model router for Claude Enterprise
+
+Claude Enterprise
+Claude apps
+Article
+Dec 14, 2026
+
+### Make your own phone widgets with Claude
+
+You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
+
+Claude apps
+Article
 Dec 10, 2026
 
 ### Work has a new rhythm with Claude Duet
@@ -63,18 +78,3 @@ Dec 9, 2026
 
 Claude Platform
 Claude Managed Agents
-Article
-Dec 9, 2026
-
-### Find and build on artifacts your coworkers share
-
-A new Explore page helps your team find what coworkers share, plus a public page for ideas
-
-Claude apps
-Article
-Dec 9, 2026
-
-### Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
-
-Claude Enterprise
-Claude apps

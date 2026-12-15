@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-13T08:25:22Z"
-content_sha256: "a27ba2b38216de8d43f8e430e5348d5616ed7f8332717c0839fe37c7e492b2a8"
+last_synced_utc: "2026-12-15T14:56:02Z"
+content_sha256: "0801d01214491595ba62cf62791cb8928f450f44f1ca6c7671653b23b22e3222"
 ---
 
 # Tool runner (SDK)
@@ -1766,7 +1766,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
 
 <CardGroup cols={2}>
   <Card title="Strict tool use" icon="check" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use">
-    Enforce JSON Schema compliance on Claude’s tool inputs with grammar-constrained sampling.
+    Enforce JSON Schema compliance on Claude’s tool inputs.
   </Card>
 
   <Card title="Handle tool calls" icon="arrows-left-right" href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls">
