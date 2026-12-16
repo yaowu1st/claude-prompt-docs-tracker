@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "f99c392bd4086ad34771e4d6ff8b0f415688d12168cf3545ae5e58b5e995987a"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "20baa92220757b11974ec7b7eb4067e64506a7298a1c96cdd72ca7788b2bca21"
 ---
 
 # Code execution tool
@@ -1504,7 +1504,7 @@ To upgrade, update the tool type in your API requests:
 
 ## Data retention
 
-Code execution runs in server-side sandbox containers. Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days. This retention applies to all data processed within the container environment. Files that code execution creates in the [Files API](https://platform.claude.com/docs/en/build-with-claude/files) (retrievable with `client.files.download()` (csharp, go: `client.Files.Download()`; java: `client.files().download()`; php: `$client->files->download()`)) persist until explicitly deleted.
+Code execution runs in server-side sandbox containers. Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days. This retention applies to all data processed within the container environment. Files that code execution creates in the [Files API](https://platform.claude.com/docs/en/build-with-claude/files) (retrievable with `GET /v1/files/{file_id}/content` (cli: `ant files download`; python, typescript, ruby: `client.files.download()`; csharp, go: `client.Files.Download()`; java: `client.files().download()`; php: `$client->files->download()`)) persist until you delete them.
 
 ## Next steps
 

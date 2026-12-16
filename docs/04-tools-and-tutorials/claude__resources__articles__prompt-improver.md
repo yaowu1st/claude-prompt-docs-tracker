@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-improver"
 fetched_from: "https://claude.com/resources/articles/prompt-improver"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "e2d51d033d9b32a82ba02afb9196d22655d617162262294061f76bc31217292e"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "8cdb91131bd32793e2f15cb0e8b8db2172b72478734db4a2615cc7a7ca6df386"
 ---
 
 # Improve your prompts in the developer console
@@ -81,6 +81,22 @@ To learn more about how to improve and evaluate prompts with Claude, check out o
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+Article
+Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+Article
 Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -95,18 +111,3 @@ Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-Article
-Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-Article
-Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform
-Claude Managed Agents

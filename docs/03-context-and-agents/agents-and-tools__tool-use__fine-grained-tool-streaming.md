@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "b97fbbbcd51d3079612940f23eb067895ad2aade2a22b08b52211c7ae21ac7f9"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "9ef52cfc25aa5524566d4f67a90e8aa4a389aec8bd8cd641e6f479d35f3b84eb"
 ---
 
 # Fine-grained tool streaming
@@ -486,7 +486,7 @@ The accumulation contract is the same as for standard tool-use streaming, so thi
 
 When a `tool_use` content block streams, the initial `content_block_start` event contains `input: {}` (an empty object). This is a placeholder. The actual input arrives as a series of `input_json_delta` events, each carrying a `partial_json` string fragment. To assemble the full input, concatenate these fragments and parse the result when the block closes.
 
-Where your SDK provides an accumulator helper (as the Python, TypeScript, Go, Java, and Ruby tabs in the previous example do), it handles this for you. Use the manual pattern when your SDK has no helper or when you want full control over how the input is assembled.
+Where your SDK provides an accumulator helper, it handles this for you. Use the manual pattern when your SDK has no helper or when you want full control over how the input is assembled.
 
 The accumulation contract:
 
@@ -893,7 +893,7 @@ The type mismatch between the initial `input: {}` (object) and `partial_json` (s
 </CodeGroup>
 
 <Tip>
-  Reacting to fragments and assembling them are separate concerns. The first example reacts to each fragment as it arrives and still hands assembly to the SDK in the tabs that use an accumulator helper. Use the manual pattern when you are not using an accumulator helper or when you want full control over assembly.
+  Reacting to fragments and assembling them are separate concerns. The first example reacts to each fragment as it arrives and, where it uses an accumulator helper, leaves assembly to the SDK.
 </Tip>
 
 ## Handling invalid JSON in tool responses

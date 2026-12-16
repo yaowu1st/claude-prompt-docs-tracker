@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/tools"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "037e36a2e97e7d3fc8a2a048a765f6ab2685edfff4f3105528a4610c56655539"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "b73e03dcfb595bc7f787e0e919390638387f3d73a7c718b4c3993ec0518380a5"
 ---
 
 # Tools
@@ -287,7 +287,7 @@ The `web_search` and `web_fetch` entries also accept domain lists, a cap on fetc
 
 The SDK types each `configs` (csharp, go: `Configs`) entry by tool. The type is a union with one member for each built-in tool, discriminated by `type` (csharp, go: `Type`).
 
-In Go, Java, C#, and PHP, you construct entries from typed values rather than plain dictionaries or hashes. In those SDKs, the element type of `configs` (csharp, go: `Configs`) is the union itself, so build each entry from its per-tool member type.
+If your SDK takes typed values rather than plain dictionaries or hashes, the element type of `configs` (csharp, go: `Configs`) is the union itself. Build each entry from its per-tool member type.
 
 You can omit `type` (csharp, go: `Type`) when you construct an entry, because the server infers it from `name` (csharp, go: `Name`). Responses always include it. This typing does not change the JSON that an entry serializes to. A request whose entries set only `name`, `enabled`, and `permission_policy` is valid with or without `type`.
 
@@ -596,7 +596,7 @@ Agent toolset is in beta on every model.
 | Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
 | Beta<sup>1</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
 
-1. On Amazon Bedrock, the web fetch and web search tools are not available.
+1. On Amazon Bedrock, the web fetch and web search tools are not available. For web search, an agent can use AWS’s Web Search Tool through Amazon Bedrock AgentCore Gateway: see [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock).
 
 ### Required beta headers
 

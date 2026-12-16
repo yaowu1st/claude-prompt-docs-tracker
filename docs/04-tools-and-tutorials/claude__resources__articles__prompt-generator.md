@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-generator"
 fetched_from: "https://claude.com/resources/articles/prompt-generator"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "dce4b3b23b9772ec6b03b960f6255503d17c70ef4ef2bc235d1f34f64083d4d2"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "fc6fa01f6b14f7b094f1af4a6d6f29cc0f61bcd02b214e2d5b838a58d720883e"
 ---
 
 # Generate better prompts in the developer console
@@ -87,6 +87,22 @@ To get started building production-ready prompts with Claude, visit the [Anthrop
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+Article
+Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+Article
 Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -101,18 +117,3 @@ Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-Article
-Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-Article
-Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform
-Claude Managed Agents

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/skills"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/skills.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "29e518a556b0b378ef0e83943a2a396d94b996229dc44732b22b0945848f53f4"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "f7bc0a3d6aa5f83189ccf16ceb21ce1edcd64cf5885470b507f0eb7cd459798d"
 ---
 
 # Skills
@@ -20,6 +20,8 @@ Skills reach your agent in two ways: attach them through the agent’s `skills` 
 * **Custom skills:** Skills you author and upload to your workspace.
 
 To learn how to author custom skills, see [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) and [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices). To upload a custom skill to your workspace, see [Create a custom skill](https://platform.claude.com/docs/en/managed-agents/skills#create-a-custom-skill).
+
+On Amazon Bedrock, agents get skills from folders, without the Skills API or a GitHub repository, as [Claude Managed Agents for Amazon Bedrock](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock#what-differs-from-the-other-guides) explains.
 
 ## Create a custom skill
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/skills-guide"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/skills-guide.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "d297a773cf258b82a20319c4937289a0fc23715effe07ad83457abcd4436c784"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "7d81af33c9fb85bb76a6c552b1379d54075d6ad4b5c33e8129323ce6a7e831c1"
 ---
 
 # Using Agent Skills with the API
@@ -1969,7 +1969,7 @@ Before you rely on workspaces to separate tenants on these platforms, read [Acce
 
 A Skill bundle is a directory containing a `SKILL.md` file at the top level with `name` and `description` YAML frontmatter, plus any supporting scripts or resources. See [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) to author one, and the **Requirements** list following the examples for the full constraints.
 
-Upload your custom Skill to make it available in your workspace. You can upload a zip archive or individual file objects. The Python SDK also provides a `files_from_dir` helper that accepts a directory path, and the CLI’s `ant apply` uploads the directory itself.
+Upload your custom Skill to make it available in your workspace. You can upload a zip archive or individual file objects. To upload a directory, use the Python SDK’s `files_from_dir()` or the CLI’s `ant apply`.
 
 Files are identified by the file name you attach (the `;filename=` suffix in the cURL example and the file name arguments in the SDK examples). For the walkthrough’s skill, create a zip with `zip -r financial_skill.zip financial_skill/` and substitute it for the `example_skill.zip` placeholder in the zip-upload options.
 

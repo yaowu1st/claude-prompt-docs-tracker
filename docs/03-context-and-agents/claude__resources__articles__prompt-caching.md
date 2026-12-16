@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-caching"
 fetched_from: "https://claude.com/resources/articles/prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "23dedbce73df36c64e78287c7bda7432b88b35bae1531ef83187d2e3c7453ce4"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "2932243983783146a45e889eb75456ea71791defc0218e90b371fa7149671961"
 ---
 
 # Prompt caching with Claude
@@ -67,6 +67,22 @@ To start using the prompt caching public beta on the Anthropic API, explore our 
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+Article
+Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+Article
 Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -81,18 +97,3 @@ Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-Article
-Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-Article
-Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform
-Claude Managed Agents

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "28df36d3c4d93d1ea578d5c13ab034d7cb8256c0d2adba17d1ed4e468e2a7bb5"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "547b9b9a848fd1bdf5bbc458c751dfdde2ab0c51a9c89b0fd05aa22d5241d11a"
 ---
 
 # Text editor tool
@@ -1982,7 +1982,7 @@ When using the text editor tool, various errors might occur. Here is guidance on
       ```python Python
       def safe_replace(file_path, old_text, new_text):
           """Replace text only if there's exactly one match."""
-          with open(file_path, "r") as f:
+          with open(file_path, "r", encoding="utf-8") as f:
               content = f.read()
 
           count = content.count(old_text)
@@ -1992,7 +1992,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
               return f"Error: Found {count} matches"
           else:
               new_content = content.replace(old_text, new_text)
-              with open(file_path, "w") as f:
+              # Write ? for invalid Unicode, since an error here would leave the file empty
+              with open(file_path, "w", encoding="utf-8", errors="replace") as f:
                   f.write(new_content)
               return "Successfully replaced text"
       ```
@@ -2011,7 +2012,8 @@ When using the text editor tool, various errors might occur. Here is guidance on
         } else if (count > 1) {
           return `Error: Found ${count} matches`;
         } else {
-          const newContent = content.replace(oldText, newText);
+          // Passing a function keeps $ patterns, such as $&, in newText as written
+          const newContent = content.replace(oldText, () => newText);
           await writeFile(filePath, newContent, "utf8");
           return "Successfully replaced text";
         }
@@ -2093,7 +2095,9 @@ When using the text editor tool, various errors might occur. Here is guidance on
               return "Error: Found {$count} matches";
           } else {
               $newContent = str_replace($oldText, $newText, $content);
-              file_put_contents($filePath, $newContent);
+              if (file_put_contents($filePath, $newContent) === false) {
+                  return "Error: Can't write {$filePath}";
+              }
               return 'Successfully replaced text';
           }
       }

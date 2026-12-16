@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "b097b7536df7618aad4ff7272e5ae6d719183997e2ad6eb09324b6b78b7cc25c"
+last_synced_utc: "2026-12-16T09:09:34Z"
+content_sha256: "7158b86e8656a90cf87a0ae168bc2c8a3df3b7c63caf75ce4c36b1b831828260"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -54,6 +54,22 @@ The upgraded Anthropic Console is now available to all users. [Log in](https://c
 Explore more product news and best practices for teams building with Claude.
 
 Article
+Dec 15, 2026
+
+### Making Claude Science easier to use and share
+
+Researchers can now use Claude Science alongside their other projects and tools in Claude.
+
+Claude Science
+Article
+Dec 15, 2026
+
+### Bringing Salesforce into Claude
+
+Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
+
+Claude Enterprise
+Article
 Dec 14, 2026
 
 ### Introducing a model router for Claude Enterprise
@@ -68,18 +84,3 @@ Dec 14, 2026
 You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
 
 Claude apps
-Article
-Dec 10, 2026
-
-### Work has a new rhythm with Claude Duet
-
-Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist. We're working to bring it to the EEA, the UK, and Switzerland next.
-
-Claude Duet
-Article
-Dec 9, 2026
-
-### Keep agents working while they wait for tools
-
-Claude Platform
-Claude Managed Agents
