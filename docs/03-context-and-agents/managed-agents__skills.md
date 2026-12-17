@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/skills"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/skills.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "27d98939c39b20f69ecbcb95495f7d5b99908a69fc253031eec07821df466db2"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "2dfae7b6e0ad68598717d28f3b1bced072ec8aa09fb7909cb74e1060b3a5bc1b"
 ---
 
 # Skills
@@ -202,15 +202,19 @@ These examples omit the optional `display_name` (java, php: `displayName`; cshar
   ```
 
   ```rust Rust
-  use anthropic::Upload;
+  use anthropic::{Client, Upload};
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let files = Upload::from_dir("example_skill").await?;
-  let skill = client.skills().create(files).await?;
+      let files = Upload::from_dir("example_skill").await?;
+      let skill = client.skills().create(files).await?;
 
-  println!("Created skill: {}", skill.id);
-  println!("Latest version: {}", skill.latest_version_id);
+      println!("Created skill: {}", skill.id);
+      println!("Latest version: {}", skill.latest_version_id);
+      Ok(())
+  }
   ```
 
   ```hcl Terraform
@@ -414,21 +418,30 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   ```
 
   ```rust Rust
-  use anthropic::types::beta::agents::{
-      AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
-      BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+  use anthropic::{
+      Client,
+      types::beta::agents::{
+          AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
+          BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+      },
   };
 
-  let custom_skill =
-      BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
-  let params = AgentCreateParams::builder()
-      .name("Financial Analyst")
-      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
-      .system("You are a financial analysis agent.")
-      .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
-      .add_skill(custom_skill)
-      .build();
-  let agent = client.beta().agents().create(params).await?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let custom_skill =
+          BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+      let params = AgentCreateParams::builder()
+          .name("Financial Analyst")
+          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .system("You are a financial analysis agent.")
+          .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
+          .add_skill(custom_skill)
+          .build();
+      let agent = client.beta().agents().create(params).await?;
+      Ok(())
+  }
   ```
 
   ```hcl Terraform

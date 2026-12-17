@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-gui
 fetched_from: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "b56b907871b057977b6f131e1c72b226456ca489518a709823a8643d46893ba8"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "52834d37bd1aeddfb1dba8c77c6e6b6c6066edf67a8db14c0511afd2c04b0fe7"
 ---
 
 # Claude Sonnet 5.5 migration guide
@@ -228,13 +228,17 @@ This request works on Claude Sonnet 5.5 as written. It sets an effort level and 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
-  let params = MessageCreateParams::new(Model::ClaudeSonnet5_5, [question], 4096)
-      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeSonnet5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+      .build();
   let response = client.messages().create(params).await?;
 
   if let Some(stop_reason) = &response.stop_reason {
@@ -1113,6 +1117,8 @@ Before (Claude Sonnet 4.6):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet4_6)
       .max_tokens(16_000)
@@ -1264,6 +1270,8 @@ After (Claude Sonnet 5.5):
   ```
 
   ```rust Rust
+  let client = Client::from_env()?;
+
   let params = MessageCreateParams::builder()
       .model(Model::ClaudeSonnet5_5)
       .max_tokens(16_000)

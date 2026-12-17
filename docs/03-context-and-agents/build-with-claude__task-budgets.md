@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/task-budgets"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/task-budgets.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "7220915c8815dda41a4dd073bfeea455519b07b9ffa106cee9b473d9975c7f9a"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "64853962e61e6ae1c690bf11ad36747f5c0c3421c45893400cbe06a45897a55a"
 ---
 
 # Task budgets
@@ -235,15 +235,19 @@ Add `task_budget` to `output_config` and include the beta header:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let output_config = BetaOutputConfig::new()
       .effort(BetaEffortLevel::High)
       .task_budget(BetaTokenTaskBudget::new(64_000));
   let question = BetaMessageParam::user("Review the codebase and propose a refactor plan.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 128_000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(128_000)
+      .messages([question])
       .output_config(output_config)
-      .add_beta(AnthropicBeta::TaskBudgets2026_03_13);
+      .add_beta(AnthropicBeta::TaskBudgets2026_03_13)
+      .build();
 
   let call = client.beta().messages().create_stream(params);
   let response = call.accumulate().await?.final_message().await?;
@@ -665,10 +669,14 @@ Run a representative sample of tasks **without** `task_budget` set and record th
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Review the codebase and propose a refactor plan.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
 
   // Sum output_tokens (text + thinking + tool calls) across every request in your loop.

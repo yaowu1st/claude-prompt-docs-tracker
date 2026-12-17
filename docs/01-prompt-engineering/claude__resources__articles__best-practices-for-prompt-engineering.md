@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "fde1cb88d20cd88b9734878c7e465ca99dc07014f986211b1bd6e3433e64e826"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "b982335d09a13001ad5f8cf051e9e999e272c3914055554c909c7ab8e3ef653f"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -443,6 +443,21 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 17, 2026
+
+### How to evaluate new models: four best practices from six teams
+
+Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.
+
+Article
+Dec 17, 2026
+
+### The path to an AI-native SDLC: where and how to start
+
+The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.
+
+Claude Code
+Article
 Dec 16, 2026
 
 ### How the Claude Code team uses Artifacts
@@ -474,23 +489,3 @@ Dec 11, 2026
 Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
 
 Claude Enterprise
-Article
-Dec 8, 2026
-
-### Our PRs doubled every 45 days. Here's how code review kept up.
-
-How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.
-
-Claude Code
-(opens in new tab)
-Article
-Dec 8, 2026
-
-### Unhobbling agent harnesses
-
-Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
-
-Claude Platform
-1 more
-: Claude Code
-(opens in new tab)

@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/1m-context-ga"
 fetched_from: "https://claude.com/resources/articles/1m-context-ga"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "fabc89b697a1b2e943ca6d127462a06ee6655386cc86b5bee0a4813f543dc4f3"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "37a1160b866507c4f0208dc6a35f7ec790a8f76b06b20f6a56b581f84b4e7dd8"
 ---
 
 # 1M context is now generally available for Opus 4.6 and Sonnet 4.6
@@ -83,6 +83,20 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 17, 2026
+
+### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
+
+Claude Platform
+Article
+Dec 17, 2026
+
+### Talk instead of type with Claude in more apps and languages
+
+Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
+
+Claude apps
+Article
 Dec 16, 2026
 
 ### Let users sign up and connect to your plugin with their Claude account
@@ -112,19 +126,3 @@ Dec 15, 2026
 Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
 
 Claude Enterprise
-Article
-Dec 14, 2026
-
-### Introducing a model router for Claude Enterprise
-
-Claude Enterprise
-1 more
-: Claude apps
-Article
-Dec 14, 2026
-
-### Make your own phone widgets with Claude
-
-You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
-
-Claude apps

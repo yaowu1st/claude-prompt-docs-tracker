@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "10ea30f9974a14fadc98767e04c46972f6ad4fd71ebad46ede8ecd8815fefba0"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "cfb3662dc47c227b8d1da90424fe79384f36784127d3c218e8ba54f0ba84b45a"
 ---
 
 # Handle streaming refusals
@@ -311,19 +311,27 @@ Here’s how to detect and handle streaming refusals in your application:
       println!("Conversation reset due to refusal");
   }
 
-  let client = anthropic::Client::from_env()?;
-  let mut messages = vec![MessageParam::user("Hello")];
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+      let mut messages = vec![MessageParam::user("Hello")];
 
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages.clone(), 1024);
-  let mut stream = client.messages().create_stream(params).await?;
-  while let Some(event) = stream.try_next().await? {
-      // Check for refusal in message delta
-      if let MessageStreamEvent::MessageDelta(event) = event
-          && event.delta.stop_reason == Some(StopReason::Refusal)
-      {
-          reset_conversation(&mut messages);
-          break;
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages.clone())
+          .build();
+      let mut stream = client.messages().create_stream(params).await?;
+      while let Some(event) = stream.try_next().await? {
+          // Check for refusal in message delta
+          if let MessageStreamEvent::MessageDelta(event) = event
+              && event.delta.stop_reason == Some(StopReason::Refusal)
+          {
+              reset_conversation(&mut messages);
+              break;
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>

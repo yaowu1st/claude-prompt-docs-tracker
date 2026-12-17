@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "b4063bc9dae2f0c4cc8748b70e86b3c3879e354fbdcf9aa685be94e0fefefa06"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "60daae2afde43002191b5d7704c5ea9f58b141dcffe1010becf8e508d79717bb"
 ---
 
 # Bash tool
@@ -183,11 +183,15 @@ The current version of the tool is `bash_20250124`. For model support, beta head
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("List all Python files in the current directory.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .add_tool(ToolBash20250124::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .add_tool(ToolBash20250124::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -719,6 +723,7 @@ Claude determines which command to run. Your application owns everything else: t
       ```
 
       ```rust Rust
+      // cargo add nix uuid tokio --features nix/signal,uuid/v4,tokio/full
       use std::{io, process::Stdio};
 
       use nix::{
@@ -949,18 +954,29 @@ Claude determines which command to run. Your application owns everything else: t
       ```
 
       ```rust Rust
-      let mut tool_results = Vec::new();
-      for call in response.tool_uses().filter(|call| call.name == "bash") {
-          let result = if call.input["restart"] == true {
-              bash_session.restart().await?;
-              "Bash session restarted".to_string()
-          } else {
-              let command = call.input["command"].as_str().unwrap_or_default();
-              bash_session.execute_command(command).await?
-          };
+      #[derive(Deserialize)]
+      struct BashInput {
+          command: Option<String>,
+          #[serde(default)]
+          restart: bool,
+      }
 
-          // One tool_result for each tool_use block, all returned in the next user message
-          tool_results.push(call.result(result));
+      async fn process(response: &Message, bash_session: &mut BashSession) -> anyhow::Result<()> {
+          let mut tool_results = Vec::new();
+          for call in response.tool_uses().filter(|call| call.name == "bash") {
+              let BashInput { command, restart } = call.parse_input()?;
+              let result = if restart {
+                  bash_session.restart().await?;
+                  "Bash session restarted".to_string()
+              } else {
+                  let command = command.context("missing command")?;
+                  bash_session.execute_command(&command).await?
+              };
+
+              // One tool_result for each tool_use block, all returned in the next user message
+              tool_results.push(call.result(result));
+          }
+          Ok(())
       }
       ```
     </CodeGroup>
@@ -1320,7 +1336,7 @@ Claude determines which command to run. Your application owns everything else: t
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let call = ToolUseBlockParam::builder()
           .id("toolu_01A09q90qw90lq917835lq9")
@@ -1334,8 +1350,12 @@ Claude determines which command to run. Your application owns everything else: t
           MessageParam::user([result]),
       ];
 
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024)
-          .add_tool(ToolBash20250124::new());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .add_tool(ToolBash20250124::new())
+          .build();
       let response = client.messages().create(params).await?;
       println!("{:#?}", response.content);
       ```
@@ -1590,6 +1610,7 @@ Claude determines which command to run. Your application owns everything else: t
       const ALLOWED_COMMANDS: &[&str] = &[
           "ls", "cat", "echo", "pwd", "grep", "find", "wc", "head", "tail",
       ];
+
       const SHELL_OPERATORS: &[&str] = &["&&", "||", "|", ";", "&", ">", "<", ">>"];
 
       fn validate_command(command: &str) -> Result<(), String> {

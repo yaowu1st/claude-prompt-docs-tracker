@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "7216d966e6a59af27e078f0983c70a641356f1e83eaece44e0105c2126b87a70"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "be9aed96a808e4925521ff21f4f190749310412663c9dbd2eeb0e772ac4a6f12"
 ---
 
 # Tool search tool
@@ -548,27 +548,35 @@ The following example includes the tool search tool and two deferred tools:
       file_types: Option<Vec<String>>,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let tool_search = ToolSearchToolRegex20251119::new(
-      ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
-  );
+      let tool_search = ToolSearchToolRegex20251119::new(
+          ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
+      );
 
-  let get_weather = Tool::for_type::<GetWeather>("get_weather")
-      .description("Get the weather at a specific location")
-      .defer_loading(true);
+      let get_weather = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get the weather at a specific location")
+          .defer_loading(true);
 
-  let search_files = Tool::for_type::<SearchFiles>("search_files")
-      .description("Search through files in the workspace")
-      .defer_loading(true);
+      let search_files = Tool::for_type::<SearchFiles>("search_files")
+          .description("Search through files in the workspace")
+          .defer_loading(true);
 
-  let question = MessageParam::user("What is the weather in San Francisco?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
-      .add_tool(tool_search)
-      .add_tool(get_weather)
-      .add_tool(search_files);
-  let response = client.messages().create(params).await?;
-  println!("{response:#?}");
+      let question = MessageParam::user("What is the weather in San Francisco?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(2048)
+          .messages([question])
+          .add_tool(tool_search)
+          .add_tool(get_weather)
+          .add_tool(search_files)
+          .build();
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

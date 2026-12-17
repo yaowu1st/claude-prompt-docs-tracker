@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/q
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/quickstart.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "ee3c79f442b1d6c441db3ab56180d0fc523676dc0e0efc466e6d9198cb003990"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "5e3fb98c891a42926c46561454316e7f4a5459d296e02dc5bcf4334ef6112d2a"
 ---
 
 # Get started with Agent Skills in the API
@@ -526,16 +526,21 @@ Use the PowerPoint Skill to create a presentation about renewable energy. Specif
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("pptx").version("latest"));
   let question = MessageParam::user("Create a presentation about renewable energy with 5 slides");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
 
-  println!(
-      "stop_reason={:?}, blocks={}",
-      response.stop_reason,
-      response.content.len()
-  );
+  if let Some(stop_reason) = &response.stop_reason {
+      println!(
+          "stop_reason={stop_reason}, blocks={}",
+          response.content.len()
+      );
+  }
   ```
 </CodeGroup>
 
@@ -819,15 +824,15 @@ The presentation was created in the code execution container and saved as a file
   // Extract the file ID. The code execution tool runs the Skill's code through
   // its Bash sub-tool, and generated files appear as bash_code_execution_output
   // items inside the bash_code_execution_tool_result block.
-  let mut file_id = None;
-  for block in &response.content {
+  let file_id = response.content.iter().rev().find_map(|block| {
       if let ContentBlock::BashCodeExecutionToolResult(block) = block
           && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
-          && let Some(output) = result.content.last()
       {
-          file_id = Some(&output.file_id);
+          result.content.last().map(|output| &output.file_id)
+      } else {
+          None
       }
-  }
+  });
 
   if let Some(file_id) = file_id {
       // Download the file and save it
@@ -1065,9 +1070,13 @@ Try these variations:
       ContainerParams::new().add_skill(SkillParams::anthropic("xlsx").version("latest"));
   let question =
       MessageParam::user("Create a quarterly sales tracking spreadsheet with sample data");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -1289,9 +1298,13 @@ Try these variations:
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("docx").version("latest"));
   let question = MessageParam::user("Write a 2-page report on the benefits of renewable energy");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>
@@ -1507,9 +1520,13 @@ Try these variations:
   let container =
       ContainerParams::new().add_skill(SkillParams::anthropic("pdf").version("latest"));
   let question = MessageParam::user("Generate a PDF invoice template");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16000)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(16000)
+      .messages([question])
       .container(container)
-      .add_tool(CodeExecutionTool20260521::new());
+      .add_tool(CodeExecutionTool20260521::new())
+      .build();
   let response = client.messages().create(params).await?;
   ```
 </CodeGroup>

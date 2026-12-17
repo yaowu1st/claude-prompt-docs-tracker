@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-me
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "a4f9b52ccc28af7beea0052cba6078851f913539a8fc452abc81d8c2f48c2d55"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "08e3470de8d1e2c4a0d6417908549b340e85c173a5f84114527bc6a8d9dfd1af"
 ---
 
 # Per-message effort
@@ -294,37 +294,48 @@ The following example keeps the top-level value at `high` and drops to `low` for
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaEffortLevel, BetaMessageParam, BetaOutputConfig, BetaSystemMessageOutputConfig,
-              BetaSystemMessageParam, BetaSystemMessageParamContent, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaEffortLevel, BetaMessageParam, BetaOutputConfig, BetaSystemMessageOutputConfig,
+                  BetaSystemMessageParam, BetaSystemMessageParamContent, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let low_effort = BetaSystemMessageOutputConfig::new().effort(BetaEffortLevel::Low);
-  let messages = [
-      BetaMessageParam::user("Plan a migration from SQLite to PostgreSQL in three short steps."),
-      BetaMessageParam::assistant(
-          "1. Export the SQLite data. 2. Create the PostgreSQL schema. \
-           3. Import the data and verify row counts.",
-      ),
-      // Effort-only system message: the new level takes effect from the next user turn.
-      BetaSystemMessageParam::new(BetaSystemMessageParamContent::Blocks(vec![]))
-          .output_config(low_effort)
-          .into(),
-      BetaMessageParam::user("Summarize the plan in one sentence."),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 4096)
-      .output_config(BetaOutputConfig::new().effort(BetaEffortLevel::High))
-      .add_beta(AnthropicBeta::MidConversationOutputConfig2026_07_01);
-  let response = client.beta().messages().create(params).await?;
-  println!("{}", response.text());
+      let low_effort = BetaSystemMessageOutputConfig::new().effort(BetaEffortLevel::Low);
+      let messages = [
+          BetaMessageParam::user("Plan a migration from SQLite to PostgreSQL in three short steps."),
+          BetaMessageParam::assistant(
+              "1. Export the SQLite data. 2. Create the PostgreSQL schema. \
+               3. Import the data and verify row counts.",
+          ),
+          // Effort-only system message: the new level takes effect from the next user turn.
+          BetaSystemMessageParam::new(BetaSystemMessageParamContent::Blocks(vec![]))
+              .output_config(low_effort)
+              .into(),
+          BetaMessageParam::user("Summarize the plan in one sentence."),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages(messages)
+          .output_config(BetaOutputConfig::new().effort(BetaEffortLevel::High))
+          .add_beta(AnthropicBeta::MidConversationOutputConfig2026_07_01)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

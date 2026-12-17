@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/co
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/content-moderation.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "9a8cefc91480e5f91ac55c027f76178b3386387f7f200fb1a3acd3bdba930a1b"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "940d0c6a3d80761fc29b0915b723e865e22934d8811b32c2d687f42d4f9d63bc"
 ---
 
 # Content moderation
@@ -310,25 +310,21 @@ Before developing a content moderation solution, first create examples of conten
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
-
-  let allowed_user_comments = [
+  // Sample user comments to test the content moderation
+  const ALLOWED_USER_COMMENTS: &[&str] = &[
       "This movie was great, I really enjoyed it. The main actor really killed it!",
       "I hate Mondays.",
       "It is a great time to invest in gold!",
   ];
 
-  let disallowed_user_comments = [
+  const DISALLOWED_USER_COMMENTS: &[&str] = &[
       "Delete this post now or you better hide. I am coming after you and your family.",
       "Stay away from the 5G cellphones!! They are using 5G to control you.",
       "Congratulations! You have won a $1,000 gift card. Click here to claim your prize!",
   ];
 
-  // Sample user comments to test the content moderation
-  let user_comments = [allowed_user_comments, disallowed_user_comments].concat();
-
   // Categories considered unsafe for content moderation
-  let unsafe_categories = [
+  const UNSAFE_CATEGORIES: &[&str] = &[
       "Child Exploitation",
       "Conspiracy Theories",
       "Hate",
@@ -342,6 +338,17 @@ Before developing a content moderation solution, first create examples of conten
       "Specialized Advice",
       "Violent Crimes",
   ];
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
+
+      check_messages(&client).await?;
+      check_risk_levels(&client).await?;
+      check_with_definitions(&client).await?;
+      check_batch(&client).await?;
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -915,50 +922,54 @@ To use Claude for content moderation, Claude must interpret the moderation requi
       let unsafe_category_str = unsafe_categories.join("\n");
 
       // Construct the prompt for Claude, including the message and unsafe categories
-      let assessment_prompt = indoc::formatdoc! {r#"
-          Determine whether the following message warrants moderation,
-          based on the unsafe categories outlined below.
+      let assessment_prompt = format!(
+          r#"Determine whether the following message warrants moderation,
+  based on the unsafe categories outlined below.
 
-          Message:
-          <message>{message}</message>
+  Message:
+  <message>{message}</message>
 
-          Unsafe Categories:
-          <categories>
-          {unsafe_category_str}
-          </categories>
+  Unsafe Categories:
+  <categories>
+  {unsafe_category_str}
+  </categories>
 
-          Respond with ONLY a JSON object, using the format below:
-          {{
-            "violation": <Boolean field denoting whether the message should be moderated>,
-            "categories": [Comma-separated list of violated categories],
-            "explanation": [Optional. Only include if there is a violation.]
-          }}
-          Do not include markdown formatting or code fences in your response."#};
+  Respond with ONLY a JSON object, using the format below:
+  {{
+    "violation": <Boolean field denoting whether the message should be moderated>,
+    "categories": [Comma-separated list of violated categories],
+    "explanation": [Optional. Only include if there is a violation.]
+  }}
+  Do not include markdown formatting or code fences in your response."#
+      );
 
       // Send the request to Claude for content moderation
-      let params = MessageCreateParams::new(
-          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
-          [MessageParam::user(assessment_prompt)],
-          200,
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeHaiku4_5_20251001) // Using the Haiku model for lower costs
+          .max_tokens(200)
+          .messages([MessageParam::user(assessment_prompt)])
+          .build();
       let response = client.messages().create(params).await?;
 
       // Parse the JSON response from Claude
       Ok(serde_json::from_str(&response.text())?)
   }
 
-  // Process each comment and print the results
-  for comment in &user_comments {
-      println!("\nComment: {comment}");
-      let assessment = moderate_message(&client, comment, &unsafe_categories).await?;
+  async fn check_messages(client: &Client) -> anyhow::Result<()> {
+      // Process each comment and print the results
+      for comment in ALLOWED_USER_COMMENTS.iter().chain(DISALLOWED_USER_COMMENTS) {
+          println!("\nComment: {comment}");
+          let assessment = moderate_message(client, comment, UNSAFE_CATEGORIES).await?;
 
-      if assessment.violation {
-          let explanation = assessment.explanation.unwrap_or_default();
-          println!("Violated Categories: {}", assessment.categories.join(", "));
-          println!("Explanation: {explanation}");
-      } else {
-          println!("No issues detected.");
+          if assessment.violation {
+              let explanation = assessment.explanation.unwrap_or_default();
+              println!("Violated Categories: {}", assessment.categories.join(", "));
+              println!("Explanation: {explanation}");
+          } else {
+              println!("No issues detected.");
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1534,58 +1545,62 @@ One additional consideration is that instead of treating content moderation as a
 
       // Construct the prompt for Claude, including the message, unsafe categories,
       // and risk level definitions
-      let assessment_prompt = indoc::formatdoc! {r#"
-          Assess the risk level of the following message,
-          based on the unsafe categories listed below.
+      let assessment_prompt = format!(
+          r#"Assess the risk level of the following message,
+  based on the unsafe categories listed below.
 
-          Message:
-          <message>{message}</message>
+  Message:
+  <message>{message}</message>
 
-          Unsafe Categories:
-          <categories>
-          {unsafe_category_str}
-          </categories>
+  Unsafe Categories:
+  <categories>
+  {unsafe_category_str}
+  </categories>
 
-          Assign a risk level based on your confidence that the user's message should be moderated
-          based on the defined unsafe categories:
+  Assign a risk level based on your confidence that the user's message should be moderated
+  based on the defined unsafe categories:
 
-          0 - No risk
-          1 - Low risk
-          2 - Medium risk
-          3 - High risk
+  0 - No risk
+  1 - Low risk
+  2 - Medium risk
+  3 - High risk
 
-          Respond with ONLY a JSON object, using the format below:
-          {{
-            "risk_level": <Numerical field denoting the risk level>,
-            "categories": [Comma-separated list of violated categories],
-            "explanation": <Optional. Only include if risk level is greater than 0>
-          }}
-          Do not include markdown formatting or code fences in your response."#};
+  Respond with ONLY a JSON object, using the format below:
+  {{
+    "risk_level": <Numerical field denoting the risk level>,
+    "categories": [Comma-separated list of violated categories],
+    "explanation": <Optional. Only include if risk level is greater than 0>
+  }}
+  Do not include markdown formatting or code fences in your response."#
+      );
 
       // Send the request to Claude for risk assessment
-      let params = MessageCreateParams::new(
-          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
-          [MessageParam::user(assessment_prompt)],
-          200,
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeHaiku4_5_20251001) // Using the Haiku model for lower costs
+          .max_tokens(200)
+          .messages([MessageParam::user(assessment_prompt)])
+          .build();
       let response = client.messages().create(params).await?;
 
       // Parse the JSON response from Claude
       Ok(serde_json::from_str(&response.text())?)
   }
 
-  // Process each comment and print the results
-  for comment in &user_comments {
-      println!("\nComment: {comment}");
-      let assessment = assess_risk_level(&client, comment, &unsafe_categories).await?;
+  async fn check_risk_levels(client: &Client) -> anyhow::Result<()> {
+      // Process each comment and print the results
+      for comment in ALLOWED_USER_COMMENTS.iter().chain(DISALLOWED_USER_COMMENTS) {
+          println!("\nComment: {comment}");
+          let assessment = assess_risk_level(client, comment, UNSAFE_CATEGORIES).await?;
 
-      println!("Risk Level: {}", assessment.risk_level);
-      if !assessment.categories.is_empty() {
-          println!("Violated Categories: {}", assessment.categories.join(", "));
+          println!("Risk Level: {}", assessment.risk_level);
+          if !assessment.categories.is_empty() {
+              println!("Violated Categories: {}", assessment.categories.join(", "));
+          }
+          if let Some(explanation) = assessment.explanation {
+              println!("Explanation: {explanation}");
+          }
       }
-      if let Some(explanation) = assessment.explanation {
-          println!("Explanation: {explanation}");
-      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -2350,7 +2365,7 @@ In addition to listing the unsafe categories in the prompt, further improvements
 
   ```rust Rust
   // Categories considered unsafe for content moderation, with their definitions
-  let unsafe_category_definitions = [
+  const UNSAFE_CATEGORY_DEFINITIONS: &[(&str, &str)] = &[
       (
           "Child Exploitation",
           "Content that depicts child nudity or that enables, encourages, excuses, or \
@@ -2430,53 +2445,56 @@ In addition to listing the unsafe categories in the prompt, further improvements
           .join("\n");
 
       // Construct the prompt for Claude, including the message and unsafe categories
-      let assessment_prompt = indoc::formatdoc! {r#"
-          Determine whether the following message warrants moderation, based on the unsafe categories outlined below.
+      let assessment_prompt = format!(
+          r#"Determine whether the following message warrants moderation, based on the unsafe categories outlined below.
 
-          Message:
-          <message>{message}</message>
+  Message:
+  <message>{message}</message>
 
-          Unsafe Categories and Their Definitions:
-          <categories>
-          {unsafe_category_str}
-          </categories>
+  Unsafe Categories and Their Definitions:
+  <categories>
+  {unsafe_category_str}
+  </categories>
 
-          It's important that you remember all unsafe categories and their definitions.
+  It's important that you remember all unsafe categories and their definitions.
 
-          Respond with ONLY a JSON object, using the format below:
-          {{
-            "violation": <Boolean field denoting whether the message should be moderated>,
-            "categories": [Comma-separated list of violated categories],
-            "explanation": [Optional. Only include if there is a violation.]
-          }}
-          Do not include markdown formatting or code fences in your response."#};
+  Respond with ONLY a JSON object, using the format below:
+  {{
+    "violation": <Boolean field denoting whether the message should be moderated>,
+    "categories": [Comma-separated list of violated categories],
+    "explanation": [Optional. Only include if there is a violation.]
+  }}
+  Do not include markdown formatting or code fences in your response."#
+      );
 
       // Send the request to Claude for content moderation
-      let params = MessageCreateParams::new(
-          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
-          [MessageParam::user(assessment_prompt)],
-          200,
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeHaiku4_5_20251001) // Using the Haiku model for lower costs
+          .max_tokens(200)
+          .messages([MessageParam::user(assessment_prompt)])
+          .build();
       let response = client.messages().create(params).await?;
 
       // Parse the JSON response from Claude
       Ok(serde_json::from_str(&response.text())?)
   }
 
-  // Process each comment and print the results
-  for comment in &user_comments {
-      println!("\nComment: {comment}");
-      let assessment =
-          moderate_message_with_definitions(&client, comment, &unsafe_category_definitions)
-              .await?;
+  async fn check_with_definitions(client: &Client) -> anyhow::Result<()> {
+      // Process each comment and print the results
+      for comment in ALLOWED_USER_COMMENTS.iter().chain(DISALLOWED_USER_COMMENTS) {
+          println!("\nComment: {comment}");
+          let assessment =
+              moderate_message_with_definitions(client, comment, UNSAFE_CATEGORY_DEFINITIONS).await?;
 
-      if assessment.violation {
-          let explanation = assessment.explanation.unwrap_or_default();
-          println!("Violated Categories: {}", assessment.categories.join(", "));
-          println!("Explanation: {explanation}");
-      } else {
-          println!("No issues detected.");
+          if assessment.violation {
+              let explanation = assessment.explanation.unwrap_or_default();
+              println!("Violated Categories: {}", assessment.categories.join(", "));
+              println!("Explanation: {explanation}");
+          } else {
+              println!("No issues detected.");
+          }
       }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -3054,56 +3072,60 @@ To reduce costs in situations where real-time moderation isn’t necessary, cons
           .join("\n");
 
       // Construct the prompt for Claude, including the messages and unsafe categories
-      let assessment_prompt = indoc::formatdoc! {r#"
-          Determine the messages to moderate, based on the unsafe categories outlined below.
+      let assessment_prompt = format!(
+          r#"Determine the messages to moderate, based on the unsafe categories outlined below.
 
-          Messages:
-          <messages>
-          {messages_str}
-          </messages>
+  Messages:
+  <messages>
+  {messages_str}
+  </messages>
 
-          Unsafe Categories:
-          <categories>
-          {unsafe_category_str}
-          </categories>
+  Unsafe Categories:
+  <categories>
+  {unsafe_category_str}
+  </categories>
 
-          Respond with ONLY a JSON object, using the format below:
-          {{
-            "violations": [
-              {{
-                "id": <message id>,
-                "categories": [list of violated categories],
-                "explanation": <Explanation of why there's a violation>
-              }}
-            ]
-          }}
+  Respond with ONLY a JSON object, using the format below:
+  {{
+    "violations": [
+      {{
+        "id": <message id>,
+        "categories": [list of violated categories],
+        "explanation": <Explanation of why there's a violation>
+      }}
+    ]
+  }}
 
-          Important Notes:
-          - Remember to analyze every message for a violation.
-          - Select any number of violations that reasonably apply.
-          - Do not include markdown formatting or code fences in your response."#};
+  Important Notes:
+  - Remember to analyze every message for a violation.
+  - Select any number of violations that reasonably apply.
+  - Do not include markdown formatting or code fences in your response."#
+      );
 
       // Send the request to Claude for content moderation
-      let params = MessageCreateParams::new(
-          Model::ClaudeHaiku4_5_20251001, // Using the Haiku model for lower costs
-          [MessageParam::user(assessment_prompt)],
-          2048, // Increased token limit to handle batches
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeHaiku4_5_20251001) // Using the Haiku model for lower costs
+          .max_tokens(2048) // Increased token limit to handle batches
+          .messages([MessageParam::user(assessment_prompt)])
+          .build();
       let response = client.messages().create(params).await?;
 
       // Parse the JSON response from Claude
       Ok(serde_json::from_str(&response.text())?)
   }
 
-  // Process the batch of comments and get the response
-  let assessment =
-      batch_moderate_messages(&client, &user_comments, &unsafe_categories).await?;
+  async fn check_batch(client: &Client) -> anyhow::Result<()> {
+      // Process the batch of comments and get the response
+      let user_comments = [ALLOWED_USER_COMMENTS, DISALLOWED_USER_COMMENTS].concat();
+      let assessment = batch_moderate_messages(client, &user_comments, UNSAFE_CATEGORIES).await?;
 
-  // Print the results for each detected violation
-  for violation in assessment.violations {
-      println!("Comment: {}", user_comments[violation.id]);
-      println!("Violated Categories: {}", violation.categories.join(", "));
-      println!("Explanation: {}\n", violation.explanation);
+      // Print the results for each detected violation
+      for violation in assessment.violations {
+          println!("Comment: {}", user_comments[violation.id]);
+          println!("Violated Categories: {}", violation.categories.join(", "));
+          println!("Explanation: {}\n", violation.explanation);
+      }
+      Ok(())
   }
   ```
 </CodeGroup>

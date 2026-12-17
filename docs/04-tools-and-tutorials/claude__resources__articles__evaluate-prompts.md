@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/evaluate-prompts"
 fetched_from: "https://claude.com/resources/articles/evaluate-prompts"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "136195cc606c69ed24af3a441f2272542e15575f23caa56d5f16ce1d4029621f"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "7f97d7672325a24615f5777621ea95ae50ce4f9a5a82e38323c50861380d1584"
 ---
 
 # Evaluate prompts in the developer console
@@ -50,6 +50,20 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 17, 2026
+
+### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
+
+Claude Platform
+Article
+Dec 17, 2026
+
+### Talk instead of type with Claude in more apps and languages
+
+Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
+
+Claude apps
+Article
 Dec 16, 2026
 
 ### Let users sign up and connect to your plugin with their Claude account
@@ -79,19 +93,3 @@ Dec 15, 2026
 Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
 
 Claude Enterprise
-Article
-Dec 14, 2026
-
-### Introducing a model router for Claude Enterprise
-
-Claude Enterprise
-1 more
-: Claude apps
-Article
-Dec 14, 2026
-
-### Make your own phone widgets with Claude
-
-You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
-
-Claude apps

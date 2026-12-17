@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide
 fetched_from: "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "7f1d38c00449de3bb9fab1e2a3faf2a26a2479402a67881416d8cab02f4bc649"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "41b02fbfccca15f8457a19698d18c4c56f4937eadfe01fbf003c8ec1330d2c85"
 ---
 
 # Claude Opus 5.5 migration guide
@@ -232,13 +232,17 @@ The following request satisfies every item in the list: effort is set, and there
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user(
       "Analyze the trade-offs between microservices and monolithic architectures",
   );
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .output_config(OutputConfig::new().effort(EffortLevel::Medium));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .output_config(OutputConfig::new().effort(EffortLevel::Medium))
+      .build();
   let response = client.messages().create(params).await?;
 
   println!("{}", response.text());
@@ -1469,6 +1473,8 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
      ```
 
      ```rust Rust
+     let client = Client::from_env()?;
+
      let params = MessageCreateParams::builder()
          .model(Model::ClaudeOpus4_6)
          .max_tokens(16_000)
@@ -1620,6 +1626,8 @@ Then apply the following changes, which took effect in Claude Opus 4.7. The mode
      ```
 
      ```rust Rust
+     let client = Client::from_env()?;
+
      let params = MessageCreateParams::builder()
          .model(Model::ClaudeOpus5_5)
          .max_tokens(16_000)

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "1083c3568cc4f0ef330a7bf613e346437793c61f8eb5b49b09dc81478ba8bf2e"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "1153cd316697b79947727eb4b0f202125642634da228b14efde8c5f6135c7980"
 ---
 
 # Prompting Claude Fable 5.1
@@ -789,7 +789,8 @@ The following loop shows this placement. Each assistant turn goes back exactly a
   version = "0.1.0"
   description = "Demo project for the batching example"
   "#;
-  const README: &str = "# demo
+  const README: &str = "\
+  # demo
 
   A small demo project. Run `demo --help` for usage.
   ";
@@ -800,11 +801,11 @@ The following loop shows this placement. Each assistant turn goes back exactly a
   }
 
   fn read_file(call: &BetaToolUseBlock) -> BetaToolResultBlockParam {
-      let input = match call.parse_input::<ReadFile>() {
+      let ReadFile { path } = match call.parse_input::<ReadFile>() {
           Ok(input) => input,
           Err(error) => return call.error_result(error.to_string()),
       };
-      match input.path.as_str() {
+      match path.as_str() {
           "pyproject.toml" => call.result(PYPROJECT),
           "README.md" => call.result(README),
           path => call.error_result(format!("File not found: {path}")),
@@ -818,9 +819,13 @@ The following loop shows this placement. Each assistant turn goes back exactly a
       let tool = BetaTool::for_type::<ReadFile>("read_file")
           .description("Read a UTF-8 text file from the working directory.");
       let question = BetaMessageParam::user("Summarize pyproject.toml and README.md.");
-      let mut params = MessageCreateParams::new(Model::ClaudeFable5_1, [question], 16_000)
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeFable5_1)
+          .max_tokens(16_000)
+          .messages([question])
           .add_beta(AnthropicBeta::MidConversationSystemClearAt2026_08_21)
-          .add_tool(tool);
+          .add_tool(tool)
+          .build();
 
       let mut response = client.beta().messages().create(&params).await?;
       while response.stop_reason == Some(BetaStopReason::ToolUse) {

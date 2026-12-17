@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-s
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "8694f586a460577577876bd236b2a3ca52c61c0322d29e042dbc8163226171f7"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "4fbfa9566b808277869c73bbcafaa1d23956b98cb446a846421d74bb652bf2b8"
 ---
 
 # Web search tool
@@ -240,13 +240,17 @@ The following examples use `web_search_20260318`:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let prompt = "Search for the current prices of AAPL and GOOGL, then calculate which has a \
       better P/E ratio.";
   let question = MessageParam::user(prompt);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebSearchTool20260318::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20260318::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -425,11 +429,15 @@ Provide the web search tool in your API request:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("What's the weather in NYC?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(WebSearchTool20250305::new().max_uses(5));
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(WebSearchTool20250305::new().max_uses(5))
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

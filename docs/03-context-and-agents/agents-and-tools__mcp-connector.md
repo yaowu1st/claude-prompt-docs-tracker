@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "30e59a99ca3bcadb5c8c1bab12e87bfef79fa38e592ddd74a7300ab52bc06c9d"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "769aecf812255ef1fcaa3c141211b9ae7f8aa310a25316ea9ff46c9a3a009ddc"
 ---
 
 # MCP connector
@@ -308,31 +308,42 @@ This example enables all tools from an MCP server with default configuration:
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
-              MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMcpToolset, BetaMessageParam, BetaRequestMcpServerUrlDefinition,
+                  MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let server = BetaRequestMcpServerUrlDefinition::builder()
-      .name("example-mcp")
-      .url("https://example-server.modelcontextprotocol.io/sse")
-      .authorization_token("YOUR_TOKEN")
-      .build();
-  let question = BetaMessageParam::user("What tools do you have available?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1000)
-      .add_mcp_server(server)
-      .add_tool(BetaMcpToolset::new("example-mcp"))
-      .add_beta(AnthropicBeta::McpClient2025_11_20);
-  let response = client.beta().messages().create(params).await?;
-  println!("{response:#?}");
+      let server = BetaRequestMcpServerUrlDefinition::builder()
+          .name("example-mcp")
+          .url("https://example-server.modelcontextprotocol.io/sse")
+          .authorization_token("YOUR_TOKEN")
+          .build();
+      let question = BetaMessageParam::user("What tools do you have available?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1000)
+          .messages([question])
+          .add_mcp_server(server)
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .add_beta(AnthropicBeta::McpClient2025_11_20)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{response:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1168,9 +1179,9 @@ The following example sends one request with an unpinned toolset, copies the ret
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::{
+  use anthropic::{
+      Client,
+      types::{
           beta::{
               AnthropicBeta,
               messages::{
@@ -1179,9 +1190,12 @@ The following example sends one request with an unpinned toolset, copies the ret
               },
           },
           messages::Model,
-      };
+      },
+  };
 
-      let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
 
       let server = BetaRequestMcpServerUrlDefinition::builder()
           .name("example-mcp")
@@ -1189,10 +1203,14 @@ The following example sends one request with an unpinned toolset, copies the ret
           .authorization_token("YOUR_TOKEN")
           .build();
       let question = BetaMessageParam::user("What tools do you have available?");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
           .add_beta(AnthropicBeta::McpClient2026_09_15)
           .add_mcp_server(server)
-          .add_tool(BetaMcpToolset::new("example-mcp"));
+          .add_tool(BetaMcpToolset::new("example-mcp"))
+          .build();
 
       // First request: the toolset isn't pinned, so the API asks the server for
       // its tools and the response starts with an mcp_tool_listing block.

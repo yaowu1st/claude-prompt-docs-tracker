@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/multilingual-
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "55d3c90bf3194f4d9a82b2be754a2e53488c0c353cb2d897309d30b09398e9aa"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "d0651b5f752c802d9522c8f87849a2ea8c94dad4bb3eab01cdfd7a912aebe5fb"
 ---
 
 # Multilingual support
@@ -181,11 +181,15 @@ Claude infers the response language from the conversation, but for production ap
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("How do I reset my password?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .system("Always respond in French, regardless of the language the user writes in.");
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .system("Always respond in French, regardless of the language the user writes in.")
+      .build();
   let message = client.messages().create(params).await?;
 
   println!("{:#?}", message.content);

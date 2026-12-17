@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/refusals-and-
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "c6e919634a5ee402c49d5a1006c2aa4a230ab3019f76ed82aa11c19c371960a6"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "8530aa4663d3401dc161befac0f765553dd0a31390fa7e1bca0ffae75e2b4137"
 ---
 
 # Refusals and fallback
@@ -154,12 +154,16 @@ The simplest setup is in beta on the Claude API and on [Claude Models on Google 
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
       .fallbacks(BetaFallbacksParam::Default)
-      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
   let response = client.beta().messages().create(params).await?;
   println!("{}", response.model);
   ```
@@ -498,12 +502,16 @@ Default routing never draws the up-front [oversized-image rejection](https://pla
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
       .fallbacks(BetaFallbacksParam::Default)
-      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
   let response = client.beta().messages().create(params).await?;
 
   // A fallback_message entry in usage.iterations means a fallback model ran;
@@ -514,7 +522,9 @@ Default routing never draws the up-front [oversized-image rejection](https://pla
       .any(|iteration| matches!(iteration, BetaIterationsUsageItem::FallbackMessage(_)));
   let served_by_fallback = fallback_ran && response.stop_reason != Some(BetaStopReason::Refusal);
 
-  println!("stop_reason: {:?}", response.stop_reason);
+  if let Some(stop_reason) = &response.stop_reason {
+      println!("stop_reason: {stop_reason}");
+  }
   println!("model: {}", response.model);
   println!("served_by_fallback: {served_by_fallback}");
   ```
@@ -671,12 +681,16 @@ The highlighted lines are the only difference from the default-routing request.
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = BetaMessageParam::user("Hello, Claude");
-  let params = MessageCreateParams::new(Model::ClaudeFable5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeFable5)
+      .max_tokens(1024)
+      .messages([question])
       .fallbacks([BetaFallbackParam::new(Model::ClaudeOpus4_8)])
-      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01);
+      .add_beta(AnthropicBeta::ServerSideFallback2026_07_01)
+      .build();
   let response = client.beta().messages().create(params).await?;
   println!("{}", response.model);
   ```

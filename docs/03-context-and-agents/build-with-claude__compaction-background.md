@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-ba
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-background.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "b8a327001d6734d05cf27008b66fb230462a8ca88f6498b09c20e0be24f12bfe"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "9ba0d6e02a3f5234ce514f67479ac995892936d36587a0f1b24fb7568353ce48"
 ---
 
 # Compaction in the background
@@ -549,9 +549,9 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   ```
 
   ```rust Rust
-  #[tokio::main]
-  async fn main() -> anyhow::Result<()> {
-      use anthropic::types::{
+  use anthropic::{
+      Client,
+      types::{
           beta::{
               AnthropicBeta,
               messages::{
@@ -560,10 +560,22 @@ The following program is the loop from [Compact in a loop](https://platform.clau
               },
           },
           messages::Model,
-      };
-      use tokio::task::JoinHandle;
+      },
+  };
+  use tokio::task::JoinHandle;
 
-      let client = anthropic::Client::from_env()?;
+  fn swap_in(history: &mut Vec<BetaMessageParam>, summary: BetaMessage, sent: usize) {
+      if summary.stop_reason == Some(BetaStopReason::Compaction) {
+          // Replace exactly the messages the compaction request held.
+          // Later turns stay after the block.
+          history.splice(..sent, [summary.into()]);
+          println!("Swapped {sent} messages");
+      }
+  }
+
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = Client::from_env()?;
 
       // Set this near your real input budget. It is low here so a short conversation compacts.
       const COMPACT_AT_TOKENS: i64 = 2500;
@@ -580,18 +592,13 @@ The following program is the loop from [Compact in a loop](https://platform.clau
           "Which fields should have default values?",
       ];
 
-      fn swap_in(history: &mut Vec<BetaMessageParam>, summary: BetaMessage, sent: usize) {
-          if summary.stop_reason == Some(BetaStopReason::Compaction) {
-              // Replace exactly the messages the compaction request held.
-              // Later turns stay after the block.
-              history.splice(..sent, [summary.into()]);
-              println!("Swapped {sent} messages");
-          }
-      }
-
-      let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(8192)
+          .messages([])
           .system(SYSTEM)
-          .add_beta(AnthropicBeta::Compact2026_09_04);
+          .add_beta(AnthropicBeta::Compact2026_09_04)
+          .build();
       let mut pending: Option<JoinHandle<Result<BetaMessage, _>>> = None;
       let mut sent = 0;
       for (turn, question) in (1..).zip(questions) {

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/brows
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "eb86e9a2c3da7201d51cda605da8fad8df77b9ae408ee1681427611fe16c5c60"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "2ee97bc33580e45fa6d67221a0c756de2c58cd358515e81f49d0b6665e690971"
 ---
 
 # Browser use tool
@@ -192,11 +192,15 @@ To use the browser use tool, add one entry of type `browser_toolset_20260801`, w
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Open example.com/docs and tell me how to get started.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
-      .add_tool(BrowserToolset20260801::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(2048)
+      .messages([question])
+      .add_tool(BrowserToolset20260801::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

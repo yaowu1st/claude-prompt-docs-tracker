@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/citations"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/citations.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "79c8a639b1506aaa4a074af0daed4b720beb0276c819557456c88c5417668f21"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "f098994637c3eb693479a824d01ef6ef279eb03e1e8b944bcaa080b1f2fc5350"
 ---
 
 # Citations
@@ -305,7 +305,7 @@ The following example shows how to enable citations on a plain text document wit
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let document = DocumentBlockParam::from_text("The grass is green. The sky is blue.")
       .title("My Document")
@@ -315,7 +315,11 @@ The following example shows how to enable citations on a plain text document wit
       document.into(),
       ContentBlockParam::text("What color is the grass and sky?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -771,7 +775,7 @@ The citation blocks generated in responses cannot be cached directly, but the so
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Long document content (for example, technical documentation)
   let padding = " ... ".repeat(1000); // Minimum cacheable length
@@ -784,7 +788,11 @@ The citation blocks generated in responses cannot be cached directly, but the so
       document.into(),
       ContentBlockParam::text("What does this document say about API features?"),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -1076,7 +1084,11 @@ Plain text documents are automatically chunked into sentences. You can provide t
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let cited_response = client.messages().create(params).await?;
       println!("{cited_response:#?}");
       ```
@@ -1408,7 +1420,7 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let pdf = tokio::fs::read("/path/to/document.pdf").await?;
 
@@ -1420,7 +1432,11 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       ```
@@ -1701,7 +1717,7 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let url = "https://assets.anthropic.com/m/1cd9d098ac3e6467/original/Claude-3-Model-Card-October-Addendum.pdf";
       let document = DocumentBlockParam::from_pdf_url(url)
@@ -1712,7 +1728,11 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let response = client.messages().create(params).await?;
       println!("{response:#?}");
       ```
@@ -1959,7 +1979,11 @@ Claude can’t cite images, so it can’t cite a PDF that is a scan of a documen
           document.into(),
           ContentBlockParam::text("Summarize this document."),
       ]);
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .build();
       let cited_response = client.messages().create(params).await?;
       println!("{cited_response:#?}");
       ```
@@ -2294,7 +2318,7 @@ Custom content documents give you control over citation granularity. In the docu
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let source = ContentBlockSource::new(["First chunk", "Second chunk"]);
   let document = DocumentBlockParam::new(source)
@@ -2305,7 +2329,11 @@ Custom content documents give you control over citation granularity. In the docu
       document.into(),
       ContentBlockParam::text("Summarize this document."),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```

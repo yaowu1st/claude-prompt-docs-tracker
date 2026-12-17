@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/compu
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "a493acc92fd0af36efb971ac0ffefc42af3d5e8ade4bbbc7d38fd1911410a851"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "c8c68e58b648c77c65af7223ddd3d08348f6f0e15b5242709b72bb88c45b4e65"
 ---
 
 # Computer use tool
@@ -252,13 +252,17 @@ Add the computer use toolset to the `tools` array of a [Messages API](https://pl
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let question = MessageParam::user("Save a picture of a cat to my desktop.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(1024)
+      .messages([question])
       .add_tool(ComputerToolset20260801::new())
       .add_tool(ToolTextEditor20250728::new())
-      .add_tool(ToolBash20250124::new());
+      .add_tool(ToolBash20250124::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{response:#?}");
   ```
@@ -693,13 +697,17 @@ The core of computer use is the “agent loop”: a cycle where Claude requests 
   /// Runs the computer-use agent loop until Claude stops requesting tools
   /// or the iteration limit is reached.
   async fn sampling_loop(
-      client: &anthropic::Client,
+      client: &Client,
       model: Model,
       messages: Vec<MessageParam>,
       max_iterations: usize,
   ) -> anthropic::Result<Vec<MessageParam>> {
-      let mut params =
-          MessageCreateParams::new(model, messages, 4096).add_tool(ComputerToolset20260801::new());
+      let mut params = MessageCreateParams::builder()
+          .model(model)
+          .max_tokens(4096)
+          .messages(messages)
+          .add_tool(ComputerToolset20260801::new())
+          .build();
 
       for _ in 0..max_iterations {
           let response = client.messages().create(&params).await?;
@@ -1889,8 +1897,6 @@ If your screen is larger than the limit, resize each screenshot before returning
   ```
 
   ```rust Rust
-  let (screen_width, screen_height) = (1512.0, 982.0);
-
   /// Calculates the scale factor to meet API constraints.
   fn scale_factor(width: f64, height: f64) -> f64 {
       let long_edge_scale = 1568.0 / width.max(height);
@@ -1899,16 +1905,22 @@ If your screen is larger than the limit, resize each screenshot before returning
       long_edge_scale.min(total_pixels_scale).min(1.0)
   }
 
-  // When capturing screenshot
-  let scale = scale_factor(screen_width, screen_height);
-  let scaled_width = (screen_width * scale) as u32;
-  let scaled_height = (screen_height * scale) as u32;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let (screen_width, screen_height) = (1512.0, 982.0);
 
-  // Resize image to scaled dimensions before sending to Claude
-  let screenshot = capture_and_resize(scaled_width, scaled_height);
+      // When capturing screenshot
+      let scale = scale_factor(screen_width, screen_height);
+      let scaled_width = (screen_width * scale) as u32;
+      let scaled_height = (screen_height * scale) as u32;
 
-  // When handling Claude's coordinates, scale them back up
-  let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+      // Resize image to scaled dimensions before sending to Claude
+      let screenshot = capture_and_resize(scaled_width, scaled_height);
+
+      // When handling Claude's coordinates, scale them back up
+      let execute_click = |x: f64, y: f64| perform_click(x / scale, y / scale);
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -2163,12 +2175,12 @@ If clicks miss their targets, the cause is usually one of the following:
       const DISPLAY_HEIGHT: i64 = 768;
 
       fn validate_action(call: &ToolUseBlock) -> anyhow::Result<()> {
-          if call.name == "left_click" {
-              let input: ComputerLeftClickInput = call.parse_input()?;
-              if let Some([x, y]) = input.coordinate.as_deref() {
-                  let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
-                  anyhow::ensure!(in_bounds, "Coordinates out of bounds");
-              }
+          if call.name == "left_click"
+              && let ComputerLeftClickInput { coordinate, .. } = call.parse_input()?
+              && let Some([x, y]) = coordinate.as_deref()
+          {
+              let in_bounds = (0..DISPLAY_WIDTH).contains(x) && (0..DISPLAY_HEIGHT).contains(y);
+              anyhow::ensure!(in_bounds, "Coordinates out of bounds");
           }
           Ok(())
       }

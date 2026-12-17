@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "a33a167af1fde24da49b3a6933bfb0bb95b7d6da7a3d67d4f0430f42eba93c0e"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "e52eae7ac843edb06b5ee3fad4f37b0af7d0944575227f2c7d8f729b920042a1"
 ---
 
 # Prefix checks on thinking blocks
@@ -434,30 +434,41 @@ The following request sets `prefix_mismatch_behavior` to `"drop_block"`. On a fi
   ```
 
   ```rust Rust
-  use anthropic::types::{
-      beta::{
-          AnthropicBeta,
-          messages::{
-              BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
-              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+  use anthropic::{
+      Client,
+      types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaMessageParam, BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+                  BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+              },
           },
+          messages::Model,
       },
-      messages::Model,
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let binding = BetaThinkingBlockBinding::new()
-      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
-  let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
-      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
-  let response = client.beta().messages().create(params).await?;
-  println!("{}", response.text());
+      let binding = BetaThinkingBlockBinding::new()
+          .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+      let question = BetaMessageParam::user("What is the greatest common divisor of 1071 and 462?");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(16_000)
+          .messages([question])
+          .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+          .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01)
+          .build();
+      let response = client.beta().messages().create(params).await?;
+      println!("{}", response.text());
 
-  let transformations = response.input_transformations.unwrap_or_default();
-  println!("Input transformations: {}", transformations.len());
+      let transformations = response.input_transformations.unwrap_or_default();
+      println!("Input transformations: {}", transformations.len());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "564b3a85d5cd5e5f1c7f4c132d797c13b44301cb4c8b925362f84043a78360d8"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "0db270fc36bd9b7cfe1cf2577225a4b767fbac2021e378d0f8d385dc87cd4cc5"
 ---
 
 # Improving frontend design through Skills
@@ -203,6 +203,21 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 17, 2026
+
+### How to evaluate new models: four best practices from six teams
+
+Optiver, Rogo, Deloitte, Walleye Capital, Factory, and Box on building evals from real work and finding the right balance between quality and cost.
+
+Article
+Dec 17, 2026
+
+### The path to an AI-native SDLC: where and how to start
+
+The prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team.
+
+Claude Code
+Article
 Dec 16, 2026
 
 ### How the Claude Code team uses Artifacts
@@ -234,23 +249,3 @@ Dec 11, 2026
 Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
 
 Claude Enterprise
-Article
-Dec 8, 2026
-
-### Our PRs doubled every 45 days. Here's how code review kept up.
-
-How we decide which changes need a human reviewer: across the Claude Code CLI and the Claude apps, reverts fell by about two thirds while we landed more than seven times as many changes.
-
-Claude Code
-(opens in new tab)
-Article
-Dec 8, 2026
-
-### Unhobbling agent harnesses
-
-Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
-
-Claude Platform
-1 more
-: Claude Code
-(opens in new tab)

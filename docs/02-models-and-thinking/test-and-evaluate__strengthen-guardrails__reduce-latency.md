@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "6b6541749960fbe2384c54ef4849d9a2d0d0c2bc4c56c2316fff2ca7ae64a863"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "bfcbf11e13d20285b434a774d41f39c7d9cb869c9ed0eed48beac6e0898e5d00"
 ---
 
 # Reducing latency
@@ -204,7 +204,7 @@ For speed-critical applications, **Claude Haiku 5.5** offers the fastest respons
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // For time-sensitive applications, use Claude Haiku 5.5 at low effort
   let prompt = "Summarize this customer feedback in 2 sentences: [feedback text]";

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "8c4915957f74e02b35648e70f46e01a1e8ed53ad34323df8d5c76ad00b4379de"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "c78b8d4afe0a284cdcb626b2dabc32e34aaa903224b03a0881d4ffc5f4c17a04"
 ---
 
 # Make tool calls async
@@ -848,47 +848,56 @@ The following request is request 3 and contains the whole conversation. Your loo
       package: String,
   }
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let run_tests = Tool::for_type::<RunTests>("run_tests")
-      .description("Run the test suite of one package. A run takes minutes.");
-  let tools: [ToolUnion; 2] = [run_tests.into(), WaitTool20261101::new().into()];
+      let run_tests = Tool::for_type::<RunTests>("run_tests")
+          .description("Run the test suite of one package. A run takes minutes.");
+      let tools: [ToolUnion; 2] = [run_tests.into(), WaitTool20261101::new().into()];
 
-  let run_tests_call = ToolUseBlockParam::builder()
-      .id("toolu_01")
-      .name("run_tests")
-      .input(json!({ "package": "api" }))
-      .build();
-  // The first result, sent at once: the call is running
-  let first_result = ToolResultBlockParam::new("toolu_01")
-      .content("Started job 12. The tests are still running.")
-      .status(ToolResultBlockParamStatus::Running);
-  let wait_call = ToolUseBlockParam::builder()
-      .id("toolu_02")
-      .name("wait")
-      .input(json!({}))
-      .build();
-  let wait_turn: [ContentBlockParam; 2] = [
-      TextBlockParam::new("The tests are running.").into(),
-      wait_call.into(),
-  ];
-  // Sent when the tests finished: the answer to wait and the late result
-  let late_results = [
-      ToolResultBlockParam::new("toolu_02").content("A result arrived."),
-      ToolResultBlockParam::new("toolu_01").content("227 passed, 1 failed: test_login"),
-  ];
+      let run_tests_call = ToolUseBlockParam::builder()
+          .id("toolu_01")
+          .name("run_tests")
+          .input(json!({ "package": "api" }))
+          .build();
+      // The first result, sent at once: the call is running
+      let first_result = ToolResultBlockParam::new("toolu_01")
+          .content("Started job 12. The tests are still running.")
+          .status(ToolResultBlockParamStatus::Running);
+      let wait_call = ToolUseBlockParam::builder()
+          .id("toolu_02")
+          .name("wait")
+          .input(json!({}))
+          .build();
+      let wait_turn: [ContentBlockParam; 2] = [
+          TextBlockParam::new("The tests are running.").into(),
+          wait_call.into(),
+      ];
+      // Sent when the tests finished: the answer to wait and the late result
+      let late_results = [
+          ToolResultBlockParam::new("toolu_02").content("A result arrived."),
+          ToolResultBlockParam::new("toolu_01").content("227 passed, 1 failed: test_login"),
+      ];
 
-  let messages = [
-      MessageParam::user("Run the tests of the api package and tell me what failed."),
-      MessageParam::assistant([run_tests_call]),
-      MessageParam::user([first_result]),
-      MessageParam::assistant(wait_turn),
-      MessageParam::user(late_results),
-  ];
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024).tools(tools);
-  let response = client.messages().create(params).await?;
+      let messages = [
+          MessageParam::user("Run the tests of the api package and tell me what failed."),
+          MessageParam::assistant([run_tests_call]),
+          MessageParam::user([first_result]),
+          MessageParam::assistant(wait_turn),
+          MessageParam::user(late_results),
+      ];
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages(messages)
+          .tools(tools)
+          .build();
+      let response = client.messages().create(params).await?;
 
-  println!("{}", response.text());
+      println!("{}", response.text());
+      Ok(())
+  }
   ```
 </CodeGroup>
 

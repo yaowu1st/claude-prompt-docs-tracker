@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "62260be14b5b7044e8c8731c8c0b8e170116a1693d2e48ba44588f6173895e49"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "3d579806e0a105afee1337e39ac8f032bd3c0ca7a43bd4e981031364e3dbf619"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -55,6 +55,20 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 17, 2026
+
+### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
+
+Claude Platform
+Article
+Dec 17, 2026
+
+### Talk instead of type with Claude in more apps and languages
+
+Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
+
+Claude apps
+Article
 Dec 16, 2026
 
 ### Let users sign up and connect to your plugin with their Claude account
@@ -84,19 +98,3 @@ Dec 15, 2026
 Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
 
 Claude Enterprise
-Article
-Dec 14, 2026
-
-### Introducing a model router for Claude Enterprise
-
-Claude Enterprise
-1 more
-: Claude apps
-Article
-Dec 14, 2026
-
-### Make your own phone widgets with Claude
-
-You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
-
-Claude apps

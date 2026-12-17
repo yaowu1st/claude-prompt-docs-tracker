@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnos
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "419170370c78e0d35d45a011ab27aa3cbfb9a7fc166c2838fe049a537777a5fb"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "675c4ce198a928dbf36087345976140498604c8ffffefdbb85a6e25937ceaeb3"
 ---
 
 # Cache diagnostics
@@ -403,7 +403,7 @@ Include the `diagnostics` object on every turn. The object is the opt-in: the AP
 
   ```rust Rust
   use anthropic::{
-      Nullable,
+      Client, Nullable,
       types::{
           beta::messages::{
               BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
@@ -412,31 +412,39 @@ Include the `diagnostics` object on every turn. The object is the opt-in: the AP
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+      let system = "You are an AI assistant analyzing a large document. <document>...</document>";
 
-  // Turn 1: opt in with a previous_message_id of null
-  let question = BetaMessageParam::user("Summarize section 1.");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
-      .cache_control(BetaCacheControl::ephemeral())
-      .system(system)
-      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(Nullable::Null));
-  let first = client.beta().messages().create(&params).await?;
+      // Turn 1: opt in with a previous_message_id of null
+      let question = BetaMessageParam::user("Summarize section 1.");
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([question])
+          .cache_control(BetaCacheControl::ephemeral())
+          .system(system)
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(Nullable::Null))
+          .build();
+      let first = client.beta().messages().create(&params).await?;
 
-  // Turn 2: reference the previous response id
-  let params = params
-      .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
-      .add_message(first)
-      .add_message(BetaMessageParam::user("Now summarize section 2."));
-  let second = client.beta().messages().create(params).await?;
+      // Turn 2: reference the previous response id
+      let params = params
+          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(&first.id))
+          .add_message(first)
+          .add_message(BetaMessageParam::user("Now summarize section 2."));
+      let second = client.beta().messages().create(params).await?;
 
-  match second.diagnostics {
-      None => println!("No divergence detected."),
-      Some(diagnostics) => match diagnostics.cache_miss_reason {
-          None => println!("Comparison still pending."),
-          Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
-      },
+      match second.diagnostics {
+          None => println!("No divergence detected."),
+          Some(diagnostics) => match diagnostics.cache_miss_reason {
+              None => println!("Comparison still pending."),
+              Some(reason) => println!("cache_miss_reason: {}", reason.kind()),
+          },
+      }
+      Ok(())
   }
   ```
 </CodeGroup>
@@ -1041,7 +1049,7 @@ In a multi-turn conversation, carry the latest response `id` forward as `previou
 
   ```rust Rust
   use anthropic::{
-      Nullable,
+      Client, Nullable,
       types::{
           beta::messages::{
               BetaCacheControl, BetaDiagnosticsParam, BetaMessageParam, MessageCreateParams,
@@ -1050,30 +1058,38 @@ In a multi-turn conversation, carry the latest response `id` forward as `previou
       },
   };
 
-  let client = anthropic::Client::from_env()?;
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-  let system = "You are an AI assistant analyzing a large document. <document>...</document>";
-  let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
+      let system = "You are an AI assistant analyzing a large document. <document>...</document>";
+      let questions = ["Summarize section 1.", "Now section 2.", "Now section 3."];
 
-  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 1024)
-      .cache_control(BetaCacheControl::ephemeral())
-      .system(system);
-  let mut previous_id = Nullable::Null;
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([])
+          .cache_control(BetaCacheControl::ephemeral())
+          .system(system)
+          .build();
+      let mut previous_id = Nullable::Null;
 
-  for (turn, question) in (1..).zip(questions) {
-      params = params
-          .add_message(BetaMessageParam::user(question))
-          .diagnostics(BetaDiagnosticsParam::new().previous_message_id(previous_id));
-      let response = client.beta().messages().create(&params).await?;
+      for (turn, question) in (1..).zip(questions) {
+          params = params
+              .add_message(BetaMessageParam::user(question))
+              .diagnostics(BetaDiagnosticsParam::new().previous_message_id(previous_id));
+          let response = client.beta().messages().create(&params).await?;
 
-      if let Some(diagnostics) = &response.diagnostics
-          && let Some(reason) = &diagnostics.cache_miss_reason
-      {
-          println!("Turn {turn} cache_miss_reason: {}", reason.kind());
+          if let Some(diagnostics) = &response.diagnostics
+              && let Some(reason) = &diagnostics.cache_miss_reason
+          {
+              println!("Turn {turn} cache_miss_reason: {}", reason.kind());
+          }
+
+          previous_id = Nullable::Some(response.id.clone());
+          params = params.add_message(response);
       }
-
-      previous_id = Nullable::Some(response.id.clone());
-      params = params.add_message(response);
+      Ok(())
   }
   ```
 </CodeGroup>

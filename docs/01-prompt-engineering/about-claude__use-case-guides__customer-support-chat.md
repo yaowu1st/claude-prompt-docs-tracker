@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/cu
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "2913e3cea34905e42acf4efd1012b341e9fdddc193e8c56aaec7e2dd48c80b9c"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "df1a880b65c3101acb66c3af70497a99b51e39eb7913352def24560c24a6afce"
 ---
 
 # Customer support agent
@@ -1072,7 +1072,8 @@ The class should have two main methods: one that calls the API to generate a mes
   use anthropic::{
       Client,
       types::messages::{
-          Message, MessageCreateParams, MessageParam, StopReason, ToolResultBlockParam, ToolUseBlock,
+          Message, MessageCreateParams, MessageParam, Model, StopReason, Tool, ToolResultBlockParam,
+          ToolUseBlock,
       },
   };
 
@@ -1093,9 +1094,13 @@ The class should have two main methods: one that calls the API to generate a mes
       }
 
       async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
-          let params = MessageCreateParams::new(MODEL, self.messages.clone(), max_tokens)
+          let params = MessageCreateParams::builder()
+              .model(MODEL)
+              .max_tokens(max_tokens)
+              .messages(self.messages.clone())
               .system(IDENTITY)
-              .tools(tools());
+              .tools(tools())
+              .build();
           Ok(self.client.messages().create(params).await?)
       }
 
@@ -1114,17 +1119,16 @@ The class should have two main methods: one that calls the API to generate a mes
           }
 
           let response_text = response.text();
-          if response_text.is_empty() {
-              anyhow::bail!("An error occurred: Unexpected response type");
-          }
+          anyhow::ensure!(
+              !response_text.is_empty(),
+              "An error occurred: Unexpected response type"
+          );
           self.messages.push(MessageParam::assistant(&response_text));
           Ok(response_text)
       }
 
       fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
-          if call.name != "get_quote" {
-              anyhow::bail!("An unexpected tool was used");
-          }
+          anyhow::ensure!(call.name == "get_quote", "An unexpected tool was used");
 
           let premium = get_quote(call.parse_input()?);
           Ok(call.result(format!("Quote generated: ${premium:.2} per month")))

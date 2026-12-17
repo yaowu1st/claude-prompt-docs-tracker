@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-generator"
 fetched_from: "https://claude.com/resources/articles/prompt-generator"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "b178f9bbba1f490c5de071a44d3e661afab9f3bb2035abd06ea1c42c4a5b54eb"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "fec1c5585db60293463ad222343898124edf52fb40f5005f71cf3603b1ed0245"
 ---
 
 # Generate better prompts in the developer console
@@ -88,6 +88,20 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 17, 2026
+
+### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
+
+Claude Platform
+Article
+Dec 17, 2026
+
+### Talk instead of type with Claude in more apps and languages
+
+Dictate in almost any app on your computer, have Claude help you write, and translate conversations out loud.
+
+Claude apps
+Article
 Dec 16, 2026
 
 ### Let users sign up and connect to your plugin with their Claude account
@@ -117,19 +131,3 @@ Dec 15, 2026
 Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
 
 Claude Enterprise
-Article
-Dec 14, 2026
-
-### Introducing a model router for Claude Enterprise
-
-Claude Enterprise
-1 more
-: Claude apps
-Article
-Dec 14, 2026
-
-### Make your own phone widgets with Claude
-
-You can now ask Claude to build custom widgets for your iPhone, iPad, or Android Home Screen. Widgets are available in beta on Pro, Max, and Ultra plans. Update the Claude app to get started.
-
-Claude apps

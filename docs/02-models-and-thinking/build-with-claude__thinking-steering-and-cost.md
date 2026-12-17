@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-stee
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "4c99c777e92d0846c7bc2f17c639c35ec3191dc9c0b5e99e53d34f6c85662974"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "73c8ed3f09f9acb8c5e46b021c4a4f0222198b608db01db7bc6191383ed655e9"
 ---
 
 # Steering thinking
@@ -840,7 +840,7 @@ The following example demonstrates the invalidation with a multi-turn script you
     ```rust Rust
     #[tokio::main]
     async fn main() -> anyhow::Result<()> {
-        let client = anthropic::Client::from_env()?;
+        let client = Client::from_env()?;
 
         // Fetch the content of the article
         let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
@@ -861,17 +861,21 @@ The following example demonstrates the invalidation with a multi-turn script you
 
         // First request: establish cache
         println!("First request - establishing cache");
-        let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
-            .thinking(ThinkingConfigAdaptive::new());
+        let params = MessageCreateParams::builder()
+            .model(Model::ClaudeOpus5_5)
+            .max_tokens(16_000)
+            .messages([question])
+            .thinking(ThinkingConfigAdaptive::new())
+            .build();
         let response1 = client.messages().create(&params).await?;
-        println!("First response usage: {:?}", response1.usage);
+        println!("First response usage: {:#?}", response1.usage);
 
         // Second request: same configuration (cache hit expected)
         println!("\nSecond request - same configuration (cache hit expected)");
         let question = MessageParam::user("Analyze the characters in this passage.");
         let params = params.add_message(response1).add_message(question);
         let response2 = client.messages().create(&params).await?;
-        println!("Second response usage: {:?}", response2.usage);
+        println!("Second response usage: {:#?}", response2.usage);
 
         // Third request: different effort level (cache miss expected)
         println!("\nThird request - different effort level (cache miss expected)");
@@ -881,7 +885,7 @@ The following example demonstrates the invalidation with a multi-turn script you
             .add_message(question)
             .output_config(OutputConfig::new().effort(EffortLevel::Low));
         let response3 = client.messages().create(params).await?;
-        println!("Third response usage: {:?}", response3.usage);
+        println!("Third response usage: {:#?}", response3.usage);
         Ok(())
     }
     ```

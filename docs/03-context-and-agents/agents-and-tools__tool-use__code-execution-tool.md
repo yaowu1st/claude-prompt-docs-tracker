@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "325176163044216dbb148b8271f0f7479e015714ca16f9601befb118927dc736"
+last_synced_utc: "2026-12-17T23:26:23Z"
+content_sha256: "bb208f57345e5a7aedaf890d03d4b544f976e4fb26a47ede64ee404b63c001f9"
 ---
 
 # Code execution tool
@@ -205,13 +205,17 @@ Here’s an example that asks Claude to perform a calculation:
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   let prompt = "Use the code execution tool to calculate the mean and standard deviation of \
       [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]";
   let question = MessageParam::user(prompt);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(CodeExecutionTool20250825::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", serde_json::to_string_pretty(&response)?);
   ```
@@ -546,7 +550,7 @@ The Python environment can process various file types uploaded through the Files
   ```
 
   ```rust Rust
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Upload a file
   let upload = Upload::from_path("data.csv").await?;
@@ -557,8 +561,12 @@ The Python environment can process various file types uploaded through the Files
       ContentBlockParam::text("Analyze this CSV data"),
       ContentBlockParam::container_upload(file.id),
   ]);
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(CodeExecutionTool20250825::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
   let response = client.messages().create(params).await?;
   println!("{}", serde_json::to_string_pretty(&response)?);
   ```
@@ -902,24 +910,34 @@ When Claude saves files to its output directory during code execution (see [How 
 
   ```rust Rust
   // Initialize the client
-  let client = anthropic::Client::from_env()?;
+  let client = Client::from_env()?;
 
   // Request code execution that creates files
   let question =
       MessageParam::user("Create a matplotlib visualization and save it as output.png");
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-      .add_tool(CodeExecutionTool20250825::new());
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .max_tokens(4096)
+      .messages([question])
+      .add_tool(CodeExecutionTool20250825::new())
+      .build();
   let response = client.messages().create(params).await?;
 
   // Extract file IDs from the response
-  let mut file_ids = Vec::new();
-  for block in &response.content {
-      if let ContentBlock::BashCodeExecutionToolResult(block) = block
-          && let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content
-      {
-          file_ids.extend(result.content.iter().map(|output| &output.file_id));
-      }
-  }
+  let file_ids: Vec<_> = response
+      .content
+      .iter()
+      .filter_map(|block| match block {
+          ContentBlock::BashCodeExecutionToolResult(block)
+              if let BashCodeExecutionToolResultBlockContent::Result(result) = &block.content =>
+          {
+              Some(&result.content)
+          }
+          _ => None,
+      })
+      .flatten()
+      .map(|output| &output.file_id)
+      .collect();
 
   // Download the created files
   for file_id in file_ids {
@@ -1464,13 +1482,17 @@ Containers expire 30 days after creation. After about 5 minutes of inactivity a 
   ```rust Rust
   #[tokio::main]
   async fn main() -> anyhow::Result<()> {
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       // First request: create a file with a random number in a new container
       let question =
           MessageParam::user("Write a file with a random number and save it to '/tmp/number.txt'");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
-          .add_tool(CodeExecutionTool20250825::new());
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
+          .add_tool(CodeExecutionTool20250825::new())
+          .build();
       let response = client.messages().create(params).await?;
       let container = response
           .container
@@ -1479,9 +1501,13 @@ Containers expire 30 days after creation. After about 5 minutes of inactivity a 
       // Second request: pass the container ID back so Claude reuses the same container
       let question =
           MessageParam::user("Read the number from '/tmp/number.txt' and calculate its square");
-      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(4096)
+          .messages([question])
           .container(container.id)
-          .add_tool(CodeExecutionTool20250825::new());
+          .add_tool(CodeExecutionTool20250825::new())
+          .build();
       let response = client.messages().create(params).await?;
       println!("{}", serde_json::to_string_pretty(&response)?);
       Ok(())
