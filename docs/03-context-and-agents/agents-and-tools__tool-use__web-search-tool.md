@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-s
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "076252991f28317efa6297b7bbcbd72015eba6dfa07d8f7d4faad36913aaaa29"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "8694f586a460577577876bd236b2a3ca52c61c0322d29e042dbc8163226171f7"
 ---
 
 # Web search tool
@@ -238,6 +238,18 @@ The following examples use `web_search_20260318`:
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let prompt = "Search for the current prices of AAPL and GOOGL, then calculate which has a \
+      better P/E ratio.";
+  let question = MessageParam::user(prompt);
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20260318::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## How to use web search
@@ -410,6 +422,16 @@ Provide the web search tool in your API request:
     }]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What's the weather in NYC?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20250305::new().max_uses(5));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

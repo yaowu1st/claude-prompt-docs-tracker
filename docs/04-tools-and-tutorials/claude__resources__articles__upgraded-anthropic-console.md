@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "7158b86e8656a90cf87a0ae168bc2c8a3df3b7c63caf75ce4c36b1b831828260"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "62260be14b5b7044e8c8731c8c0b8e170116a1693d2e48ba44588f6173895e49"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -49,10 +49,25 @@ While prompting generally works the same with extended thinking enabled, we've m
 
 The upgraded Anthropic Console is now available to all users. [Log in](https://console.anthropic.com/) to get started or explore our [documentation](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview) to learn more.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+Article
+Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 Article
 Dec 15, 2026
 
@@ -75,7 +90,8 @@ Dec 14, 2026
 ### Introducing a model router for Claude Enterprise
 
 Claude Enterprise
-Claude apps
+1 more
+: Claude apps
 Article
 Dec 14, 2026
 

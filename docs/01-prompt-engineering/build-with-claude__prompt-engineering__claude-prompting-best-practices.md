@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "ba583656643af13c2eb0d8b19c7f766a29626efd566788af3e60ef8c3a63755e"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "bfc2f26c3567d87b4306df365d470944035f7134b30f561eb141bb85c0c8e953"
 ---
 
 # Prompting best practices
@@ -242,6 +242,17 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   )
 
   puts message.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("How do I sort a list of dictionaries by key?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .system("You are a helpful coding assistant specializing in Python.");
+  let message = client.messages().create(params).await?;
+
+  println!("{:#?}", message.content);
   ```
 </CodeGroup>
 
@@ -721,6 +732,16 @@ The following request uses a manual budget, which is the form to move away from.
     messages: [{ role: "user", content: "..." }]
   )
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // Before: extended thinking with a manual budget
+  let question = MessageParam::user("...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus4_6, [question], 16_000)
+      .thinking(ThinkingConfigEnabled::new(10_000)); // budget_tokens
+  client.messages().create(params).await?;
+  ```
 </CodeGroup>
 
 The following request uses adaptive thinking. It differs from the first request in three fields:
@@ -865,6 +886,17 @@ Both requests set `max_tokens` to `16000`.
     output_config: { effort: "high" },
     messages: [{ role: "user", content: "..." }]
   )
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // After: adaptive thinking with effort
+  let question = MessageParam::user("...");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+      .thinking(ThinkingConfigAdaptive::new())
+      .output_config(OutputConfig::new().effort(EffortLevel::High));
+  client.messages().create(params).await?;
   ```
 </CodeGroup>
 

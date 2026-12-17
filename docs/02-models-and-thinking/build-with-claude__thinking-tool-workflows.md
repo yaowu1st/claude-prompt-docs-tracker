@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "b97d7e65f91888ee043ab778711a2aaa8f515a84824d20a3f0d91713d6b84eb2"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "67cdb76a764ef027a798cdd9f70745f3eb142d093cec50ce26dcbe4311f99d30"
 ---
 
 # Thinking in tool and multi-turn workflows
@@ -292,6 +292,28 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
         ]
       )
       puts message
+      ```
+
+      ```rust Rust
+      // cargo add anthropic schemars --features anthropic/schemars
+      #[derive(JsonSchema)]
+      struct GetWeather {
+          /// City name
+          location: String,
+      }
+
+      let client = anthropic::Client::from_env()?;
+
+      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get current weather for a location");
+
+      // First request: Claude responds with thinking and tool request
+      let question = MessageParam::user("What's the weather in Paris?");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+          .thinking(ThinkingConfigAdaptive::new())
+          .add_tool(weather_tool);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
       ```
     </CodeGroup>
   </Step>
@@ -762,6 +784,43 @@ The example defines a `get_weather` tool, lets Claude think and request a tool c
       )
 
       puts continuation
+      ```
+
+      ```rust Rust
+      // cargo add anthropic schemars --features anthropic/schemars
+      #[derive(JsonSchema)]
+      struct GetWeather {
+          /// City name
+          location: String,
+      }
+
+      let client = anthropic::Client::from_env()?;
+
+      let weather_tool = Tool::for_type::<GetWeather>("get_weather")
+          .description("Get current weather for a location");
+
+      let question = MessageParam::user("What's the weather in Paris?");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 16_000)
+          .thinking(ThinkingConfigAdaptive::new())
+          .add_tool(weather_tool);
+      let response = client.messages().create(&params).await?;
+
+      // This is where your actual weather API call would go
+      // Pretend this is what the weather API returns
+      let temperature = 88;
+      let results: Vec<_> = response
+          .tool_uses()
+          .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
+          .collect();
+
+      // Second request: include the assistant turn and the tool result
+      let params = params
+          // Echo the assistant content exactly as received. When a thinking
+          // block is present, it must accompany the tool_use block.
+          .add_message(response)
+          .add_message(MessageParam::user(results));
+      let continuation = client.messages().create(params).await?;
+      println!("{continuation:#?}");
       ```
     </CodeGroup>
   </Step>

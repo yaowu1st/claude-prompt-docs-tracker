@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "d3e2550830664438ac219f1d7c82a2cf9eeea3f465678f23d8fa2bbdf2398082"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "fde1cb88d20cd88b9734878c7e465ca99dc07014f986211b1bd6e3433e64e826"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -437,10 +437,27 @@ In fact, prompt engineering is a fundamental building block within context engin
 - [Prompt engineering course](https://anthropic.skilljar.com/claude-with-the-anthropic-api)
 - [Context engineering guide](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### How the Claude Code team uses Artifacts
+
+Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.
+
+Article
+Dec 16, 2026
+
+### Rethinking Claude Code best practices
+
+Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.
+
+Claude Code
+(opens in new tab)
 Article
 Dec 14, 2026
 
@@ -474,5 +491,6 @@ Dec 8, 2026
 Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
 
 Claude Platform
-Claude Code
+1 more
+: Claude Code
 (opens in new tab)

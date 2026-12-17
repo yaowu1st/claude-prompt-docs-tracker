@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/stric
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "d60e340b4c81bbfd3499ee4f51ed5d6c1e0795bafbc1e5764cad2421de1828be"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "c5528f6f082181a037e74d37150d6914c64aee86e4ea2ad84f9c27c6a6255713"
 ---
 
 # Strict tool use
@@ -353,6 +353,39 @@ For example, suppose a booking system needs `passengers: int`. Without strict mo
   )
   puts message.content
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  use anthropic::types::messages::{MessageCreateParams, MessageParam, Model, Tool};
+  use schemars::JsonSchema;
+
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+      /// The unit of temperature, either 'celsius' or 'fahrenheit'
+      unit: Option<Unit>,
+  }
+
+  #[derive(JsonSchema)]
+  #[serde(rename_all = "lowercase")]
+  enum Unit {
+      Celsius,
+      Fahrenheit,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  // strict_for_type() enables strict mode
+  let get_weather = Tool::strict_for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What's the weather like in San Francisco?");
+  let params =
+      MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(get_weather);
+  let response = client.messages().create(params).await?;
+  println!("{:#?}", response.content);
+  ```
 </CodeGroup>
 
 **Response format:** Tool use blocks with validated inputs in `response.content[x].input`
@@ -690,6 +723,31 @@ The [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use
         ]
       )
       puts message
+      ```
+
+      ```rust Rust
+      // cargo add anthropic schemars --features anthropic/schemars
+      use anthropic::types::messages::{MessageCreateParams, MessageParam, Model, Tool};
+      use schemars::JsonSchema;
+
+      #[derive(JsonSchema)]
+      struct SearchFlights {
+          destination: String,
+          #[schemars(extend("format" = "date"))]
+          departure_date: String,
+          #[schemars(extend("type" = "integer", "enum" = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]))]
+          passengers: Option<i32>,
+      }
+
+      let client = anthropic::Client::from_env()?;
+
+      let search_flights = Tool::strict_for_type::<SearchFlights>("search_flights");
+
+      let question = MessageParam::user("Search for flights to Tokyo departing June 1, 2026");
+      let params =
+          MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(search_flights);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
       ```
     </CodeGroup>
   </Accordion>
@@ -1118,6 +1176,45 @@ The [computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use
         ]
       )
       puts message
+      ```
+
+      ```rust Rust
+      // cargo add anthropic schemars --features anthropic/schemars
+      use anthropic::types::messages::{MessageCreateParams, MessageParam, Model, Tool};
+      use schemars::JsonSchema;
+
+      #[derive(JsonSchema)]
+      struct SearchFlights {
+          origin: String,
+          destination: String,
+          #[schemars(extend("format" = "date"))]
+          departure_date: String,
+          #[schemars(extend("type" = "integer", "enum" = [1, 2, 3, 4, 5, 6]))]
+          travelers: Option<i32>,
+      }
+
+      #[derive(JsonSchema)]
+      struct SearchHotels {
+          city: String,
+          #[schemars(extend("format" = "date"))]
+          check_in: String,
+          #[schemars(extend("type" = "integer", "enum" = [1, 2, 3, 4]))]
+          guests: Option<i32>,
+      }
+
+      let client = anthropic::Client::from_env()?;
+
+      let search_flights = Tool::strict_for_type::<SearchFlights>("search_flights");
+
+      let search_hotels = Tool::strict_for_type::<SearchHotels>("search_hotels");
+
+      let question = MessageParam::user(
+          "Help me plan a trip from New York to Paris for 2 people, departing June 1, 2026",
+      );
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .tools([search_flights, search_hotels]);
+      let response = client.messages().create(params).await?;
+      println!("{response:#?}");
       ```
     </CodeGroup>
   </Accordion>

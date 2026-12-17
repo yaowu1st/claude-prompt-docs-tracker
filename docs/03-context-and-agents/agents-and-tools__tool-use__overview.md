@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overv
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "01fe883388b13496d14e42559afbba417846f7984840cd425f92794044083e30"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "4d3b5a9c8c45802b3b8611810794bfc2de21d25152cebd6d9a7335e1289dd61d"
 ---
 
 # Tool use with Claude
@@ -139,6 +139,16 @@ Here’s a minimal example using a server tool, the [Web search tool](https://pl
     messages: [{ role: "user", content: "What is the latest on the Mars rover?" }]
   )
   puts message.content
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("What is the latest on the Mars rover?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebSearchTool20260209::new());
+  let response = client.messages().create(params).await?;
+  println!("{:#?}", response.content);
   ```
 </CodeGroup>
 
@@ -627,6 +637,43 @@ Here’s that round trip in full for a client tool. The first request defines a 
   # Claude uses the result to answer the original question.
   final_text = followup.content.find { |block| block.type == :text }
   puts final_text.text
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// City and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather for a given location.");
+  let question = MessageParam::user("What's the weather in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+      .add_tool(tool)
+      // Ask for at most one tool call in each turn.
+      .tool_choice(ToolChoiceAuto::new().disable_parallel_tool_use(true));
+
+  // Claude replies with a tool_use block naming the tool and its arguments.
+  let response = client.messages().create(&params).await?;
+  let mut results = Vec::new();
+  for tool_use in response.tool_uses() {
+      println!("Claude called {} with {}", tool_use.name, tool_use.input);
+
+      // Run the tool, then send the result back in a tool_result block.
+      let weather = "15 degrees Celsius, partly cloudy"; // your weather lookup goes here
+      results.push(tool_use.result(weather));
+  }
+  let params = params
+      .add_message(response)
+      .add_message(MessageParam::user(results));
+  let followup = client.messages().create(params).await?;
+
+  // Claude uses the result to answer the original question.
+  println!("{}", followup.text());
   ```
 </CodeGroup>
 

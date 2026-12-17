@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/token-countin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/token-counting.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-05T02:20:11Z"
-content_sha256: "b27b1df4a6a46d5f0c73889ab96b5a6f893e2061309cc83c4f2c5e58c03a95eb"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "965592c803417a07a95773c9d22d21347e4a78bcee71a4ca334669d25830315d"
 ---
 
 # Token counting
@@ -188,6 +188,20 @@ All [active models](https://platform.claude.com/docs/en/models/overview) support
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::messages::{MessageCountTokensParams, MessageParam, Model};
+
+  let client = anthropic::Client::from_env()?;
+
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .system("You are a scientist")
+      .messages([MessageParam::user("Hello, Claude")])
+      .build();
+  let response = client.messages().count_tokens(params).await?;
+  println!("{response:?}");
   ```
 </CodeGroup>
 
@@ -471,6 +485,32 @@ All [active models](https://platform.claude.com/docs/en/models/overview) support
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  use anthropic::types::messages::{MessageCountTokensParams, MessageParam, Model, Tool};
+  use schemars::JsonSchema;
+
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What's the weather like in San Francisco?");
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .add_tool(tool)
+      .messages([question])
+      .build();
+  let response = client.messages().count_tokens(params).await?;
+  println!("{response:?}");
   ```
 </CodeGroup>
 
@@ -778,6 +818,33 @@ All [active models](https://platform.claude.com/docs/en/models/overview) support
     ]
   )
   puts response
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::messages::{
+          Base64ImageSourceMediaType, ContentBlockParam, ImageBlockParam, MessageCountTokensParams,
+          MessageParam, Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+
+      let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+      let image_data = reqwest::get(image_url).await?.bytes().await?;
+
+      let question = MessageParam::user([
+          ImageBlockParam::from_bytes(image_data, Base64ImageSourceMediaType::Jpeg).into(),
+          ContentBlockParam::text("Describe this image"),
+      ]);
+      let params = MessageCountTokensParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .messages([question])
+          .build();
+      let response = client.messages().count_tokens(params).await?;
+      println!("{response:?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1104,6 +1171,34 @@ An embedded image block that sets [`"oversized_image": "error"`](https://platfor
 
   puts response
   ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      ContentBlockParam, MessageCountTokensParams, MessageParam, Model, ThinkingBlockParam,
+      ThinkingConfigAdaptive,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let thinking = ThinkingBlockParam::builder()
+      .thinking("This is a nice number theory question. Let's think about it step by step...")
+      .signature("EuYBCkQYAiJAgCs1le6/Pol5Z4/JMomVOouGrWdhYNsH3ukzUECbB6iWrSQtsQuRHJID6lWV...")
+      .build();
+  let answer = "Yes, there are infinitely many prime numbers p such that p mod 4 = 3...";
+  let messages = [
+      MessageParam::user("Are there an infinite number of prime numbers such that n mod 4 == 3?"),
+      MessageParam::assistant([thinking.into(), ContentBlockParam::text(answer)]),
+      MessageParam::user("Can you write a formal proof?"),
+  ];
+
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .thinking(ThinkingConfigAdaptive::new())
+      .messages(messages)
+      .build();
+  let response = client.messages().count_tokens(params).await?;
+  println!("{response:?}");
+  ```
 </CodeGroup>
 
 ```json Output
@@ -1389,6 +1484,27 @@ An embedded image block that sets [`"oversized_image": "error"`](https://platfor
   )
 
   puts response
+  ```
+
+  ```rust Rust
+  use anthropic::types::messages::{
+      ContentBlockParam, DocumentBlockParam, MessageCountTokensParams, MessageParam, Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let pdf = tokio::fs::read("/path/to/document.pdf").await?;
+
+  let question = MessageParam::user([
+      DocumentBlockParam::from_pdf_bytes(pdf).into(),
+      ContentBlockParam::text("Please summarize this document."),
+  ]);
+  let params = MessageCountTokensParams::builder()
+      .model(Model::ClaudeOpus5_5)
+      .messages([question])
+      .build();
+  let response = client.messages().count_tokens(params).await?;
+  println!("{response:?}");
   ```
 </CodeGroup>
 

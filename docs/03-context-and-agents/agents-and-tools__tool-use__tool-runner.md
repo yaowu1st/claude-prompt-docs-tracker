@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "0801d01214491595ba62cf62791cb8928f450f44f1ca6c7671653b23b22e3222"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "16f58679057219c99a48955c7450e4b4aa77eb6662fbf02eda4bd5b30b06de10"
 ---
 
 # Tool runner (SDK)
@@ -586,6 +586,10 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
 
     The `Anthropic::BaseTool` class uses the `doc` method for the tool description and `input_schema` to define the expected parameters. The SDK automatically converts this to the appropriate JSON schema format.
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
 
 The tool runner doesn’t support [async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools), a Messages API feature that lets Claude keep working while a slow tool runs. The feature is unrelated to async functions in your code, such as a tool function that you define as async. With the tool runner, Claude waits for each tool’s result. The runner answers a call to the feature’s [wait tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#declare-the-wait-tool) with its error for an unknown tool, such as `Error: Tool 'wait' not found`. A tool function also can’t return a result that says that the tool is still running. To use async tools, write the loop yourself as in [Build an async tool loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop).
@@ -782,6 +786,10 @@ If you don’t need intermediate messages, you can get the final message directl
     all_messages = runner.run_until_finished
     all_messages.each { |msg| puts msg.content }
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
   </Tab>
 </Tabs>
 
@@ -1105,6 +1113,10 @@ When you take over for an iteration, the runner does not append the assistant me
     runner.run_until_finished
     ```
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
 
 ### Compacting long conversations
@@ -1313,6 +1325,10 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     <Note>
       The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so check them there before the next request sends them to Claude.
     </Note>
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
   </Tab>
 </Tabs>
 
@@ -1567,6 +1583,10 @@ You can modify tool results before they’re sent back to Claude. This is useful
       The Ruby tool runner has no hook that returns the tool results. Once `runner.next_message` returns, they are the last entry in `runner.params[:messages]`, so modify them there before the next request sends them to Claude.
     </Note>
   </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
+  </Tab>
 </Tabs>
 
 <Tip>
@@ -1759,6 +1779,10 @@ Enable streaming to process each turn’s response incrementally. Each iteration
       puts
     end
     ```
+  </Tab>
+
+  <Tab title="Rust">
+    The Rust SDK doesn’t have a tool runner. Use the [manual loop](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) instead.
   </Tab>
 </Tabs>
 

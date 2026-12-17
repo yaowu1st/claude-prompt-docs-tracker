@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/extended-thin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-01T09:18:49Z"
-content_sha256: "d0f5c951a452ddac854c25aa6c9c262750195372066cbb3d37e7fbeb6eb2a993"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "b1819eaafeb35d759d043ea613b37e730fc01e93ad33e1d1db71c9d38b1bb957"
 ---
 
 # Extended thinking
@@ -261,6 +261,25 @@ Here is an example of using extended thinking in the Messages API:
       puts "\nResponse: #{block.text}"
     end
   end
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question =
+      MessageParam::user("Are there an infinite number of prime numbers such that n mod 4 == 3?");
+  let params = MessageCreateParams::new(Model::ClaudeSonnet4_6, [question], 16_000)
+      .thinking(ThinkingConfigParam::enabled(10_000)); // budget_tokens
+  let response = client.messages().create(params).await?;
+
+  // The response contains summarized thinking blocks and text blocks
+  for block in &response.content {
+      match block {
+          ContentBlock::Thinking(block) => println!("\nThinking summary: {}", block.thinking),
+          ContentBlock::Text(block) => println!("\nResponse: {}", block.text),
+          _ => {}
+      }
+  }
   ```
 </CodeGroup>
 

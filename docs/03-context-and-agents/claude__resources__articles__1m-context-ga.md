@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/1m-context-ga"
 fetched_from: "https://claude.com/resources/articles/1m-context-ga"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "ff465878fcd45eb38d583c387a807e26ee0ac8b81a8652b60bc3cd0e03dc4ba4"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "fabc89b697a1b2e943ca6d127462a06ee6655386cc86b5bee0a4813f543dc4f3"
 ---
 
 # 1M context is now generally available for Opus 4.6 and Sonnet 4.6
@@ -77,10 +77,25 @@ See our [documentation](https://platform.claude.com/docs/en/build-with-claude/co
 
 ‍
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+Article
+Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 Article
 Dec 15, 2026
 
@@ -103,7 +118,8 @@ Dec 14, 2026
 ### Introducing a model router for Claude Enterprise
 
 Claude Enterprise
-Claude apps
+1 more
+: Claude apps
 Article
 Dec 14, 2026
 

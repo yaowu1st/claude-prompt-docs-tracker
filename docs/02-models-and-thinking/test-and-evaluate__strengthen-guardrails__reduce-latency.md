@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-13T08:25:22Z"
-content_sha256: "a098c445e9e37dee3681fb2d54160f7c54c6c3f6876a863826313b301e946080"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "6b6541749960fbe2384c54ef4849d9a2d0d0c2bc4c56c2316fff2ca7ae64a863"
 ---
 
 # Reducing latency
@@ -201,6 +201,21 @@ For speed-critical applications, **Claude Haiku 5.5** offers the fastest respons
     messages: [{ role: "user", content: "Summarize this customer feedback in 2 sentences: [feedback text]" }]
   )
   puts message.content.find { |block| block.type == :text }&.text
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  // For time-sensitive applications, use Claude Haiku 5.5 at low effort
+  let prompt = "Summarize this customer feedback in 2 sentences: [feedback text]";
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeHaiku5_5)
+      .max_tokens(1024)
+      .output_config(OutputConfig::new().effort(EffortLevel::Low))
+      .messages([MessageParam::user(prompt)])
+      .build();
+  let message = client.messages().create(params).await?;
+  println!("{}", message.text());
   ```
 </CodeGroup>
 

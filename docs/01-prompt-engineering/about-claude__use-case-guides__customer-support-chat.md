@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/cu
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-13T08:25:22Z"
-content_sha256: "0c979a4dbbc42a1fe7ee749cc6eab7e052edfbba5a67b28ce991573583e0a921"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "2913e3cea34905e42acf4efd1012b341e9fdddc193e8c56aaec7e2dd48c80b9c"
 ---
 
 # Customer support agent
@@ -1066,6 +1066,70 @@ The class should have two main methods: one that calls the API to generate a mes
       format("Quote generated: $%.2f per month", premium)
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::{
+      Client,
+      types::messages::{
+          Message, MessageCreateParams, MessageParam, StopReason, ToolResultBlockParam, ToolUseBlock,
+      },
+  };
+
+  // ChatBot wraps the Anthropic client and the conversation history. The
+  // IDENTITY, MODEL, tools, and get_quote items it uses mirror the config.py
+  // definitions earlier in this guide (shown in Python).
+  struct ChatBot {
+      client: Client,
+      messages: Vec<MessageParam>,
+  }
+
+  impl ChatBot {
+      fn new() -> anyhow::Result<Self> {
+          Ok(Self {
+              client: Client::from_env()?,
+              messages: Vec::new(),
+          })
+      }
+
+      async fn generate_message(&self, max_tokens: i64) -> anyhow::Result<Message> {
+          let params = MessageCreateParams::new(MODEL, self.messages.clone(), max_tokens)
+              .system(IDENTITY)
+              .tools(tools());
+          Ok(self.client.messages().create(params).await?)
+      }
+
+      async fn process_user_input(&mut self, user_input: &str) -> anyhow::Result<String> {
+          self.messages.push(MessageParam::user(user_input));
+          let mut response = self.generate_message(2048).await?;
+
+          if response.stop_reason == Some(StopReason::ToolUse) {
+              let results = response
+                  .tool_uses()
+                  .map(Self::handle_tool_use)
+                  .collect::<anyhow::Result<Vec<_>>>()?;
+              self.messages.push(response.into());
+              self.messages.push(MessageParam::user(results));
+              response = self.generate_message(2048).await?;
+          }
+
+          let response_text = response.text();
+          if response_text.is_empty() {
+              anyhow::bail!("An error occurred: Unexpected response type");
+          }
+          self.messages.push(MessageParam::assistant(&response_text));
+          Ok(response_text)
+      }
+
+      fn handle_tool_use(call: &ToolUseBlock) -> anyhow::Result<ToolResultBlockParam> {
+          if call.name != "get_quote" {
+              anyhow::bail!("An unexpected tool was used");
+          }
+
+          let premium = get_quote(call.parse_input()?);
+          Ok(call.result(format!("Quote generated: ${premium:.2} per month")))
+      }
+  }
   ```
 </CodeGroup>
 

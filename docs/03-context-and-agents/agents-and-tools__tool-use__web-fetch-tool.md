@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-f
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "b8487ae9f9e9a6d18d2436656d965d544399dc2e60898a718c9034c25f57f496"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "42e22c2307e861d4a20ae461a152010238ea2fed04b3d2318c32d0bc1d13c1f1"
 ---
 
 # Web fetch tool
@@ -242,6 +242,18 @@ To enable dynamic filtering, use `web_fetch_20260209` or any later version. The 
   )
   puts message
   ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user(
+      "Fetch the content at https://example.com/research-paper and extract the key findings.",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebFetchTool20260318::new());
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 ## How to use web fetch
@@ -416,6 +428,16 @@ Provide the web fetch tool in your API request:
     }]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let question = MessageParam::user("Please analyze the content at https://example.com/article");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(WebFetchTool20250910::new().max_uses(5));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
@@ -949,6 +971,24 @@ When both the web search and web fetch tools are enabled, and the user names a s
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let web_search = WebSearchTool20250305::new().max_uses(3);
+  let web_fetch = WebFetchTool20250910::new()
+      .max_uses(5)
+      .citations(CitationsConfigParam::new().enabled(true));
+
+  let question = MessageParam::user(
+      "Find recent articles about quantum computing and analyze the most relevant one in detail",
+  );
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 4096)
+      .add_tool(web_search)
+      .add_tool(web_fetch);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

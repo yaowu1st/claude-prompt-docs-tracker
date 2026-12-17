@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "610c82be2bb12d79062be7c31b1e586ba55502ea99aa7e59240f08ac5d1b7ad9"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "564b3a85d5cd5e5f1c7f4c132d797c13b44301cb4c8b925362f84043a78360d8"
 ---
 
 # Improving frontend design through Skills
@@ -197,10 +197,27 @@ Written by Anthropic's Applied AI team: Prithvi Rajasekaran, Justin Wei, and Ale
 
 ‍
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### How the Claude Code team uses Artifacts
+
+Some artifacts serve a purpose for a short period of time, others become lasting tools a team comes back to. This is how the Claude Code team tells them apart and keeps the lasting ones up to date.
+
+Article
+Dec 16, 2026
+
+### Rethinking Claude Code best practices
+
+Our best practices moved from the prompt to your setup. Here’s how to set up long-running sessions that are more secure, stay on task, and end up with code that passes your checks.
+
+Claude Code
+(opens in new tab)
 Article
 Dec 14, 2026
 
@@ -234,5 +251,6 @@ Dec 8, 2026
 Common harness anti-patterns that hobble frontier models, and two commands in the claude-api skill, harness-audit and prompt-audit, to help you find and fix them.
 
 Claude Platform
-Claude Code
+1 more
+: Claude Code
 (opens in new tab)

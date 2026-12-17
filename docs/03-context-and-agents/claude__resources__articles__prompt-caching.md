@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-caching"
 fetched_from: "https://claude.com/resources/articles/prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "2932243983783146a45e889eb75456ea71791defc0218e90b371fa7149671961"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "4149245913b0ed392dfa4de7c3ab9cfd398f40df1779e840d5e5ab9a5cc89d72"
 ---
 
 # Prompt caching with Claude
@@ -62,10 +62,25 @@ Cached prompts are priced based on the number of input tokens you cache and how 
 
 To start using the prompt caching public beta on the Anthropic API, explore our [documentation](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) and [pricing page](https://www.anthropic.com/pricing#anthropic-api).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+Article
+Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 Article
 Dec 15, 2026
 
@@ -88,7 +103,8 @@ Dec 14, 2026
 ### Introducing a model router for Claude Enterprise
 
 Claude Enterprise
-Claude apps
+1 more
+: Claude apps
 Article
 Dec 14, 2026
 

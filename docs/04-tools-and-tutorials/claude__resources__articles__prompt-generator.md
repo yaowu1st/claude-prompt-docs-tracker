@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-generator"
 fetched_from: "https://claude.com/resources/articles/prompt-generator"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "fc6fa01f6b14f7b094f1af4a6d6f29cc0f61bcd02b214e2d5b838a58d720883e"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "b178f9bbba1f490c5de071a44d3e661afab9f3bb2035abd06ea1c42c4a5b54eb"
 ---
 
 # Generate better prompts in the developer console
@@ -82,10 +82,25 @@ Go-to-market platform ZoomInfo uses Claude to make actionable recommendations an
 
 To get started building production-ready prompts with Claude, visit the [Anthropic API](https://console.anthropic.com/).
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+Article
+Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 Article
 Dec 15, 2026
 
@@ -108,7 +123,8 @@ Dec 14, 2026
 ### Introducing a model router for Claude Enterprise
 
 Claude Enterprise
-Claude apps
+1 more
+: Claude apps
 Article
 Dec 14, 2026
 

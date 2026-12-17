@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/skills"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/skills.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "f7bc0a3d6aa5f83189ccf16ceb21ce1edcd64cf5885470b507f0eb7cd459798d"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "27d98939c39b20f69ecbcb95495f7d5b99908a69fc253031eec07821df466db2"
 ---
 
 # Skills
@@ -199,6 +199,18 @@ These examples omit the optional `display_name` (java, php: `displayName`; cshar
 
   puts "Created skill: #{skill.id}"
   puts "Latest version: #{skill.latest_version_id}"
+  ```
+
+  ```rust Rust
+  use anthropic::Upload;
+
+  let client = anthropic::Client::from_env()?;
+
+  let files = Upload::from_dir("example_skill").await?;
+  let skill = client.skills().create(files).await?;
+
+  println!("Created skill: {}", skill.id);
+  println!("Latest version: {}", skill.latest_version_id);
   ```
 
   ```hcl Terraform
@@ -399,6 +411,24 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
       {type: "custom", skill_id: "skill_01AbCdEfGhIjKlMnOpQrStUv", version: "latest"}
     ]
   )
+  ```
+
+  ```rust Rust
+  use anthropic::types::beta::agents::{
+      AgentCreateParams, BetaManagedAgentsAnthropicSkillParams,
+      BetaManagedAgentsCustomSkillParams, BetaManagedAgentsModel,
+  };
+
+  let custom_skill =
+      BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
+  let params = AgentCreateParams::builder()
+      .name("Financial Analyst")
+      .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+      .system("You are a financial analysis agent.")
+      .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
+      .add_skill(custom_skill)
+      .build();
+  let agent = client.beta().agents().create(params).await?;
   ```
 
   ```hcl Terraform
@@ -607,6 +637,18 @@ To load skills from a repository, create a session that mounts it. This is the s
       }
     ]
   )
+  ```
+
+  ```rust Rust
+  let repo = BetaManagedAgentsGitHubRepositoryResourceParams::new("https://github.com/org/repo")
+      .mount_path("/workspace/repo")
+      .authorization_token("ghp_your_github_token");
+  let params = SessionCreateParams::builder()
+      .agent(&agent.id)
+      .environment_id(&environment.id)
+      .add_resource(repo)
+      .build();
+  let session = client.beta().sessions().create(params).await?;
   ```
 </CodeGroup>
 

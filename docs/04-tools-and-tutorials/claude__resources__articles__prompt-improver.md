@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-improver"
 fetched_from: "https://claude.com/resources/articles/prompt-improver"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-16T09:09:34Z"
-content_sha256: "8cdb91131bd32793e2f15cb0e8b8db2172b72478734db4a2615cc7a7ca6df386"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "78858906095d3f5d2bea55e8bfe22aadbce3393bbd16e37382343583cb1bff3b"
 ---
 
 # Improve your prompts in the developer console
@@ -76,10 +76,25 @@ To learn more about how to improve and evaluate prompts with Claude, check out o
 
 [2] Given ten Wikipedia articles, Claude’s adherence to an instruction to write summaries within a specific word count range was 100% after running through the prompt improver.
 
-## Related articles
+## Keep exploring
 
 Explore more product news and best practices for teams building with Claude.
 
+Explore all resources
+Article
+Dec 16, 2026
+
+### Let users sign up and connect to your plugin with their Claude account
+
+Developers can now add Claude as a sign in option for their plugin. Available today in beta.
+
+Claude apps
+Article
+Dec 16, 2026
+
+### Advancing Claude for Microsoft 365
+
+Claude Enterprise
 Article
 Dec 15, 2026
 
@@ -102,7 +117,8 @@ Dec 14, 2026
 ### Introducing a model router for Claude Enterprise
 
 Claude Enterprise
-Claude apps
+1 more
+: Claude apps
 Article
 Dec 14, 2026
 

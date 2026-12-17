@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-ba
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-background.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "781211770b35a0726bdb7732c975cd5b4b42299ead86fba8d7d2ac469ed711d9"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "b8a327001d6734d05cf27008b66fb230462a8ca88f6498b09c20e0be24f12bfe"
 ---
 
 # Compaction in the background
@@ -546,6 +546,83 @@ The following program is the loop from [Compact in a loop](https://platform.clau
 
   # Swap in a summary that is still on its way before you save or continue the conversation.
   history = swap_in(history, pending.value, sent) if pending
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::{
+          beta::{
+              AnthropicBeta,
+              messages::{
+                  BetaCompactionConfig, BetaMessage, BetaMessageParam, BetaStopReason,
+                  MessageCreateParams,
+              },
+          },
+          messages::Model,
+      };
+      use tokio::task::JoinHandle;
+
+      let client = anthropic::Client::from_env()?;
+
+      // Set this near your real input budget. It is low here so a short conversation compacts.
+      const COMPACT_AT_TOKENS: i64 = 2500;
+      const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
+
+      let questions = [
+          "What are the main entities in the data model?",
+          "Which fields should Recipe have?",
+          "Which fields should Ingredient have?",
+          "Which fields should RecipeIngredient have?",
+          "Which fields should Step have?",
+          "Which indexes should these tables have?",
+          "Which fields should be required?",
+          "Which fields should have default values?",
+      ];
+
+      fn swap_in(history: &mut Vec<BetaMessageParam>, summary: BetaMessage, sent: usize) {
+          if summary.stop_reason == Some(BetaStopReason::Compaction) {
+              // Replace exactly the messages the compaction request held.
+              // Later turns stay after the block.
+              history.splice(..sent, [summary.into()]);
+              println!("Swapped {sent} messages");
+          }
+      }
+
+      let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 8192)
+          .system(SYSTEM)
+          .add_beta(AnthropicBeta::Compact2026_09_04);
+      let mut pending: Option<JoinHandle<Result<BetaMessage, _>>> = None;
+      let mut sent = 0;
+      for (turn, question) in (1..).zip(questions) {
+          if let Some(task) = pending.take_if(|task| task.is_finished()) {
+              swap_in(&mut params.messages, task.await??, sent);
+          }
+
+          params = params.add_message(BetaMessageParam::user(question));
+          let response = client.beta().messages().create(&params).await?;
+          // The next request sends this reply too, so count it.
+          let conversation_tokens = response.usage.input_tokens + response.usage.output_tokens;
+          params = params.add_message(response);
+
+          if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.len() && pending.is_none() {
+              sent = params.messages.len();
+              let summary_params = params
+                  .clone()
+                  .max_tokens(4096)
+                  .compaction(BetaCompactionConfig::summarize());
+              let call = client.beta().messages().create(summary_params);
+              pending = Some(tokio::spawn(call.send()));
+          }
+      }
+
+      // Swap in a summary that is still on its way before you save
+      // or continue the conversation.
+      if let Some(task) = pending {
+          swap_in(&mut params.messages, task.await??, sent);
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 

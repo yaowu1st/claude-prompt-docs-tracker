@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-09T04:37:29Z"
-content_sha256: "4eef08b4c47c25f8d2b01887c77eb43dc7cf414955c17f07224071a972155cce"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "2250c2723f7ccff7c51765c08c4d7b94040f0c89696cde78419359514e7948bb"
 ---
 
 # Fix a thinking block bound to a different conversation
@@ -504,6 +504,63 @@ This program does steps 1, 2, 4, and 5. It prints how many thinking blocks and `
       end
     end
   end
+  ```
+
+  ```rust Rust
+  use anthropic::types::{
+      beta::{
+          AnthropicBeta,
+          messages::{
+              BetaContentBlock, BetaInputTransformation, BetaMessageParam,
+              BetaThinkingBlockBinding, BetaThinkingConfigAdaptive,
+              BetaThinkingPrefixMismatchBehavior, MessageCreateParams,
+          },
+      },
+      messages::Model,
+  };
+
+  let client = anthropic::Client::from_env()?;
+
+  let user_turns = [
+      "How many positive integers below 500 have exactly 6 positive divisors?",
+      "How many have exactly 8?",
+      "How many have exactly 10?",
+  ];
+
+  let binding = BetaThinkingBlockBinding::new()
+      .prefix_mismatch_behavior(BetaThinkingPrefixMismatchBehavior::DropBlock);
+  let mut params = MessageCreateParams::new(Model::ClaudeOpus5_5, [], 16_000)
+      .thinking(BetaThinkingConfigAdaptive::new().block_binding(binding))
+      .add_beta(AnthropicBeta::ThinkingBindingControls2026_08_01);
+
+  for (turn, user_turn) in (1..).zip(user_turns) {
+      params = params.add_message(BetaMessageParam::user(user_turn));
+      // Only the last request adds a system prompt, which changes the prefix on purpose
+      if turn == user_turns.len() {
+          params = params.system("Answer briefly.");
+      }
+      let response = client.beta().messages().create(&params).await?;
+
+      let thinking_blocks = response
+          .content
+          .iter()
+          .filter(|block| matches!(block, BetaContentBlock::Thinking(_)))
+          .count();
+      let entries = response
+          .input_transformations
+          .as_deref()
+          .unwrap_or_default();
+      println!(
+          "thinking blocks: {thinking_blocks}, entries: {}",
+          entries.len()
+      );
+      for entry in entries {
+          if let BetaInputTransformation::ThinkingDropped(dropped) = entry {
+              println!("{} {} {}", entry.kind(), dropped.path, dropped.reason);
+          }
+      }
+      params = params.add_message(response);
+  }
   ```
 </CodeGroup>
 

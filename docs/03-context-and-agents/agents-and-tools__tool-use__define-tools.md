@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/defin
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "3f74c0e3e281ac5fca4278d6ed951d6ce2a88ba717b93661c6cd3180b4c6d6f9"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "a0d9694b2ff90da7bdcf27d29e7bfdc18b7dc266101794e45012d7904f6798c4"
 ---
 
 # Define tools
@@ -549,6 +549,39 @@ Add an optional `input_examples` field to your tool definition with an array of 
   )
   puts message
   ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde --features anthropic/schemars,serde/derive
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+      /// The unit of temperature
+      unit: Option<Unit>,
+  }
+
+  #[derive(JsonSchema)]
+  #[serde(rename_all = "lowercase")]
+  enum Unit {
+      Celsius,
+      Fahrenheit,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location")
+      .input_examples([
+          json!({ "location": "San Francisco, CA", "unit": "fahrenheit" }),
+          json!({ "location": "Tokyo, Japan", "unit": "celsius" }),
+          json!({ "location": "New York, NY" }), // 'unit' is optional
+      ]);
+
+  let question = MessageParam::user("What's the weather like in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024).add_tool(tool);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
+  ```
 </CodeGroup>
 
 Examples are included in the prompt alongside your tool schema, showing Claude concrete patterns for well-formed tool calls. These patterns indicate when to include optional parameters, what formats to use, and how to structure complex inputs.
@@ -844,6 +877,27 @@ On models that support it, the highlighted lines are the only difference from a 
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      /// The city and state, e.g. San Francisco, CA
+      location: String,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the current weather in a given location");
+
+  let question = MessageParam::user("What's the weather like in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5, [question], 1024)
+      .add_tool(tool)
+      .tool_choice(ToolChoice::tool("get_weather"));
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 

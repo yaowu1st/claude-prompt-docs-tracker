@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/working-with-
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/working-with-messages.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "5ca1eb59f80bcac7d891af951374de770dc18f930d4a54b7f381c61708c50b26"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "659824a203200f326a20b03bea6b22dcb25d4cf4cb4ca1d3fa09c9c446119fb9"
 ---
 
 # Using the Messages API
@@ -135,6 +135,18 @@ For complete API specifications, see the [Messages API reference](https://platfo
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let params = MessageCreateParams::new(
+      Model::ClaudeOpus5_5,
+      [MessageParam::user("Hello, Claude")],
+      1024, // max_tokens
+  );
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -302,6 +314,19 @@ Earlier `assistant` messages don’t have to come from Claude. You can write the
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let messages = [
+      MessageParam::user("Hello, Claude"),
+      MessageParam::assistant("Hello!"),
+      MessageParam::user("Can you describe LLMs to me?"),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, messages, 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -486,6 +511,18 @@ The following example runs on Claude Opus 4.5 and sets the format of a multiple-
     ]
   )
   puts message
+  ```
+
+  ```rust Rust
+  let client = anthropic::Client::from_env()?;
+
+  let messages = [
+      MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae"),
+      MessageParam::assistant("The answer is ("),
+  ];
+  let params = MessageCreateParams::new(Model::ClaudeOpus4_5_20251101, messages, 1);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
   ```
 </CodeGroup>
 
@@ -728,6 +765,25 @@ Thinking is on for the example’s model even though the request has no `thinkin
   answer = text_block&.text&.strip
   raise "Unexpected answer: #{answer.inspect}" unless %w[A B C].include?(answer)
   puts answer
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      let client = anthropic::Client::from_env()?;
+
+      let question =
+          MessageParam::user("What is Latin for ant? (A) Apoidea, (B) Rhopalocera, (C) Formicidae");
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024)
+          .system("Answer with only the letter of the correct option.");
+      let message = client.messages().create(params).await?;
+
+      match message.text().trim() {
+          answer @ ("A" | "B" | "C") => println!("{answer}"),
+          answer => anyhow::bail!("Unexpected answer: {answer}"),
+      }
+      Ok(())
+  }
   ```
 </CodeGroup>
 
@@ -1276,6 +1332,39 @@ The following example makes two separate requests with the same image, the first
     ]
   )
   puts message_from_url
+  ```
+
+  ```rust Rust
+  #[tokio::main]
+  async fn main() -> anyhow::Result<()> {
+      use anthropic::types::messages::{
+          Base64ImageSourceMediaType, ContentBlockParam, ImageBlockParam, MessageCreateParams,
+          MessageParam, Model,
+      };
+
+      let client = anthropic::Client::from_env()?;
+      let image_url = "https://platform.claude.com/docs/images/vision-example.jpg";
+
+      // Option 1: base64-encoded image
+      let image_data = reqwest::get(image_url).await?.bytes().await?;
+      let question = MessageParam::user([
+          ImageBlockParam::from_bytes(image_data, Base64ImageSourceMediaType::Jpeg).into(),
+          ContentBlockParam::text("What is in the above image?"),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message = client.messages().create(params).await?;
+      println!("{message:#?}");
+
+      // Option 2: URL-referenced image
+      let question = MessageParam::user([
+          ImageBlockParam::from_url(image_url).into(),
+          ContentBlockParam::text("What is in the above image?"),
+      ]);
+      let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+      let message_from_url = client.messages().create(params).await?;
+      println!("{message_from_url:#?}");
+      Ok(())
+  }
   ```
 </CodeGroup>
 

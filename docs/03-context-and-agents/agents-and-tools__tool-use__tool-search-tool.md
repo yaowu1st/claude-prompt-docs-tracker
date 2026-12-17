@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-15T14:56:02Z"
-content_sha256: "6b3d0023c062533b5e21c8e37b596ec775689a26a3e93c90bbc3bfa7160ad72c"
+last_synced_utc: "2026-12-17T01:20:15Z"
+content_sha256: "7216d966e6a59af27e078f0983c70a641356f1e83eaece44e0105c2126b87a70"
 ---
 
 # Tool search tool
@@ -525,6 +525,50 @@ The following example includes the tool search tool and two deferred tools:
   )
 
   puts message
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars --features anthropic/schemars
+  #[derive(JsonSchema)]
+  struct GetWeather {
+      location: String,
+      unit: Option<Unit>,
+  }
+
+  #[derive(JsonSchema)]
+  #[serde(rename_all = "lowercase")]
+  enum Unit {
+      Celsius,
+      Fahrenheit,
+  }
+
+  #[derive(JsonSchema)]
+  struct SearchFiles {
+      query: String,
+      file_types: Option<Vec<String>>,
+  }
+
+  let client = anthropic::Client::from_env()?;
+
+  let tool_search = ToolSearchToolRegex20251119::new(
+      ToolSearchToolRegex20251119Type::ToolSearchToolRegex20251119,
+  );
+
+  let get_weather = Tool::for_type::<GetWeather>("get_weather")
+      .description("Get the weather at a specific location")
+      .defer_loading(true);
+
+  let search_files = Tool::for_type::<SearchFiles>("search_files")
+      .description("Search through files in the workspace")
+      .defer_loading(true);
+
+  let question = MessageParam::user("What is the weather in San Francisco?");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 2048)
+      .add_tool(tool_search)
+      .add_tool(get_weather)
+      .add_tool(search_files);
+  let response = client.messages().create(params).await?;
+  println!("{response:#?}");
   ```
 </CodeGroup>
 
