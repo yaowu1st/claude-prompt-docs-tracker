@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/cu
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/customer-support-chat.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "df1a880b65c3101acb66c3af70497a99b51e39eb7913352def24560c24a6afce"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "d8489b92af9adbe19338482d29ece9afe21f1fd4297d3c2b035c3dae0c7e1954"
 ---
 
 # Customer support agent
@@ -189,9 +189,9 @@ Here are criteria and benchmarks that can be used to evaluate the business impac
 
 ### Choose the right Claude model
 
-The choice of model depends on the trade-offs among cost, accuracy, and response time.
+The choice of model depends on the trade-offs among cost, accuracy, and response time. For a balance of all three, start with Claude Opus 5.5. It suits even the most complex support scenarios, which require deep reasoning across long, multistep conversations.
 
-For customer support chat, Claude Opus 5.5 is well suited to balance intelligence, latency, and cost, including the most complex support scenarios that require deep reasoning across long, multistep conversations. However, for instances where you have a conversation flow with multiple prompts including RAG, tool use, or long-context prompts, Claude Haiku 5.5 might be more suitable to optimize for latency. [Effort](https://platform.claude.com/docs/en/build-with-claude/effort) is its main control for speed: `low` is the fastest level, suited to chat and short tool tasks.
+For faster replies, lower the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level. If retrieval-augmented generation (RAG), tool use, or long prompts still make replies too slow, try Claude Haiku 5.5. That model is fastest at `low` effort, which suits chat and short tool tasks.
 
 ### Build a strong prompt
 

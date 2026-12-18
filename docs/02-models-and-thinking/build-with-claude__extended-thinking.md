@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/extended-thin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "b1819eaafeb35d759d043ea613b37e730fc01e93ad33e1d1db71c9d38b1bb957"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "bb5d62db2b85993361f42160a7d02a6038ae0b04d9319f780f259212554b1eb8"
 ---
 
 # Extended thinking
@@ -370,13 +370,15 @@ Most thinking behavior is mode neutral and documented once on the [Thinking](htt
 You need to migrate off `type: "enabled"` if:
 
 * You use Claude Opus 4.6 or Claude Sonnet 4.6, where `budget_tokens` is deprecated.
-* You use a model numbered 4.7 or higher, where `type: "enabled"` returns a 400 error. Examples include Claude Opus 5.5, Claude Sonnet 5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Fable 5.1, and Claude Haiku 5.5.
+* You use a Claude 4.7 or later model, where `type: "enabled"` returns a 400 error.
 
-Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, Claude Opus 4.1, Claude Sonnet 4, and Claude Opus 4 support only extended thinking. On these models, `type: "adaptive"` [returns a 400 error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). Keep `budget_tokens` until you move to a model that supports adaptive thinking.
+To migrate a request:
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
+1. Set `thinking: {type: "adaptive"}` and remove `budget_tokens`.
+2. Set `output_config.effort` to control reasoning depth. The [default differs by model](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium), so [choose a level](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels) explicitly.
+3. Optional: Remove the `interleaved-thinking-2025-05-14` beta header. Adaptive thinking interleaves automatically.
 
-To migrate, remove `budget_tokens`, set `thinking: {type: "adaptive"}`, and control reasoning depth with `output_config: {effort: ...}` instead of a token budget.
+For example, this request uses a token budget:
 
 ```json
 {
@@ -389,7 +391,7 @@ To migrate, remove `budget_tokens`, set `thinking: {type: "adaptive"}`, and cont
 }
 ```
 
-becomes:
+The migrated request uses `high` effort, the default on Claude Sonnet 4.6:
 
 ```json
 {
@@ -404,15 +406,15 @@ becomes:
 }
 ```
 
-`effort: "high"` is the default on Claude Sonnet 4.6, so omitting it here produces identical behavior; it appears only to show where the depth control lives in adaptive mode. Claude Opus 5.5 and Claude Haiku 5.5 default to `"medium"`, and other models that support effort default to `"high"` (see [Effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#effort-levels)).
+After you migrate, expect these changes:
 
-Expect a behavioral difference, not only a syntax change. With a fixed budget, Claude thinks at the start of each assistant turn that you don’t prefill. With adaptive thinking, Claude determines whether and how much to think on each request. At lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) settings, it might skip thinking entirely on easy inputs.
+* **Claude might skip thinking.** With a fixed budget, Claude thinks at the start of each assistant turn that you don’t prefill. With adaptive thinking, it determines whether and how much to think on each request. At lower effort levels, it might skip thinking on easy inputs.
+* **The first request can miss the prompt cache.** Switching thinking modes [invalidates cache breakpoints](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
+* **A newer model can keep more thinking in context.** Claude Opus 4.5 and Claude 4.6 and later models [keep prior turns’ thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model) and bill them as input. Claude Sonnet 4.5, Claude Haiku 4.5, and earlier models strip them.
 
-You can also remove the `interleaved-thinking-2025-05-14` beta header after migrating because adaptive thinking interleaves automatically.
+If your model supports only extended thinking, `type: "adaptive"` [returns a 400 error](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-thinking-type-adaptive). This applies to Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and Claude Opus 4.1. To get adaptive thinking, [migrate to a more recent model](https://platform.claude.com/docs/en/about-claude/models/migration-guide). Until you do, keep `budget_tokens`.
 
-If you also change models, thinking block preservation can change. Claude Opus 4.5 and Claude 4.6 and later models keep prior turns’ thinking blocks in context and bill them as input. Claude Sonnet 4.5, Claude Haiku 4.5, and earlier models strip them. See [Thinking block preservation by model](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model).
-
-Switching modes is a thinking-configuration change, so the first request after the switch invalidates cache breakpoints, as described in [Prompt caching in manual mode](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching).
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](https://platform.claude.com/docs/en/about-claude/model-deprecations#deprecation-history) on the Model deprecations page. [Partner-operated platforms](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) set their own retirement schedules.
 
 For full guidance, see [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking), [Effort](https://platform.claude.com/docs/en/build-with-claude/effort), and [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 

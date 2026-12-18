@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-gui
 fetched_from: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "52834d37bd1aeddfb1dba8c77c6e6b6c6066edf67a8db14c0511afd2c04b0fe7"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "235547b4210f61031c07948e6da6ef62a6222bda149ab1643f2cc66668b57af3"
 ---
 
 # Claude Sonnet 5.5 migration guide
@@ -924,9 +924,9 @@ The example marks every tool in the list strict. A request can have at most 20 s
 
 ### Thinking blocks are tied to the model and the conversation
 
-Claude Sonnet 5.5 reads thinking blocks from Claude Sonnet 5, Claude Opus 4.8, Claude Haiku 4.5, and [earlier models](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#earlier-models). On the Claude API and Claude Models on Google Cloud (Google managed), it also reads them from Claude Haiku 5.5. It doesn’t read blocks from Claude Opus 5, Claude Opus 5.5, or any Claude Fable or Claude Mythos model.
+Claude Sonnet 5.5 reads thinking blocks from Claude Sonnet 5 or earlier, Claude Opus 4.8 or earlier, and Claude Haiku 5.5 or earlier.
 
-The API drops blocks the model can’t read. The request returns 200, and dropped blocks aren’t billed. See [Switch models and back](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models).
+In every other case, the API drops blocks that come from another model. The request succeeds, and dropped blocks aren’t billed, so keep sending the whole conversation when you [switch models and back](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking#switching-models).
 
 Keep conversations append-only, so that thinking blocks pass the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check). To change instructions or tools, see [Mid-conversation system messages and tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages).
 
@@ -944,9 +944,11 @@ Integrations that use the toolset need no change. To move to the toolset, replac
 
 If you send the `fine-grained-tool-streaming-2025-05-14` beta header, remove it when you move to the toolset. A request that sends it with a toolset entry returns a 400 error. Set `eager_input_streaming: true` on each user-defined tool that needs it instead.
 
-### The advisor tool accepts fewer advisors
+### The advisor tool accepts fewer advisors and encrypts advice
 
-With the [advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), a Claude Sonnet 5.5 executor needs one of these advisors: Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, Claude Mythos 5, Claude Mythos 5.1, or Claude Mythos 5.2. Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5, Claude Sonnet 4.6, and Claude Haiku 5.5 advisors return a 400 error. The advice comes back encrypted as an `advisor_redacted_result` block, so its text isn’t readable in the response. See [Model compatibility](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#model-compatibility).
+With the [advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool), a Claude Sonnet 5.5 executor accepts only the advisors that [Model compatibility](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#model-compatibility) lists for it. Any other advisor returns a 400 error, so change your advisor’s model if it isn’t listed.
+
+Every advisor that Claude Sonnet 5.5 accepts returns its advice in an encrypted `advisor_redacted_result` block, so the text isn’t readable in the response. To handle the block, see the advisor tool’s [result variants](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool#result-variants).
 
 ### Text between tool calls is returned in thinking blocks
 

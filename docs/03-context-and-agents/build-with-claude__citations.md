@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/citations"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/citations.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "f098994637c3eb693479a824d01ef6ef279eb03e1e8b944bcaa080b1f2fc5350"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "faa3008f1aba103535ce27ae02bd1648d56de94f5bccee707723a18a1595c017"
 ---
 
 # Citations
@@ -2511,7 +2511,7 @@ Citations are available on every model and eligible for zero data retention and 
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

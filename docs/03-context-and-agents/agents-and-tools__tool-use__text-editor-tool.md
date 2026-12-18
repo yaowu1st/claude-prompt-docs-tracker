@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "010f32f93e6947901a9200ff481ffaa3fca750e5b0e2ee65ebb977d02cb87f07"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "a7e4897f487260a50aceafb3118a47dbb1e7a472475fe8637a95e174b439c8d8"
 ---
 
 # Text editor tool
@@ -2563,7 +2563,7 @@ Text editor tool is available on every model and eligible for zero data retentio
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side tool run in your environment. | — |
 
 Applicable endpoints:

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "a907b0511184b8cf5b192f4a469e407db39f9a2b52262fd454bddbb7bfe65fdd"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "9f53d216691a12aff8b961400f35a3009d24ad4e7c4b3b5cc4ef1eee92ef06dd"
 ---
 
 # Fine-grained tool streaming
@@ -1062,7 +1062,7 @@ Fine-grained tool streaming is available on every model and eligible for zero da
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

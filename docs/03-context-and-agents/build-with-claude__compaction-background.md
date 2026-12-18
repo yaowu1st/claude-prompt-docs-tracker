@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-ba
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-background.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "9ba0d6e02a3f5234ce514f67479ac995892936d36587a0f1b24fb7568353ce48"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "9992c594aa96f43b7465504efc64068947bf8d7f61324577ae11b94a61357b9f"
 ---
 
 # Compaction in the background
@@ -67,7 +67,15 @@ The compaction request counts against your rate limits like any other request, a
 
 The following program is the loop from [Compact in a loop](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-in-a-loop) with the compaction request taken off the conversation’s path. The highlighted lines show where it differs from the loop, and the following list takes them in the order the program runs them.
 
-<CodeGroup exclude="shell, php">
+<CodeGroup exclude="shell:cURL, shell:CLI, php">
+  <CodeGroupItem language="cURL">
+    This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+  </CodeGroupItem>
+
   ```python Python
   from concurrent.futures import Future, ThreadPoolExecutor
 
@@ -78,7 +86,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   executor = ThreadPoolExecutor(max_workers=1)
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   QUESTIONS = [
@@ -130,7 +138,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
           pending = executor.submit(
               client.beta.messages.create,
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=history.copy(),
@@ -148,7 +156,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   const client = new Anthropic();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500;
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   const questions = [
@@ -203,7 +211,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       sent = history.length;
       pending = client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: [...history],
@@ -231,7 +239,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   AnthropicClient client = new();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const int CompactAtTokens = 2500;
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   string[] questions =
@@ -298,7 +306,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
           pending = client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = [.. history],
@@ -319,7 +327,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   client := anthropic.NewClient()
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
 
   questions := []string{
@@ -376,7 +384,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   		go func(messages []anthropic.BetaMessageParam, result chan<- *anthropic.BetaMessage) {
   			summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   				Model:     anthropic.ModelClaudeOpus5_5,
-  				MaxTokens: 4096,
+  				MaxTokens: 16000,
   				System:    system,
   				Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   				Messages:  messages,
@@ -407,7 +415,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  static final long COMPACT_AT_TOKENS = 2500;
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
   void swapIn(List<BetaMessageParam> history, BetaMessage summary, int sent) {
@@ -460,7 +468,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
               sent = history.size();
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(List.copyOf(history))
@@ -486,7 +494,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   client = Anthropic::Client.new
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   questions = [
@@ -534,7 +542,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       pending = Thread.new(history.dup) do |snapshot|
         client.beta.messages.create(
           model: Anthropic::Model::CLAUDE_OPUS_5_5,
-          max_tokens: 4096,
+          max_tokens: 16000,
           system_: SYSTEM,
           betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
           messages: snapshot,
@@ -578,7 +586,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       let client = Client::from_env()?;
 
       // Set this near your real input budget. It is low here so a short conversation compacts.
-      const COMPACT_AT_TOKENS: i64 = 2500;
+      const COMPACT_AT_TOKENS: i64 = 2000;
       const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
 
       let questions = [
@@ -616,7 +624,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
               sent = params.messages.len();
               let summary_params = params
                   .clone()
-                  .max_tokens(4096)
+                  .max_tokens(16_000)
                   .compaction(BetaCompactionConfig::summarize());
               let call = client.beta().messages().create(summary_params);
               pending = Some(tokio::spawn(call.send()));

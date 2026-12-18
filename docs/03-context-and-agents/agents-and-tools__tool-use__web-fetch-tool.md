@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-f
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "6b1f7af0eb6b584486fa402e85cbf28a717b71d32d393c99833965ae05721b25"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "ef6c0c3fa05ad7b3b0fe87bf014d63932453eed76664a203e2571be70db533cf"
 ---
 
 # Web fetch tool
@@ -1125,7 +1125,7 @@ Web fetch tool is available on every model and eligible for zero data retention.
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | `web_fetch_20260209` and later versions are not eligible for Legacy ZDR or EFS ZDR by default because they use dynamic filtering. To turn off dynamic filtering, set `"allowed_callers": ["direct"]` on the tool. Fetched web content returned in the API response. Website publishers might retain request data (such as fetched URLs and request metadata) according to their own policies. [Learn more](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools#zdr-and-allowed-callers) | — |
 
 Applicable endpoints:

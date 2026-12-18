@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-on
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "6390d10990c1349a10d7d4af946a028fddb16a14a66970e5ee82d28c7496542e"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "ae0062a21e2e52e59923f9ed3234c24d4374729f0eab687a478edc70a1413510"
 ---
 
 # Compaction on demand
@@ -44,13 +44,13 @@ From then on the block takes the place of the messages it summarizes. It goes fi
 
 ## Request a summary
 
-Send the `compact-2026-09-04` beta header on the request that asks for the summary and on every later request that carries the signed block. To check whether a model supports on-demand compaction, call the [Models API](https://platform.claude.com/docs/en/api/beta/models/list) with the beta header and read each model’s `capabilities.compaction`. You can’t combine `compaction` with `context_management` on one request.
+Send the conversation as it stands, with `"compaction": {"type": "summarize"}` and the `compact-2026-09-04` beta header. Every later request that carries the signed block needs the header too.
 
-Send the conversation as it stands with `"compaction": {"type": "summarize"}`. The API summarizes every message in the request once, generates no reply after it, and returns the block alone with `stop_reason` `"compaction"`. Send the same `system` prompt and `tools` that you use for the rest of the conversation. The summarizer reads them, and if you keep turns after the block on a model with [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), the thinking in those turns stays valid only if `system` and `tools` match. The conversation in this example has no `system` prompt or tools, so the request sends neither:
+Use the same system prompt and tools as in the rest of the conversation. The conversation in this example has neither:
 
 <CodeGroup>
   ```bash cURL
-  # max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
+  # max_tokens caps the whole call, including any thinking, so leave room for a long summary.
   curl https://api.anthropic.com/v1/messages \
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
@@ -58,7 +58,7 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
     -H "content-type: application/json" \
     -d '{
       "model": "claude-opus-5-5",
-      "max_tokens": 4096,
+      "max_tokens": 16000,
       "messages": [
         {"role": "user", "content": "I am building a recipe app. Help me name the main entities in the data model."},
         {"role": "assistant", "content": "Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds the quantity and unit for each ingredient in a recipe."},
@@ -71,8 +71,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
   ```bash CLI
   ant beta:messages create --beta compact-2026-09-04 <<'YAML'
   model: claude-opus-5-5
-  # max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-  max_tokens: 4096
+  # max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+  max_tokens: 16000
   messages:
     - role: user
       content: I am building a recipe app. Help me name the main entities in the data model.
@@ -104,8 +104,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 
   response = client.beta.messages.create(
       model="claude-opus-5-5",
-      # max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-      max_tokens=4096,
+      # max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+      max_tokens=16000,
       betas=["compact-2026-09-04"],
       messages=history,
       compaction={"type": "summarize"},
@@ -131,8 +131,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 
   const response = await client.beta.messages.create({
     model: "claude-opus-5-5",
-    // max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-    max_tokens: 4096,
+    // max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+    max_tokens: 16000,
     betas: ["compact-2026-09-04"],
     messages: history,
     compaction: { type: "summarize" }
@@ -163,8 +163,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
       Model = Model.ClaudeOpus5_5,
-      // max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-      MaxTokens = 4096,
+      // MaxTokens caps the whole call, including any thinking, so leave room for a long summary.
+      MaxTokens = 16000,
       Betas = [AnthropicBeta.Compact2026_09_04],
       Messages = history,
       Compaction = new BetaCompactionConfig(), // type defaults to "summarize"
@@ -186,8 +186,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 
   response, err := client.Beta.Messages.New(context.TODO(), anthropic.BetaMessageNewParams{
   	Model: anthropic.ModelClaudeOpus5_5,
-  	// max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-  	MaxTokens: 4096,
+  	// MaxTokens caps the whole call, including any thinking, so leave room for a long summary.
+  	MaxTokens: 16000,
   	Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   	Messages:  history,
   	Compaction: anthropic.BetaCompactionConfigUnionParam{
@@ -210,8 +210,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 
       var params = MessageCreateParams.builder()
           .model(Model.CLAUDE_OPUS_5_5)
-          // max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-          .maxTokens(4096)
+          // maxTokens caps the whole call, including any thinking, so leave room for a long summary.
+          .maxTokens(16000)
           .addBeta(AnthropicBeta.COMPACT_2026_09_04)
           .addUserMessage("I am building a recipe app. Help me name the main entities in the data model.")
           .addAssistantMessage("Start with Recipe, Ingredient, and Step. Add a RecipeIngredient entry that holds the quantity and unit for each ingredient in a recipe.")
@@ -246,8 +246,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 
   $response = $client->beta->messages->create(
       model: Model::CLAUDE_OPUS_5_5,
-      // max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-      maxTokens: 4096,
+      // maxTokens caps the whole call, including any thinking, so leave room for a long summary.
+      maxTokens: 16000,
       betas: [AnthropicBeta::COMPACT_2026_09_04],
       messages: $history,
       compaction: BetaCompactionConfig::with(), // type defaults to 'summarize'
@@ -273,8 +273,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 
   response = client.beta.messages.create(
     model: Anthropic::Model::CLAUDE_OPUS_5_5,
-    # max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-    max_tokens: 4096,
+    # max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+    max_tokens: 16000,
     betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
     messages: history,
     compaction: { type: "summarize" }
@@ -304,8 +304,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
       BetaMessageParam::user("Good. Now suggest field names for Recipe."),
   ];
 
-  // max_tokens caps the whole call, including any thinking, so allow several thousand tokens.
-  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, history, 4096)
+  // max_tokens caps the whole call, including any thinking, so leave room for a long summary.
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, history, 16_000)
       .add_beta(AnthropicBeta::Compact2026_09_04)
       .compaction(BetaCompactionConfig::summarize());
   let response = client.beta().messages().create(params).await?;
@@ -314,6 +314,8 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
   }
   ```
 </CodeGroup>
+
+The API summarizes every message in the request once. It returns the block alone, with no reply or thinking, and the stop reason is `"compaction"`:
 
 ```json Response
 {
@@ -337,11 +339,24 @@ Send the conversation as it stands with `"compaction": {"type": "summarize"}`. T
 }
 ```
 
-The summarization call uses the request’s model, `system`, `tools`, thinking settings, and `max_tokens`. The summarizer reads the tool definitions but never runs a tool, and the response carries no thinking. `max_tokens` caps the whole call, including any thinking the model does before it writes the summary, so allow several thousand tokens. [Count compaction usage](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#understanding-usage) shows how the call is billed.
-
-If the last `assistant` turn ends in a tool call with no result yet, the API rejects the request. Send that turn’s tool results first. Also leave out `stop_sequences`, structured-output `output_config.format`, and a `tool_choice` of type `any` or `tool`. They would do nothing on a summarization call, and the API rejects them. The conversation must still fit the model’s context window, so compact before you outgrow it, not after.
+The summarization call uses the request’s model, system prompt, tools, and thinking settings. It reads the tool definitions but never runs a tool. [Count compaction usage](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#understanding-usage) shows how the call is billed.
 
 When you stream the response, the block arrives whole. You get one `content_block_start` event carrying the complete block, then `content_block_stop`, with no `content_block_delta` events. `ping` events can arrive before or between them.
+
+### Leave room for the summary
+
+The request’s `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) caps the whole call, including any thinking before the summary. A call that reaches the limit [returns no summary](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#when-no-summary-comes-back). The example allows 16,000 tokens.
+
+### Check the request before you send it
+
+A compaction request has these requirements:
+
+* **Model:** The model must support on-demand compaction. To check, call the [Models API](https://platform.claude.com/docs/en/api/beta/models/list) with the beta header and read the model’s `capabilities.compaction` (csharp, go: `Capabilities.Compaction`).
+* **Conversation size:** The conversation must still fit the model’s context window, so compact before you outgrow it.
+* **System prompt and tools:** Match the rest of the conversation. On a model with [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), a mismatch invalidates the thinking in any turns that you keep.
+* **Tool calls:** If the last `assistant` turn ends in a tool call, send that turn’s tool results first. Otherwise, the API rejects the request.
+* **Context management:** Leave out `context_management` (java, php: `contextManagement`; csharp, go: `ContextManagement`). You can’t combine it with on-demand compaction on one request.
+* **Output controls:** Leave out `stop_sequences` (java, php: `stopSequences`; csharp, go: `StopSequences`), `output_config.format` (ruby: `output_config.format_`; java, php: `outputConfig.format`; csharp, go: `OutputConfig.Format`), and a `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) of type `any` or `tool`. They would do nothing on a summarization call, and the API rejects them.
 
 ## Continue from the summary
 
@@ -401,7 +416,7 @@ To compact a conversation that already starts with a block, send `compaction` ag
 
 ## Compact in a loop
 
-After each turn, the loop adds the last response’s input and output tokens, because the next request sends the reply too. When that total passes a limit and another turn is still to come, it sends a compaction request with the same model and `system` prompt, checks `stop_reason`, replaces its history with the returned message, and prints the turn it compacted before. The sample’s limit of 2,500 tokens is deliberately low, so that a short conversation compacts. Set yours near your real input budget.
+After each turn, the loop adds the last response’s input and output tokens, because the next request sends the reply too. When that total passes a limit and another turn is still to come, it sends a compaction request with the same model and system prompt. It then checks the stop reason, replaces its history with the returned message, and prints the turn it compacted before. The sample’s limit of 2,000 tokens is deliberately low, so that a short conversation compacts. Set yours near your real input budget.
 
 <CodeGroup exclude="shell:cURL, shell:CLI">
   <CodeGroupItem language="cURL">
@@ -418,7 +433,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   client = anthropic.Anthropic()
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   QUESTIONS = [
@@ -449,7 +464,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
       if conversation_tokens > COMPACT_AT_TOKENS and turn < len(QUESTIONS):
           summary = client.beta.messages.create(
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=history,
@@ -467,7 +482,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   const client = new Anthropic();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500;
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   const questions = [
@@ -499,7 +514,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
     if (conversationTokens > compactAtTokens && turn < questions.length) {
       const summary = await client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: history,
@@ -521,7 +536,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   AnthropicClient client = new();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const int CompactAtTokens = 2500;
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
 
   string[] questions =
@@ -561,7 +576,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
           var summary = await client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = history,
@@ -587,7 +602,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   client := anthropic.NewClient()
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
 
   questions := []string{
@@ -622,7 +637,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   	if conversationTokens > compactAtTokens && turn < len(questions) {
   		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   			Model:     anthropic.ModelClaudeOpus5_5,
-  			MaxTokens: 4096,
+  			MaxTokens: 16000,
   			System:    system,
   			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   			Messages:  history,
@@ -649,7 +664,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  static final long COMPACT_AT_TOKENS = 2500;
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
   void main() {
@@ -684,7 +699,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
           if (conversationTokens > COMPACT_AT_TOKENS && turn < questions.size()) {
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(history)
@@ -711,7 +726,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   $client = new Client();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const COMPACT_AT_TOKENS = 2500;
+  const COMPACT_AT_TOKENS = 2000;
   const SYSTEM = "You help design a recipe app's data model. Keep answers short.";
 
   $questions = [
@@ -743,7 +758,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
       if ($conversationTokens > COMPACT_AT_TOKENS && $turn < count($questions)) {
           $summary = $client->beta->messages->create(
               model: Model::CLAUDE_OPUS_5_5,
-              maxTokens: 4096,
+              maxTokens: 16000,
               system: SYSTEM,
               betas: [AnthropicBeta::COMPACT_2026_09_04],
               messages: $history,
@@ -761,7 +776,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   client = Anthropic::Client.new
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
 
   questions = [
@@ -792,7 +807,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
     if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.length
       summary = client.beta.messages.create(
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 4096,
+        max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
         messages: history,
@@ -820,7 +835,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
   let client = anthropic::Client::from_env()?;
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const COMPACT_AT_TOKENS: i64 = 2500;
+  const COMPACT_AT_TOKENS: i64 = 2000;
   const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
 
   let questions = [
@@ -847,7 +862,7 @@ After each turn, the loop adds the last response’s input and output tokens, be
       if conversation_tokens > COMPACT_AT_TOKENS && turn < questions.len() {
           let summary_params = params
               .clone()
-              .max_tokens(4096)
+              .max_tokens(16_000)
               .compaction(BetaCompactionConfig::summarize());
           let summary = client.beta().messages().create(summary_params).await?;
           if summary.stop_reason == Some(BetaStopReason::Compaction) {
@@ -861,9 +876,15 @@ After each turn, the loop adds the last response’s input and output tokens, be
 
 The check on `stop_reason` comes before the code looks for the block; [Handle a missing summary or an error](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#when-no-summary-comes-back) says why. The history is replaced, not appended to: the returned message replaces every message the request carried, under the rules in [Continue from the summary](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#continue-from-the-summary). When no summary comes back, the loop keeps its history and asks again after the next turn.
 
+### Compact with the tool runner
+
 The SDK [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) can send the compaction request for you. When you decide to compact, call `compact_before_next_turn()` (ruby: `compact_before_next_turn`; typescript, java, php: `compactBeforeNextTurn()`; csharp, go: `CompactBeforeNextTurn()`) on the runner. Once the current turn and its tool calls complete, the runner sends the compaction request and replaces its history with the returned message. Create the runner with the `compact-2026-09-04` beta, because the runner doesn’t add it.
 
-The runner builds the compaction request from its own parameters and leaves `context_management` out. It also leaves out `stop_sequences`, a `tool_choice` of type `any` or `tool`, and a structured-output `output_config.format`, which the API rejects on a compaction request. [Request a summary](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#request-a-summary) explains why. The runner sends them again on its later requests. SDK versions before Python 1.8.0, TypeScript 0.128.0, C# 12.50.0, Go 1.75.0, and Java 2.65.0 send them on the compaction request too. On those versions, a runner that sets any of these parameters gets a 400 error. The runner sends a [task budget](https://platform.claude.com/docs/en/build-with-claude/task-budgets) unchanged. If `output_config.task_budget` sets `remaining`, the compaction request returns a 400 error, so leave `remaining` unset (see [Limits and interactions with other features](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#how-it-fits-with-the-rest-of-the-api)). The runner can’t compact while its `context_management` has a compaction edit, so use one kind of compaction on a runner.
+The runner builds the compaction request from its own parameters:
+
+* **Context management:** It leaves out `context_management` (java, php: `contextManagement`; csharp, go: `ContextManagement`). It can’t compact while that field has a compaction edit, so use one kind of compaction on a runner.
+* **Output controls:** It leaves out the [output controls that the API rejects](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#check-the-request-before-you-send-it), then sends them again on later requests. If one of them causes a 400 error on the compaction request, upgrade to the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions).
+* **Task budget:** It sends a [task budget](https://platform.claude.com/docs/en/build-with-claude/task-budgets) unchanged. Leave `output_config.task_budget.remaining` (java, php: `outputConfig.taskBudget.remaining`; csharp, go: `OutputConfig.TaskBudget.Remaining`) unset, or the compaction request [returns a 400 error](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#how-it-fits-with-the-rest-of-the-api).
 
 ### When to compact
 

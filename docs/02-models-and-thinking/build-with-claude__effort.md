@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/effort"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/effort.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "80a522e09b44572167490e1e1b4b61966e2f6e3124e8d9e53034610eda24774c"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "4afb46a1717d80e0f92372858fb4d538da11979bc72e3995ca6191a340335aa4"
 ---
 
 # Effort
@@ -233,11 +233,7 @@ Set `output_config.effort` on the request. The following example runs one reques
 
 ## How effort works
 
-Most Claude models default to high effort, spending as many tokens as needed for excellent results; Claude Opus 5.5 and Claude Haiku 5.5 default to medium. You can raise the effort level to `max` for the absolute highest capability, or lower it to be more conservative with token usage, optimizing for speed and cost while accepting some reduction in capability.
-
-<Tip>
-  Setting `effort` to the model’s default (`"medium"` on Claude Opus 5.5 and Claude Haiku 5.5, `"high"` on other models) produces exactly the same behavior as omitting the `effort` parameter entirely.
-</Tip>
+Higher effort levels spend more tokens for more capability. Lower levels give up some capability for faster, cheaper responses.
 
 The effort parameter affects **all tokens** in the response, including:
 
@@ -249,21 +245,30 @@ Because effort applies to every output token, it works with or without thinking.
 
 ### Effort levels
 
+Use the following table as a general guide. Where the [recommended effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels) for your model differ, follow those.
+
 | Level | Description | Typical use case |
 | ----- | ----- | ----- |
-| `max` | Absolute maximum capability with no constraints on token spending. Available on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, and Claude Haiku 5.5. | Tasks requiring the deepest possible reasoning and most thorough analysis |
-| `xhigh` | Extended capability for long-horizon work. Available on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, and Claude Haiku 5.5. | Long-running agentic and coding tasks (over 30 minutes) with token budgets in the millions |
-| `high` | Spends as many tokens as the task needs for excellent results. The default on every model that supports effort except Claude Opus 5.5 and Claude Haiku 5.5. | Complex reasoning, difficult coding problems, agentic tasks |
-| `medium` | Balanced approach with moderate token savings. The default on Claude Opus 5.5 and Claude Haiku 5.5. | Agentic tasks that require a balance of speed, cost, and performance |
+| `max` | Absolute maximum capability with no constraints on token spending other than the output token limit. Available on [most models](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-support-max-and-xhigh). | Tasks requiring the deepest possible reasoning and most thorough analysis |
+| `xhigh` | Extended capability for long-horizon work. Available on [most models](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-support-max-and-xhigh). | Long-running agentic and coding tasks (over 30 minutes) with token budgets in the millions |
+| `high` | Spends as many tokens as the task needs for excellent results. | Complex reasoning, difficult coding problems, agentic tasks |
+| `medium` | Balanced approach with moderate token savings. | Agentic tasks that require a balance of speed, cost, and performance |
 | `low` | Most efficient. Significant token savings with some capability reduction. | Simpler tasks that need the best speed and lowest costs, such as subagents |
 
-Not every model that supports `max` supports `xhigh`.
+Effort is a behavioral signal, not a strict token budget. At lower levels, Claude still thinks on sufficiently difficult problems, but less than it would at higher levels.
 
-<Note>
-  Effort is a behavioral signal, not a strict token budget. At lower effort levels, Claude still thinks on sufficiently difficult problems, but thinks less than it would at higher effort levels for the same problem.
-</Note>
+#### Default effort level
 
-The per-model recommendations that follow override this table where they differ.
+The following models default to `medium`:
+
+* Claude Opus 5.5
+* Claude Haiku 5.5
+
+Every other [model that supports effort](https://platform.claude.com/docs/en/build-with-claude/effort#feature-availability) defaults to `high`. Setting the effort parameter to the model’s default produces exactly the same behavior as omitting it.
+
+#### Models that support `max` and `xhigh`
+
+Claude 4.7 and later models support both levels. The only other models that support `max` are Claude Mythos Preview, Claude Opus 4.6, and Claude Sonnet 4.6. They don’t support `xhigh`.
 
 ## Recommended effort levels
 
@@ -283,11 +288,11 @@ See also: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build
 
 **[Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)** — *For long-running agentic coding and knowledge work*
 
-Claude Opus 5.5 supports all five effort levels, and `medium` is the default. Claude Opus 5 and earlier Opus models default to `high`, so a request that omits `effort` runs one level lower on Claude Opus 5.5.
+Claude Opus 5.5 supports all five effort levels. **Start with `medium`, the default.** Test several levels on your own tasks rather than carrying settings over from an earlier model. Claude Opus 5 and earlier Opus models default to `high`, so a request that omits `effort` (csharp, go: `Effort`) runs one level lower on Claude Opus 5.5.
 
 Adaptive thinking is always on and can’t be turned off, so effort is the primary control for how much the model reasons and what a request costs. Requests that set `thinking: {"type": "disabled"}` return a 400 error at every effort level.
 
-Run an effort sweep on your own evals rather than carrying settings over from an earlier model. At `xhigh` or `max`, set a large `max_tokens`. It’s a hard limit on total output (thinking plus response text).
+At `xhigh` or `max`, set a large `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`). It’s a hard limit on total output (thinking plus response text).
 
 Claude Opus 5.5 also supports [changing effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) with a per-message `output_config`, which preserves the prompt cache.
 
@@ -299,7 +304,7 @@ Claude Sonnet 5.5 supports all five effort levels, and `high` is the default on 
 
 Start with `high` unless your workload is agentic or latency-sensitive. For agentic coding and multistep tool use, start with `medium` for well-specified tasks and move to `high` for harder or longer ones. For chat and other latency-sensitive work, start with `medium` or `low`. Use `xhigh` or `max` only where your evals show a quality gain.
 
-Set `max_tokens` with room for thinking and the reply. Thinking counts toward `max_tokens` even when the thinking content isn’t returned. For agentic coding, set `max_tokens` to 128,000, the model’s maximum, and stream the response (see [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)).
+Set `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) with room for thinking and the reply. Thinking counts toward that limit even when the thinking content isn’t returned. For agentic coding, set it to 128,000, the model’s maximum, and stream the response (see [Streaming messages](https://platform.claude.com/docs/en/build-with-claude/streaming)).
 
 To have the model respond without thinking first, send `thinking: {"type": "between_tools"}`, not `"disabled"`. It works at `low`, `medium`, and `high` effort. At `xhigh` or `max` it returns a 400 error, so use adaptive thinking, the default, at those levels. See [Running without up-front thinking](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#running-without-up-front-thinking).
 
@@ -309,9 +314,13 @@ See also: [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/buil
 
 **[Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview)** — *For high-volume, latency-sensitive tasks such as classification, extraction, and routing*
 
-Claude Haiku 5.5 supports all five effort levels, and `medium` is the default. Effort is the main control for how much the model thinks, and with it quality, latency, and cost. **Start with `medium`** for most work, including agentic coding. Use `low`, the cheapest and fastest level, for chat, short tool tasks, and simple, high-volume requests. In long agent prompts, the model is more likely to skip a search, stop early, or skip a check at `low`. Use `high` for knowledge work, longer agent tasks, and strict instruction following. Use `xhigh` or `max` only where your evals show a quality gain, and compare them with Claude Sonnet 5.5 on performance, cost, and speed. Thinking is on by default and counts toward `max_tokens`, so leave room for it.
+Claude Haiku 5.5 supports all five effort levels, and `medium` is the default. Effort is the main control for how much the model thinks, and with it quality, latency, and cost. **Start with `medium`** for most work, including agentic coding. For other work:
 
-To get less thinking, lower the effort level. You can also send `thinking: {"type": "disabled"}` at `high` effort or below. At `xhigh` or `max`, it returns a 400 error, so use adaptive thinking there: omit the `thinking` field or send `thinking: {"type": "adaptive"}`.
+* Use `low`, the cheapest and fastest level, for chat, short tool tasks, and simple, high-volume requests. In long agent prompts, the model is more likely to skip a search, stop early, or skip a check at `low`.
+* Use `high` for knowledge work, longer agent tasks, and strict instruction following.
+* Use `xhigh` or `max` only where your evals show a quality gain. At those levels, also compare performance, cost, and speed with Claude Sonnet 5.5.
+
+Thinking is on by default and counts toward `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`), so leave room for it. To get less thinking, lower the effort level. You can also send `thinking: {"type": "disabled"}` at `high` effort or below. At `xhigh` or `max`, it returns a 400 error, so use adaptive thinking there: omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`.
 
 On [supported platforms](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability), Claude Haiku 5.5 also lets you [change effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) with a per-message `output_config`, which preserves the prompt cache. With `thinking: {"type": "disabled"}`, effort can’t change mid-conversation: a per-message `output_config.effort` at a different level returns a 400 error. To vary effort for each turn, use adaptive thinking.
 
@@ -339,13 +348,11 @@ Claude Opus 5 supports all five effort levels. **Start with `high`, the default*
 
 Effort controls thinking volume, not visible response length: on Claude Opus 5, changing effort does not reliably shorten responses, so [prompt for length](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#response-length-and-verbosity) instead.
 
-The API default is `high`. Set `effort` explicitly to use a different level. The value you pass overrides the default.
-
-On Claude Opus 5, thinking cannot be disabled at `xhigh` or `max` effort: requests that set `thinking: {"type": "disabled"}` at those levels return a 400 error. See [Effort with thinking](https://platform.claude.com/docs/en/build-with-claude/effort#effort-with-thinking).
-
 When running Claude Opus 5 at `xhigh` or `max` effort, set a large `max_tokens` so the model has room to think and act across subagents and tool calls. Starting at 64k tokens and tuning from there is a reasonable default.
 
 On [supported platforms](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability), Claude Opus 5 also supports [changing effort mid-conversation](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) with a per-message `output_config`, which preserves the prompt cache.
+
+On Claude Opus 5, `thinking: {"type": "disabled"}` returns a 400 error at `xhigh` or `max` effort, or with a per-message effort change. To avoid the error, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`.
 
 See also: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)
 
@@ -442,11 +449,10 @@ The top-level `output_config.effort` applies to the whole request. To run a late
 
 ## Best practices
 
-1. **Set effort explicitly:** The API defaults to `high` (`medium` on Claude Opus 5.5 and Claude Haiku 5.5), but the right starting point depends on your model and workload.
-2. **Use low for speed-sensitive or simple tasks:** When latency matters or tasks are straightforward, low effort can significantly reduce response times and costs.
+1. **Set effort explicitly:** The [default differs by model](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium), and the [right starting point](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels) depends on your model and workload.
+2. **Match the level to the task:** Use `low` for simple or speed-sensitive tasks, where it can significantly reduce response times and costs. Agentic coding and complex reasoning benefit from higher levels.
 3. **Test your use case:** The impact of effort levels varies by task type. Evaluate performance on your specific use cases before deploying.
-4. **Consider dynamic effort:** Adjust effort based on task complexity. Simple queries might warrant low effort, whereas agentic coding and complex reasoning benefit from high effort. See the next item before varying it within one conversation.
-5. **Hold top-level effort constant within cached conversations:** Changing the top-level effort value between requests can invalidate all or part of the [prompt cache](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), so vary it across workloads rather than within a conversation that relies on cache hits. On models that support it, use a [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) change instead, which preserves the cache. See [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching).
+4. **Hold top-level effort constant within cached conversations:** Changing it between requests can [invalidate all or part of the prompt cache](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching). To vary the level and keep the cache, use [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) on a [model that supports it](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).
 
 ## Next steps
 
@@ -497,7 +503,7 @@ Effort is available on select models and eligible for zero data retention and HI
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

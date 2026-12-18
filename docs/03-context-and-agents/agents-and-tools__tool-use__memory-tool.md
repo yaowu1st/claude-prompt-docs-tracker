@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memor
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "1dcfa67b3f7beb93577671a319d381f2ef8f152470d42006845937d8656db082"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "9c3d25a60ff17e6ca6f89fd9fa4cd75fef455467cc6cb2eacb8f59916542c902"
 ---
 
 # Memory tool
@@ -1199,7 +1199,7 @@ Memory tool is available on every model and eligible for zero data retention and
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side memory storage where you control data retention. | — |
 
 Applicable endpoints:

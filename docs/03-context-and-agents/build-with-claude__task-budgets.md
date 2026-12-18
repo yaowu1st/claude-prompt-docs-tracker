@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/task-budgets"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/task-budgets.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "64853962e61e6ae1c690bf11ad36747f5c0c3421c45893400cbe06a45897a55a"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "e73774863c2a68f018208b582abafbfe03bd3e31e84813655957f8c68bbf2640"
 ---
 
 # Task budgets
@@ -512,7 +512,7 @@ For loops that resend the full uncompacted history on every request, omit `remai
 
 ## Changing the budget mid-conversation
 
-`task_budget` is a request-level setting. To change the budget partway through a task, for example to extend it when the user broadens the request, set a new `task_budget` in `output_config` on the next request. Keep the caching consequence in mind: the budget value participates in the rendered prompt, so a changed value does not match cache entries created under the old one (see [Feature support](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-support)).
+You can change the budget partway through a task, such as when the user asks for more work. On the next request, set a new `task_budget` (java, php: `taskBudget`; csharp, go: `TaskBudget`) in the top-level `output_config` (java, php: `outputConfig`; csharp, go: `OutputConfig`). The budget is part of the rendered prompt, so a changed value doesn’t match cache entries created under the old one (see [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)).
 
 ## Task budgets are advisory, not enforced
 
@@ -684,9 +684,9 @@ Run a representative sample of tasks **without** `task_budget` set and record th
   ```
 </CodeGroup>
 
-Run this across a representative set of tasks and record the distribution. Start with the p99 of your per-task token spend to understand how providing the model with a task budget might modify the model’s behavior, then test up or down as needed.
+Start with a budget at the 99th percentile of your per-task token spend. Check how Claude’s behavior changes, and then adjust the budget up or down.
 
-The minimum accepted `task_budget.total` is **20,000 tokens** on every model that supports task budgets (see [Feature support](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-support)). Smaller values return a 400 error.
+The minimum accepted `task_budget.total` (java, php: `taskBudget.total`; csharp, go: `TaskBudget.Total`) is **20,000 tokens** on every [supported model](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-availability). Smaller values return a 400 error.
 
 ## Interaction with other parameters
 
@@ -697,26 +697,9 @@ The minimum accepted `task_budget.total` is **20,000 tokens** on every model tha
 
 ## Feature support
 
-| Model | Support |
-| ----- | ----- |
-| Claude Fable 5.2 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Mythos 5.2 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Fable 5.1 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Mythos 5.1 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 5.5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Fable 5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Mythos 5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Sonnet 5.5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Sonnet 5 | Not supported |
-| Claude Haiku 5.5 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 4.8 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 4.7 | Beta (set `task-budgets-2026-03-13` header) |
-| Claude Opus 4.6 | Not supported |
-| Claude Sonnet 4.6 | Not supported |
-| Claude Haiku 4.5 | Not supported |
+Use task budgets through the Messages API with a [supported model](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-availability) and the `task-budgets-2026-03-13` [beta header](https://platform.claude.com/docs/en/api/beta-headers).
 
-Task budgets are not supported on [Claude Code](https://code.claude.com/docs/en/overview) or Cowork surfaces. Use task budgets directly through the Messages API on a [supported model](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-support).
+Task budgets aren’t available in [Claude Code](https://code.claude.com/docs/en/overview), [Cowork](https://claude.com/docs/cowork/overview), or [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview). To cap spend in Managed Agents, use [session budgets](https://platform.claude.com/docs/en/managed-agents/budgets).
 
 ## Next steps
 

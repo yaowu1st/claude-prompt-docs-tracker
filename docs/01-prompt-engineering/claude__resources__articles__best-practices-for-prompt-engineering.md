@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "b982335d09a13001ad5f8cf051e9e999e272c3914055554c909c7ab8e3ef653f"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "37f9610dc3d5c12f8f04c3e04b1de586721040438684708c4f5d13cfa8e2460f"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -443,6 +443,14 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 18, 2026
+
+### Seven security projects for defenders to start now
+
+Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.
+
+Claude Enterprise
+Article
 Dec 17, 2026
 
 ### How to evaluate new models: four best practices from six teams
@@ -481,11 +489,3 @@ Dec 14, 2026
 Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
 
 Claude Platform
-Article
-Dec 11, 2026
-
-### Giving defenders the advantage in the AI transition
-
-Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
-
-Claude Enterprise

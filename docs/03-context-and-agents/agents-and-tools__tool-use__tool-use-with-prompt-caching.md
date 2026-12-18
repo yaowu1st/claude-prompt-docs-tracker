@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "3ecbfbf494e97f0702e9b149e559354711c6799217706396b10a9c884a8eea6c"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "67a51644321f7394cc18c34e0fd1c15128c4974deea92de91d11ceb5b41c082d"
 ---
 
 # Tool use with prompt caching
@@ -77,6 +77,12 @@ The cache follows a prefix hierarchy (`tools` → `system` → `messages`), so a
 <Note>
   If you need to vary `tool_choice` mid-conversation, consider placing cache breakpoints before the variation point.
 </Note>
+
+### Changes that can also cause a 400 error
+
+On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), editing the tools, the system prompt, or an earlier message also invalidates the thinking blocks after the edit. For example, if you modify a tool definition or add the web search tool, a request that sends those blocks back can get a 400 error. To avoid the error, [change tools or instructions by appending a message](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions).
+
+Changing `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) or the effort level [leaves thinking blocks valid](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#what-doesnt-count), even when it invalidates the cache.
 
 ## Server tool results are cached automatically
 

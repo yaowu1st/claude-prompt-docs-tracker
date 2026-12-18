@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnos
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "675c4ce198a928dbf36087345976140498604c8ffffefdbb85a6e25937ceaeb3"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "822ce468865ef9a6531e6ff45156c1a70f6724939087ab0db8a64181bb472ea9"
 ---
 
 # Cache diagnostics
@@ -1205,7 +1205,7 @@ Cache diagnostics are available on every model.
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (qualified; excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (qualified; restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Your prompts and Claude’s outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request. [Learn more](https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics#data-retention) | — |
 
 Applicable endpoints:

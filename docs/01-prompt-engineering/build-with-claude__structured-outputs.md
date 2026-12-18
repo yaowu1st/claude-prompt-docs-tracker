@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/structured-ou
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "a23abe75358fe22866a621989bd66393d086efe3bbba3d866930447858c5aba6"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "d3e5ea5a240f5c6c6258af3d3220783ce3c880f869e58a9f9a401b08df377555"
 ---
 
 # Structured outputs
@@ -1014,7 +1014,6 @@ To use a JSON schema from a file, an OpenAPI spec, or code that builds it at run
 
     if (response.Content.Select(block => block.Value).OfType<TextBlock>().FirstOrDefault() is { } textBlock)
     {
-        // JSON is guaranteed to match the schema
         var contact = JsonSerializer.Deserialize<JsonElement>(textBlock.Text);
         Console.WriteLine(contact);
     }
@@ -3251,7 +3250,8 @@ If the response is cut off because it reached the `max_tokens` limit:
 
 * The response has `stop_reason: "max_tokens"`.
 * The output might be incomplete and not match your schema.
-* Retry with a higher `max_tokens` value to get the complete structured output.
+
+Retry with a higher `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) value to get the complete structured output. Leave room for both thinking and the JSON: thinking tokens count toward that limit, and [thinking is on by default for many models](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking).
 
 **Enum value casing**
 
@@ -3352,14 +3352,14 @@ Structured outputs are available on every model and eligible for HIPAA readiness
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (qualified; excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (qualified; restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Your prompts and Claude’s outputs are not stored. Only the JSON schema is cached, for up to 24 hours since last use. This also covers strict tool use (`strict: true` on tools), which uses the same grammar pipeline. [Learn more](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#data-retention) | PHI must not be included in JSON schema definitions; see PHI handling guidelines. [Learn more](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#phi-handling-guidelines) |
 
 Applicable endpoints:
 
 * `/v1/messages`
 
-Prompts and responses are processed with ZDR when using structured outputs. However, the JSON schema itself is temporarily cached for up to 24 hours since last use for optimization purposes. No prompt or response data is retained beyond the API response.
+Prompts and responses are processed with ZDR when using structured outputs. They are not retained beyond the API response unless a model’s own [data retention requirements](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements) apply, or where needed to comply with law or combat misuse. The JSON schema itself is temporarily cached for up to 24 hours since last use for optimization purposes.
 
 Structured outputs are HIPAA eligible, but **PHI must not be included in JSON schema definitions**. The API compiles JSON schemas into grammars that are cached separately from message content, and these cached schemas do not receive the same PHI protections as prompts and responses. Do not include PHI in schema property names, `enum` values, `const` values, or `pattern` regular expressions. PHI should only appear in message content (prompts and responses), where it is protected under HIPAA safeguards.
 

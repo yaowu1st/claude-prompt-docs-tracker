@@ -4,23 +4,15 @@ source_url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-gu
 fetched_from: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-13T08:25:22Z"
-content_sha256: "4819a3f1edcb3b00a7b28dafaec35a8f05a3ab7e3ab010159e83ee13aa4caa2b"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "6f9ed81674749010bdfd7386cfa921554674d6ac5f3de49bf73ccb5b7778fc83"
 ---
 
 # Increase output consistency
 
 > Make Claude's outputs more consistent by specifying exact formats, prefilling responses, constraining with examples, and grounding answers in retrieval.
 
-<Tip>
-  **For guaranteed JSON schema conformance**
-
-  If you need Claude to always output valid JSON that conforms to a specific schema, use [Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead of the prompt engineering techniques below. Structured outputs provide guaranteed schema compliance and are specifically designed for this use case.
-
-  The techniques below are useful for general output consistency or when you need flexibility beyond strict JSON schemas.
-</Tip>
-
-Here’s how to make Claude’s responses more consistent:
+Use these prompting techniques to make Claude’s responses more consistent. For JSON that follows a schema, use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) instead, unless you need more flexibility than a schema allows.
 
 ## Specify the output format you want
 

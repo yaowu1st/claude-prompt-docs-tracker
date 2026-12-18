@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/token-countin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/token-counting.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "c811283a1bfe9b036e703287839bb7137b5927b6cbd039356276f6657cfe5c04"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "d28a0993eab0a4dfe406c6441e1b20175929f16b4ccb73de3d13f91cc62072f9"
 ---
 
 # Token counting
@@ -1630,7 +1630,7 @@ Token counting is available on select models and eligible for zero data retentio
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Count tokens before sending requests. | — |
 
 Applicable endpoints:

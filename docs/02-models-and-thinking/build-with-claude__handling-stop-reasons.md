@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/handling-stop
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "5d14a1a41b098a6b2eba1b995993f048ff90c1efc4203855571488fb9615abbb"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "1f1548a852b576b81dceaf96a462b3e34679de927b7719c742005b71e68a48e9"
 ---
 
 # Stop reasons and fallback
@@ -2164,9 +2164,9 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
 On a refusal, the [`stop_details`](https://platform.claude.com/docs/en/api/messages/create#message.stop_details) object identifies the policy category that triggered it. The categories and the full refusal response shape are covered in [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response). `stop_details` is `null` for all stop reasons other than `refusal`.
 
-You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5. [Refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) shows how to set up that retry, server-side or in your client. Claude Haiku 5.5 has no server-side fallback, so set up its retry with [client-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback). If you build the retry yourself from any of these models except Claude Haiku 5.5, [Fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) covers how to avoid paying the prompt-cache cost twice.
+You can usually get a response by retrying the refused request on another Claude model. For a `reasoning_extraction` refusal, change the prompt to [keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) instead.
 
-A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) says.
+To set up the retry, [pick a fallback approach](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#picking-a-fallback-approach) that your platform and model support. If you build the retry yourself, [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit) can save you from paying the prompt-cache cost twice. See [where fallback credit works](https://platform.claude.com/docs/en/build-with-claude/fallback-credit#where-it-works).
 
 ### model\_context\_window\_exceeded
 

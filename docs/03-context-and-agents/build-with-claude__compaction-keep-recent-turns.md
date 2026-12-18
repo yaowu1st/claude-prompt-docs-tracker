@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-ke
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-keep-recent-turns.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "6987dd3f0d28746ee17a7b0a1eeb388cb4703519c30f06ae36f9360485017ef0"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "bb186c69f7120e1580ff9deb021bcbf6af5d96930bc2f82576a805c83b4773e3"
 ---
 
 # Compaction that keeps recent turns
@@ -33,7 +33,7 @@ In the following example, the history holds two turns, and the cut keeps the sec
 ```json
 {
   "model": "claude-opus-5-5",
-  "max_tokens": 4096,
+  "max_tokens": 16000,
   "messages": [
     {
       "role": "user",
@@ -52,14 +52,22 @@ The next request sends the returned block first, then the kept turn exactly as i
 
 The following program is the loop from [Compact in a loop](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand#compact-in-a-loop), changed to keep the last two turns. The highlighted lines show where it differs from the loop.
 
-<CodeGroup exclude="shell">
+<CodeGroup exclude="shell:cURL, shell:CLI">
+  <CodeGroupItem language="cURL">
+    This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+  </CodeGroupItem>
+
   ```python Python
   from anthropic.types.beta import BetaMessageParam
 
   client = anthropic.Anthropic()
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
   KEEP_TURNS = 2
 
@@ -95,7 +103,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
           older, recent = history[:split], history[split:]
           summary = client.beta.messages.create(
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=older,
@@ -110,7 +118,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   const client = new Anthropic();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500;
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
   const keepTurns = 2;
 
@@ -146,7 +154,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       const recent = history.slice(-2 * keepTurns);
       const summary = await client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: older,
@@ -168,7 +176,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   AnthropicClient client = new();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const int CompactAtTokens = 2500;
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
   const int KeepTurns = 2;
 
@@ -212,7 +220,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
           var summary = await client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = older,
@@ -239,7 +247,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   client := anthropic.NewClient()
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
   const keepTurns = 2
 
@@ -278,7 +286,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   		older, recent := history[:split], history[split:]
   		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   			Model:     anthropic.ModelClaudeOpus5_5,
-  			MaxTokens: 4096,
+  			MaxTokens: 16000,
   			System:    system,
   			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   			Messages:  older,
@@ -305,7 +313,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  static final long COMPACT_AT_TOKENS = 2500;
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
   static final int KEEP_TURNS = 2;
 
@@ -343,7 +351,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
               var older = history.subList(0, history.size() - 2 * KEEP_TURNS);
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(older)
@@ -370,7 +378,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   $client = new Client();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const COMPACT_AT_TOKENS = 2500;
+  const COMPACT_AT_TOKENS = 2000;
   const SYSTEM = "You help design a recipe app's data model. Keep answers short.";
   const KEEP_TURNS = 2;
 
@@ -406,7 +414,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
           $recent = array_slice($history, -2 * KEEP_TURNS);
           $summary = $client->beta->messages->create(
               model: Model::CLAUDE_OPUS_5_5,
-              maxTokens: 4096,
+              maxTokens: 16000,
               system: SYSTEM,
               betas: [AnthropicBeta::COMPACT_2026_09_04],
               messages: $older,
@@ -424,7 +432,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
   client = Anthropic::Client.new
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
   KEEP_TURNS = 2
 
@@ -458,7 +466,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       older, recent = history[...-2 * KEEP_TURNS], history.last(2 * KEEP_TURNS)
       summary = client.beta.messages.create(
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 4096,
+        max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
         messages: older,
@@ -491,7 +499,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
       let client = Client::from_env()?;
 
       // Set this near your real input budget. It is low here so a short conversation compacts.
-      const COMPACT_AT_TOKENS: i64 = 2500;
+      const COMPACT_AT_TOKENS: i64 = 2000;
       const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
       const KEEP_TURNS: usize = 2;
 
@@ -527,7 +535,7 @@ The following program is the loop from [Compact in a loop](https://platform.clau
               let older = params.messages[..split].to_vec();
               let summary_params = params
                   .clone()
-                  .max_tokens(4096)
+                  .max_tokens(16_000)
                   .messages(older)
                   .compaction(BetaCompactionConfig::summarize());
               let summary = client.beta().messages().create(summary_params).await?;
@@ -551,7 +559,7 @@ The `stop_reason` check and every request after the swap are unchanged from the 
 
 ## Keep thinking valid in the kept turns
 
-If you send thinking blocks back on a model with [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), the thinking in the kept turns stays valid only while the [conditions for kept thinking](https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) hold, and one of them limits where the cut can fall.
+This section applies if you send thinking blocks back on a model with [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking). The thinking in the kept turns stays valid only while the [conditions for kept thinking](https://platform.claude.com/docs/en/build-with-claude/compaction-thinking-blocks#conditions-for-kept-thinking-to-stay-valid) hold. One of them limits where the cut can fall.
 
 The program’s cut, between a reply and the next `user` message, meets that condition. So does a cut at the end of a request you already made: compact exactly that request’s `messages`, and keep everything your history has gained since.
 

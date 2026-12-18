@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "42b6edd21fc0e275cf72bf29644b453fc1f18532f3d64381b6a80fe37018c020"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "fdb90868fb77a52873417e73d94b7795a1b2e9bdec2f7784389a3948d007991d"
 ---
 
 # Async tools
@@ -81,7 +81,7 @@ On the Claude API, to check a model in code before you send a request, read its 
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Without a message thread, async tools add no storage of their own. On a message thread, which isn’t ZDR eligible, the thread’s own retention applies to the whole conversation, running calls included. | — |
 
 Applicable endpoints:

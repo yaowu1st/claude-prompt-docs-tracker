@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/search-result
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/search-results.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "861a96ac24ed5ea5b341045990f14c0e5518e1428e0d661cfd7f79ada1a2facd"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "51efb0a2c1e3f6386a3672e7727c639840ef924ba6cfdc88b7cbb1e31dc378ed"
 ---
 
 # Search results
@@ -2393,7 +2393,7 @@ Search results are available on every model and eligible for zero data retention
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

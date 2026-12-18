@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/paral
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "30c6888c7f4aa9fb3ad6052dcd67330a095c6b83b65be95048e18834840cd56e"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "d517f7b0674488b6100fe1fb105d30f82bf2de1b38401dadcbd6fe7472b0f219"
 ---
 
 # Parallel tool use
@@ -1263,7 +1263,9 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
 
 ### Exactly one tool call
 
-When the `tool_choice` type is `any` or `tool`, setting `disable_parallel_tool_use: true` means Claude calls exactly one tool. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5 don’t support these `tool_choice` types (see [Forcing tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use)). The following example uses `any`. The same field works with `tool`:
+When the `tool_choice` type is `any` or `tool`, setting `disable_parallel_tool_use` (java, php: `disableParallelToolUse`; csharp, go: `DisableParallelToolUse`) to `true` means Claude calls exactly one tool. [Models without forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use) return a 400 error for these types. On those models, allow [at most one tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use#at-most-one-tool-call) instead.
+
+The following example uses `any` on Claude Opus 5, which supports forced tool use:
 
 <CodeGroup>
   ```bash cURL

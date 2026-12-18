@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/compu
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "c8c68e58b648c77c65af7223ddd3d08348f6f0e15b5242709b72bb88c45b4e65"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "5f8a69bfc5c91496c60089e701a01f8736bf542157feacc319f6c3059b24930a"
 ---
 
 # Computer use tool
@@ -1938,21 +1938,34 @@ When you choose a display resolution and return screenshots:
 
 ### Manage screenshot history
 
-Long agent loops accumulate screenshots quickly (roughly 1,000–1,800 input tokens each). The API’s [request limits](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits) also apply.
+Each screenshot adds roughly 1,000–1,800 input tokens. In a long agent loop, shorten the history before it reaches the API’s [limits on image count and request size](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits):
 
-Once a single request carries more than 20 images, every image in it is held to a stricter per-side limit. A loop that keeps its screenshot history can reach that count. Either resize each screenshot to stay under that limit, or prune older screenshots to keep 20 or fewer in the request.
+* **On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes):** Use [on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand), which is in beta. Avoid pruning (removing older screenshots), which [invalidates later thinking](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-with-preserved-thinking).
+* **On other models:** [Prune older screenshots](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking).
 
-To keep [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) effective while bounding context:
+[Tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) saves tokens without invalidating thinking, but cleared screenshots still count toward those limits.
 
-* Place one `cache_control` breakpoint after the system prompt and tool definitions, and up to three more on the last `tool_result` block of each of the most recent turns, advancing them each turn. Within a [batch action](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#batch-actions), markers on several blocks act as a single breakpoint, but each still counts toward the limit of four, so use at most one in any turn.
+A request with more than 20 images also has a [stricter limit on each image’s width and height](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits). Screenshots of 1920x1080 or smaller fit it. If yours exceed the limit, resize them before you first send them.
 
-* Prune old screenshots in *batches*, not one each turn. Dropping a screenshot every turn changes the prefix every turn and invalidates the cache. A reasonable default is to keep the last three screenshots and prune every 25 turns, so the prefix stays byte-identical between prune events; if your screenshots exceed the stricter limit, choose an interval that keeps each request at 20 or fewer images.
+To keep [prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) effective, put one `cache_control` breakpoint after the system prompt and tool definitions. Put up to three more on the most recent turns, one on each turn’s last `tool_result` block, and advance them every turn. Several breakpoints in a [batch action](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#batch-actions) act as one, but each counts toward the limit of four.
 
-* Avoid client-side pruning on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1. The same goes for Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. On these models, removing an earlier screenshot from a request [invalidates every later thinking block already in the history](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation) of that and every later request.
+#### Prune older screenshots
 
-  * **Instead:** Resize screenshots to stay under the stricter limit. [Tool result clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#tool-result-clearing) saves tokens, but cleared screenshots still count toward [request limits](https://platform.claude.com/docs/en/build-with-claude/vision#request-limits), so use [on-demand compaction](https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand) before a loop reaches them.
-  * **If you must prune:** Keep [`prefix_mismatch_behavior: "drop_block"`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) set from then on. After each prune, the API drops the invalidated thinking blocks, on that request and every later one. So Claude continues without the thinking that it produced after the pruned screenshot.
-  * **If you must prune on Claude Sonnet 5.5 or Claude Haiku 5.5:** `prefix_mismatch_behavior` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, keep the history append-only or strip every `thinking` and `redacted_thinking` block after the pruned screenshot.
+Remove several screenshots at a time, because removing one every turn invalidates the cache every turn. A reasonable default is to keep the last three screenshots and prune every 25 turns. If your screenshots exceed the stricter limit on width and height, prune often enough to stay at 20 or fewer images.
+
+If you must prune on a model with preserved thinking, also [drop the thinking that pruning invalidates](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-with-preserved-thinking).
+
+#### Drop thinking that pruning invalidates
+
+On a model with preserved thinking, removing a screenshot [invalidates every later thinking block already in the history](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation). A request that includes those blocks can get a 400 error. If you can’t use compaction, [prune several screenshots at a time](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#pruning-without-preserved-thinking) and drop the invalid blocks. Claude continues without that reasoning, which [can cost more output tokens](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation#drop-block-cost).
+
+To have the API drop them, do the following on the first pruned request and every later one:
+
+1. Send the `thinking-binding-controls-2026-08-01` beta header.
+2. Set `thinking.type` to `"adaptive"`.
+3. Set [`thinking.block_binding.prefix_mismatch_behavior`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#preserved-thinking-controls) to `"drop_block"`.
+
+The `"drop_block"` setting doesn’t work with a `thinking.type` of `"disabled"` or `"between_tools"`. If you use one of those on a [model that accepts it](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), remove every `thinking` and `redacted_thinking` block after the earliest pruned screenshot instead.
 
 ### Diagnose click issues
 
@@ -2268,11 +2281,11 @@ If clicks miss their targets, the cause is usually one of the following:
 
 ## Migrate from `computer_20251124`
 
-A `computer_20251124` integration works without changes on the models listed for that version under [Earlier tool versions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Upgrade the integration before you move it to a model that doesn’t accept `computer_20251124`, such as Claude Opus 5.5 on the Claude API.
+A `computer_20251124` or `computer_20250124` integration works without changes on the models listed for its version under [Earlier tool versions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#earlier-tool-versions). Upgrade it before you move to a model, such as Claude Opus 5.5 on the Claude API, that accepts the `computer_toolset_20260801` toolset but not your version.
 
-To upgrade, make the following changes together:
+To upgrade from either version, make the following changes together:
 
-1. **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` from your requests. With the SDK, remove `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) and call the Messages API through the standard client rather than the beta namespace.
+1. **Remove the beta header.** Drop `anthropic-beta: computer-use-2025-11-24` or `anthropic-beta: computer-use-2025-01-24` from your requests. With the SDK, remove `betas` (csharp, go: `Betas`; java: `.addBeta()`; rust: `.add_beta()`) and call the Messages API through the standard client rather than the beta namespace.
 2. **Change the `tools` entry.** Set `type` to `computer_toolset_20260801` and delete `name`, `display_width_px`, `display_height_px`, `display_number`, and `enable_zoom`. The toolset rejects each of these fields.
 3. **Choose whether to keep zoom enabled.** Zoom is enabled by default on the toolset, whereas `enable_zoom` defaults to `false`. If your environment doesn’t implement zoom, add `"configs": {"zoom": {"enabled": false}}` to keep the previous behavior; otherwise implement it (see [Available actions](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#available-actions)).
 4. **Handle every block in a turn.** Update your agent loop to iterate over every `tool_use` block in a response rather than reading only the first, and to dispatch on the block’s `name` together with `toolset_name` instead of on `input.action`. Member inputs no longer contain an `action` field; the remaining fields are unchanged.
@@ -2453,7 +2466,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side tool where screenshots and files are captured and stored in your environment, not by Anthropic. [Learn more](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool#data-retention) | — |
 
 Applicable endpoints:

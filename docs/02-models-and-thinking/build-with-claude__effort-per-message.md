@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-me
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "08e3470de8d1e2c4a0d6417908549b340e85c173a5f84114527bc6a8d9dfd1af"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "f2186b61dd73eb354b93c896512c8d959947c443ff7c0a68439861ed0e9021ad"
 ---
 
 # Per-message effort
@@ -339,26 +339,35 @@ The following example keeps the top-level value at `high` and drops to `low` for
   ```
 </CodeGroup>
 
-The message’s position decides when the new level starts:
+With the Amazon Bedrock InvokeModel API, send the beta in the `anthropic_beta` array of the request body instead of the header. [Availability](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability) lists that API’s supported models under Amazon Bedrock (`bedrock-runtime`).
 
-* Directly after a `user` turn with new input: Claude’s reply to that turn uses the new level.
-* In any other position, such as between an `assistant` turn and the next `user` turn as in the preceding example: the new level starts at the next `user` turn with new input.
+### Where to put the message
 
-A `user` turn that holds only `tool_result` blocks doesn’t count as new input.
+Put the `system` message after everything you’ve already sent, and keep it in place on later requests. On models with [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), inserting it earlier, moving it, or removing it invalidates the thinking blocks after it. For how the API handles those blocks, see [Set `prefix_mismatch_behavior`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#mismatch-behavior).
 
-The new level stays in effect until a later message changes it.
+If the message sits next to a `system` message that has content, both must follow the [placement rules for mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations).
 
-Put the message after everything you’ve already sent, and keep it in place on later requests. Don’t insert it before turns you’ve already sent, and don’t move or remove it later. On models with [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), any of those changes invalidates the thinking blocks in the `assistant` turns after the message. For what happens next, see [Set `prefix_mismatch_behavior`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#mismatch-behavior).
+### When the new level starts
 
-If it sits next to a `system` message that has content, both messages must follow the [placement rules for mid-conversation system messages](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#limitations).
+The new level starts at a `user` turn with new input and stays in effect until a later message changes it. A turn that holds only `tool_result` blocks doesn’t count as new input.
 
-With the Amazon Bedrock InvokeModel API, send the beta in the `anthropic_beta` array of the request body instead of the header. For the models that support per-message effort there, see [Mid-conversation system messages on Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy#mid-conversation-system-messages-on-bedrock).
+The `system` message’s position determines the starting turn:
+
+* **Directly after a `user` turn with new input:** Claude’s reply to that turn uses the new level.
+* **Anywhere else, such as after an `assistant` turn:** The level starts at the next `user` turn with new input.
 
 ## Errors
 
-* Without the beta header, a per-message `output_config` returns a 400 error: `messages.N.output_config: Extra inputs are not permitted`, where `N` is the index of the `system` message in `messages`.
-* With the beta header, models without per-message effort, such as Claude Fable 5, return a 400 error: `output_config.effort requires a model that supports per-turn effort; this model does not`. On Amazon Bedrock, those models and Claude Opus 5 return `Extra inputs are not permitted` instead.
-* On Claude Sonnet 5.5 with `thinking: {"type": "between_tools"}`, and on Claude Haiku 5.5 with `thinking: {"type": "disabled"}`, you can’t change the effort level mid-conversation. There, a per-message `output_config.effort` with a new level returns a 400 error. To vary effort for each turn, use adaptive thinking.
+A per-message effort change can return a 400 error for the following reasons:
+
+* **The beta header is missing.** The error is `messages.N.output_config: Extra inputs are not permitted`, where `N` is the index of the `system` message in `messages`.
+
+* **The model doesn’t [support per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).** Models without it, such as Claude Fable 5, return `output_config.effort requires a model that supports per-turn effort; this model does not`. On Amazon Bedrock, those models and Claude Opus 5 return `Extra inputs are not permitted` instead.
+
+* **[Thinking is off](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off).** The error says that [effort cannot change when thinking is disabled](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-effort-cannot-change). To vary effort, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`. The error applies to the following models:
+
+  * Claude Opus 5 and Claude Haiku 5.5, with `thinking: {"type": "disabled"}`
+  * Claude Sonnet 5.5, with `thinking: {"type": "between_tools"}`
 
 ## Per-message or top-level effort
 

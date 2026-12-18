@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/model-deprecations
 fetched_from: "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "0064d027c7941c7219b03da438ee105cf81c7d4365fcec4db94c15b948c754b0"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "e9a41d5cf32f9554816663275ccd892546eba701b71bc6fdf979980c705af90a"
 ---
 
 # Model deprecations
@@ -118,7 +118,7 @@ This retirement includes `claude-opus-4-5`, the same model’s ID without a date
 
 To migrate, see [Migrating from Claude Opus 4.5 or earlier](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide#migrating-from-claude-opus-45) in the Claude Opus 5.5 migration guide.
 
-If you use a platform other than the Claude API, see [Overview](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) for which dates apply. For what to change, see [Migrating to replacements](https://platform.claude.com/docs/en/about-claude/model-deprecations#migrating-to-replacements).
+If you use a platform other than the Claude API, see [which retirement dates apply](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview).
 
 ### 2026-09-30: Claude Sonnet 4.5 model
 
@@ -136,7 +136,7 @@ This retirement includes `claude-sonnet-4-5`, the same model’s ID without a da
 
 To migrate, see [Migrating from Claude Sonnet 4.5 or earlier](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide#migrating-from-sonnet-45) in the Claude Sonnet 5.5 migration guide.
 
-If you use a platform other than the Claude API, see [Overview](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview) for which dates apply.
+If you use a platform other than the Claude API, see [which retirement dates apply](https://platform.claude.com/docs/en/about-claude/model-deprecations#overview).
 
 ### 2026-06-05: Claude Opus 4.1 model
 

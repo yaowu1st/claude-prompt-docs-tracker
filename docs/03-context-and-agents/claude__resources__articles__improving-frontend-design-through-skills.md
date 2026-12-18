@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "0db270fc36bd9b7cfe1cf2577225a4b767fbac2021e378d0f8d385dc87cd4cc5"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "b2d79133019624d8f126326da78cb1690db688e29bbc70e33261c34eab9afacc"
 ---
 
 # Improving frontend design through Skills
@@ -203,6 +203,14 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 18, 2026
+
+### Seven security projects for defenders to start now
+
+Anthropic Cybersecurity Lead Michael Moore shares seven longer-term projects that security teams should start now to keep hardening against AI-enabled attacks.
+
+Claude Enterprise
+Article
 Dec 17, 2026
 
 ### How to evaluate new models: four best practices from six teams
@@ -241,11 +249,3 @@ Dec 14, 2026
 Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
 
 Claude Platform
-Article
-Dec 11, 2026
-
-### Giving defenders the advantage in the AI transition
-
-Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and why he thinks AI will favor defenders in the long run.
-
-Claude Enterprise

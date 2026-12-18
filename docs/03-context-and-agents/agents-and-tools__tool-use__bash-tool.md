@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "60daae2afde43002191b5d7704c5ea9f58b141dcffe1010becf8e508d79717bb"
+last_synced_utc: "2026-12-18T23:26:27Z"
+content_sha256: "38cdb91f76fc95078de2a7fdcd8b8bc22ec4dae017524d24c66305854858be56"
 ---
 
 # Bash tool
@@ -2259,7 +2259,7 @@ Bash tool is available on every model and eligible for zero data retention and H
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
 | Details | Client-side tool run in your environment. | — |
 
 Applicable endpoints:
