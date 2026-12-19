@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-cachin
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "bb424e2946b78b7d15a051ef07f80396ba65e99e8514b0f61d6dab49c247adfb"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "bceb069ba4d21c7343f1da67b86ce4cf6abd8a992e75e78b149733c82aa83483"
 ---
 
 # Prompt caching
@@ -3774,23 +3774,21 @@ Prompt caching is available or in beta, depending on the API, and eligible for z
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Opt in with `cache_control`, at the top level or on blocks.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on. Cache entries use a 5-minute lifetime by default, and cache reads and writes show up in the session’s usage.
 
-* Availability: Available
-* Usage: Opt in with `cache_control`, at the top level or on blocks.
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | All supported platforms | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Always on
-* Usage: Cache entries use a 5-minute lifetime by default, and cache reads and writes show up in the session’s usage.
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | All models |
 
 ### Data handling
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/multilingual-
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/multilingual-support.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "d0651b5f752c802d9522c8f87849a2ea8c94dad4bb3eab01cdfd7a912aebe5fb"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "1b56f67bfae145a0d19a72260ca26acb01e872258ce955882246d52edb1223ad"
 ---
 
 # Multilingual support
@@ -244,18 +244,18 @@ Multilingual support is available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: Always on.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Always on
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | All models |

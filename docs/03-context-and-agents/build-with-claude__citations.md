@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/citations"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/citations.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "faa3008f1aba103535ce27ae02bd1648d56de94f5bccee707723a18a1595c017"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "1a23a8a73a12393f7d6576184622f51e0342f749fda1bd3eb2a97688966b4572"
 ---
 
 # Citations
@@ -2493,17 +2493,13 @@ Citations are available on every model and eligible for zero data retention and 
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available.
 
-* Availability: Available
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

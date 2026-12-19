@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/context-editi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/context-editing.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "d8c56838753f7e70c96ab5d5e05c1d57134abffccebb7171c0a14db63be9de84"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "b709a595dda342600c46ead15b09bf31285c592592582c93056ea4ab04f3480c"
 ---
 
 # Context editing
@@ -3267,13 +3267,11 @@ Context editing is in beta on every model and eligible for zero data retention.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

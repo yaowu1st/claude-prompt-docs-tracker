@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guid
 fetched_from: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "00b5b7d4071f34aedeabc213e3a19bb648266d5fd1805777193dbb2b2354a493"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "300082e5b20a51cbfac7eed4112598e49f038cee3f3894ef8a76ad6661c5a57b"
 ---
 
 # Claude Haiku 5.5 migration guide
@@ -33,7 +33,7 @@ Read https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide and ex
 ```
 
 <Note>
-  This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), you usually change only your agent’s `model` field. The [Migrating between model versions](https://platform.claude.com/docs/en/managed-agents/migration#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
+  This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), follow the [steps for moving an agent to a new model](https://platform.claude.com/docs/en/managed-agents/migration#prepare-for-the-new-model).
 </Note>
 
 This guide covers moving code that calls Claude Haiku 4.5 to Claude Haiku 5.5. For code that calls Claude Haiku 3.5 or Claude Haiku 3, also make the changes in [Migrating to Claude Haiku 5.5 from Claude Haiku 3.5 and earlier Haiku models](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide#migrating-from-haiku-35). To move up to a Sonnet or Opus model instead, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide). For how long Claude Haiku 4.5 stays available, see [Model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations).

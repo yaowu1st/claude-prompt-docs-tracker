@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/overview"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/overview.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-03T20:28:49Z"
-content_sha256: "185c124c1352f26377cf188f099b23108e0ade9569ec1bf6b9c0613eef541792"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "aa6d676146fbdac33633010f26026fa0af74a01dfd94454ab4fe43ff0b7f2bb4"
 ---
 
 # Claude Managed Agents overview
@@ -121,9 +121,11 @@ Managed Agents are in beta on every model.
 
 ### API support
 
-| Status | Cloud platforms | Models |
-| ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) | [All models](https://platform.claude.com/docs/en/models/overview) |
+#### Claude API, [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| Status | Models |
+| ----- | ----- |
+| Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/memory"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/memory.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "2d6441681fd20aa4ef5f02e850559abef4de019731d05703c228eeddbdd127b7"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "e57f3cc47ffd0aa991d88997f83cb50a21f36b1de50e6287ae11ac4ff5e146a8"
 ---
 
 # Using agent memory
@@ -1500,21 +1500,37 @@ Memory stores are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta<sup>1</sup> | Claude API |
-| Beta<sup>2</sup> | [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
-| Beta<sup>3</sup> | [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| Beta<sup>4</sup> | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 1. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
-2. On Claude Platform on AWS, sessions on self-hosted environments can’t attach memory stores. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
-3. On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported for sessions on self-hosted environments. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
-4. On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Amazon Bedrock, memory store requests use the `managed-agents-2026-04-01` beta header, not `agent-memory-2026-07-22`. The agent reaches a store through memory tools that the service runs, not through a directory mounted in the sandbox. To set this up, follow AWS’s documentation.
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Claude Platform on AWS, sessions on self-hosted environments can’t attach memory stores. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta<sup>1</sup> | All models |
+
+1. On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported for sessions on self-hosted environments. Sending `managed-agents-2026-04-01` together with `agent-memory-2026-07-22` on a memory store call returns a 400 error.
 
 ### Required beta headers
 
@@ -1524,8 +1540,8 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | Cloud platforms |
 | ----- | ----- |
-| `agent-memory-2026-07-22` | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-| `managed-agents-2026-04-01` | [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock) |
+| `agent-memory-2026-07-22` | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) |
+| `managed-agents-2026-04-01` | Amazon Bedrock |
 
 ### Data handling
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troub
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "5e984001aeb040b34a58efa7662aac1b9b995650d3f455a1ad0f189bb238ca2a"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "0b36ef0fedc0ba097cd7f8e8503764c592002a354eae5dc4ee46fd0fbdda1418"
 ---
 
 # Troubleshooting tool use
@@ -52,8 +52,8 @@ The Error column shows part of each message, and `...` stands for text that vari
 | `tool_use ids were found without tool_result blocks immediately after` | Missing `tool_result` for some `tool_use` IDs, or `tool_result` is not the first content block in the user message | Return one `tool_result` for every `tool_use` block in the assistant response. Put `tool_result` blocks before any text. See [Handle tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls) and [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use). |
 | `was found without a corresponding ... block` | The follow-up request keeps a waiting server tool from running | See [A server tool call has no result block](https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use#a-server-tool-call-has-no-result-block). |
 | `The block is bound to a different conversation` | On a [model with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), you sent a thinking block back after changing the system prompt, the tools, or a message before the block | To continue the conversation, [drop the invalid thinking blocks](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation). To prevent the error, [append updates instead of editing what you already sent](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions). |
-| `Unsupported regex feature in pattern field: ...` | A strict tool’s `pattern` uses a regex feature that strict mode can’t compile, such as a backreference, a word boundary, or a large `{n,m}` range | Simplify the pattern. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations). |
-| `Invalid regex in pattern field: ...` | A strict tool’s `pattern` has a lookahead, a lookbehind, or a syntax error | Remove any lookahead or lookbehind and fix any syntax errors. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations). |
+| `Unsupported regex feature in pattern field: ...` | A strict tool’s `pattern` uses a regex feature that strict mode can’t compile, such as a backreference, a word boundary, or a large `{n,m}` range | Simplify the pattern. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations). |
+| `Invalid regex in pattern field: ...` | A strict tool’s `pattern` has a lookahead, a lookbehind, or a syntax error | Remove any lookahead or lookbehind and fix any syntax errors. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations). |
 | `At least one tool must have defer_loading=false` | Every tool has `defer_loading: true` | Remove `defer_loading` from at least one tool. Never defer the tool search tool itself. |
 
 ### A server tool call has no result block

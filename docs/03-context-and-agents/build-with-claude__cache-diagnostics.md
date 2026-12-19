@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnos
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "822ce468865ef9a6531e6ff45156c1a70f6724939087ab0db8a64181bb472ea9"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "9cfbe8e8cda90c1fe5602719611a738ec8fbcc233cb709b80a93c5e7e4c68273"
 ---
 
 # Cache diagnostics
@@ -1187,17 +1187,13 @@ Cache diagnostics are available on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Not available.
 
-* Availability: Available
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
-
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Data handling
 

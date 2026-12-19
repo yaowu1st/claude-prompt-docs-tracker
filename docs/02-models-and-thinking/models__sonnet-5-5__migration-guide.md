@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-gui
 fetched_from: "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "235547b4210f61031c07948e6da6ef62a6222bda149ab1643f2cc66668b57af3"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "1eb550241f8c5fde02620c3090d3131422db2ba6463f4310b98403627ac7a9e7"
 ---
 
 # Claude Sonnet 5.5 migration guide
@@ -35,7 +35,7 @@ Read https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide and e
 ```
 
 <Note>
-  This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), you usually change only your agent’s `model` field. The [Migrating between model versions](https://platform.claude.com/docs/en/managed-agents/migration#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
+  This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), follow the [steps for moving an agent to a new model](https://platform.claude.com/docs/en/managed-agents/migration#prepare-for-the-new-model).
 </Note>
 
 Claude Sonnet 5.5 has the same prices as Claude Sonnet 5, except for prompt cache reads, which cost $0.10 USD per million tokens, half the Claude Sonnet 5 rate. See [Pricing](https://platform.claude.com/docs/en/about-claude/pricing). For its context window and output limits, see the [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview) model page. For features and prompting, see [What’s new in Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5#feature-support) and [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5).
@@ -581,7 +581,7 @@ Every earlier model on this page accepts a `tool_choice` of type `any` or `tool`
 tool_choice: type "tool" and "any" are not supported for this model.
 ```
 
-Send `tool_choice: {"type": "auto"}`, and mark the tool `strict: true` so its input matches the schema. The model can then answer without calling the tool, so say in the prompt when to use it. [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) supports a subset of JSON Schema and needs `additionalProperties: false` on every object. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations).
+Send `tool_choice: {"type": "auto"}`, and mark the tool `strict: true` so its input matches the schema. The model can then answer without calling the tool, so say in the prompt when to use it. [Strict tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) supports a subset of JSON Schema and needs `additionalProperties: false` on every object. See [JSON Schema limitations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#json-schema-limitations).
 
 Before (Claude Sonnet 5):
 
@@ -962,7 +962,7 @@ Claude Sonnet 5.5 declines in more categories than Claude Sonnet 5. A decline re
 
 * **`"cyber"`:** The request could enable cyber harm, such as malware or exploit development.
 * **`"bio"`:** The request could enable biological harm, such as dangerous lab methods.
-* **`"frontier_llm"`:** The request could help with the development of competing AI models.
+* **`"frontier_llm"`:** The request might involve work that could speed up frontier AI development.
 * **`"reasoning_extraction"`:** The request asks the model to reproduce its internal reasoning in the response text.
 * **`"general_harms"`:** The request falls under another usage-policy area. Benign work can also trigger this category.
 

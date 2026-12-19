@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/define-outcomes"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/define-outcomes.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T01:20:15Z"
-content_sha256: "113bee12382fc393ca3153cda5fc03d3cd18ba8604adc359598519276a520dbf"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "3d2ab86541996f53102c80f3d6b862f00400ce1a6028bdc6c30331e0509ce290"
 ---
 
 # Define outcomes
@@ -948,13 +948,11 @@ Outcomes are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
 
 ### Required beta headers
 

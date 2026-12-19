@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/fable-5-2/migration-guid
 fetched_from: "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "3ac7ed30daebfc016a69abb942f66d0dc536d1382e667dcdf6afadf6c5777536"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "ff1d4a3115b4344047bbfd05e31d7b13753208f6b2dd51299beaad1e2334ff9a"
 ---
 
 # Claude Fable 5.2 and Claude Mythos 5.2 migration guide
@@ -33,7 +33,7 @@ Read https://platform.claude.com/docs/en/models/fable-5-2/migration-guide and ex
 ```
 
 <Note>
-  This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), you usually change only your agent’s `model` field. The [Migrating between model versions](https://platform.claude.com/docs/en/managed-agents/migration#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
+  This guide covers migrating [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) code. If you use [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview), follow the [steps for moving an agent to a new model](https://platform.claude.com/docs/en/managed-agents/migration#prepare-for-the-new-model).
 </Note>
 
 If your Claude Managed Agents agent has an advisor, the advisor’s `model` is a second model name to update: set it to `claude-fable-5-2` or `claude-mythos-5-2` when you change the agent’s model. See [A Claude Fable 5.2 executor needs a Claude Fable 5.2 or Claude Mythos 5.2 advisor](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#fable-5-2-advisor-pairs). If the agent’s `model` object sets `speed: "fast"`, remove that setting too.

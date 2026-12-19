@@ -2,6 +2,85 @@
 
 本文件由 `scripts/sync_docs.py` 自动维护，记录每次增量新增、内容更新及已下线/已弃用模型文档的自动清除明细。
 
+## [2026-12-19T22:51:33Z] 自动同步审计记录
+- **新增文档**：0 篇
+- **内容更新**：59 篇
+- **清理下线/过期本地残留文档**：0 篇
+- **抓取阶段拦截已退役/已弃用模型专属页**：10 篇
+
+### 更新文档明细
+- `docs/01-prompt-engineering/build-with-claude__multilingual-support.md`
+- `docs/01-prompt-engineering/build-with-claude__structured-outputs.md`
+- `docs/01-prompt-engineering/build-with-claude__working-with-messages.md`
+- `docs/02-models-and-thinking/build-with-claude__effort-per-message.md`
+- `docs/02-models-and-thinking/build-with-claude__effort.md`
+- `docs/02-models-and-thinking/build-with-claude__extended-thinking.md`
+- `docs/02-models-and-thinking/build-with-claude__preserved-thinking.md`
+- `docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-fable-5-2.md`
+- `docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-haiku-5-5.md`
+- `docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5-5.md`
+- `docs/02-models-and-thinking/build-with-claude__refusals-and-fallback.md`
+- `docs/02-models-and-thinking/build-with-claude__thinking.md`
+- `docs/02-models-and-thinking/models__fable-5-2__migration-guide.md`
+- `docs/02-models-and-thinking/models__haiku-5-5__migration-guide.md`
+- `docs/02-models-and-thinking/models__opus-5-5__migration-guide.md`
+- `docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md`
+- `docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md`
+- `docs/03-context-and-agents/agents-and-tools__agent-skills__overview.md`
+- `docs/03-context-and-agents/agents-and-tools__mcp-connector.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__advisor-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__async-tools.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__bash-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-sdk.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__browser-use-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__code-execution-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__computer-use-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__define-tools.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__fine-grained-tool-streaming.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__memory-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__parallel-tool-use.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__programmatic-tool-calling.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__strict-tool-use.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__text-editor-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__tool-runner.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__tool-search-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__troubleshooting-tool-use.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__web-fetch-tool.md`
+- `docs/03-context-and-agents/agents-and-tools__tool-use__web-search-tool.md`
+- `docs/03-context-and-agents/build-with-claude__cache-diagnostics.md`
+- `docs/03-context-and-agents/build-with-claude__citations.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-background.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-keep-recent-turns.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-on-demand.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-thinking-blocks.md`
+- `docs/03-context-and-agents/build-with-claude__compaction-threshold.md`
+- `docs/03-context-and-agents/build-with-claude__context-editing.md`
+- `docs/03-context-and-agents/build-with-claude__mid-conversation-system-messages.md`
+- `docs/03-context-and-agents/build-with-claude__prompt-caching.md`
+- `docs/03-context-and-agents/build-with-claude__search-results.md`
+- `docs/03-context-and-agents/build-with-claude__task-budgets.md`
+- `docs/03-context-and-agents/build-with-claude__token-counting.md`
+- `docs/03-context-and-agents/managed-agents__agent-setup.md`
+- `docs/03-context-and-agents/managed-agents__define-outcomes.md`
+- `docs/03-context-and-agents/managed-agents__dreams.md`
+- `docs/03-context-and-agents/managed-agents__memory.md`
+- `docs/03-context-and-agents/managed-agents__multiagent-orchestration.md`
+- `docs/03-context-and-agents/managed-agents__overview.md`
+- `docs/03-context-and-agents/managed-agents__tools.md`
+- `docs/04-tools-and-tutorials/claude_api_primer.md`
+
+### 动态拦截的已退役/已弃用模型专属页
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3` -> 命中模型 `claude-haiku-3`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-3-5` -> 命中模型 `claude-haiku-3-5`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-3` -> 命中模型 `claude-opus-3`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4` -> 命中模型 `claude-opus-4`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-1` -> 命中模型 `claude-opus-4-1`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-5` -> 命中模型 `claude-opus-4-5`（官方状态：`Deprecated`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-5` -> 命中模型 `claude-sonnet-3-5`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-3-7` -> 命中模型 `claude-sonnet-3-7`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4` -> 命中模型 `claude-sonnet-4`（官方状态：`Retired`）
+- `https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-5` -> 命中模型 `claude-sonnet-4-5`（官方状态：`Retired`）
+
 ## [2026-12-18T23:26:27Z] 自动同步审计记录
 - **新增文档**：0 篇
 - **内容更新**：71 篇

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "3c912c64d45f38b863cf42eacfb72170c2f440082ab56bfcc41c3bbb915d6692"
+last_synced_utc: "2026-12-19T22:51:33Z"
+content_sha256: "ca6aef7033c1a4e286c38f63e40fa160c59e22205ea2724b36a0132d0c9d232c"
 ---
 
 # Tool runner (SDK)
@@ -852,6 +852,9 @@ When you take over for an iteration, the runner does not append the assistant me
     )
 
     for message in runner:
+        if message.stop_reason != "tool_use":
+            continue
+
         tool_response = runner.generate_tool_call_response()
         if tool_response is not None:
             # append_messages() flags state as modified, so the runner skips its
@@ -914,7 +917,7 @@ When you take over for an iteration, the runner does not append the assistant me
   </Tab>
 
   <Tab title="C#">
-    Calling `SetParams()` or `PushMessages()` flags state as modified, which causes the runner to skip its auto-append for that turn. The C# runner still runs the matched tools for that turn and discards their auto-built results, so a tool you also run yourself inside the loop body runs twice unless you account for it. When you take over, push the assistant message and a tool result yourself. Otherwise the conversation won’t make forward progress. The C# runner always exits when a response has no tool calls, so condition any state mutation on the presence of a `tool_use` block.
+    Calling `SetParams()` or `PushMessages()` flags state as modified, which causes the runner to skip its auto-append for that turn. The runner doesn’t run that turn’s tool calls. When you take over, push the assistant message and a tool result yourself. Otherwise, the conversation won’t make forward progress. The C# runner exits after any stop reason other than `tool_use`, `pause_turn`, or `compaction`, even if you changed its state. Change state only when the stop reason is `tool_use`.
 
     ```csharp
     var runner = client.Beta.Messages.ToolRunner(
@@ -934,9 +937,9 @@ When you take over for an iteration, the runner does not append the assistant me
             .Content.Select(block => block.TryPickToolUse(out var toolUse) ? toolUse : null)
             .FirstOrDefault(toolUse => toolUse is not null);
 
-        if (toolUseBlock is null)
+        if (message.StopReason != "tool_use" || toolUseBlock is null)
         {
-            // No tool call: leave state untouched so the loop exits normally.
+            // No tool call to run: leave state untouched so the loop exits normally.
             continue;
         }
 
@@ -1175,7 +1178,9 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response is a dict: {"role": "user", "content": [...]}
@@ -1209,7 +1214,8 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Check if any tool result has an error
@@ -1368,7 +1374,9 @@ You can modify tool results before they’re sent back to Claude. This is useful
     )
 
     for message in runner:
-        tool_response = runner.generate_tool_call_response()
+        tool_response = None
+        if message.stop_reason == "tool_use":
+            tool_response = runner.generate_tool_call_response()
 
         if tool_response is not None:
             # tool_response is a dict: {"role": "user", "content": [...]}
@@ -1403,7 +1411,8 @@ You can modify tool results before they’re sent back to Claude. This is useful
     });
 
     for await (const message of runner) {
-      const toolResultMessage = await runner.generateToolResponse();
+      const toolResultMessage =
+        message.stop_reason === "tool_use" ? await runner.generateToolResponse() : null;
 
       if (toolResultMessage && typeof toolResultMessage.content !== "string") {
         // Modify the tool result to add cache control
@@ -1826,19 +1835,17 @@ Tool runner is in beta on every model.
 
 ### API support
 
-#### [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: The Python, TypeScript and Go SDKs have a session tool runner that runs your tools for a session’s custom tool calls. The session itself runs the agent loop.
 
-* Availability: Available
+#### Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [All models](https://platform.claude.com/docs/en/models/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Beta | All models |
 
-#### [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock), [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy), [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed), [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
-* Availability: Available
-* Usage: The Python, TypeScript and Go SDKs have a session tool runner that runs your tools for a session’s custom tool calls. The session itself runs the agent loop.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | All models |
