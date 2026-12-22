@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-19T22:51:33Z"
-content_sha256: "79d629d0d704073a1f0104abc5e05589056371d78ff4f7c6fd997d51916490fd"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "549ff1596b55311987bc16cd50f662d33a04829f37e702dc8eca2ad8f633597d"
 ---
 
 # Prompting Claude Haiku 5.5
@@ -39,7 +39,7 @@ Existing Claude Haiku 4.5 prompts should perform well without changes, unless th
 * `low` is the cheapest and fastest level. Use it for chat, short tool tasks, and simple, high-volume requests. In long agent prompts, the model is more likely to skip a search, stop early, or skip a check at this level.
 * `medium` is the default. Start here for most work, including agentic coding.
 * `high` suits knowledge work, longer agent tasks, and strict instruction following.
-* `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.5 and compare performance, cost, and speed.
+* `xhigh` and `max` are for work where a quality gain on your evals justifies the cost. Thinking and replies get much longer at these levels, so also run your evals on Claude Sonnet 5.6 and compare performance, cost, and speed.
 
 As you tune effort, follow these tips:
 
@@ -134,18 +134,18 @@ Claude Haiku 5.5 sometimes writes reasoning-like text in the reply that users se
 
 ## Safeguard refusals
 
-Claude Haiku 5.5 runs safety classifiers that can decline a request. A declined request returns a response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response):
+Claude Haiku 5.5 runs safety classifiers that can decline a request. A declined request returns a response with `stop_reason: "refusal"`, and `stop_details.category` names the [refusal category](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories):
 
 * `cyber`: the request could enable cyber harm, such as malware or exploit development. Finding vulnerabilities in source code is allowed. High-risk dual-use cybersecurity work isn’t allowed. Benign cybersecurity work can also trigger this category. If the `cyber` classifier blocks your organization’s legitimate security work, you can apply to the [Cyber Verification Program](https://support.claude.com/en/articles/14604842).
 * `frontier_llm`: the request might involve work that could speed up frontier AI development.
-* `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected. If the `bio` classifier blocks your organization’s life sciences work, you can apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
+* `bio`: the request could enable biological harm, such as dangerous lab methods. Everyday health and educational questions aren’t affected. If the `bio` classifier blocks your organization’s life sciences work on the Claude API, you can apply to the [Life Sciences Verification Program](https://www.anthropic.com/news/life-sciences-verification-program).
 * `reasoning_extraction`: the request asks the model to reproduce its internal reasoning in the response text.
 * `general_harms`: the request falls under another usage-policy area. Benign work can also trigger this category.
 
 Code written for Claude Haiku 4.5 might not handle these refusals.
 
-With or without streaming, a refusal might arrive before any output or after partial output. For what each case returns and whether it’s billed, see [What a refusal looks like](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#refusal-response) and [How refusals are billed](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#how-refusals-are-billed).
+With or without streaming, a refusal might arrive before any output or after partial output. For what each case returns and whether it’s billed, see [Refusal responses](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/responses) and [Refusals and fallback pricing](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing).
 
-Claude Haiku 5.5 has no [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback). If a request is declined, handle `stop_reason: "refusal"` in your client. Sending the same request to Claude Haiku 5.5 again usually returns another refusal.
+Claude Haiku 5.5 has no [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback). If a request is declined, handle `stop_reason: "refusal"` in your client. Sending the same request to Claude Haiku 5.5 again usually returns another refusal.
 
-Prompts, skills, and tool descriptions that ask Claude Haiku 5.5 to write its thinking or reasoning in the response might be declined with the `reasoning_extraction` category. Change the prompt rather than retry the request: remove those instructions, and see [Keep reasoning in thinking blocks](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks) for what to ask for instead. Claude Haiku 5.5 returns empty `thinking` blocks by default, so to read a summary of its reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}`.
+Prompts, skills, and tool descriptions that ask Claude Haiku 5.5 to write its thinking or reasoning in the response might be declined with the `reasoning_extraction` category. Change the prompt rather than retry the request: remove those instructions, and see [Reasoning extraction](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction) for what to ask for instead. Claude Haiku 5.5 returns empty `thinking` blocks by default, so to read a summary of its reasoning, set `thinking: {"type": "adaptive", "display": "summarized"}`.

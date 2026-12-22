@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guid
 fetched_from: "https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-19T22:51:33Z"
-content_sha256: "300082e5b20a51cbfac7eed4112598e49f038cee3f3894ef8a76ad6661c5a57b"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "69bc2a73261d0c06963f3be61e32387da441857b0ef23d8d3a2843df973eb918"
 ---
 
 # Claude Haiku 5.5 migration guide
@@ -127,11 +127,11 @@ After, the same request to Claude Haiku 5.5 uses adaptive thinking. The `thinkin
 
 Omit the `thinking` field or send `thinking: {"type": "adaptive"}`, and use [effort](https://platform.claude.com/docs/en/build-with-claude/effort) as the control. Where Claude Haiku 4.5 ran without thinking, or with a small budget to save tokens, choose a lower effort level. At a lower level, the model thinks less, and it can skip thinking entirely on simpler requests. For prompting guidance, see [Use effort to control thinking](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking).
 
-Adaptive thinking is on unless you [turn thinking off](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off) with `thinking: {"type": "disabled"}`. Plan for these behaviors even if your requests don’t set `thinking`:
+Adaptive thinking is on unless you [turn thinking off](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off) with `thinking: {"type": "disabled"}`. Plan for these behaviors even if your requests don’t set `thinking`:
 
 * **A response can start with thinking blocks.** Select content blocks by their `type` field rather than by position. Pass `thinking` blocks back unmodified with tool results.
 * **Thinking counts toward `max_tokens`.** A request with a small limit can stop with `stop_reason: "max_tokens"` before any text. Raise the limit to leave room for thinking, or choose a lower effort level.
-* **Earlier thinking adds input tokens.** Claude Haiku 5.5 [keeps thinking blocks from earlier turns](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model) in context, but Claude Haiku 4.5 keeps only the latest turn’s. To remove older blocks, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing).
+* **Earlier thinking adds input tokens.** Claude Haiku 5.5 [keeps thinking blocks from earlier turns](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#blocks-kept-by-model) in context, but Claude Haiku 4.5 keeps only the latest turn’s. To remove older blocks, use [thinking block clearing](https://platform.claude.com/docs/en/build-with-claude/context-editing#thinking-block-clearing).
 * **Thinking text is empty by default.** Each block has an empty `thinking` field and only a `signature`. To receive summarized thinking, as on Claude Haiku 4.5, set `thinking: {"type": "adaptive", "display": "summarized"}`.
 * **A forced tool call skips thinking.** With `tool_choice` set to `any` or a named tool, the response starts with the tool call. To let the model think first, use `tool_choice: {"type": "auto"}` and say in the prompt when to use the tool.
 

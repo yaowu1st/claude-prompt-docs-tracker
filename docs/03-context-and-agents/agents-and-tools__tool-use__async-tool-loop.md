@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-loop.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "30ec1d03d870d8ea618c76b7a7b8e83bfcde577a079dbecb8096c4f93d27e97e"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "ac86e15696160e7b6e31807e76ccab0da627a20328db47867d20c1ec2a2a7372"
 ---
 
 # Build an async tool loop
@@ -1199,7 +1199,7 @@ These rules also apply:
   def run_loop() -> None:
       while True:
           response = client.messages.create(
-              model="claude-opus-5-5",
+              model="claude-opus-5-6",
               max_tokens=1024,
               tools=tools,
               messages=messages,
@@ -1282,7 +1282,7 @@ These rules also apply:
   async function runLoop() {
     while (true) {
       const response = await client.messages.create({
-        model: "claude-opus-5-5",
+        model: "claude-opus-5-6",
         max_tokens: 1024,
         tools,
         messages
@@ -1376,7 +1376,7 @@ These rules also apply:
           var response = await client.Messages.Create(
               new MessageCreateParams
               {
-                  Model = Model.ClaudeOpus5_5,
+                  Model = Model.ClaudeOpus5_6,
                   MaxTokens = 1024,
                   Tools = tools,
                   Messages = messages,
@@ -1479,7 +1479,7 @@ These rules also apply:
   func runLoop(ctx context.Context) error {
   	for {
   		response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
-  			Model:     anthropic.ModelClaudeOpus5_5,
+  			Model:     anthropic.ModelClaudeOpus5_6,
   			MaxTokens: 1024,
   			Tools:     tools,
   			Messages:  messages,
@@ -1580,7 +1580,7 @@ These rules also apply:
   void runLoop() {
       while (true) {
           Message response = client.messages().create(MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
+              .model(Model.CLAUDE_OPUS_5_6)
               .maxTokens(1024)
               .tools(tools)
               .messages(messages)
@@ -1667,7 +1667,7 @@ These rules also apply:
   {
       while (true) {
           $response = $client->messages->create(
-              model: Model::CLAUDE_OPUS_5_5,
+              model: Model::CLAUDE_OPUS_5_6,
               maxTokens: 1024,
               tools: $tools,
               messages: $conversation->messages,
@@ -1754,7 +1754,7 @@ These rules also apply:
   def run_loop
     loop do
       response = CLIENT.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
+        model: Anthropic::Model::CLAUDE_OPUS_5_6,
         max_tokens: 1024,
         tools: TOOLS,
         messages: @messages
@@ -1836,7 +1836,7 @@ These rules also apply:
       loop {
           let messages = conversation.messages.clone();
           let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
+              .model(Model::ClaudeOpus5_6)
               .max_tokens(1024)
               .messages(messages)
               .tools(tools())

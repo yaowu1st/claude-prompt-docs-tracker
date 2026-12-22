@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/about-claude/use-case-guides/le
 fetched_from: "https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "e2d124d696d3a451389058754a3d291ecdbab18e424fbfd765c1bfc249ae99e7"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "ccbe561cd46e8faf3ffda4c91b2f3e0bb2035c1d0a847a465d6169b6a76085bc"
 ---
 
 # Legal summarization
@@ -176,9 +176,9 @@ See the guide on [establishing success criteria](https://platform.claude.com/doc
 
 ### Select the right Claude model
 
-Legal summaries must be accurate, so start with Claude Opus 5.5. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
+Legal summaries must be accurate, so start with Claude Opus 5.6. If the size or number of your documents makes cost a concern, try a smaller model such as Claude Haiku 5.5.
 
-The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each.
+The following table estimates the cost to summarize 1,000 sublease agreements of 300,000 characters each. For Claude Opus 5.6, use the Claude Opus 5.5 column as a guide. The prices are the same, but token counts can differ.
 
 | Estimate | Claude Opus 5.5 | Claude Haiku 5.5 |
 | ----- | ----- | ----- |
@@ -503,7 +503,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
 
 
   def summarize_document(
-      text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+      text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
   ):
       # Format the details to extract to be placed within the prompt's context
       details_to_extract_str = "\n".join(details_to_extract)
@@ -549,7 +549,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
   async function summarizeDocument(
     text: string,
     detailsToExtract: string[],
-    model: Anthropic.Model = "claude-opus-5-5",
+    model: Anthropic.Model = "claude-opus-5-6",
     maxTokens = 16000
   ): Promise<string> {
     // Format the details to extract to be placed within the prompt's context
@@ -599,7 +599,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
   async Task<string> SummarizeDocument(
       string text,
       IReadOnlyList<string> detailsToExtract,
-      Model model = Model.ClaudeOpus5_5,
+      Model model = Model.ClaudeOpus5_6,
       long maxTokens = 16000
   )
   {
@@ -699,7 +699,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
 
   // printSubleaseSummary summarizes the sublease agreement and prints the summary.
   func printSubleaseSummary() {
-  	subleaseSummary := summarizeDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_5, 16000)
+  	subleaseSummary := summarizeDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_6, 16000)
   	fmt.Println(subleaseSummary)
   }
   ```
@@ -748,7 +748,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
 
   void printSubleaseSummary() {
       String subleaseSummary = summarizeDocument(
-          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_5, 16000);
+          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_6, 16000);
       IO.println(subleaseSummary);
   }
   ```
@@ -760,7 +760,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
   $summarizeDocument = function (
       string $text,
       array $detailsToExtract,
-      Model $model = Model::CLAUDE_OPUS_5_5,
+      Model $model = Model::CLAUDE_OPUS_5_6,
       int $maxTokens = 16000,
   ) use ($client): string {
       // Format the details to extract to be placed within the prompt's context
@@ -806,7 +806,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
   # Initialize the Anthropic client
   CLIENT = Anthropic::Client.new
 
-  def summarize_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_5, max_tokens: 16_000)
+  def summarize_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_6, max_tokens: 16_000)
     # Format the details to extract to be placed within the prompt's context
     details_to_extract_str = details_to_extract.join("\n")
 
@@ -875,7 +875,7 @@ Here’s an example of how to create a prompt that ensures the generated summari
                     accurate and detailed summaries of sublease agreements.";
       let question = MessageParam::user(prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .system(system)
@@ -963,7 +963,7 @@ Here’s an example of how to perform meta-summarization:
 
 
   def summarize_long_document(
-      text, details_to_extract, model="claude-opus-5-5", max_tokens=16000
+      text, details_to_extract, model="claude-opus-5-6", max_tokens=16000
   ):
       # Format the details to extract to be placed within the prompt's context
       details_to_extract_str = "\n".join(details_to_extract)
@@ -1024,7 +1024,7 @@ Here’s an example of how to perform meta-summarization:
   async function summarizeLongDocument(
     text: string,
     detailsToExtract: string[],
-    model: Anthropic.Model = "claude-opus-5-5",
+    model: Anthropic.Model = "claude-opus-5-6",
     maxTokens = 16000
   ): Promise<string> {
     // Format the details to extract to be placed within the prompt's context
@@ -1083,7 +1083,7 @@ Here’s an example of how to perform meta-summarization:
   async Task<string> SummarizeLongDocument(
       string text,
       IReadOnlyList<string> detailsToExtract,
-      Model model = Model.ClaudeOpus5_5,
+      Model model = Model.ClaudeOpus5_6,
       long maxTokens = 16000
   )
   {
@@ -1208,7 +1208,7 @@ Here’s an example of how to perform meta-summarization:
 
   // printLongSummary summarizes the sublease agreement chunk by chunk and prints the combined summary.
   func printLongSummary() {
-  	longSummary := summarizeLongDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_5, 16000)
+  	longSummary := summarizeLongDocument(documentText, detailsToExtract, anthropic.ModelClaudeOpus5_6, 16000)
   	fmt.Println(longSummary)
   }
   ```
@@ -1268,7 +1268,7 @@ Here’s an example of how to perform meta-summarization:
 
   void printLongSummary() {
       String longSummary = summarizeLongDocument(
-          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_5, 16000);
+          documentText, detailsToExtract, Model.CLAUDE_OPUS_5_6, 16000);
       IO.println(longSummary);
   }
   ```
@@ -1279,7 +1279,7 @@ Here’s an example of how to perform meta-summarization:
   $summarizeLongDocument = function (
       string $text,
       array $detailsToExtract,
-      Model $model = Model::CLAUDE_OPUS_5_5,
+      Model $model = Model::CLAUDE_OPUS_5_6,
       int $maxTokens = 16000,
   ) use ($client, $chunkText, $summarizeDocument): string {
       // Format the details to extract to be placed within the prompt's context
@@ -1336,7 +1336,7 @@ Here’s an example of how to perform meta-summarization:
     text.chars.each_slice(chunk_size).map(&:join)
   end
 
-  def summarize_long_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_5, max_tokens: 16_000)
+  def summarize_long_document(text, details_to_extract, model: Anthropic::Model::CLAUDE_OPUS_5_6, max_tokens: 16_000)
     # Format the details to extract to be placed within the prompt's context
     details_to_extract_str = details_to_extract.join("\n")
 
@@ -1424,7 +1424,7 @@ Here’s an example of how to perform meta-summarization:
 
       let question = MessageParam::user(final_summary_prompt);
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(16_000)
           .messages([question])
           .system("You are a legal expert that summarizes notes on one document.")

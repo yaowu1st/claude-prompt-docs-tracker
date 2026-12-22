@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/upgraded-anthropic-console"
 fetched_from: "https://claude.com/resources/articles/upgraded-anthropic-console"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "3d579806e0a105afee1337e39ac8f032bd3c0ca7a43bd4e981031364e3dbf619"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "9683e9d5607d15f66359ed1df72b285c02cf2a8db5b43790fc6a634f186db111"
 ---
 
 # Get to production faster with the upgraded Anthropic Console
@@ -55,6 +55,14 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
+Article
 Dec 17, 2026
 
 ### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
@@ -90,11 +98,3 @@ Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-Article
-Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise

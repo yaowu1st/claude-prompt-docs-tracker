@@ -1,982 +1,404 @@
 ---
-title: "Steering thinking"
+title: "Adaptive thinking"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "266cb3cdfc3331003bb95a7f35085fef94ac82db73606646c74129e10275b672"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "78cfa1b7d88023c1d487c984870a8e69578a2b29ac4b6eb373283e2ff3d2c5d4"
 ---
 
-# Steering thinking
+# Adaptive thinking
 
-> Steer how often and how deeply Claude thinks with effort levels, system prompt guidance, and per-message steering, and understand thinking's cost and pricing.
+> Claude determines for each request whether to think and how much. Steer it with effort and with your prompt.
 
-<Note>
-  To learn how zero data retention (ZDR) applies to this feature, see [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
-</Note>
+Let Claude help you with this page
 
-Claude’s thinking is adaptive: the model evaluates each request and determines whether to think and how much. You set an intent, optionally specify the effort, and the model allocates reasoning where reasoning is likely to help.
+Add to my project:
 
-This makes thinking a strong fit for workloads that mix trivial and complex requests, and for long-horizon agentic workflows where the right amount of reasoning varies from step to step.
+```text
+/claude-api use adaptive thinking in this project, as https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive describes
+```
 
-To learn how to turn thinking on and how to read thinking output, see the [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) overview. This page covers how Claude determines when to think, how to steer thinking, and the caching, cost, and pricing mechanics that follow from it.
+Explain it:
 
-## How Claude determines when to think
+```text
+Read https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive and explain how to steer adaptive thinking for my app
+```
 
-Thinking is optional for the model. On each request, Claude evaluates the complexity of the input and determines whether deeper reasoning would improve the answer. A simple factual question might get a direct response with no thinking block at all; a multistep math problem or a tricky debugging task triggers deeper reasoning.
+Adaptive thinking is how Claude thinks: for each request, it determines whether to think and for how long. You set no token budget, so hard requests get the reasoning that they need and routine ones stay fast. It suits traffic that mixes both, and agent work where the need changes from step to step.
 
-This determination occurs for each request. The same conversation can contain turns with and without thinking, and a turn where Claude skips thinking contains no thinking block. Don’t build application logic that assumes every assistant turn starts with one.
+## When to adjust adaptive thinking
 
-The primary control over this determination is the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) parameter, which acts as soft guidance for how often and how deeply Claude uses thinking; see [Effort levels](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#effort-levels) on this page for what each level does.
+Adjust adaptive thinking when you:
 
-If you want Claude to think less often, lower the effort level before reaching for prompt-based steering.
+* See long reasoning on requests that don’t need it
+* Get a fast, shallow answer to a request that needed care
+* Have a conversation where only some turns are hard
+* Call a model that answers without thinking unless you ask
 
-Thinking also interleaves with tool use automatically: Claude can think between tool calls, evaluating each tool result before determining what to do next ([interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking)).
+By default, Claude thinks as much as the request and the model’s default effort call for. Keep that until your own tests show too much or too little thinking. Use [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) when the right depth changes partway through a cached conversation.
 
-For full details on how the thinking configuration and the effort parameter interact, see [Thinking and effort](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-effort).
+## What adaptive thinking does
 
-## Steering how often Claude thinks
+With adaptive thinking, Claude weighs how complex the input is and whether reasoning would improve the answer. A factual question can get no thinking block at all, and a multistep problem gets a long one. In one test at the default effort, a question about a capital city took 0–6 thinking tokens. A pricing problem with two options took 90–163.
 
-Whether Claude thinks on a given turn is promptable. Effort sets the overall posture, but you can also shape that behavior directly with natural-language guidance, either globally in the system prompt or for individual messages in the user turn.
+Adaptive thinking starts over for every request. In a tool loop, Claude can think before the first call, after any result, or not at all. Your code has to handle responses with and without thinking blocks.
 
-Use the two levers together in this order:
+## Use adaptive thinking
 
-1. Set the effort level that matches your workload’s default balance of quality and latency.
-2. Add prompt guidance only if Claude’s triggering still doesn’t match your needs at that level.
+Set `thinking` to `{"type": "adaptive"}`. The same request then works on models that think by default and on models that think only when asked.
 
-<Note>
-  To get less thinking on Claude Sonnet 5.5 and Claude Haiku 5.5, lower the effort level. Asking Claude Sonnet 5.5 in the system prompt to think less doesn’t reliably reduce its thinking. In Anthropic’s testing, telling Claude Haiku 5.5 in the prompt to answer directly didn’t stop it from thinking. See [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5#calibrate-effort) and [Prompting Claude Haiku 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5#use-effort-to-control-thinking). To get less thinking on Claude Fable 5.2, lower the effort level too. In Anthropic’s testing, an instruction to answer directly without deliberating didn’t stop the model from thinking at `medium` effort and above. See [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort).
-</Note>
+<CodeGroup>
+  ```bash cURL wrap
+  # The token comes from ant auth login. A workload or key holder sends its own credential.
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-opus-5-6",
+      "max_tokens": 16000,
+      "thinking": {"type": "adaptive"},
+      "messages": [{
+        "role": "user",
+        "content": "Our nightly job fails on the last day of some months, but not all. It adds one month to the current date. What is the likely bug?"
+      }]
+    }'
+  ```
 
-For broader prompting guidance with thinking, see [leverage thinking and interleaved thinking capabilities](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#leverage-thinking-and-interleaved-thinking-capabilities).
+  ```bash CLI
+  ant messages create <<'YAML'
+  model: claude-opus-5-6
+  max_tokens: 16000
+  thinking:
+    type: adaptive
+  messages:
+    - role: user
+      content: >-
+        Our nightly job fails on the last day of some months, but
+        not all. It adds one month to the current date. What is the
+        likely bug?
+  YAML
+  ```
 
-### Effort levels
+  ```python Python
+  client = anthropic.Anthropic()
 
-Effort is the primary steering lever for thinking. Each level changes how often Claude thinks and how deeply:
+  prompt = (
+      "Our nightly job fails on the last day of some months, but "
+      "not all. It adds one month to the current date. What is the "
+      "likely bug?"
+  )
 
-| Effort level | Thinking behavior |
+  response = client.messages.create(
+      model="claude-opus-5-6",
+      max_tokens=16000,
+      thinking={"type": "adaptive"},
+      messages=[{"role": "user", "content": prompt}],
+  )
+
+  for block in response.content:
+      if block.type == "text":
+          print(block.text)
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const prompt =
+    "Our nightly job fails on the last day of some months, but " +
+    "not all. It adds one month to the current date. What is the " +
+    "likely bug?";
+
+  const response = await client.messages.create({
+    model: "claude-opus-5-6",
+    max_tokens: 16000,
+    thinking: { type: "adaptive" },
+    messages: [{ role: "user", content: prompt }]
+  });
+
+  for (const block of response.content) {
+    if (block.type === "text") {
+      console.log(block.text);
+    }
+  }
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var prompt =
+      "Our nightly job fails on the last day of some months, but "
+      + "not all. It adds one month to the current date. What is the "
+      + "likely bug?";
+
+  var response = await client.Messages.Create(new MessageCreateParams
+  {
+      Model = Model.ClaudeOpus5_6,
+      MaxTokens = 16000,
+      Thinking = new ThinkingConfigAdaptive(),
+      Messages = [new UserMessageParam { Content = prompt }],
+  });
+
+  foreach (var block in response.Content)
+  {
+      if (block.TryPickText(out var text))
+      {
+          Console.WriteLine(text.Text);
+      }
+  }
+  ```
+
+  ```go Go
+  client := anthropic.NewClient()
+
+  prompt := "Our nightly job fails on the last day of some months, but " +
+  	"not all. It adds one month to the current date. What is the " +
+  	"likely bug?"
+
+  ctx := context.Background()
+  response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
+  	Model:     anthropic.ModelClaudeOpus5_6,
+  	MaxTokens: 16000,
+  	Thinking: anthropic.ThinkingConfigParamUnion{
+  		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
+  	},
+  	Messages: []anthropic.MessageParam{
+  		anthropic.NewUserMessage(anthropic.NewTextBlock(prompt)),
+  	},
+  })
+  if err != nil {
+  	log.Fatal(err)
+  }
+
+  for _, block := range response.Content {
+  	if text, ok := block.AsAny().(anthropic.TextBlock); ok {
+  		fmt.Println(text.Text)
+  	}
+  }
+  ```
+
+  ```java Java
+  AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  String prompt = "Our nightly job fails on the last day of some months, "
+      + "but not all. It adds one month to the current date. What is the "
+      + "likely bug?";
+
+  MessageCreateParams params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_6)
+      .maxTokens(16000L)
+      .thinking(ThinkingConfigAdaptive.builder().build())
+      .addUserMessage(prompt)
+      .build();
+
+  Message response = client.messages().create(params);
+
+  for (var block : response.content()) {
+      block.text().ifPresent(text -> IO.println(text.text()));
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  $prompt = 'Our nightly job fails on the last day of some months, but '
+      . 'not all. It adds one month to the current date. What is the '
+      . 'likely bug?';
+
+  $response = $client->messages->create(
+      model: Model::CLAUDE_OPUS_5_6,
+      maxTokens: 16000,
+      thinking: ['type' => 'adaptive'],
+      messages: [['role' => 'user', 'content' => $prompt]],
+  );
+
+  foreach ($response->content as $block) {
+      if ($block instanceof \Anthropic\Messages\TextBlock) {
+          echo $block->text, PHP_EOL;
+      }
+  }
+  ```
+
+  ```ruby Ruby
+  client = Anthropic::Client.new
+
+  prompt = "Our nightly job fails on the last day of some months, but " \
+    "not all. It adds one month to the current date. What is the " \
+    "likely bug?"
+
+  response = client.messages.create(
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
+    max_tokens: 16_000,
+    thinking: {type: :adaptive},
+    messages: [{role: "user", content: prompt}]
+  )
+
+  response.content.each do |block|
+    puts block.text if block.is_a?(Anthropic::Models::TextBlock)
+  end
+  ```
+
+  ```rust Rust
+  let client = Client::from_env()?;
+
+  let prompt = "Our nightly job fails on the last day of some months, but \
+      not all. It adds one month to the current date. What is the \
+      likely bug?";
+
+  let params = MessageCreateParams::builder()
+      .model(Model::ClaudeOpus5_6)
+      .max_tokens(16_000)
+      .messages([MessageParam::user(prompt)])
+      .thinking(ThinkingConfigAdaptive::new())
+      .build();
+  let response = client.messages().create(params).await?;
+
+  // text() joins the text blocks and skips the other block types
+  println!("{}", response.text());
+  ```
+</CodeGroup>
+
+## Set how readily Claude thinks
+
+Set [effort](https://platform.claude.com/docs/en/build-with-claude/effort) first, because it’s the main control. Each level changes how often Claude thinks and how deeply. No level guarantees a thinking block.
+
+| Effort | How Claude thinks |
 | ----- | ----- |
-| `max` | Claude thinks the most readily and at the greatest depth, with no constraint on thinking length. |
-| `xhigh` | Claude thinks more readily and at greater depth than at `high`, suited to extended exploration. |
-| `high` | Claude thinks on most requests that benefit from it. Provides deep reasoning on complex tasks. |
-| `medium` | Claude uses moderate thinking. Might skip thinking for simple queries. |
-| `low` | Claude minimizes thinking. Skips thinking for simple tasks where speed matters most. |
+| `low` | As little as possible. It skips thinking where speed matters most. |
+| `medium` | A moderate amount. It can skip thinking on routine questions. |
+| `high` | On most requests that gain from it, and deeply on complex ones. |
+| `xhigh` | More readily and more deeply than at `high`, for long exploration. |
+| `max` | The most readily and the most deeply, with no limit on length apart from `max_tokens`. |
 
-Your choice of model sets [whether the default is `high` or `medium`](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-default-to-medium) and [whether you can use `max` and `xhigh`](https://platform.claude.com/docs/en/build-with-claude/effort#models-that-support-max-and-xhigh). To choose a level, see [Recommended effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels).
+## Steer thinking from the prompt
 
-[Set the effort level](https://platform.claude.com/docs/en/build-with-claude/effort#basic-usage) in `output_config.effort`, not inside the `thinking` object:
+Add guidance when Claude still thinks too little or too much at the level that you chose. A line in the system prompt applies to every turn. This one asks for more thinking.
 
-```json
-{
-  "model": "claude-opus-5-5",
-  "max_tokens": 4096,
-  "output_config": { "effort": "medium" },
-  "messages": [{ "role": "user", "content": "..." }]
-}
-```
-
-No level guarantees a thinking block on every request. In a tool-use loop, the first request after new user input typically carries most of the reasoning. Requests that only process tool results can skip thinking, even at `xhigh` and `max`. Thinking per request also tends to decrease as a conversation grows.
-
-### System prompt guidance
-
-System prompt guidance shifts Claude’s thinking threshold for every request in the conversation. If Claude is thinking more often than your workload needs, add guidance such as the following to your system prompt:
-
-```text wrap
-Extended thinking adds latency and should only be used when it
-will meaningfully improve answer quality, typically for problems
-that require multistep reasoning. When in doubt, respond directly.
-```
-
-To encourage thinking instead, use a phrase such as:
-
-```text wrap
+```text System wrap
 This task involves multistep reasoning. Think carefully before responding.
 ```
 
-Steering effectiveness can be sensitive to exact wording. If one phrasing doesn’t produce the behavior you want, try a more direct variant.
+This one asks for less.<sup>[1](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive#user-content-fn-less)</sup>
 
-### Per-message steering
+```text System wrap
+Thinking adds latency and should only be used when it will meaningfully improve answer quality, typically for problems that require multistep reasoning. When in doubt, respond directly.
+```
 
-To steer thinking for a single turn, append a phrase to that turn’s user message:
+To steer one turn, end the user message with `Please think hard before responding.` or `Answer directly without deliberating.` The cached prompt stays as it is.
 
-* **To encourage thinking:** `"Please think hard before responding."`
-* **To discourage thinking:** `"Answer directly without deliberating."`
+When you ask for only a number at `low` or `medium` effort, Claude Opus 5.6 occasionally skips steps and miscalculates. To prevent that, [have the model work out calculations](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6#quick-calculations).
 
-For example, an agent harness can encourage thinking on planning steps and discourage it on routine confirmations, without changing the system prompt or any request parameters. Leave each phrase in its message on later requests, because removing it can fail the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check).
+On Claude Sonnet 5.6, asking for a direct answer can cause mistakes in multistep calculations. To reduce that model’s thinking, start the conversation with the [system prompt text from its prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#migrate-from-thinking-off).
 
-The discouraging phrase doesn’t suit every model. On Claude Haiku 5.5 and Claude Fable 5.2, it doesn’t reliably reduce thinking. Instead, lower the [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) on the [platforms that support it](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability). That beta feature keeps the prompt cache.
+## Check how much Claude thought
 
-### Verify steering on your workload
+Read `thinking_tokens` in the response’s usage. Track it across a sample of real traffic to see what a change did.
 
-Prompt-based steering changes model behavior, so treat it like any other prompt change: measure before you ship. Run a representative sample of your traffic with and without the guidance, and compare how often thinking triggers (the presence of thinking blocks in responses), output token usage, latency, and answer quality on the cases that matter to you.
-
-<Warning>
-  Steering Claude to think less often might reduce quality on tasks that benefit from reasoning. Lowering the [effort](https://platform.claude.com/docs/en/build-with-claude/effort) level is usually the better first lever, because it is a calibrated control rather than a wording-sensitive instruction. Measure the impact on your specific workloads before deploying prompt-based tuning to production.
-</Warning>
-
-## Mechanics
-
-Three mechanics follow from Claude managing its own thinking: turn validation, prompt caching, and how you bound cost.
-
-### Turn validation
-
-Assistant turns don’t need to start with a thinking block. (Models using a legacy manual thinking budget enforce that the final assistant turn of a thinking-enabled request starts with one; see [Turn structure in manual mode](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#turn-structure-in-manual-mode).)
-
-For multi-turn applications, this means you can pass back conversation history in any of these shapes:
-
-* Assistant turns that Claude produced without thinking are valid history as-is.
-* You can resume a conversation that started without thinking, or that used a different thinking configuration, without rewriting its history.
-* History assembled from mixed sources doesn’t need thinking blocks reinserted at the start of each assistant turn to pass validation.
-
-This only means a turn can start without a thinking block. When you have thinking blocks, pass them back unmodified, particularly during tool use, where they carry the reasoning behind Claude’s tool calls. See the [Thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) overview for the full rules.
-
-### Prompt caching
-
-Consecutive requests that keep the same thinking configuration and effort level preserve prompt caching; see [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching) for the full rules. The resolved effort value is rendered into the prompt, so changing it between requests can invalidate cache breakpoints. So can changing the legacy [`budget_tokens`](https://platform.claude.com/docs/en/build-with-claude/extended-thinking#extended-thinking-with-prompt-caching) parameter, on [models that use it](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#supported-models). Setting `effort` explicitly to the model’s default is equivalent to omitting it and does not break the cache.
-
-The practical consequence: pick a thinking configuration and a top-level effort level for each conversation and keep them. If some turns need more or less thinking, use a [per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message) change, which is in beta, on [models that support it](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability). Or steer with [per-message prompting](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#per-message-steering). Both leave earlier cache breakpoints intact, where a change to the thinking configuration or the top-level effort level might not.
-
-The following example demonstrates the invalidation with a multi-turn script you can run yourself:
-
-<Accordion title="Effort changes can invalidate the prompt cache">
-  <CodeGroup exclude="shell:cURL, shell:CLI">
-    <CodeGroupItem language="cURL">
-      This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it; per-turn HTTP requests follow the examples on the [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) page.
-    </CodeGroupItem>
-
-    <CodeGroupItem language="CLI">
-      This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it; per-turn CLI commands follow the examples on the [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) page.
-    </CodeGroupItem>
-
-    ```python Python
-    import requests
-
-    client = Anthropic()
-
-
-    def fetch_article_content(url):
-        text = requests.get(url).text
-        lines = (line.strip() for line in text.splitlines())
-        return "\n".join(line for line in lines if line)
-
-
-    # Fetch the content of the article
-    book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
-    book_content = fetch_article_content(book_url)
-    # Use just enough text for caching (first few chapters)
-    LARGE_TEXT = book_content[:10000]
-
-    # No system prompt: caching in messages instead
-    MESSAGES = [
-        {
-            "role": "user",
-            "content": [
-                {
-                    "type": "text",
-                    "text": LARGE_TEXT,
-                    "cache_control": {"type": "ephemeral"},
-                },
-                {"type": "text", "text": "Analyze the tone of this passage."},
-            ],
-        }
-    ]
-
-    # First request: establish cache
-    print("First request - establishing cache")
-    response1 = client.messages.create(
-        model="claude-opus-5-5",
-        max_tokens=16000,
-        thinking={"type": "adaptive"},
-        messages=MESSAGES,
-    )
-
-    print(f"First response usage: {response1.usage}")
-
-    MESSAGES.append({"role": "assistant", "content": response1.content})
-    MESSAGES.append({"role": "user", "content": "Analyze the characters in this passage."})
-
-    # Second request: same configuration (cache hit expected)
-    print("\nSecond request - same configuration (cache hit expected)")
-    response2 = client.messages.create(
-        model="claude-opus-5-5",
-        max_tokens=16000,
-        thinking={"type": "adaptive"},
-        messages=MESSAGES,
-    )
-
-    print(f"Second response usage: {response2.usage}")
-
-    MESSAGES.append({"role": "assistant", "content": response2.content})
-    MESSAGES.append({"role": "user", "content": "Analyze the setting in this passage."})
-
-    # Third request: different effort level (cache miss expected)
-    print("\nThird request - different effort level (cache miss expected)")
-    response3 = client.messages.create(
-        model="claude-opus-5-5",
-        max_tokens=16000,
-        thinking={"type": "adaptive"},
-        output_config={"effort": "low"},
-        messages=MESSAGES,
-    )
-
-    print(f"Third response usage: {response3.usage}")
-    ```
-
-    ```typescript TypeScript
-
-    const client = new Anthropic();
-
-    async function fetchArticleContent(url: string): Promise<string> {
-      const response = await fetch(url);
-      const text = await response.text();
-      const lines = text.split("\n").map((line) => line.trim());
-      return lines.filter((line) => line).join("\n");
-    }
-
-    const bookUrl = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
-    const bookContent = await fetchArticleContent(bookUrl);
-    const LARGE_TEXT = bookContent.substring(0, 10000);
-
-    // No system prompt: caching in messages instead
-    const messages: Anthropic.MessageParam[] = [
-      {
-        role: "user",
-        content: [
-          {
-            type: "text",
-            text: LARGE_TEXT,
-            cache_control: { type: "ephemeral" }
-          },
-          {
-            type: "text",
-            text: "Analyze the tone of this passage."
-          }
-        ]
-      }
-    ];
-
-    // First request: establish cache
-    console.log("First request - establishing cache");
-    const response1 = await client.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 16000,
-      thinking: { type: "adaptive" },
-      messages
-    });
-
-    console.log("First response usage: ", response1.usage);
-
-    messages.push(
-      { role: "assistant", content: response1.content },
-      { role: "user", content: "Analyze the characters in this passage." }
-    );
-
-    // Second request: same configuration (cache hit expected)
-    console.log("\nSecond request - same configuration (cache hit expected)");
-    const response2 = await client.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 16000,
-      thinking: { type: "adaptive" },
-      messages
-    });
-
-    console.log("Second response usage: ", response2.usage);
-
-    messages.push(
-      { role: "assistant", content: response2.content },
-      { role: "user", content: "Analyze the setting in this passage." }
-    );
-
-    // Third request: different effort level (cache miss expected)
-    console.log("\nThird request - different effort level (cache miss expected)");
-    const response3 = await client.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 16000,
-      thinking: { type: "adaptive" },
-      output_config: { effort: "low" },
-      messages
-    });
-
-    console.log("Third response usage: ", response3.usage);
-    ```
-
-    ```csharp C#
-    AnthropicClient client = new();
-
-    string bookUrl = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
-    string bookContent = await FetchArticleContent(bookUrl);
-    string largeText = bookContent.Substring(0, Math.Min(10000, bookContent.Length));
-
-    Console.WriteLine("First request - establishing cache");
-    var parameters1 = new MessageCreateParams
-    {
-        Model = Model.ClaudeOpus5_5,
-        MaxTokens = 16000,
-        Thinking = new ThinkingConfigAdaptive(),
-        Messages =
-        [
-            new UserMessageParam
-            {
-                Content = new List<ContentBlockParam>
-                {
-                    new ContentBlockParam(new TextBlockParam()
-                    {
-                        Text = largeText,
-                        CacheControl = new CacheControlEphemeral(),
-                    }),
-                    new ContentBlockParam(new TextBlockParam()
-                    {
-                        Text = "Analyze the tone of this passage."
-                    }),
-                }
-            }
-        ]
-    };
-
-    var response1 = await client.Messages.Create(parameters1);
-    Console.WriteLine($"First response usage: {response1.Usage}");
-
-    Console.WriteLine("\nSecond request - same configuration (cache hit expected)");
-    var parameters2 = new MessageCreateParams
-    {
-        Model = Model.ClaudeOpus5_5,
-        MaxTokens = 16000,
-        Thinking = new ThinkingConfigAdaptive(),
-        Messages =
-        [
-            new UserMessageParam
-            {
-                Content = new List<ContentBlockParam>
-                {
-                    new ContentBlockParam(new TextBlockParam()
-                    {
-                        Text = largeText,
-                        CacheControl = new CacheControlEphemeral(),
-                    }),
-                    new ContentBlockParam(new TextBlockParam()
-                    {
-                        Text = "Analyze the tone of this passage."
-                    }),
-                }
-            },
-            new AssistantMessageParam
-            {
-                Content = response1.Content.Select(block => new ContentBlockParam(block.Json)).ToList()
-            },
-            new UserMessageParam { Content = "Analyze the characters in this passage." }
-        ]
-    };
-
-    var response2 = await client.Messages.Create(parameters2);
-    Console.WriteLine($"Second response usage: {response2.Usage}");
-
-    Console.WriteLine("\nThird request - different effort level (cache miss expected)");
-    var parameters3 = new MessageCreateParams
-    {
-        Model = Model.ClaudeOpus5_5,
-        MaxTokens = 16000,
-        Thinking = new ThinkingConfigAdaptive(),
-        OutputConfig = new OutputConfig
-        {
-            Effort = Effort.Low
-        },
-        Messages =
-        [
-            new UserMessageParam
-            {
-                Content = new List<ContentBlockParam>
-                {
-                    new ContentBlockParam(new TextBlockParam()
-                    {
-                        Text = largeText,
-                        CacheControl = new CacheControlEphemeral(),
-                    }),
-                    new ContentBlockParam(new TextBlockParam()
-                    {
-                        Text = "Analyze the tone of this passage."
-                    }),
-                }
-            },
-            new AssistantMessageParam
-            {
-                Content = response1.Content.Select(block => new ContentBlockParam(block.Json)).ToList()
-            },
-            new UserMessageParam { Content = "Analyze the characters in this passage." },
-            new AssistantMessageParam
-            {
-                Content = response2.Content.Select(block => new ContentBlockParam(block.Json)).ToList()
-            },
-            new UserMessageParam { Content = "Analyze the setting in this passage." }
-        ]
-    };
-
-    var response3 = await client.Messages.Create(parameters3);
-    Console.WriteLine($"Third response usage: {response3.Usage}");
-
-    static async Task<string> FetchArticleContent(string url)
-    {
-        using HttpClient httpClient = new();
-        string content = await httpClient.GetStringAsync(url);
-        return content;
-    }
-    ```
-
-    ```go Go
-    client := anthropic.NewClient()
-
-    bookURL := "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
-    bookContent, err := fetchArticleContent(bookURL)
-    if err != nil {
-    	log.Fatal(err)
-    }
-
-    largeText := bookContent
-    if len(largeText) > 10000 {
-    	largeText = largeText[:10000]
-    }
-
-    // No system prompt: caching in messages instead
-    messages := []anthropic.MessageParam{
-    	anthropic.NewUserMessage(
-    		anthropic.ContentBlockParamUnion{OfText: &anthropic.TextBlockParam{
-    			Text:         largeText,
-    			CacheControl: anthropic.NewCacheControlEphemeralParam(),
-    		}},
-    		anthropic.NewTextBlock("Analyze the tone of this passage."),
-    	),
-    }
-
-    // First request: establish cache
-    fmt.Println("First request - establishing cache")
-    response1, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
-    	MaxTokens: 16000,
-    	Thinking: anthropic.ThinkingConfigParamUnion{
-    		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-    	},
-    	Messages: messages,
-    })
-    if err != nil {
-    	log.Fatal(err)
-    }
-    fmt.Printf("First response usage: %s\n", response1.Usage.RawJSON())
-
-    messages = append(messages, response1.ToParam())
-    messages = append(messages, anthropic.NewUserMessage(anthropic.NewTextBlock("Analyze the characters in this passage.")))
-
-    // Second request: same configuration (cache hit expected)
-    fmt.Println("\nSecond request - same configuration (cache hit expected)")
-    response2, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
-    	MaxTokens: 16000,
-    	Thinking: anthropic.ThinkingConfigParamUnion{
-    		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-    	},
-    	Messages: messages,
-    })
-    if err != nil {
-    	log.Fatal(err)
-    }
-    fmt.Printf("Second response usage: %s\n", response2.Usage.RawJSON())
-
-    messages = append(messages, response2.ToParam())
-    messages = append(messages, anthropic.NewUserMessage(anthropic.NewTextBlock("Analyze the setting in this passage.")))
-
-    // Third request: different effort level (cache miss expected)
-    fmt.Println("\nThird request - different effort level (cache miss expected)")
-    response3, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-    	Model:     anthropic.ModelClaudeOpus5_5,
-    	MaxTokens: 16000,
-    	Thinking: anthropic.ThinkingConfigParamUnion{
-    		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-    	},
-    	OutputConfig: anthropic.OutputConfigParam{
-    		Effort: anthropic.OutputConfigEffortLow,
-    	},
-    	Messages: messages,
-    })
-    if err != nil {
-    	log.Fatal(err)
-    }
-    fmt.Printf("Third response usage: %s\n", response3.Usage.RawJSON())
-    ```
-
-    ```java Java
-    import com.anthropic.models.messages.CacheControlEphemeral;
-    // ...
-    void main() throws Exception {
-        AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-
-        String bookUrl = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
-        String bookContent = fetchArticleContent(bookUrl);
-        String largeText = bookContent.substring(0, Math.min(10000, bookContent.length()));
-
-        // First request: establish cache
-        IO.println("First request - establishing cache");
-        MessageCreateParams params1 = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(16000L)
-            .thinking(ThinkingConfigAdaptive.builder().build())
-            .addUserMessageOfContentBlockParams(List.of(
-                ContentBlockParam.ofText(TextBlockParam.builder()
-                    .text(largeText)
-                    .cacheControl(CacheControlEphemeral.builder().build())
-                    .build()),
-                ContentBlockParam.ofText(TextBlockParam.builder()
-                    .text("Analyze the tone of this passage.")
-                    .build())
-            ))
-            .build();
-
-        Message response1 = client.messages().create(params1);
-        IO.println("First response usage: " + response1.usage());
-
-        // Second request: same configuration (cache hit expected)
-        IO.println("\nSecond request - same configuration (cache hit expected)");
-        MessageCreateParams params2 = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(16000L)
-            .thinking(ThinkingConfigAdaptive.builder().build())
-            .addUserMessageOfContentBlockParams(List.of(
-                ContentBlockParam.ofText(TextBlockParam.builder()
-                    .text(largeText)
-                    .cacheControl(CacheControlEphemeral.builder().build())
-                    .build()),
-                ContentBlockParam.ofText(TextBlockParam.builder()
-                    .text("Analyze the tone of this passage.")
-                    .build())
-            ))
-            .addAssistantMessageOfContentBlockParams(response1.content().stream()
-                .map(block -> block.toParam())
-                .collect(Collectors.toList()))
-            .addUserMessage("Analyze the characters in this passage.")
-            .build();
-
-        Message response2 = client.messages().create(params2);
-        IO.println("Second response usage: " + response2.usage());
-
-        // Third request: different effort level (cache miss expected)
-        IO.println("\nThird request - different effort level (cache miss expected)");
-        MessageCreateParams params3 = MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
-            .maxTokens(16000L)
-            .thinking(ThinkingConfigAdaptive.builder().build())
-            .outputConfig(OutputConfig.builder()
-                .effort(OutputConfig.Effort.LOW)
-                .build())
-            .addUserMessageOfContentBlockParams(List.of(
-                ContentBlockParam.ofText(TextBlockParam.builder()
-                    .text(largeText)
-                    .cacheControl(CacheControlEphemeral.builder().build())
-                    .build()),
-                ContentBlockParam.ofText(TextBlockParam.builder()
-                    .text("Analyze the tone of this passage.")
-                    .build())
-            ))
-            .addAssistantMessageOfContentBlockParams(response1.content().stream()
-                .map(block -> block.toParam())
-                .collect(Collectors.toList()))
-            .addUserMessage("Analyze the characters in this passage.")
-            .addAssistantMessageOfContentBlockParams(response2.content().stream()
-                .map(block -> block.toParam())
-                .collect(Collectors.toList()))
-            .addUserMessage("Analyze the setting in this passage.")
-            .build();
-
-        Message response3 = client.messages().create(params3);
-        IO.println("Third response usage: " + response3.usage());
-    }
-
-    String fetchArticleContent(String url) throws Exception {
-        HttpClient client = HttpClient.newHttpClient();
-        HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create(url))
-            .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        return response.body();
-    }
-    ```
-
-    ```php PHP
-    function fetchArticleContent($url)
-    {
-        $content = file_get_contents($url);
-        $lines = explode("\n", $content);
-        $cleanedLines = array_filter(array_map('trim', $lines));
-        return implode("\n", $cleanedLines);
-    }
-
-    $client = new Client();
-
-    $bookUrl = 'https://www.gutenberg.org/cache/epub/1342/pg1342.txt';
-    $bookContent = fetchArticleContent($bookUrl);
-    $largeText = substr($bookContent, 0, 10000);
-
-    echo "First request - establishing cache\n";
-    $response1 = $client->messages->create(
-        maxTokens: 16000,
-        messages: [[
-            'role' => 'user',
-            'content' => [
-                [
-                    'type' => 'text',
-                    'text' => $largeText,
-                    'cache_control' => ['type' => 'ephemeral']
-                ],
-                [
-                    'type' => 'text',
-                    'text' => 'Analyze the tone of this passage.'
-                ]
-            ]
-        ]],
-        model: Model::CLAUDE_OPUS_5_5,
-        thinking: ['type' => 'adaptive'],
-    );
-
-    echo 'First response usage: ' . json_encode($response1->usage) . "\n";
-
-    echo "\nSecond request - same configuration (cache hit expected)\n";
-    $response2 = $client->messages->create(
-        maxTokens: 16000,
-        messages: [
-            [
-                'role' => 'user',
-                'content' => [
-                    [
-                        'type' => 'text',
-                        'text' => $largeText,
-                        'cache_control' => ['type' => 'ephemeral']
-                    ],
-                    [
-                        'type' => 'text',
-                        'text' => 'Analyze the tone of this passage.'
-                    ]
-                ]
-            ],
-            [
-                'role' => 'assistant',
-                'content' => $response1->content
-            ],
-            [
-                'role' => 'user',
-                'content' => 'Analyze the characters in this passage.'
-            ]
-        ],
-        model: Model::CLAUDE_OPUS_5_5,
-        thinking: ['type' => 'adaptive'],
-    );
-
-    echo 'Second response usage: ' . json_encode($response2->usage) . "\n";
-
-    echo "\nThird request - different effort level (cache miss expected)\n";
-    $response3 = $client->messages->create(
-        maxTokens: 16000,
-        messages: [
-            [
-                'role' => 'user',
-                'content' => [
-                    [
-                        'type' => 'text',
-                        'text' => $largeText,
-                        'cache_control' => ['type' => 'ephemeral']
-                    ],
-                    [
-                        'type' => 'text',
-                        'text' => 'Analyze the tone of this passage.'
-                    ]
-                ]
-            ],
-            [
-                'role' => 'assistant',
-                'content' => $response1->content
-            ],
-            [
-                'role' => 'user',
-                'content' => 'Analyze the characters in this passage.'
-            ],
-            [
-                'role' => 'assistant',
-                'content' => $response2->content
-            ],
-            [
-                'role' => 'user',
-                'content' => 'Analyze the setting in this passage.'
-            ]
-        ],
-        model: Model::CLAUDE_OPUS_5_5,
-        thinking: ['type' => 'adaptive'],
-        outputConfig: ['effort' => 'low'],
-    );
-
-    echo 'Third response usage: ' . json_encode($response3->usage) . "\n";
-    ```
-
-    ```ruby Ruby
-    require "net/http"
-    require "uri"
-
-    def fetch_article_content(url)
-      uri = URI.parse(url)
-      response = Net::HTTP.get_response(uri)
-      text = response.body
-
-      lines = text.split("\n").map(&:strip)
-      lines.reject(&:empty?).join("\n")
-    end
-
-    client = Anthropic::Client.new
-
-    book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
-    book_content = fetch_article_content(book_url)
-    large_text = book_content[0...10000]
-
-    puts "First request - establishing cache"
-    response1 = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
-      max_tokens: 16000,
-      thinking: {
-        type: "adaptive"
-      },
-      messages: [{
-        role: "user",
-        content: [
-          {
-            type: "text",
-            text: large_text,
-            cache_control: { type: "ephemeral" }
-          },
-          {
-            type: "text",
-            text: "Analyze the tone of this passage."
-          }
-        ]
-      }]
-    )
-
-    puts "First response usage: #{response1.usage}"
-
-    puts "\nSecond request - same configuration (cache hit expected)"
-    response2 = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
-      max_tokens: 16000,
-      thinking: {
-        type: "adaptive"
-      },
-      messages: [
-        {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text: large_text,
-              cache_control: { type: "ephemeral" }
-            },
-            {
-              type: "text",
-              text: "Analyze the tone of this passage."
-            }
-          ]
-        },
-        {
-          role: "assistant",
-          content: response1.content
-        },
-        {
-          role: "user",
-          content: "Analyze the characters in this passage."
-        }
-      ]
-    )
-
-    puts "Second response usage: #{response2.usage}"
-
-    puts "\nThird request - different effort level (cache miss expected)"
-    response3 = client.messages.create(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
-      max_tokens: 16000,
-      thinking: {
-        type: "adaptive"
-      },
-      output_config: {
-        effort: "low"
-      },
-      messages: [
-        {
-          role: "user",
-          content: [
-            {
-              type: "text",
-              text: large_text,
-              cache_control: { type: "ephemeral" }
-            },
-            {
-              type: "text",
-              text: "Analyze the tone of this passage."
-            }
-          ]
-        },
-        {
-          role: "assistant",
-          content: response1.content
-        },
-        {
-          role: "user",
-          content: "Analyze the characters in this passage."
-        },
-        {
-          role: "assistant",
-          content: response2.content
-        },
-        {
-          role: "user",
-          content: "Analyze the setting in this passage."
-        }
-      ]
-    )
-
-    puts "Third response usage: #{response3.usage}"
-    ```
-
-    ```rust Rust
-    #[tokio::main]
-    async fn main() -> anyhow::Result<()> {
-        let client = Client::from_env()?;
-
-        // Fetch the content of the article
-        let book_url = "https://www.gutenberg.org/cache/epub/1342/pg1342.txt";
-        let book = reqwest::get(book_url).await?.text().await?;
-        let lines: Vec<_> = book
-            .lines()
-            .map(str::trim)
-            .filter(|line| !line.is_empty())
-            .collect();
-        // Use just enough text for caching (first few chapters)
-        let large_text: String = lines.join("\n").chars().take(10_000).collect();
-
-        // No system prompt: caching in messages instead
-        let question = MessageParam::user([
-            TextBlockParam::new(large_text).cache_control(CacheControl::ephemeral()),
-            TextBlockParam::new("Analyze the tone of this passage."),
-        ]);
-
-        // First request: establish cache
-        println!("First request - establishing cache");
-        let params = MessageCreateParams::builder()
-            .model(Model::ClaudeOpus5_5)
-            .max_tokens(16_000)
-            .messages([question])
-            .thinking(ThinkingConfigAdaptive::new())
-            .build();
-        let response1 = client.messages().create(&params).await?;
-        println!("First response usage: {:#?}", response1.usage);
-
-        // Second request: same configuration (cache hit expected)
-        println!("\nSecond request - same configuration (cache hit expected)");
-        let question = MessageParam::user("Analyze the characters in this passage.");
-        let params = params.add_message(response1).add_message(question);
-        let response2 = client.messages().create(&params).await?;
-        println!("Second response usage: {:#?}", response2.usage);
-
-        // Third request: different effort level (cache miss expected)
-        println!("\nThird request - different effort level (cache miss expected)");
-        let question = MessageParam::user("Analyze the setting in this passage.");
-        let params = params
-            .add_message(response2)
-            .add_message(question)
-            .output_config(OutputConfig::new().effort(EffortLevel::Low));
-        let response3 = client.messages().create(params).await?;
-        println!("Third response usage: {:#?}", response3.usage);
-        Ok(())
-    }
-    ```
-  </CodeGroup>
-
-  Here is the output of the script (you might see slightly different numbers):
-
-  ```text Output wrap
-  First request - establishing cache
-  First response usage: { cache_creation_input_tokens: 3546, cache_read_input_tokens: 0, input_tokens: 15, output_tokens: 1033 }
-
-  Second request - same configuration (cache hit expected)
-  Second response usage: { cache_creation_input_tokens: 0, cache_read_input_tokens: 3546, input_tokens: 1062, output_tokens: 1630 }
-
-  Third request - different effort level (cache miss expected)
-  Third response usage: { cache_creation_input_tokens: 3546, cache_read_input_tokens: 0, input_tokens: 2706, output_tokens: 1468 }
-  ```
-
-  With the cache breakpoint in the messages array, changing effort from `medium`, the default on Claude Opus 5.5, to `low` invalidates it: the third request shows `cache_creation_input_tokens=3546` and `cache_read_input_tokens=0` where the second showed a full cache read.
-</Accordion>
-
-### Cost control
-
-You don’t set a thinking token budget. Two controls bound cost:
-
-* `max_tokens` is a hard cap on total output for the request, thinking and response text combined. Claude never generates past it. In a tool-use loop, each request in the turn has its own `max_tokens`, so it doesn’t bound the whole turn’s spend.
-* `effort` is soft guidance on how much of that output Claude allocates to thinking. It shapes behavior but doesn’t guarantee a token count.
-
-Because thinking counts toward `max_tokens`, set it high enough to leave room for both the reasoning and the answer. A `max_tokens` sized for a response with no thinking is often too small once Claude starts thinking on hard requests.
-
-At `high` effort and above, Claude might think extensively and is more likely to exhaust the budget. If you see [`stop_reason: "max_tokens"`](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#stopped-at-max-tokens) in responses, you have two remedies:
-
-* Raise `max_tokens` to give the model more room for thinking plus the answer.
-* Lower the effort level so Claude thinks less and leaves more of the budget for response text.
-
-Which one is right depends on whether the truncated responses needed the reasoning. If quality on those requests matters, raise the cap; if they were over-thought, lower the effort.
-
-## Pricing
-
-Thinking incurs charges for:
-
-* Tokens Claude uses while thinking (billed as output tokens)
-* Thinking blocks from prior assistant turns that remain in context, according to the [preservation default](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-block-preservation-by-model): all turns by default on keep-all models, only the last turn elsewhere (billed as input tokens)
-* Standard text output tokens
-
-<Note>
-  When thinking is active, the API automatically includes a specialized system prompt to support this feature.
-</Note>
-
-What you’re billed for is the same regardless of the `display` setting; only what you see changes:
-
-|  | `display: "summarized"` | `display: "omitted"` |
-| ----- | ----- | ----- |
-| **Input tokens** | Tokens in your original request | Same as summarized |
-| **Output tokens (billed)** | The full thinking tokens Claude generated internally | Same as summarized |
-| **Output tokens (visible)** | The summarized thinking text | Zero thinking tokens (the `thinking` field is empty) |
-| **Summary generation** | No charge | Not applicable |
-
-<Warning>
-  The billed output token count does **not** match the visible token count in the response. You are billed for the full thinking process, not the thinking content visible in the response.
-</Warning>
-
-To see how many billed output tokens were spent on internal reasoning, read `usage.output_tokens_details.thinking_tokens` in the response. This value reflects the raw reasoning the model generated (not the summarized text returned in the body) and is always less than or equal to `output_tokens`. Subtract it from `output_tokens` to approximate the non-reasoning portion of the output. When streaming, this breakdown appears only on the final `message_delta` event.
-
-```json
+```json Response
 {
   "usage": {
-    "input_tokens": 25,
-    "output_tokens": 348,
+    "output_tokens": 505,
     "output_tokens_details": {
-      "thinking_tokens": 312
+      "thinking_tokens": 163
     }
   }
 }
 ```
 
-`output_tokens` remains the inclusive, authoritative total used for billing. `output_tokens_details` is a read-only breakdown for observability. For complete pricing information including base rates, cache writes, cache hits, and output tokens, see [Pricing](https://platform.claude.com/docs/en/about-claude/pricing).
+## Best practices
 
-## Next steps
+* **Measure before you ship:** Run the same requests with and without a change. Compare how often Claude thinks, output tokens, latency, and answer quality.
+* **Prefer effort to wording:** Effort levels are calibrated, and prompts are sensitive to exact words. If one phrasing has no effect, use a more direct one. Asking for less thinking can lower quality on tasks that need it.
+* **Leave room in the output limit:** At `high` effort and higher, Claude is more likely to use all of `max_tokens`.
+* **Expect less thinking in long conversations:** Thinking for each request tends to drop as a conversation grows, so steer a late, hard turn from the prompt.
 
-<CardGroup cols={3}>
-  <Card title="Thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
-    Turn thinking on, read thinking output, and check per-model support.
+## Considerations
+
+* **Fixed budgets:** Adaptive thinking takes no `budget_tokens`. To move code that sets one, follow [Extended thinking migration](https://platform.claude.com/docs/en/build-with-claude/extended-thinking/migration).
+* **Forced tool calls:** When `tool_choice` forces a call, the response starts with the call and has no thinking. Some models reject [forced tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use).
+
+## Learn more
+
+<CardGroup cols={2}>
+  <Card title="Work with thinking blocks" icon="book" href="https://platform.claude.com/cookbook/extended-thinking-extended-thinking">
+    Use adaptive thinking, read and stream Claude’s reasoning, and count the tokens that it takes.
   </Card>
 
-  <Card title="Thinking in tool and multi-turn workflows" icon="wrench" href="https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows">
-    Preserve thinking blocks across tool calls and manage thinking in multi-turn conversations.
-  </Card>
-
-  <Card title="Effort" icon="sliders" href="https://platform.claude.com/docs/en/build-with-claude/effort">
-    Control how much thinking and output Claude allocates for each request.
+  <Card title="Use thinking with tools" icon="book" href="https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use">
+    Combine adaptive thinking with one or several tool calls, and pass thinking blocks back correctly.
   </Card>
 </CardGroup>
+
+## Availability
+
+Adaptive thinking is available on select models and eligible for zero data retention and HIPAA readiness.
+
+### API support
+
+* **[Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)**: On by default. `thinking: {"type": "disabled"}` turns it off on models that accept that value. Where it is off by default, set `thinking` to `adaptive`.
+* **[Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)**: Always on.
+
+#### Claude API
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Mythos 5](https://platform.claude.com/docs/en/models/mythos-5/overview), Claude Mythos Preview, [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Opus 4.6](https://platform.claude.com/docs/en/models/opus-4-6/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Mythos Preview, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Anthropic managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/anthropic-managed)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](https://platform.claude.com/docs/en/build-with-claude/claude-models-on-google-cloud/google-managed), [Microsoft Foundry (hosted on Anthropic)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Available | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+
+### Data handling
+
+[Data handling overview](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#feature-eligibility)
+
+| Item | Zero data retention | HIPAA |
+| ----- | ----- | ----- |
+| Status | Eligible (restrictions apply to [Covered Models](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention#model-specific-data-retention-requirements)) | Eligible |
+
+Applicable endpoints:
+
+* `/v1/messages`
+
+For each model’s default, see [Thinking configuration](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration).
+
+## Footnotes
+
+1. On Claude Fable 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, a prompt doesn’t reliably reduce thinking. Lower [effort](https://platform.claude.com/docs/en/build-with-claude/effort) instead. [↩](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive#user-content-fnref-less)

@@ -76,8 +76,8 @@ python scripts/sync_docs.py
 ## Latest Sync Summary
 
 <!-- SYNC_STATS_START -->
-- **Last Synced (UTC)**: `2026-12-19T22:51:33Z`
-- **Active Local Markdown Docs**: **172** (across 4 categories)
+- **Last Synced (UTC)**: `2026-12-22T01:59:49Z`
+- **Active Local Markdown Docs**: **176** (across 4 categories)
 - **Interactive Reference Portals (Direct Links)**: **6**
 - **Skipped Retired / Deprecated Model Pages**: **10**
 <!-- SYNC_STATS_END -->
@@ -90,7 +90,7 @@ For the complete curated directory (including deep-link methodology anchors and 
 
 <!-- SYNC_INDEX_START -->
 
-### Category 1: Prompt Engineering Core Methodology & System Prompts (29 docs)
+### Category 1: Prompt Engineering Core Methodology & System Prompts (31 docs)
 
 | Local Archive | Official Source URL |
 | :--- | :--- |
@@ -118,13 +118,15 @@ For the complete curated directory (including deep-link methodology anchors and 
 | [Claude Opus 4.7 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-7.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-7](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-7) |
 | [Claude Opus 4.8 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-4-8.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-8](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-4-8) |
 | [Claude Opus 5.5 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5-5.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-5) |
+| [Claude Opus 5.6 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5-6.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-6](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-6) |
 | [Claude Opus 5 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-opus-5.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5) |
 | [Claude Sonnet 4.6 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-4-6.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-6](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-4-6) |
 | [Claude Sonnet 5.5 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5-5.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-5](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-5) |
+| [Claude Sonnet 5.6 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5-6.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-6](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-6) |
 | [Claude Sonnet 5 system prompts](docs/01-prompt-engineering/release-notes__system-prompts__claude-sonnet-5.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5](https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5) |
 | [System prompts](docs/01-prompt-engineering/release-notes__system-prompts__overview.md) | [https://platform.claude.com/docs/en/release-notes/system-prompts/overview](https://platform.claude.com/docs/en/release-notes/system-prompts/overview) |
 
-### Category 2: Model-Specific Prompting, Adaptive/Extended Thinking & Guardrails (38 docs)
+### Category 2: Model-Specific Prompting, Adaptive/Extended Thinking & Guardrails (40 docs)
 
 | Local Archive | Official Source URL |
 | :--- | :--- |
@@ -146,21 +148,23 @@ For the complete curated directory (including deep-link methodology anchors and 
 | [Prompting Claude Haiku 5.5](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-haiku-5-5.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5) |
 | [Prompting Claude Opus 4.8](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-4-8.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8) |
 | [Prompting Claude Opus 5.5](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5-5.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) |
+| [Prompting Claude Opus 5.6](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5-6.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) |
 | [Prompting Claude Opus 5](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-opus-5.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) |
 | [Prompting Claude Sonnet 5.5](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5-5.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5) |
+| [Prompting Claude Sonnet 5.6](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5-6.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) |
 | [Prompting Claude Sonnet 5](docs/02-models-and-thinking/build-with-claude__prompt-engineering__prompting-claude-sonnet-5.md) | [https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5) |
 | [Refusals and fallback](docs/02-models-and-thinking/build-with-claude__refusals-and-fallback.md) | [https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback) |
-| [Steering thinking](docs/02-models-and-thinking/build-with-claude__thinking-steering-and-cost.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost) |
-| [Thinking in tool and multi-turn workflows](docs/02-models-and-thinking/build-with-claude__thinking-tool-workflows.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows](https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows) |
-| [Troubleshooting thinking](docs/02-models-and-thinking/build-with-claude__thinking-troubleshooting.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting) |
+| [Adaptive thinking](docs/02-models-and-thinking/build-with-claude__thinking-steering-and-cost.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost) |
+| [Build an agent that thinks across tool calls](docs/02-models-and-thinking/build-with-claude__thinking-tool-workflows.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows](https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows) |
+| [Thinking troubleshooting](docs/02-models-and-thinking/build-with-claude__thinking-troubleshooting.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting) |
 | [Thinking](docs/02-models-and-thinking/build-with-claude__thinking.md) | [https://platform.claude.com/docs/en/build-with-claude/thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) |
 | [Extended Thinking with Tool Use](docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking-with-tool-use.md) | [https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use](https://platform.claude.com/cookbook/extended-thinking-extended-thinking-with-tool-use) |
 | [Extended Thinking](docs/02-models-and-thinking/cookbook__extended-thinking-extended-thinking.md) | [https://platform.claude.com/cookbook/extended-thinking-extended-thinking](https://platform.claude.com/cookbook/extended-thinking-extended-thinking) |
 | [Claude Fable 5.2 and Claude Mythos 5.2 migration guide](docs/02-models-and-thinking/models__fable-5-2__migration-guide.md) | [https://platform.claude.com/docs/en/models/fable-5-2/migration-guide](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide) |
 | [Claude Haiku 5.5 migration guide](docs/02-models-and-thinking/models__haiku-5-5__migration-guide.md) | [https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide](https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide) |
-| [Claude Opus 5.5 migration guide](docs/02-models-and-thinking/models__opus-5-5__migration-guide.md) | [https://platform.claude.com/docs/en/models/opus-5-5/migration-guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) |
-| [Claude Sonnet 5.5 migration guide](docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md) | [https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) |
-| [Handle streaming refusals](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals) |
+| [Claude Opus 5.6 migration guide](docs/02-models-and-thinking/models__opus-5-5__migration-guide.md) | [https://platform.claude.com/docs/en/models/opus-5-5/migration-guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) |
+| [Claude Sonnet 5.6 migration guide](docs/02-models-and-thinking/models__sonnet-5-5__migration-guide.md) | [https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide](https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide) |
+| [Streaming refusals](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__handle-streaming-refusals.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/handle-streaming-refusals) |
 | [Increase output consistency](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__increase-consistency.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/increase-consistency) |
 | [Mitigate jailbreaks and prompt injections](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__mitigate-jailbreaks.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) |
 | [Reduce hallucinations](docs/02-models-and-thinking/test-and-evaluate__strengthen-guardrails__reduce-hallucinations.md) | [https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations) |

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/effort-per-me
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/effort-per-message.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-19T22:51:33Z"
-content_sha256: "c78f426ec74a7c895be977ebb090f542998f704255b24ea0ebc3d00ace5068c9"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "6782013000f612bfdc4893d7b872b12c2d3b35620132bd266af2779cb57e6e09"
 ---
 
 # Per-message effort
@@ -33,7 +33,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
     -H "anthropic-beta: mid-conversation-output-config-2026-07-01" \
     -H "content-type: application/json" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 4096,
       "output_config": {"effort": "high"},
       "messages": [
@@ -48,7 +48,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
   ```bash CLI
   ant beta:messages create \
     --beta mid-conversation-output-config-2026-07-01 <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 4096
   output_config:
     effort: high
@@ -71,7 +71,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
   client = anthropic.Anthropic()
 
   response = client.beta.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=4096,
       output_config={"effort": "high"},
       messages=[
@@ -99,7 +99,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
   const client = new Anthropic();
 
   const response = await client.beta.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 4096,
     output_config: { effort: "high" },
     messages: [
@@ -135,7 +135,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
 
   var response = await client.Beta.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 4096,
       OutputConfig = new() { Effort = Effort.High },
       Messages =
@@ -166,7 +166,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
   client := anthropic.NewClient()
 
   response, err := client.Beta.Messages.New(context.Background(), anthropic.BetaMessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 4096,
   	OutputConfig: anthropic.BetaOutputConfigParam{
   		Effort: anthropic.BetaOutputConfigEffortHigh,
@@ -208,7 +208,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       MessageCreateParams params = MessageCreateParams.builder()
-          .model(Model.CLAUDE_OPUS_5_5)
+          .model(Model.CLAUDE_OPUS_5_6)
           .maxTokens(4096L)
           .addBeta(AnthropicBeta.MID_CONVERSATION_OUTPUT_CONFIG_2026_07_01)
           .outputConfig(BetaOutputConfig.builder()
@@ -244,7 +244,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
   $client = new Client();
 
   $response = $client->beta->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 4096,
       outputConfig: BetaOutputConfig::with(effort: 'high'),
       messages: [
@@ -272,7 +272,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
   client = Anthropic::Client.new
 
   response = client.beta.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 4096,
     output_config: { effort: :high },
     messages: [
@@ -326,7 +326,7 @@ The following example keeps the top-level value at `high` and drops to `low` for
           BetaMessageParam::user("Summarize the plan in one sentence."),
       ];
       let params = MessageCreateParams::builder()
-          .model(Model::ClaudeOpus5_5)
+          .model(Model::ClaudeOpus5_6)
           .max_tokens(4096)
           .messages(messages)
           .output_config(BetaOutputConfig::new().effort(BetaEffortLevel::High))
@@ -364,7 +364,7 @@ A per-message effort change can return a 400 error for the following reasons:
 
 * **The model doesn’t [support per-message effort](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability).** Models without it, such as Claude Fable 5, return `output_config.effort requires a model that supports per-turn effort; this model does not`. On Amazon Bedrock, those models and Claude Opus 5 return `Extra inputs are not permitted` instead.
 
-* **[Thinking is off](https://platform.claude.com/docs/en/build-with-claude/thinking#turning-thinking-off).** The error says that [effort cannot change when thinking is disabled](https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting#error-effort-cannot-change). To vary effort, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`. The error applies to the following models:
+* **[Thinking is off](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off).** The error says that [effort cannot change when thinking is disabled](https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off/troubleshooting#effort-changed-during-the-conversation). To vary effort, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`. The error applies to the following models:
 
   * Claude Opus 5 and Claude Haiku 5.5, with `thinking: {"type": "disabled"}`
   * Claude Sonnet 5.5, with `thinking: {"type": "between_tools"}`
@@ -385,7 +385,7 @@ Per-message effort is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Mythos 5.2](https://platform.claude.com/docs/en/models/mythos-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Mythos 5.1](https://platform.claude.com/docs/en/models/mythos-5-1/overview), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
 
 #### [Amazon Bedrock](https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock)
 
@@ -397,7 +397,7 @@ Per-message effort is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6 |
 
 1. Send the beta value in the `anthropic_beta` array of the request body.
 
@@ -405,13 +405,13 @@ Per-message effort is in beta on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.6, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 #### [Microsoft Foundry (hosted on Azure)](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry)
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+| [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.6, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

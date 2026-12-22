@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/c
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/claude-api-skill.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "cfa8a847d8b08f2f8003df665824a623eb960508dbc794054866b645539628b3"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "45602037cb860d955eecc3505f3e13533c150193b038dd4d63a3801bec6b0c64"
 ---
 
 # Claude API skill
@@ -169,11 +169,11 @@ A migration covers:
 
 * **Refusal handling**, adding a check for `stop_reason: "refusal"` before reading response content, and updating fallback code written against earlier preview shapes
 
-* **Fallback setup**, adding code that retries refused requests with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) (typically `fallbacks: "default"`), the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback), or a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), for these target models:
+* **Fallback setup**, adding code that retries refused requests with [server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) (typically `fallbacks: "default"`), the [SDK middleware](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback), or a [fallback credit](https://platform.claude.com/docs/en/build-with-claude/fallback-credit), for these target models:
 
   * Claude Fable 5.2, Claude Fable 5.1, and Claude Fable 5
-  * Claude Opus 5.5 and Claude Opus 5
-  * Claude Sonnet 5.5
+  * Claude Opus 5.6, Claude Opus 5.5, and Claude Opus 5
+  * Claude Sonnet 5.6 and Claude Sonnet 5.5
 
 For the full list of changes that each of the latest models needs, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 

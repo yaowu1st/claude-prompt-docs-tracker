@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/skills"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/skills.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "2dfae7b6e0ad68598717d28f3b1bced072ec8aa09fb7909cb74e1060b3a5bc1b"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "7c265b36877ade8b9f8cdff427f774f3526d000e8cb3286933c50ff501b549eb"
 ---
 
 # Skills
@@ -260,7 +260,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
     -H "anthropic-beta: managed-agents-2026-04-01" \
     --json '{
       "name": "Financial Analyst",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "system": "You are a financial analysis agent.",
       "skills": [
         {"type": "anthropic", "skill_id": "xlsx"},
@@ -278,7 +278,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
       ```markdown
       ---
       name: Financial Analyst
-      model: claude-opus-5-5
+      model: claude-opus-5-6
       skills:
         - type: anthropic
           skill_id: xlsx
@@ -295,7 +295,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   ```python Python
   agent = client.beta.agents.create(
       name="Financial Analyst",
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       system="You are a financial analysis agent.",
       skills=[
           {
@@ -314,7 +314,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   ```typescript TypeScript
   const agent = await client.beta.agents.create({
     name: "Financial Analyst",
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     system: "You are a financial analysis agent.",
     skills: [
       {
@@ -336,7 +336,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   var agent = await client.Beta.Agents.Create(new()
   {
       Name = "Financial Analyst",
-      Model = BetaManagedAgentsModel.ClaudeOpus5_5,
+      Model = BetaManagedAgentsModel.ClaudeOpus5_6,
       System = "You are a financial analysis agent.",
       Skills =
       [
@@ -350,7 +350,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   agent, err := client.Beta.Agents.New(ctx, anthropic.BetaAgentNewParams{
   	Name: "Financial Analyst",
   	Model: anthropic.BetaManagedAgentsModelConfigParams{
-  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_5,
+  		ID: anthropic.BetaManagedAgentsModelClaudeOpus5_6,
   	},
   	System: anthropic.String("You are a financial analysis agent."),
   	Skills: []anthropic.BetaManagedAgentsSkillParamsUnion{
@@ -374,7 +374,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   var agent = client.beta().agents().create(
       AgentCreateParams.builder()
           .name("Financial Analyst")
-          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_5)
+          .model(BetaManagedAgentsModel.CLAUDE_OPUS_5_6)
           .system("You are a financial analysis agent.")
           .addSkill(
               BetaManagedAgentsAnthropicSkillParams.builder()
@@ -396,7 +396,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
 
   $agent = $client->beta->agents->create(
       name: 'Financial Analyst',
-      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+      model: BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
       system: 'You are a financial analysis agent.',
       skills: [
           ['type' => 'anthropic', 'skillID' => 'xlsx'],
@@ -408,7 +408,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   ```ruby Ruby
   agent = client.beta.agents.create(
     name: "Financial Analyst",
-    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_5,
+    model: Anthropic::Beta::BetaManagedAgentsModel::CLAUDE_OPUS_5_6,
     system_: "You are a financial analysis agent.",
     skills: [
       {type: "anthropic", skill_id: "xlsx"},
@@ -434,7 +434,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
           BetaManagedAgentsCustomSkillParams::new("skill_01AbCdEfGhIjKlMnOpQrStUv").version("latest");
       let params = AgentCreateParams::builder()
           .name("Financial Analyst")
-          .model(BetaManagedAgentsModel::ClaudeOpus5_5)
+          .model(BetaManagedAgentsModel::ClaudeOpus5_6)
           .system("You are a financial analysis agent.")
           .add_skill(BetaManagedAgentsAnthropicSkillParams::new("xlsx"))
           .add_skill(custom_skill)
@@ -447,7 +447,7 @@ Each entry in the `skills` (csharp, go: `Skills`) array uses the following field
   ```hcl Terraform
   resource "anthropic_beta_agent" "financial_analyst" {
     name  = "Financial Analyst"
-    model = { id = "claude-opus-5-5" }
+    model = { id = "claude-opus-5-6" }
     skills = [
       {
         anthropic = {

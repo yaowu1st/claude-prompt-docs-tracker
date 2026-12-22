@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-19T22:51:33Z"
-content_sha256: "ca6aef7033c1a4e286c38f63e40fa160c59e22205ea2724b36a0132d0c9d232c"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "d87fff56ee82e98e843a72ff996f032e1c899647c87f5717cebf1519ca546c3a"
 ---
 
 # Tool runner (SDK)
@@ -67,7 +67,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
 
 
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[get_weather, calculate_sum],
         messages=[
@@ -111,7 +111,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
     });
 
     const finalMessage = await client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [getWeatherTool],
       messages: [{ role: "user", content: "What's the weather like in Paris?" }]
@@ -153,7 +153,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
     });
 
     const finalMessage = await client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [calculateSumTool],
       messages: [{ role: "user", content: "What's 15 + 27?" }]
@@ -236,7 +236,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages =
             [
@@ -315,7 +315,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
     		[]anthropic.BetaTool{getWeather, calculateSum},
     		anthropic.BetaToolRunnerParams{
     			BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    				Model:     anthropic.ModelClaudeOpus5_5,
+    				Model:     anthropic.ModelClaudeOpus5_6,
     				MaxTokens: 1024,
     				Messages: []anthropic.BetaMessageParam{
     					anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -414,7 +414,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
         BetaToolRunner runner = client.beta()
             .messages()
             .toolRunner(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
                 .addTool(getWeather)
@@ -507,7 +507,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
         messages: [
             ['role' => 'user', 'content' => "What's the weather like in Paris? Also, what's 15 + 27?"],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$getWeather, $calculateSum],
     );
 
@@ -569,7 +569,7 @@ Depending on the SDK’s tool signature, a tool returns its result as a string o
 
     # Use the tool runner
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [GetWeather.new, CalculateSum.new],
       messages: [
@@ -610,7 +610,7 @@ If you don’t need intermediate messages, you can get the final message directl
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[get_weather, calculate_sum],
         messages=[
@@ -634,7 +634,7 @@ If you don’t need intermediate messages, you can get the final message directl
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [getWeatherTool, calculateSumTool],
       messages: [
@@ -660,7 +660,7 @@ If you don’t need intermediate messages, you can get the final message directl
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages =
             [
@@ -695,7 +695,7 @@ If you don’t need intermediate messages, you can get the final message directl
     	[]anthropic.BetaTool{getWeather, calculateSum},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -727,7 +727,7 @@ If you don’t need intermediate messages, you can get the final message directl
     BetaToolRunner runner = client.beta()
         .messages()
         .toolRunner(MessageCreateParams.builder()
-            .model(Model.CLAUDE_OPUS_5_5)
+            .model(Model.CLAUDE_OPUS_5_6)
             .maxTokens(1024)
             .addUserMessage("What's the weather like in Paris? Also, what's 15 + 27?")
             .addTool(getWeather)
@@ -755,7 +755,7 @@ If you don’t need intermediate messages, you can get the final message directl
         messages: [
             ['role' => 'user', 'content' => "What's the weather like in Paris? Also, what's 15 + 27?"],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$getWeather, $calculateSum],
     );
 
@@ -775,7 +775,7 @@ If you don’t need intermediate messages, you can get the final message directl
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [GetWeather.new, CalculateSum.new],
       messages: [
@@ -830,6 +830,21 @@ sequenceDiagram
   end
 ```
 
+### When output never matches its schema
+
+On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), a request with a strict tool or a JSON output format can stop with [`schema_enforcement_failed`](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches). Unless your code changes the messages in that turn, the runner exits the loop, so check the stop reason of the final message. With a JSON output format, the runner can raise a parse error instead. To retry, start a new runner without that turn.
+
+The runner doesn’t run the tool calls of the failed turn, except in these cases:
+
+* SDK versions released before August 26, 2026, can run them, even an unfinished call. Use the [latest version of your SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview#latest-versions).
+* In Python and TypeScript, `generate_tool_call_response()` (typescript: `generateToolResponse()`) runs them. Call it only when the stop reason is `tool_use`.
+* In TypeScript and PHP, the runner runs them if you add the turn as the last message with `pushMessages()` or `setMessagesParams()`. Leave that turn out.
+* In Python and TypeScript, a complete call can run before the turn stops if you turn on `run_tools_eagerly` (typescript: `runToolsEagerly`). Leave it off for tools with side effects.
+
+If you run a call in your own code, first check that the stop reason is `tool_use`.
+
+Where [message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) are available, the runner uses one by default. Some streams there end with an API error instead of this stop reason. See [After output that never matches](https://platform.claude.com/docs/en/build-with-claude/message-threads#after-output-that-never-matches) in Message threads. To run without a thread, see [Other helper methods](https://platform.claude.com/docs/en/build-with-claude/message-threads#sdk-helper-more) on the same page.
+
 ### Taking over message history
 
 By default, the runner manages conversation state for you: after each tool-call turn, it appends the assistant message and any tool results to its own message history. You take over message history when you want to retry a turn (discard the response and resend), inject a follow-up message, or build the tool result yourself.
@@ -844,7 +859,7 @@ When you take over for an iteration, the runner does not append the assistant me
 
     ```python
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         max_iterations=10,
         tools=[get_weather],
@@ -883,7 +898,7 @@ When you take over for an iteration, the runner does not append the assistant me
 
     ```typescript
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       max_iterations: 10,
       tools: [getWeatherTool],
@@ -923,7 +938,7 @@ When you take over for an iteration, the runner does not append the assistant me
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new BetaUserMessageParam { Content = "What's the weather in San Francisco?" }],
         },
@@ -975,7 +990,7 @@ When you take over for an iteration, the runner does not append the assistant me
     	[]anthropic.BetaTool{getWeather},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -1013,7 +1028,7 @@ When you take over for an iteration, the runner does not append the assistant me
         .messages()
         .toolRunner(ToolRunnerCreateParams.builder()
             .initialMessageParams(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("Give me a detailed weather report for every major US city.")
                 .addTool(getWeather)
@@ -1058,7 +1073,7 @@ When you take over for an iteration, the runner does not append the assistant me
         messages: [
             ['role' => 'user', 'content' => 'Give a detailed weather report for every major US city.'],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$getWeather],
         maxIterations: 10,
     );
@@ -1094,7 +1109,7 @@ When you take over for an iteration, the runner does not append the assistant me
 
     ```ruby
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       max_iterations: 10,
       tools: [GetWeather.new],
@@ -1171,7 +1186,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[my_tool],
         messages=[{"role": "user", "content": "Run my_tool with the query 'hello'."}],
@@ -1207,7 +1222,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [myTool],
       messages: [{ role: "user", content: "Run my_tool with the query 'hello'." }]
@@ -1282,7 +1297,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new BetaUserMessageParam { Content = "What's the weather in San Francisco?" }],
         },
@@ -1310,7 +1325,7 @@ By default, the tool runner passes tool errors back to Claude, which can then re
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [MyTool.new],
       messages: [{role: "user", content: "Run my_tool with the query 'hello'."}]
@@ -1362,7 +1377,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[search_documents],
         messages=[
@@ -1402,7 +1417,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       tools: [searchDocuments],
       messages: [
@@ -1469,7 +1484,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     	[]anthropic.BetaTool{searchDocuments},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock(
@@ -1514,7 +1529,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
         BetaToolRunner runner = client.beta()
             .messages()
             .toolRunner(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("Search for information about the climate of San Francisco")
                 .addTool(searchDocuments)
@@ -1538,7 +1553,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
         messages: [
             ['role' => 'user', 'content' => 'Search for information about the climate of San Francisco.'],
         ],
-        model: Model::CLAUDE_OPUS_5_5,
+        model: Model::CLAUDE_OPUS_5_6,
         tools: [$searchDocuments],
     );
 
@@ -1574,7 +1589,7 @@ You can modify tool results before they’re sent back to Claude. This is useful
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [SearchDocuments.new],
       messages: [{role: "user", content: "Search for information about the climate of San Francisco"}]
@@ -1628,7 +1643,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     client = anthropic.Anthropic()
     # ...
     runner = client.beta.messages.tool_runner(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=1024,
         tools=[calculate_sum],
         messages=[{"role": "user", "content": "What is 15 + 27?"}],
@@ -1652,7 +1667,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     const client = new Anthropic();
     // ...
     const runner = client.beta.messages.toolRunner({
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       max_tokens: 1024,
       messages: [{ role: "user", content: "What is 15 + 27?" }],
       tools: [calculateSumTool],
@@ -1680,7 +1695,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     var runner = client.Beta.Messages.ToolRunner(
         new MessageCreateParams
         {
-            Model = Model.ClaudeOpus5_5,
+            Model = Model.ClaudeOpus5_6,
             MaxTokens = 1024,
             Messages = [new BetaUserMessageParam { Content = "What is 15 + 27?" }],
         },
@@ -1715,7 +1730,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     	[]anthropic.BetaTool{calculateSum},
     	anthropic.BetaToolRunnerParams{
     		BetaMessageNewParams: anthropic.BetaMessageNewParams{
-    			Model:     anthropic.ModelClaudeOpus5_5,
+    			Model:     anthropic.ModelClaudeOpus5_6,
     			MaxTokens: 1024,
     			Messages: []anthropic.BetaMessageParam{
     				anthropic.NewBetaUserMessage(anthropic.NewBetaTextBlock("What is 15 + 27?")),
@@ -1758,7 +1773,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
         BetaToolRunner runner = client.beta()
             .messages()
             .toolRunner(MessageCreateParams.builder()
-                .model(Model.CLAUDE_OPUS_5_5)
+                .model(Model.CLAUDE_OPUS_5_6)
                 .maxTokens(1024)
                 .addUserMessage("What is 15 + 27?")
                 .addTool(calculateSum)
@@ -1784,7 +1799,7 @@ Enable streaming to process each turn’s response incrementally. Each iteration
     client = Anthropic::Client.new
     # ...
     runner = client.beta.messages.tool_runner(
-      model: Anthropic::Model::CLAUDE_OPUS_5_5,
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
       max_tokens: 1024,
       tools: [CalculateSum.new],
       messages: [{role: "user", content: "What is 15 + 27?"}]

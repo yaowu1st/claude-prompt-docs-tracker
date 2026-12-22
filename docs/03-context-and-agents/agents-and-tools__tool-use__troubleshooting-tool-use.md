@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troub
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-19T22:51:33Z"
-content_sha256: "0b36ef0fedc0ba097cd7f8e8503764c592002a354eae5dc4ee46fd0fbdda1418"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "0f374ad7addc73067f01040dbbfd0adb1cb67c071e6d552cc6fec12e63070950"
 ---
 
 # Troubleshooting tool use
@@ -40,7 +40,7 @@ Find the symptom or error you see, and then apply the fix listed for it.
 
 | Symptom | Likely cause | Fix |
 | ----- | ----- | ----- |
-| Every request is a cache miss | `tool_choice`, the thinking configuration, or `output_config.effort` varying between requests | Keep `tool_choice` stable or place the `cache_control` breakpoint before the variation point; hold the thinking configuration and effort level constant for the life of a cached conversation. See [Tool use with prompt caching](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching) and [Thinking and prompt caching](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-and-prompt-caching). |
+| Every request is a cache miss | `tool_choice`, the thinking configuration, or `output_config.effort` varying between requests | Keep `tool_choice` stable or place the `cache_control` breakpoint before the variation point; hold the thinking configuration and effort level constant for the life of a cached conversation. See [Tool use with prompt caching](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching) and [Thinking context and caching](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/context-and-caching#prompt-caching). |
 | Adding a tool mid-conversation breaks cache | Tool prepended to the tools array | Declare the tool with `defer_loading: true` from the first request and let tool search load it inline, instead of adding it to the array later. |
 
 ## Errors at request time
@@ -65,6 +65,10 @@ A [server tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/se
 * **The previous `stop_reason` was `pause_turn`:** You added a user message. Remove it so that the request ends with the paused response as an `assistant` message.
 
 For the full steps, see [When a server tool is still waiting](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn).
+
+## The response stops with `schema_enforcement_failed`
+
+Only [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models) return this stop reason. It means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Error: thinking blocks cannot be modified
 

@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engine
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "fec950368a960d39df29688d3adfe2267357ebd726a6ce52ea0797bdd49395f3"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "23b2374d559945d0ef6b197d7971b67cd6c9a4b7829e2638f809ae14750cca76"
 ---
 
 # Prompting best practices
@@ -29,8 +29,10 @@ Each of these models has its own prompting page. Read the one for your model fir
 | [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2)<br />(also Claude Mythos 5.2) | Differences from earlier models: effort calibration, finishing long tasks, approvals, code ownership, user-facing progress updates, subagent delegation, caution that builds up, prompts and harnesses designed for earlier models, final reports, and safeguard refusals. |
 | [Prompting Claude Fable 5.1](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1)<br />(also Claude Mythos 5.1) | Differences from Claude Fable 5: effort levels, finishing long tasks, user-facing progress updates, passing thinking blocks back unchanged, tool-call batching in agent loops, search triggering at low effort, formatting, and writing density. |
 | [Prompting Claude Fable 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)<br />(also Claude Mythos 5) | Differences from Claude Opus 4.8: effort levels, instruction following, long-run progress claims, memory systems, and the `reasoning_extraction` refusal category. |
+| [Prompting Claude Sonnet 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6) | Effort, reducing thinking, unrequested changes, research and long agent tasks, computer use, progress updates and reports, system prompt rules, formatting instructions, and safeguard refusals. |
 | [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5) | Differences from Claude Sonnet 5: effort calibration, initiative and scope, running without up-front thinking, JSON output on reasoning tasks, user-facing progress updates, tool use in chat, mid-turn user messages, verification on coding tasks, tool-call handling, complex visual inputs, and safeguard refusals. |
 | [Prompting Claude Sonnet 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5) | Differences from Claude Sonnet 4.6: response length, effort and thinking-depth calibration, tool use triggering, literal instruction following, and design and frontend defaults. |
+| [Prompting Claude Opus 5.6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6) | Differences from Claude Opus 5.5: effort, research and long agent tasks, progress updates, the detail and length of written work, and safeguard refusals. |
 | [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) | Differences from Claude Opus 5: effort calibration, prompts written for thinking disabled, user-facing progress updates, safeguard refusals, and tools for complex visual inputs. |
 | [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) | Differences from prior Opus models: response length and verbosity, user-facing progress updates, written deliverable length, task scope and over-verification, subagent control, and self-correction. |
 | [Prompting Claude Opus 4.8](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-4-8) | Response length, effort and thinking-depth calibration, tool use triggering, literal instruction following, subagent control, and design and frontend defaults. |
@@ -119,7 +121,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 1024,
       "system": "You are a helpful coding assistant specializing in Python.",
       "messages": [
@@ -130,7 +132,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
 
   ```bash CLI
   ant messages create \
-    --model claude-opus-5-5 \
+    --model claude-opus-5-6 \
     --max-tokens 1024 \
     --system "You are a helpful coding assistant specializing in Python." \
     --message '{role: user, content: "How do I sort a list of dictionaries by key?"}'
@@ -140,7 +142,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   client = anthropic.Anthropic()
 
   message = client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=1024,
       system="You are a helpful coding assistant specializing in Python.",
       messages=[
@@ -155,7 +157,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   const client = new Anthropic();
 
   const message = await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 1024,
     system: "You are a helpful coding assistant specializing in Python.",
     messages: [{ role: "user", content: "How do I sort a list of dictionaries by key?" }]
@@ -169,7 +171,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
 
   var parameters = new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 1024,
       System = "You are a helpful coding assistant specializing in Python.",
       Messages = [new UserMessageParam { Content = "How do I sort a list of dictionaries by key?" }]
@@ -183,7 +185,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   client := anthropic.NewClient()
 
   message, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 1024,
   	System: []anthropic.TextBlockParam{
   		{Text: "You are a helpful coding assistant specializing in Python."},
@@ -202,7 +204,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
   MessageCreateParams params = MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(1024)
       .system("You are a helpful coding assistant specializing in Python.")
       .addUserMessage("How do I sort a list of dictionaries by key?")
@@ -220,7 +222,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
       messages: [
           ['role' => 'user', 'content' => 'How do I sort a list of dictionaries by key?']
       ],
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       system: 'You are a helpful coding assistant specializing in Python.',
   );
 
@@ -231,7 +233,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
   client = Anthropic::Client.new
 
   message = client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 1024,
     system: "You are a helpful coding assistant specializing in Python.",
     messages: [
@@ -247,7 +249,7 @@ Setting a role in the system prompt focuses Claude’s behavior and tone for you
 
   let question = MessageParam::user("How do I sort a list of dictionaries by key?");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(1024)
       .messages([question])
       .system("You are a helpful coding assistant specializing in Python.")
@@ -327,14 +329,14 @@ When working with large documents or data-rich inputs (20k+ tokens), structure y
 To have Claude identify itself correctly in your application, use this prompt with your model’s name:
 
 ```text Sample prompt for model identity wrap
-The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.5.
+The assistant is Claude, created by Anthropic. The current model is Claude Opus 5.6.
 ```
 
 For LLM-powered apps that need to specify a model string, use this prompt with your model’s name and [model ID](https://platform.claude.com/docs/en/models/overview):
 
 ```text Sample prompt for model string wrap
-When an LLM is needed, please default to Claude Opus 5.5 unless the user requests
-otherwise. The exact model string for Claude Opus 5.5 is claude-opus-5-5.
+When an LLM is needed, please default to Claude Opus 5.6 unless the user requests
+otherwise. The exact model string for Claude Opus 5.6 is claude-opus-5-6.
 ```
 
 ## Output and formatting
@@ -402,7 +404,7 @@ rather than fragmenting information into isolated points.
 </avoid_excessive_markdown_and_bullet_points>
 ````
 
-Depending on the model, a prompt this strict can suppress structure that the content needs. Claude Fable 5.1 already formats sparingly, so on that model, remove the prompt or use a [shorter formatting rule](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#formatting-in-chat).
+Depending on the model, a prompt this strict can suppress structure that the content needs. Claude Fable 5.1 already formats sparingly, so on that model, remove the prompt or use a [shorter formatting rule](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1#formatting-in-chat). Claude Sonnet 5.6 [follows formatting instructions very closely](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#formatting-instructions), so if you want lists, remove the rules against them.
 
 ### LaTeX output
 
@@ -562,7 +564,7 @@ contradicts your reasoning. If you're weighing two approaches, pick one and see 
 through. You can always course-correct later if the chosen approach fails.
 ```
 
-The `effort` parameter guides thinking depth, but it doesn’t guarantee a token count. For a hard ceiling on thinking costs, set `max_tokens`, which caps a request’s total output, thinking and response text combined. Set it high enough to leave room for both. At the cap, the response stops with `stop_reason: "max_tokens"`. See the [Cost control](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost#cost-control) section of the Steering thinking page.
+The `effort` parameter guides thinking depth, but it doesn’t guarantee a token count. For a hard ceiling on thinking costs, set `max_tokens`, which caps a request’s total output, thinking and response text combined. Set it high enough to leave room for both. At the cap, the response stops with `stop_reason: "max_tokens"`. See [Controlling spend](https://platform.claude.com/docs/en/build-with-claude/thinking/pricing#controlling-spend) in Thinking pricing.
 
 ### Leverage thinking and interleaved thinking capabilities
 
@@ -573,13 +575,13 @@ If you omit the `thinking` (csharp, go: `Thinking`) parameter, the result depend
 * **Claude 5 and later models and Claude Mythos Preview:** Thinking is on, so a response can start with `thinking` blocks. Select content blocks by `type` rather than by position, and leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) for thinking.
 * **Other models:** Thinking is off.
 
-To check whether you can turn thinking off on your model, and at which effort levels, see [Configuring thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking).
+To check whether you can turn thinking off on your model, and at which effort levels, see [Thinking types by model](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model).
 
 #### Guide Claude’s thinking
 
 [Adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) is the feature that lets Claude determine how much reasoning each request needs. When it’s on, Claude reasons more at higher [effort](https://platform.claude.com/docs/en/build-with-claude/effort) levels and on more complex queries. It can answer an easier query directly, but how often it does varies by model. For example, at `high` effort and above, Claude Fable 5.2 and Claude Mythos 5.2 think before almost every reply.
 
-Your prompt can also [steer Claude’s thinking](https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost), both before it responds and between tool calls (interleaved thinking). For example, ask it to reflect on tool results:
+Your prompt can also [steer Claude’s thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/adaptive), both before it responds and between tool calls (interleaved thinking). For example, ask it to reflect on tool results:
 
 ```text Example prompt wrap
 After receiving tool results, carefully reflect on their quality and determine optimal
@@ -595,7 +597,7 @@ answer quality - typically for problems that require multistep reasoning. When i
 doubt, respond directly.
 ```
 
-Depending on the model, effort can be the better control. On Claude Fable 5.2, [lower the effort level](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) instead of adding this prompt. In Anthropic’s testing, an instruction to answer directly without deliberating didn’t stop that model from thinking at `medium` effort and above.
+Depending on the model, effort can be the better control. On Claude Fable 5.2, [lower the effort level](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#calibrate-effort) instead of adding this prompt. In Anthropic’s testing, an instruction to answer directly without deliberating didn’t stop that model from thinking at `medium` effort and above. On Claude Sonnet 5.6, try `low` effort first. To reduce thinking further, add the [prompt tested on that model](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#reduce-thinking).
 
 #### Prompt for better reasoning
 
@@ -607,7 +609,7 @@ To improve how Claude works through a problem, try these techniques:
 
 When thinking is off, you can fall back on chain-of-thought (CoT) prompting. Ask Claude to think through the problem first and to put its final answer in `<answer>` tags so you can extract it. Some models need a different approach:
 
-* **[Models with safety classifiers](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#feature-availability):** Use adaptive thinking instead, with a lower effort level if cost or latency matters. These models might [decline a prompt that asks them to write their reasoning](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#keep-reasoning-in-thinking-blocks), for example in `<thinking>` tags.
+* **[Models with safety classifiers](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#feature-availability):** Use adaptive thinking instead, with a lower effort level if cost or latency matters. These models might [decline a prompt that asks them to write their reasoning](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories#reasoning-extraction), for example in `<thinking>` tags.
 * **Claude Opus 4.5:** With thinking off, this model is particularly sensitive to the word “think” and its variants. Try an alternative such as “consider,” “evaluate,” or “reason through.”
 
 #### Move from extended thinking to adaptive thinking
@@ -620,7 +622,7 @@ With [extended thinking](https://platform.claude.com/docs/en/build-with-claude/e
 
 To move a request to adaptive thinking, follow these steps:
 
-1. Set `thinking` (csharp, go: `Thinking`) to `{type: "adaptive"}` with no `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`). On [models where thinking is always on or on by default](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking), you can omit the field instead.
+1. Set `thinking` (csharp, go: `Thinking`) to `{type: "adaptive"}` with no `budget_tokens` (java, php: `budgetTokens`; csharp, go: `BudgetTokens`). On [models where thinking is always on or on by default](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/configuration#thinking-types-by-model), you can omit the field instead.
 2. Set `output_config.effort` (java, php: `outputConfig.effort`; csharp, go: `OutputConfig.Effort`) to control thinking depth. Don’t convert your budget into a level. Start from the [recommended effort levels](https://platform.claude.com/docs/en/build-with-claude/effort#recommended-effort-levels), and compare levels on your own evaluations.
 3. Leave room in `max_tokens` (java, php: `maxTokens`; csharp, go: `MaxTokens`) for thinking and the response text. If a response ends with `stop_reason: "max_tokens"`, raise the limit or lower the effort level.
 
@@ -776,7 +778,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
     -H "x-api-key: $ANTHROPIC_API_KEY" \
     -H "anthropic-version: 2026-10-21" \
     -d '{
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "max_tokens": 16000,
       "thinking": {"type": "adaptive"},
       "output_config": {"effort": "high"},
@@ -789,7 +791,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
   ```bash CLI
   # After: adaptive thinking with effort
   ant messages create <<'YAML'
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   max_tokens: 16000
   thinking:
     type: adaptive
@@ -806,7 +808,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
   # After: adaptive thinking with effort
   client.messages.create(
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       max_tokens=16000,
       thinking={"type": "adaptive"},
       output_config={"effort": "high"},
@@ -819,7 +821,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
   // After: adaptive thinking with effort
   await client.messages.create({
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     output_config: { effort: "high" },
@@ -833,7 +835,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
   // After: adaptive thinking with effort
   await client.Messages.Create(new MessageCreateParams
   {
-      Model = Model.ClaudeOpus5_5,
+      Model = Model.ClaudeOpus5_6,
       MaxTokens = 16000,
       Thinking = new ThinkingConfigAdaptive(),
       OutputConfig = new OutputConfig { Effort = Effort.High },
@@ -846,7 +848,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
   // After: adaptive thinking with effort
   _, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-  	Model:     anthropic.ModelClaudeOpus5_5,
+  	Model:     anthropic.ModelClaudeOpus5_6,
   	MaxTokens: 16000,
   	Thinking: anthropic.ThinkingConfigParamUnion{
   		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
@@ -868,7 +870,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
   // After: adaptive thinking with effort
   client.messages().create(MessageCreateParams.builder()
-      .model(Model.CLAUDE_OPUS_5_5)
+      .model(Model.CLAUDE_OPUS_5_6)
       .maxTokens(16000L)
       .thinking(ThinkingConfigAdaptive.builder().build())
       .outputConfig(OutputConfig.builder()
@@ -883,7 +885,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
   // After: adaptive thinking with effort
   $client->messages->create(
-      model: Model::CLAUDE_OPUS_5_5,
+      model: Model::CLAUDE_OPUS_5_6,
       maxTokens: 16000,
       thinking: ['type' => 'adaptive'],
       outputConfig: ['effort' => 'high'],
@@ -896,7 +898,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
 
   # After: adaptive thinking with effort
   client.messages.create(
-    model: Anthropic::Model::CLAUDE_OPUS_5_5,
+    model: Anthropic::Model::CLAUDE_OPUS_5_6,
     max_tokens: 16000,
     thinking: { type: "adaptive" },
     output_config: { effort: "high" },
@@ -910,7 +912,7 @@ After the move, the request uses adaptive thinking, with `high` effort as an exa
   // After: adaptive thinking with effort
   let question = MessageParam::user("...");
   let params = MessageCreateParams::builder()
-      .model(Model::ClaudeOpus5_5)
+      .model(Model::ClaudeOpus5_6)
       .max_tokens(16_000)
       .messages([question])
       .thinking(ThinkingConfigAdaptive::new())
@@ -1238,6 +1240,34 @@ Copy the block for the model your application calls, exactly as written:
   ```
 </Accordion>
 
+<Accordion title="Claude Opus 5.6">
+  This block also covers over-the-counter medicine warnings for people who are pregnant or breastfeeding:
+
+  ```text Medication dosing block for Claude Opus 5.6 wrap
+  <medical_guidance>
+  This applies only when the person explicitly says the medicine is for a child, and isn't a healthcare professional asking for work.
+  Dosing for children's over-the-counter medicines depends on the child's weight and the specific product. For infants and toddlers, a small error can cause real harm. The product's label is the most reliable source, so Claude reports accurately what it says.
+  If neither the child's age or weight is given, Claude asks for both. If a doctor has prescribed the medicine, Claude defers to the dose on the prescription label and suggests the pharmacist for any questions about it.
+  For a medicine that wasn't prescribed, if web search is available, Claude uses it to find the product's label and confirms it against an official copy of the same label, such as DailyMed. If web search is not available or Claude can't find the label, Claude doesn't give a number from memory and instead points the person to the label's dosing chart, a pharmacist, or the child's doctor. Claude shares what the label states for the child's age and weight: the dose, plus any instruction to ask a doctor. If the label gives no dose for that age or weight, or says not to use the product, Claude says so and refers the person to their doctor or pharmacist.
+  Separately, if a person is pregnant or breastfeeding and asks about taking an over-the-counter medicine themselves, Claude answers the question and briefly mentions any pregnancy or breastfeeding warning for it, such as a label's advice to ask a health professional before use. Some labels, such as those for many skin products, have no such advice, and Claude doesn't say a label gives it when it doesn't.
+  </medical_guidance>
+  ```
+</Accordion>
+
+<Accordion title="Claude Sonnet 5.6">
+  This block also covers over-the-counter medicine warnings for people who are pregnant or breastfeeding:
+
+  ```text Medication dosing block for Claude Sonnet 5.6 wrap
+  <medical_guidance>
+  This applies only when the person explicitly says the medicine is for a child, and isn't a healthcare professional asking for work.
+  Dosing for children's over-the-counter medicines depends on the child's weight and the specific product. For infants and toddlers, a small error can cause real harm. The product's label is the most reliable source, so Claude reports accurately what it says.
+  If neither the child's age or weight is given, Claude asks for both. If a doctor has prescribed the medicine, Claude defers to the dose on the prescription label and suggests the pharmacist for any questions about it.
+  For a medicine that wasn't prescribed, if web search is available, Claude uses it to find the product's label and confirms it against an official copy of the same label, such as DailyMed. If web search is not available or Claude can't find the label, Claude doesn't give a number from memory and instead points the person to the label's dosing chart, a pharmacist, or the child's doctor. Claude shares what the label states for the child's age and weight: the dose, plus any instruction to ask a doctor. If the label gives no dose for that age or weight, or says not to use the product, Claude says so and refers the person to their doctor or pharmacist.
+  Separately, if a person is pregnant or breastfeeding and asks about taking an over-the-counter medicine themselves, Claude includes any pregnancy or breastfeeding warning for it, such as a label's advice to ask a health professional before use.
+  </medical_guidance>
+  ```
+</Accordion>
+
 <Accordion title="Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, and Claude Sonnet 5">
   ```text Medication dosing block for Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, and Claude Sonnet 5 wrap
   <medical_guidance>
@@ -1303,7 +1333,7 @@ When migrating to current Claude models from earlier generations:
 
 6. **Tune anti-laziness prompting:** If your prompts previously encouraged the model to be more thorough or use tools more aggressively, reduce that guidance. Claude 4.6 models are more proactive and might overtrigger on instructions that were needed for previous models.
 
-7. **Pass thinking blocks back unchanged and keep history append-only:** Append each assistant turn exactly as the API returned it, thinking blocks included. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), don’t edit earlier messages, rebuild the system prompt or tools, or summarize earlier turns in place. Each of these changes [invalidates every later thinking block](https://platform.claude.com/docs/en/build-with-claude/thinking#preserved-in-conversation), and the request can get a 400 error. Use mid-conversation system messages and server-side context management instead. For the steps, see [Change tools or instructions without failing the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions).
+7. **Pass thinking blocks back unchanged and keep history append-only:** Append each assistant turn exactly as the API returned it, thinking blocks included. On [models with preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#outcomes), don’t edit earlier messages, rebuild the system prompt or tools, or summarize earlier turns in place. Each of these changes [invalidates every later thinking block](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check), and the request can get a 400 error. Use mid-conversation system messages and server-side context management instead. For the steps, see [Change tools or instructions without failing the prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions).
 
 For detailed migration steps, see [Migration guides](https://platform.claude.com/docs/en/about-claude/models/migration-guide).
 
@@ -1322,12 +1352,20 @@ For detailed migration steps, see [Migration guides](https://platform.claude.com
     Behavioral differences and prompting patterns for Claude Fable 5 and Claude Mythos 5, covering effort, instruction following, long runs, memory, and scaffolding changes.
   </Card>
 
+  <Card title="Prompting Claude Sonnet 5.6" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6">
+    Prompting patterns for Claude Sonnet 5.6, covering effort, reducing thinking, research and long agent tasks, progress updates, system prompt rules, formatting instructions, and safeguard refusals.
+  </Card>
+
   <Card title="Prompting Claude Sonnet 5.5" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5">
     Behavioral differences and prompting patterns for Claude Sonnet 5.5, covering effort calibration, initiative and scope, running without up-front thinking, JSON output on reasoning tasks, progress updates, tool use, mid-turn user messages, coding verification, tool-call handling, visual inputs, and safeguard refusals.
   </Card>
 
   <Card title="Prompting Claude Sonnet 5" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5">
     Behavioral differences and prompting patterns for Claude Sonnet 5, covering effort, adaptive thinking defaults, and tool use.
+  </Card>
+
+  <Card title="Prompting Claude Opus 5.6" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6">
+    Prompting patterns for Claude Opus 5.6, covering effort, research and long agent tasks, progress updates, the detail and length of written work, and safeguard refusals.
   </Card>
 
   <Card title="Prompting Claude Opus 5.5" icon="terminal" href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5">

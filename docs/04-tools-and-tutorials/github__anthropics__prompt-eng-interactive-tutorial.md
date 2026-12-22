@@ -4,9 +4,11 @@ source_url: "https://github.com/anthropics/prompt-eng-interactive-tutorial"
 fetched_from: "https://raw.githubusercontent.com/anthropics/prompt-eng-interactive-tutorial/HEAD/README.md"
 category: "04-tools-and-tutorials"
 sync_mode: "github_readme"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "5bcb6cfec749c1c59d1fef0eff330e9debf2fe88e462e50ebc22793181b4e1c8"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "d57ad3ee653f2e7a849ab876278c714867698a50cb233f28d2cc43ba47deadbf"
 ---
+
+> ⚠ **No longer maintained.** This tutorial was written for models that have been retired, and this repository will be archived on or after December 21, 2026. See [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) and [Claude Academy](https://academy.claude.com).
 
 # Welcome to Anthropic's Prompt Engineering Interactive Tutorial
 

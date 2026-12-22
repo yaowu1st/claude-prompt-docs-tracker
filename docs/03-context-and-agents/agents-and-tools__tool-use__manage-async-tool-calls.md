@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manag
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-async-tool-calls.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-12T10:28:05Z"
-content_sha256: "6a19b5bdf57542e4bd0a1838e0b30082476258e298de818a7cd2db55b9892401"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "31c6bf8795e4b46ebd8671cb8de90339572c9509da5a12b0da28ab0cb25a1249"
 ---
 
 # Manage async tool calls
@@ -39,7 +39,7 @@ If a running result already carried the last output, end the call with a final r
 
 ## Show Claude’s text to the user
 
-Claude’s text doesn’t always reach you as a `text` block. On some models, text that Claude writes before a tool call (including `wait`) can come back as a `thinking` block. At the default `thinking.display` on those models, the block is empty. For the models and the settings, see [Progress updates between tool calls](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates) on the Thinking page. There, a progress update is Claude’s own note, not a result that you send.
+Claude’s text doesn’t always reach you as a `text` block. On some models, text that Claude writes before a tool call (including `wait`) can come back as a `thinking` block. At the default `thinking.display` on those models, the block is empty. For the models and the settings, see [Progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates). There, a progress update is Claude’s own note, not a result that you send.
 
 Claude can report on one call and then use `wait` for another, so the report is text before a tool call. If your application has to show such a report, give Claude a tool that sends the user a message:
 

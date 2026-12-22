@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/managed-agents/dreams"
 fetched_from: "https://platform.claude.com/docs/en/managed-agents/dreams.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-19T22:51:33Z"
-content_sha256: "f8e1282eae10abbe2c51954a2d3da3337ecabfc3a041dde646ad59cdb2c0e82a"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "e1e8c1ecb8a4c6161e2108c5357533519889a27f35e9538554974fe9570454b8"
 ---
 
 # Dreams
@@ -51,7 +51,7 @@ The dream produces another **output memory store**, separate from the input. The
         { "type": "memory_store", "memory_store_id": "'"$store_id"'" },
         { "type": "sessions", "session_ids": ["'"$session_a"'", "'"$session_b"'"] }
       ],
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "instructions": "Focus on coding-style preferences; ignore one-off debugging notes."
     }'
   ```
@@ -63,7 +63,7 @@ The dream produces another **output memory store**, separate from the input. The
       memory_store_id: $store_id
     - type: sessions
       session_ids: [$session_a, $session_b]
-  model: claude-opus-5-5
+  model: claude-opus-5-6
   instructions: Focus on coding-style preferences; ignore one-off debugging notes.
   YAML
   ```
@@ -74,7 +74,7 @@ The dream produces another **output memory store**, separate from the input. The
           {"type": "memory_store", "memory_store_id": store_id},
           {"type": "sessions", "session_ids": [session_a, session_b]},
       ],
-      model="claude-opus-5-5",
+      model="claude-opus-5-6",
       instructions="Focus on coding-style preferences; ignore one-off debugging notes.",
   )
   print(dream.id)  # drm_01...
@@ -86,7 +86,7 @@ The dream produces another **output memory store**, separate from the input. The
       { type: "memory_store", memory_store_id: storeId },
       { type: "sessions", session_ids: [sessionA, sessionB] }
     ],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     instructions: "Focus on coding-style preferences; ignore one-off debugging notes."
   });
   console.log(dream.id); // drm_01...
@@ -100,7 +100,7 @@ The dream produces another **output memory store**, separate from the input. The
           new BetaDreamMemoryStoreInput { MemoryStoreID = storeID },
           new BetaDreamSessionsInput { SessionIds = [sessionA, sessionB] },
       ],
-      Model = "claude-opus-5-5",
+      Model = "claude-opus-5-6",
       Instructions = "Focus on coding-style preferences; ignore one-off debugging notes.",
   });
   Console.WriteLine(dream.ID);  // drm_01...
@@ -113,7 +113,7 @@ The dream produces another **output memory store**, separate from the input. The
   		anthropic.BetaDreamInputParamOfSessions([]string{sessionA, sessionB}),
   	},
   	Model: anthropic.BetaDreamNewParamsModelUnion{
-  		OfString: anthropic.String("claude-opus-5-5"),
+  		OfString: anthropic.String("claude-opus-5-6"),
   	},
   	Instructions: anthropic.String("Focus on coding-style preferences; ignore one-off debugging notes."),
   })
@@ -128,7 +128,7 @@ The dream produces another **output memory store**, separate from the input. The
       DreamCreateParams.builder()
           .addMemoryStoreInput(storeId)
           .addSessionsInput(List.of(sessionA, sessionB))
-          .model("claude-opus-5-5")
+          .model("claude-opus-5-6")
           .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
           .build()
   );
@@ -141,7 +141,7 @@ The dream produces another **output memory store**, separate from the input. The
           ['type' => 'memory_store', 'memory_store_id' => $storeId],
           ['type' => 'sessions', 'session_ids' => [$sessionA, $sessionB]],
       ],
-      model: 'claude-opus-5-5',
+      model: 'claude-opus-5-6',
       instructions: 'Focus on coding-style preferences; ignore one-off debugging notes.',
   );
   echo "{$dream->id}\n"; // drm_01...
@@ -153,7 +153,7 @@ The dream produces another **output memory store**, separate from the input. The
       {type: "memory_store", memory_store_id: store_id},
       {type: "sessions", session_ids: [session_a, session_b]}
     ],
-    model: "claude-opus-5-5",
+    model: "claude-opus-5-6",
     instructions: "Focus on coding-style preferences; ignore one-off debugging notes."
   )
   puts dream.id # drm_01...
@@ -163,7 +163,7 @@ The dream produces another **output memory store**, separate from the input. The
   let params = DreamCreateParams::builder()
       .add_input(BetaDreamInput::memory_store(store_id))
       .add_input(BetaDreamInput::sessions([session_a, session_b]))
-      .model("claude-opus-5-5")
+      .model("claude-opus-5-6")
       .instructions("Focus on coding-style preferences; ignore one-off debugging notes.")
       .build();
   let mut dream = client.beta().dreams().create(params).await?;
@@ -185,7 +185,7 @@ The response is the full `dream` resource with `status: "pending"`:
     { "type": "sessions", "session_ids": ["sesn_01...", "sesn_02..."] }
   ],
   "outputs": [],
-  "model": { "id": "claude-opus-5-5" },
+  "model": { "id": "claude-opus-5-6" },
   "instructions": "Focus on coding-style preferences; ignore one-off debugging notes.",
   "session_id": null,
   "created_at": "2026-04-29T17:04:10Z",
@@ -708,7 +708,7 @@ Dreams are in research preview on select models.
 
 | API | Status | Models |
 | ----- | ----- | ----- |
-| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Research preview | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
+| [Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview) | Research preview | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Fable 5](https://platform.claude.com/docs/en/models/fable-5/overview), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview), [Claude Opus 5](https://platform.claude.com/docs/en/models/opus-5/overview), [Claude Opus 4.8](https://platform.claude.com/docs/en/models/opus-4-8/overview), [Claude Opus 4.7](https://platform.claude.com/docs/en/models/opus-4-7/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/sonnet-5-5/overview), [Claude Sonnet 5](https://platform.claude.com/docs/en/models/sonnet-5/overview), [Claude Sonnet 4.6](https://platform.claude.com/docs/en/models/sonnet-4-6/overview), [Claude Haiku 5.5](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
 
 ### Required beta headers
 

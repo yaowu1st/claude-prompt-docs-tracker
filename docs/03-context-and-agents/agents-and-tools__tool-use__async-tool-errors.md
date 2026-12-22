@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tool-errors.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "f6b8f1b38f4350db1f4ba7b18558b9df4563ecd532a0e03f0782e003c7940d3e"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "84407bfa600e705573a8945d7c31f4958ab91845cd0a8de8cfd887c03c0c9969"
 ---
 
 # Async tool errors
@@ -109,7 +109,7 @@ To keep the model, [turn the async calls into ordinary calls](https://platform.c
 
 ### `uses async tools, which that model does not support`
 
-For each model in the [`fallbacks` list](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#naming-your-own-fallback-models) that doesn’t support async tools, remove it or replace it with a [model that supports async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support). If none is left, leave `fallbacks` out.
+For each model in the [`fallbacks` list](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback#name-your-own-fallback-models) that doesn’t support async tools, remove it or replace it with a [model that supports async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support). If none is left, leave `fallbacks` out.
 
 **Cause:** The request uses async tools, and one of its fallback models doesn’t support them.
 

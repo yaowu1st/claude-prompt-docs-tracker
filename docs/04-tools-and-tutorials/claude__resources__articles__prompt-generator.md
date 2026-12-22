@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-generator"
 fetched_from: "https://claude.com/resources/articles/prompt-generator"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "fec1c5585db60293463ad222343898124edf52fb40f5005f71cf3603b1ed0245"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "7ce72663dc19bdd63dae4e17e95a019fcbc1abfd21918b21c08306e3f4d29c46"
 ---
 
 # Generate better prompts in the developer console
@@ -88,6 +88,14 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
+Article
 Dec 17, 2026
 
 ### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
@@ -123,11 +131,3 @@ Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-Article
-Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise

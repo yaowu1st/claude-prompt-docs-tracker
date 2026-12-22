@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/preserved-thi
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "7adeda5b7da18bec9b9f29f2e68601624ff82046d35fc704e316c94ae30f7c60"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "36e7f9ef2cfab2e617ef894866d39f64a2d94342d807857dc8273192bdc4bb53"
 ---
 
 # Change tools or instructions without failing the prefix check
@@ -18,7 +18,7 @@ On [models with preserved thinking](https://platform.claude.com/docs/en/build-wi
 
 ## Send assistant turns back exactly
 
-Send back the whole `content` array of each response, in order, including thinking blocks whose text is empty. A block with empty text is complete, because its `signature` holds the reasoning, encrypted. A turn that holds a [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#continuing-the-conversation) has its own rule.
+Send back the whole `content` array of each response, in order, including thinking blocks whose text is empty. A block with empty text is complete, because its `signature` holds the reasoning, encrypted. A turn that holds a [`fallback` block](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back) has its own rule.
 
 [Serializers, filters, and stream parsers](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#append-assistant-turns-exactly-as-returned-details) can break this.
 
@@ -43,6 +43,8 @@ These cases have their own guidance:
 
 * **A reminder for one turn:** [Send a system message that clears itself](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#per-turn-reminders).
 * **Words your user types during a tool loop:** [Add them to the user message](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#user-words).
+* **A decision or handoff note after tool results on Claude Opus 5.6:** [Start with a line that introduces it](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#placement-after-tool-results), or the model might ignore it.
+* **A question that asks Claude Sonnet 5.6 for only a number:** [Put your instruction before the question](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#number-only-questions) in the user message, or the model might miscalculate.
 
 ## Text that other people can edit
 
@@ -118,7 +120,7 @@ After an injected result, later turns might already have acted on it. Check the 
 
 Claude loses the reasoning you leave out. Leave out the oldest blocks, the newest, or all of them, but none in between. Each block records the one it was produced after, so a gap makes the blocks after it invalid. Thinking blocks with no other block between them in a turn are checked together, so leave out all of them or none. Once a block is out, keep it out.
 
-While a tool call is open, [send that turn’s thinking back](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks), so that Claude finishes the round with its reasoning.
+While a tool call is open, [send that turn’s thinking back](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back), so that Claude finishes the round with its reasoning.
 
 ### Your instructions in a tool loop
 

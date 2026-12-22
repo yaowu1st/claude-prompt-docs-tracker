@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/1m-context-ga"
 fetched_from: "https://claude.com/resources/articles/1m-context-ga"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "37a1160b866507c4f0208dc6a35f7ec790a8f76b06b20f6a56b581f84b4e7dd8"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "203420ab77cf143f0dcc779cffdf8d3de39f864c1561187570d293869ecd46e1"
 ---
 
 # 1M context is now generally available for Opus 4.6 and Sonnet 4.6
@@ -83,6 +83,14 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
+Article
 Dec 17, 2026
 
 ### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
@@ -118,11 +126,3 @@ Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-Article
-Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise

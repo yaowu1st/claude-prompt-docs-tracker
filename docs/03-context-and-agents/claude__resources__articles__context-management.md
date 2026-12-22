@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/context-management"
 fetched_from: "https://claude.com/resources/articles/context-management"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-17T23:26:23Z"
-content_sha256: "e0b67b13bc89f9754aee3ee6e5b1c7820d196010267df3c8664542a52adc59ce"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "b282dcf19cf68d30c2d810dae84989fc5bc5fc177c3514a6c6b3f5a1d22eefa4"
 ---
 
 # Managing context on the Claude Developer Platform
@@ -65,6 +65,14 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 21, 2026
+
+### Turn ideas into physical objects with Claude 3D Builds
+
+Go from idea to 3D model with Claude 3D Builds, now in beta.
+
+Claude apps
+Article
 Dec 17, 2026
 
 ### Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers
@@ -100,11 +108,3 @@ Dec 15, 2026
 Researchers can now use Claude Science alongside their other projects and tools in Claude.
 
 Claude Science
-Article
-Dec 15, 2026
-
-### Bringing Salesforce into Claude
-
-Sellers can now research companies, prep for calls, review pipeline, and draft CRM updates with our new Salesforce in Claude plugin.
-
-Claude Enterprise

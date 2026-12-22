@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-10T08:45:45Z"
-content_sha256: "8278bc3637154565e86ac2ef6e8d4dd681c0a40833413cbaa3a47eed31d31537"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "bed7cce39f06e0fd3761ccb0b6cd21ce4be454063f1d5ce7f645d198f6fa98fa"
 ---
 
 # Async tools with other features
@@ -32,7 +32,7 @@ This table shows which other features work with async tools and how:
 | [Compaction at a token threshold](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold) | Supported. The `compact_20260112` edit isn’t the `compaction` parameter. See [which messages to keep](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#compaction-at-a-token-threshold). |
 | [Message threads](https://platform.claude.com/docs/en/build-with-claude/message-threads) | Supported with limits: see [Async tools on a message thread](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#async-tools-on-a-message-thread). |
 | [Mid-conversation tool changes](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages#mid-conversation-tool-changes) | Supported: see [what applies to a tool that you add or withdraw](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#mid-conversation-tool-changes). |
-| [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#server-side-fallback) | Supported with limits: see [Fallback models](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#fallback-models). |
+| [Server-side fallback](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback) | Supported with limits: see [Fallback models](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#fallback-models). |
 | [Server tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools), the [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), and [programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) | Supported with limits. Their calls [can’t be async](https://platform.claude.com/docs/en/agents-and-tools/tool-use/make-tool-calls-async#which-calls-can-be-async). For what to send beside them, see [With server tools in the request](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools-with-other-features#with-server-tools-in-the-request). |
 | [Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool) | Supported. The advisor’s `model` must [support async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support) if the request has the wait tool, a running result, or a late result. Otherwise, the request returns a 400 error. |
 | [Inference hooks](https://platform.claude.com/docs/en/manage-claude/inference-hooks) | Available only to Claude Enterprise organizations: see [Current limitations](https://platform.claude.com/docs/en/manage-claude/inference-hooks#current-limitations). For what an AI security server receives, see [What the transcript contains](https://platform.claude.com/docs/en/manage-claude/inference-hooks-endpoint#what-the-transcript-contains). |
@@ -103,7 +103,7 @@ These rules apply to a request with the wait tool, a running result, or a late r
 
 * Each model that you list in `fallbacks` must [support async tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools#availability-feature-support), or the request returns a 400 error.
 * With `fallbacks: "default"`, the API skips fallback models that don’t support them. If that leaves no fallback model for the refusal’s category, the refusal stands.
-* A model that you [fall back to on the client side](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback#client-side-fallback) must support them too.
+* A model that you [fall back to on the client side](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/client-side-fallback) must support them too.
 
 ## With server tools in the request
 

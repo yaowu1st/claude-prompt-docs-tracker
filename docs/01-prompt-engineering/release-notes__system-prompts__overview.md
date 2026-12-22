@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/release-notes/system-prompts/ov
 fetched_from: "https://platform.claude.com/docs/en/release-notes/system-prompts/overview.md"
 category: "01-prompt-engineering"
 sync_mode: "platform_md"
-last_synced_utc: "2026-11-28T10:34:57Z"
-content_sha256: "be72f814c72e6db3fd8b590917f1057c447c3bb7180ba4ac499cd6ca2894b4c3"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "6e137a1b15232162e20f1fdeb54db54928a1853cc59763bb475c6ceb4e341acf"
 ---
 
 # System prompts
@@ -17,6 +17,10 @@ Claude’s web interface ([claude.ai](https://claude.ai)), desktop apps, and mob
 For current models, these pages publish one version of the core system prompt, used in some chats with web search turned off. Other chats, including those with web search turned on, use other versions, which these pages don’t publish. Some models have multiple dated entries on their pages.
 
 <CardGroup cols={3}>
+  <Card id="claude-opus-5-6" title="Claude Opus 5.6" icon="file" href="https://platform.claude.com/docs/en/release-notes/system-prompts/claude-opus-5-6" />
+
+  <Card id="claude-sonnet-5-6" title="Claude Sonnet 5.6" icon="file" href="https://platform.claude.com/docs/en/release-notes/system-prompts/claude-sonnet-5-6" />
+
   <Card id="claude-fable-5-2" title="Claude Fable 5.2" icon="file" href="https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-2" />
 
   <Card id="claude-haiku-5-5" title="Claude Haiku 5.5" icon="file" href="https://platform.claude.com/docs/en/release-notes/system-prompts/claude-haiku-5-5" />

@@ -1,917 +1,2749 @@
 ---
-title: "Thinking in tool and multi-turn workflows"
+title: "Build an agent that thinks across tool calls"
 source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows"
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "8c5fb3ab34570e23dc157e620e67a0198eeaf992fa57e31c6f243709c9d40bc6"
+last_synced_utc: "2026-12-22T01:59:49Z"
+content_sha256: "0620210ea047f6d7be2e10aa0fe9571bf2cca3c1c014fbe2cc3fda8a71b4e5f3"
 ---
 
-# Thinking in tool and multi-turn workflows
+# Build an agent that thinks across tool calls
 
-> Walk through a complete two-turn tool-use round trip that preserves thinking blocks correctly, and see how interleaved thinking changes the flow.
+> Build a small inventory agent that reasons between tool calls and keeps its reasoning from one turn to the next.
 
-<Note>
-  To learn how zero data retention (ZDR) applies to this feature, see [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention).
-</Note>
+Let Claude help you with this page
 
-This page walks through a complete two-turn tool-use round trip with thinking enabled. Claude thinks, requests a tool call, receives the result, and finishes its answer. At every step, your code handles the thinking blocks correctly. The full rules are on the Thinking page, in [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use) and [Preserving thinking blocks](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks).
+Follow along with this tutorial:
 
-## The rules this walkthrough applies
+```text
+/claude-api walk me through building an agent that thinks across tool calls, as https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns describes
+```
 
-Each rule links to its full statement:
+Explain it:
 
-* [Pass thinking blocks back complete and unmodified](https://platform.claude.com/docs/en/build-with-claude/thinking#preserving-thinking-blocks): when you return a tool result, echo the assistant message exactly as received. Dropping its thinking blocks loses the reasoning in them, even without an error.
-* [Keep one thinking configuration per assistant turn](https://platform.claude.com/docs/en/build-with-claude/thinking#thinking-with-tool-use): a tool-use loop is one assistant turn, so change the configuration only between turns.
-* [Limit tool choice to `auto` or `none`](https://platform.claude.com/docs/en/build-with-claude/thinking#response-prefill-and-forced-tool-use): forcing a tool call returns an error with manual [extended thinking](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) (`thinking: {type: "enabled"}`). When [adaptive thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#configuring-thinking) is on, [some models return a 400 error](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use), and the rest skip thinking and start with the tool call.
+```text
+Read https://platform.claude.com/docs/en/build-with-claude/thinking/examples/think-with-tools-across-turns and explain how thinking works with tool calls
+```
 
-The samples use adaptive thinking. On Claude Opus 4.5, Claude Sonnet 4.5, Claude Haiku 4.5, and Claude Opus 4.1, substitute `thinking: {type: "enabled", budget_tokens: N}`. Echo the assistant turn the same way.
+You build an agent that answers questions about a shop’s stock by looking up records with one tool. Along the way, you see where [thinking](https://platform.claude.com/docs/en/build-with-claude/thinking) shows up in a tool loop, what to send back, and what it costs. The records are made up, and the thinking and answer text in each output is an illustration.
 
-## Walk through a two-turn tool-use round trip
+## Prerequisites
 
-The example defines a `get_weather` tool, lets Claude think and request a tool call, then returns the tool result with the assistant turn echoed exactly as received, thinking block included.
+* The [SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) for your language
+* A credential for the Claude API, from [Authentication](https://platform.claude.com/docs/en/manage-claude/authentication)
 
-<Steps>
-  <Step title="Make the first request with a tool available">
-    Send a request that defines the tool and sets `thinking: {"type": "adaptive"}`. Apart from that setting, this is a standard [tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) request:
+## Ask a question with a tool available
 
-    <CodeGroup>
-      ```bash cURL
-      curl https://api.anthropic.com/v1/messages \
-        -H "anthropic-version: 2026-10-21" \
-        -H "content-type: application/json" \
-        -H "x-api-key: $ANTHROPIC_API_KEY" \
-        -d '{
-          "model": "claude-opus-5-5",
-          "max_tokens": 16000,
-          "thinking": {"type": "adaptive"},
-          "tools": [{
-            "name": "get_weather",
-            "description": "Get current weather for a location",
-            "input_schema": {
-              "type": "object",
-              "properties": {
-                "location": {"type": "string", "description": "City name"}
-              },
-              "required": ["location"]
-            }
-          }],
-          "messages": [{"role": "user", "content": "What is the weather in Paris?"}]
-        }'
-      ```
+Define a `get_record` tool and send a question with adaptive thinking. Set `display` to `"summarized"` so that thinking blocks have text to print. The system prompt asks Claude to reflect before it acts.
 
-      ```bash CLI
-      ant messages create <<'YAML'
-      model: claude-opus-5-5
-      max_tokens: 16000
-      thinking:
-        type: adaptive
-      tools:
-        - name: get_weather
-          description: Get current weather for a location
-          input_schema:
-            type: object
-            properties:
-              location:
-                type: string
-                description: City name
-            required:
-              - location
-      messages:
-        - role: user
-          content: "What's the weather in Paris?"
-      YAML
-      ```
-
-      ```python Python
-
-      client = anthropic.Anthropic()
-
-      weather_tool = {
-          "name": "get_weather",
-          "description": "Get current weather for a location",
-          "input_schema": {
-              "type": "object",
-              "properties": {"location": {"type": "string", "description": "City name"}},
-              "required": ["location"],
-          },
-      }
-
-      # First request: Claude responds with thinking and tool request
-      response = client.messages.create(
-          model="claude-opus-5-5",
-          max_tokens=16000,
-          thinking={"type": "adaptive"},
-          tools=[weather_tool],
-          messages=[{"role": "user", "content": "What's the weather in Paris?"}],
-      )
-      print(response)
-      ```
-
-      ```typescript TypeScript
-      const client = new Anthropic();
-
-      const weatherTool: Anthropic.Tool = {
-        name: "get_weather",
-        description: "Get current weather for a location",
-        input_schema: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "City name" }
-          },
-          required: ["location"]
+<CodeGroup>
+  ```bash cURL wrap
+  # The token comes from ant auth login. A workload or key holder sends its own credential.
+  curl https://api.anthropic.com/v1/messages \
+    -H "Authorization: Bearer $(ant auth print-credentials --access-token)" \
+    -H "anthropic-version: 2026-10-21" \
+    -H "content-type: application/json" \
+    -d '{
+      "model": "claude-opus-5-6",
+      "max_tokens": 16000,
+      "thinking": {"type": "adaptive", "display": "summarized"},
+      "system": "After each tool result, reflect on what it shows and plan your next step before you act.",
+      "tools": [{
+        "name": "get_record",
+        "description": "Get a product or supplier record by ID.",
+        "input_schema": {
+          "type": "object",
+          "properties": {"id": {"type": "string"}},
+          "required": ["id"]
         }
-      };
-
-      // First request: Claude responds with thinking and tool request
-      const response = await client.messages.create({
-        model: "claude-opus-5-5",
-        max_tokens: 16000,
-        thinking: {
-          type: "adaptive"
-        },
-        tools: [weatherTool],
-        messages: [{ role: "user", content: "What's the weather in Paris?" }]
-      });
-      console.log(response);
-      ```
-
-      ```csharp C#
-      AnthropicClient client = new();
-
-      var weatherTool = new ToolUnion(new Tool()
-      {
-          Name = "get_weather",
-          Description = "Get current weather for a location",
-          InputSchema = new InputSchema()
-          {
-              Properties = new Dictionary<string, JsonElement>
-              {
-                  ["location"] = JsonSerializer.SerializeToElement(new { type = "string", description = "City name" }),
-              },
-              Required = ["location"],
-          },
-      });
-
-      var parameters = new MessageCreateParams
-      {
-          Model = Model.ClaudeOpus5_5,
-          MaxTokens = 16000,
-          Thinking = new ThinkingConfigAdaptive(),
-          Tools = [weatherTool],
-          Messages = [new UserMessageParam { Content = "What's the weather in Paris?" }]
-      };
-
-      var message = await client.Messages.Create(parameters);
-      Console.WriteLine(message);
-      ```
-
-      ```go Go
-      client := anthropic.NewClient()
-
-      weatherTool := anthropic.ToolUnionParam{
-      	OfTool: &anthropic.ToolParam{
-      		Name:        "get_weather",
-      		Description: anthropic.String("Get current weather for a location"),
-      		InputSchema: anthropic.ToolInputSchemaParam{
-      			Properties: map[string]any{
-      				"location": map[string]any{
-      					"type":        "string",
-      					"description": "City name",
-      				},
-      			},
-      			Required: []string{"location"},
-      		},
-      	},
-      }
-
-      response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-      	Model:     anthropic.ModelClaudeOpus5_5,
-      	MaxTokens: 16000,
-      	Thinking: anthropic.ThinkingConfigParamUnion{
-      		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-      	},
-      	Tools: []anthropic.ToolUnionParam{weatherTool},
-      	Messages: []anthropic.MessageParam{
-      		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in Paris?")),
-      	},
-      })
-      if err != nil {
-      	log.Fatal(err)
-      }
-      fmt.Println(response)
-      ```
-
-      ```java Java
-      import com.anthropic.models.messages.ThinkingConfigAdaptive;
-      // ...
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-
-          MessageCreateParams params = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(16000L)
-              .thinking(ThinkingConfigAdaptive.builder().build())
-              .addTool(Tool.builder()
-                  .name("get_weather")
-                  .description("Get current weather for a location")
-                  .inputSchema(Tool.InputSchema.builder()
-                      .properties(JsonValue.from(Map.of(
-                          "location", Map.of("type", "string", "description", "City name")
-                      )))
-                      .required(List.of("location"))
-                      .build())
-                  .build())
-              .addUserMessage("What's the weather in Paris?")
-              .build();
-
-          Message response = client.messages().create(params);
-          IO.println(response);
-      ```
-
-      ```php PHP
-      $client = new Client();
-
-      $weatherTool = [
-          'name' => 'get_weather',
-          'description' => 'Get current weather for a location',
-          'input_schema' => [
-              'type' => 'object',
-              'properties' => [
-                  'location' => ['type' => 'string', 'description' => 'City name']
-              ],
-              'required' => ['location']
-          ]
-      ];
-
-      $message = $client->messages->create(
-          maxTokens: 16000,
-          messages: [
-              ['role' => 'user', 'content' => "What's the weather in Paris?"]
-          ],
-          model: Model::CLAUDE_OPUS_5_5,
-          thinking: ['type' => 'adaptive'],
-          tools: [$weatherTool],
-      );
-      echo $message;
-      ```
-
-      ```ruby Ruby
-      client = Anthropic::Client.new
-
-      weather_tool = {
-        name: "get_weather",
-        description: "Get current weather for a location",
-        input_schema: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "City name" }
-          },
-          required: ["location"]
-        }
-      }
-
-      message = client.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 16000,
-        thinking: {
-          type: "adaptive"
-        },
-        tools: [weather_tool],
-        messages: [
-          { role: "user", content: "What's the weather in Paris?" }
-        ]
-      )
-      puts message
-      ```
-
-      ```rust Rust
-      // cargo add anthropic schemars --features anthropic/schemars
-      #[derive(JsonSchema)]
-      struct GetWeather {
-          /// City name
-          location: String,
-      }
-
-      #[tokio::main]
-      async fn main() -> anthropic::Result<()> {
-          let client = Client::from_env()?;
-
-          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-              .description("Get current weather for a location");
-
-          // First request: Claude responds with thinking and tool request
-          let question = MessageParam::user("What's the weather in Paris?");
-          let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
-              .max_tokens(16_000)
-              .messages([question])
-              .thinking(ThinkingConfigAdaptive::new())
-              .add_tool(weather_tool)
-              .build();
-          let response = client.messages().create(params).await?;
-          println!("{response:#?}");
-          Ok(())
-      }
-      ```
-    </CodeGroup>
-  </Step>
-
-  <Step title="Capture the content array to echo back">
-    Keep the response’s content array intact, because the next step sends it back verbatim. When Claude thinks, the array holds a `thinking` block and then a `tool_use` block:
-
-    ```json Output
-    {
-      "content": [
-        {
-          "type": "thinking",
-          "thinking": "The user wants to know the current weather in Paris. I have access to a function `get_weather`...",
-          "signature": "BDaL4VrbR2Oj0hO4XpJxT28J5T...."
-        },
-        {
-          "type": "tool_use",
-          "id": "toolu_01CswdEQBMshySk6Y9DFKrfq",
-          "name": "get_weather",
-          "input": {
-            "location": "Paris"
-          }
-        }
+      }],
+      "messages": [
+        {"role": "user", "content": "Will product MUG-7 sell out before a reorder lands?"}
       ]
-    }
-    ```
+    }'
+  ```
 
-    Your response can differ in the following ways. In each case, echo the array back unchanged.
+  ```bash CLI wrap
+  ant messages create <<'YAML'
+  model: claude-opus-5-6
+  max_tokens: 16000
+  thinking:
+    type: adaptive
+    display: summarized
+  system: >-
+    After each tool result, reflect on what it shows and
+    plan your next step before you act.
+  tools:
+    - name: get_record
+      description: Get a product or supplier record by ID.
+      input_schema:
+        type: object
+        properties:
+          id: {type: string}
+        required: [id]
+  messages:
+    - role: user
+      content: Will product MUG-7 sell out before a reorder lands?
+  YAML
+  ```
 
-    * **No thinking block:** Claude can skip thinking on a request this simple.
-    * **No thinking text:** On [models that omit the text by default](https://platform.claude.com/docs/en/build-with-claude/thinking#controlling-thinking-display), the block has a `signature` (csharp, go: `Signature`) and an empty `thinking` (csharp, go: `Thinking`) field. To see the text, set `display` (ruby: `display_`; csharp, go: `Display`) to `"summarized"` in your thinking configuration.
-    * **A note before the tool call:** The note comes back as a `text` block or, on models that write [progress updates](https://platform.claude.com/docs/en/build-with-claude/thinking#progress-updates), as its own `thinking` block.
-  </Step>
+  ```python Python
+  client = anthropic.Anthropic()
 
-  <Step title="Return the tool result, echoing the assistant turn verbatim">
-    Run the tool on your side, then send a second request that appends two messages to the conversation. The first is the assistant content echoed back exactly as received, so the thinking block stays unchanged alongside the `tool_use` block. The second is a user message carrying the `tool_result`.
+  get_record: ToolParam = {
+      "name": "get_record",
+      "description": "Get a product or supplier record by ID.",
+      "input_schema": {
+          "type": "object",
+          "properties": {"id": {"type": "string"}},
+          "required": ["id"],
+      },
+  }
 
-    Each sample is a self-contained script: it repeats the first request, then immediately sends the follow-up using the response it just received.
+  SYSTEM = (
+      "After each tool result, reflect on what it shows and "
+      "plan your next step before you act."
+  )
 
-    <CodeGroup exclude="shell:cURL, shell:CLI">
-      <CodeGroupItem language="cURL">
-        This workflow needs more logic than a single shell command. Use the [Anthropic SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) to run it.
-      </CodeGroupItem>
+  messages: list[MessageParam] = []
 
-      <CodeGroupItem language="CLI">
-        This workflow needs more logic than a single shell command. Use the [Anthropic SDK](https://platform.claude.com/docs/en/cli-sdks-libraries/overview) to run it.
-      </CodeGroupItem>
 
-      ```python Python
-
-      client = anthropic.Anthropic()
-      weather_tool = {
-          "name": "get_weather",
-          "description": "Get current weather for a location",
-          "input_schema": {
-              "type": "object",
-              "properties": {"location": {"type": "string", "description": "City name"}},
-              "required": ["location"],
-          },
-      }
+  def send() -> Message:
       response = client.messages.create(
-          model="claude-opus-5-5",
+          model="claude-opus-5-6",
           max_tokens=16000,
-          thinking={"type": "adaptive"},
-          tools=[weather_tool],
-          messages=[{"role": "user", "content": "What's the weather in Paris?"}],
+          thinking={"type": "adaptive", "display": "summarized"},
+          system=SYSTEM,
+          tools=[get_record],
+          messages=messages,
       )
-      # Extract the tool use block to get its ID for the tool result
-      tool_use_block = next(block for block in response.content if block.type == "tool_use")
+      for block in response.content:
+          match block.type:
+              case "thinking" if block.thinking:
+                  print(f"[thinking] {block.thinking}")
+              case "tool_use":
+                  print(f"[tool_use] {block.input['id']}")
+              case "text":
+                  print(f"[text] {block.text}")
+      return response
 
-      # This is where your actual weather API call would go
-      # Pretend this is what the weather API returns
-      weather_data = {"temperature": 88}
 
-      # Second request: include the assistant turn and the tool result
-      continuation = client.messages.create(
-          model="claude-opus-5-5",
-          max_tokens=16000,
-          thinking={"type": "adaptive"},
-          tools=[weather_tool],
-          messages=[
-              {"role": "user", "content": "What's the weather in Paris?"},
-              # Echo the assistant content exactly as received. When a thinking
-              # block is present, it must accompany the tool_use block.
-              {"role": "assistant", "content": response.content},
-              {
-                  "role": "user",
-                  "content": [
-                      {
-                          "type": "tool_result",
-                          "tool_use_id": tool_use_block.id,
-                          "content": f"Current temperature: {weather_data['temperature']}°F",
-                      }
-                  ],
-              },
-          ],
-      )
-      print(continuation)
-      ```
+  def ask(question: str) -> None:
+      print(f"> {question}")
+      messages.append({"role": "user", "content": question})
+      send()
 
-      ```typescript TypeScript
-      const client = new Anthropic();
 
-      const weatherTool: Anthropic.Tool = {
-        name: "get_weather",
-        description: "Get current weather for a location",
-        input_schema: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "City name" }
-          },
-          required: ["location"]
-        }
-      };
+  ask("Will product MUG-7 sell out before a reorder lands?")
+  ```
 
-      const response = await client.messages.create({
-        model: "claude-opus-5-5",
-        max_tokens: 16000,
-        thinking: {
-          type: "adaptive"
-        },
-        tools: [weatherTool],
-        messages: [{ role: "user", content: "What's the weather in Paris?" }]
-      });
+  ```typescript TypeScript
+  const client = new Anthropic();
 
-      // Extract the tool use block to get its ID for the tool result
-      const toolUseBlock = response.content.find((block) => block.type === "tool_use");
+  const getRecord: Anthropic.Tool = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"]
+    }
+  };
 
-      // This is where your actual weather API call would go
-      // Pretend this is what the weather API returns
-      const weatherData = { temperature: 88 };
+  const system =
+    "After each tool result, reflect on what it shows and " +
+    "plan your next step before you act.";
 
-      if (toolUseBlock) {
-        // Second request: include the assistant turn and the tool result
-        const continuation = await client.messages.create({
-          model: "claude-opus-5-5",
-          max_tokens: 16000,
-          thinking: {
-            type: "adaptive"
-          },
-          tools: [weatherTool],
-          messages: [
-            { role: "user", content: "What's the weather in Paris?" },
-            // Echo the assistant content exactly as received. When a thinking
-            // block is present, it must accompany the tool_use block.
-            { role: "assistant", content: response.content },
-            {
-              role: "user",
-              content: [
-                {
-                  type: "tool_result" as const,
-                  tool_use_id: toolUseBlock.id,
-                  content: `Current temperature: ${weatherData.temperature}°F`
-                }
-              ]
-            }
-          ]
-        });
-        console.log(continuation);
+  const messages: Anthropic.MessageParam[] = [];
+
+  async function send(): Promise<Anthropic.Message> {
+    const response = await client.messages.create({
+      model: "claude-opus-5-6",
+      max_tokens: 16000,
+      thinking: { type: "adaptive", display: "summarized" },
+      system,
+      tools: [getRecord],
+      messages
+    });
+    for (const block of response.content) {
+      switch (block.type) {
+        case "thinking":
+          if (block.thinking) {
+            console.log(`[thinking] ${block.thinking}`);
+          }
+          break;
+        case "tool_use":
+          console.log(`[tool_use] ${(block.input as { id: string }).id}`);
+          break;
+        case "text":
+          console.log(`[text] ${block.text}`);
+          break;
       }
-      ```
+    }
+    return response;
+  }
 
-      ```csharp C#
-      AnthropicClient client = new();
+  async function ask(question: string): Promise<void> {
+    console.log(`> ${question}`);
+    messages.push({ role: "user", content: question });
+    await send();
+  }
 
-      var weatherTool = new ToolUnion(new Tool()
+  await ask("Will product MUG-7 sell out before a reorder lands?");
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var getRecord = new Tool
+  {
+      Name = "get_record",
+      Description = "Get a product or supplier record by ID.",
+      InputSchema = new InputSchema
       {
-          Name = "get_weather",
-          Description = "Get current weather for a location",
-          InputSchema = new InputSchema()
+          Properties = new Dictionary<string, JsonElement>
           {
-              Properties = new Dictionary<string, JsonElement>
-              {
-                  ["location"] = JsonSerializer.SerializeToElement(new { type = "string", description = "City name" }),
-              },
-              Required = ["location"],
+              ["id"] = JsonSerializer.SerializeToElement(
+                  new { type = "string" }),
           },
-      });
+          Required = ["id"],
+      },
+  };
 
-      var parameters = new MessageCreateParams
+  const string SystemPrompt =
+      "After each tool result, reflect on what it shows and "
+      + "plan your next step before you act.";
+
+  List<MessageParam> messages = [];
+
+  async Task<Message> Send()
+  {
+      var response = await client.Messages.Create(new MessageCreateParams
       {
-          Model = Model.ClaudeOpus5_5,
+          Model = Model.ClaudeOpus5_6,
           MaxTokens = 16000,
-          Thinking = new ThinkingConfigAdaptive(),
-          Tools = [weatherTool],
-          Messages = [new UserMessageParam { Content = "What's the weather in Paris?" }]
-      };
-
-      var response = await client.Messages.Create(parameters);
-
-      // Extract the tool_use block to get its ID for the tool result
-      ToolUseBlock? toolUseBlock = null;
+          Thinking = new ThinkingConfigAdaptive
+          {
+              Display = Display.Summarized,
+          },
+          System = SystemPrompt,
+          Tools = [getRecord],
+          Messages = messages,
+      });
       foreach (var block in response.Content)
       {
-          if (block.TryPickToolUse(out var toolUse))
+          if (block.TryPickThinking(out var thinking)
+              && thinking.Thinking != "")
+              Console.WriteLine($"[thinking] {thinking.Thinking}");
+          else if (block.TryPickToolUse(out var toolUse))
+              Console.WriteLine($"[tool_use] {toolUse.Input["id"]}");
+          else if (block.TryPickText(out var text))
+              Console.WriteLine($"[text] {text.Text}");
+      }
+      return response;
+  }
+
+  async Task Ask(string question)
+  {
+      Console.WriteLine($"> {question}");
+      messages.Add(new UserMessageParam { Content = question });
+      await Send();
+  }
+
+  await Ask("Will product MUG-7 sell out before a reorder lands?");
+  ```
+
+  ```go Go
+  var client = anthropic.NewClient()
+
+  var getRecord = anthropic.ToolParam{
+  	Name: "get_record",
+  	Description: anthropic.String(
+  		"Get a product or supplier record by ID.",
+  	),
+  	InputSchema: anthropic.ToolInputSchemaParam{
+  		Properties: map[string]any{
+  			"id": map[string]any{"type": "string"},
+  		},
+  		Required: []string{"id"},
+  	},
+  }
+
+  const systemPrompt = "After each tool result, reflect on what it shows " +
+  	"and plan your next step before you act."
+
+  var messages []anthropic.MessageParam
+
+  func recordID(toolUse anthropic.ToolUseBlock) string {
+  	var input struct {
+  		ID string `json:"id"`
+  	}
+  	if err := json.Unmarshal(toolUse.Input, &input); err != nil {
+  		log.Fatal(err)
+  	}
+  	return input.ID
+  }
+
+  func send() *anthropic.Message {
+  	ctx := context.Background()
+  	adaptive := &anthropic.ThinkingConfigAdaptiveParam{
+  		Display: anthropic.ThinkingConfigAdaptiveDisplaySummarized,
+  	}
+  	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_6,
+  		MaxTokens: 16000,
+  		Thinking: anthropic.ThinkingConfigParamUnion{
+  			OfAdaptive: adaptive,
+  		},
+  		System:   []anthropic.TextBlockParam{{Text: systemPrompt}},
+  		Tools:    []anthropic.ToolUnionParam{{OfTool: &getRecord}},
+  		Messages: messages,
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	for _, block := range response.Content {
+  		switch block := block.AsAny().(type) {
+  		case anthropic.ThinkingBlock:
+  			if block.Thinking != "" {
+  				fmt.Println("[thinking]", block.Thinking)
+  			}
+  		case anthropic.ToolUseBlock:
+  			fmt.Println("[tool_use]", recordID(block))
+  		case anthropic.TextBlock:
+  			fmt.Println("[text]", block.Text)
+  		}
+  	}
+  	return response
+  }
+
+  func ask(question string) {
+  	fmt.Println(">", question)
+  	messages = append(
+  		messages,
+  		anthropic.NewUserMessage(anthropic.NewTextBlock(question)),
+  	)
+  	send()
+  }
+
+  func main() {
+  	ask("Will product MUG-7 sell out before a reorder lands?")
+  }
+  ```
+
+  ```java Java
+  final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  final Tool getRecord = Tool.builder()
+      .name("get_record")
+      .description("Get a product or supplier record by ID.")
+      .inputSchema(Tool.InputSchema.builder()
+          .properties(
+              JsonValue.from(Map.of("id", Map.of("type", "string"))))
+          .required(List.of("id"))
+          .build())
+      .build();
+
+  // The builder holds the messages of the conversation
+  final MessageCreateParams.Builder params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_6)
+      .maxTokens(16000L)
+      .thinking(ThinkingConfigAdaptive.builder()
+          .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
+          .build())
+      .system("After each tool result, reflect on what it shows and "
+          + "plan your next step before you act.")
+      .addTool(getRecord);
+
+  String recordId(ToolUseBlock toolUse) {
+      return String.valueOf(toolUse._input().convert(Map.class).get("id"));
+  }
+
+  Message send() {
+      Message response = client.messages().create(params.build());
+      for (var block : response.content()) {
+          block.thinking()
+              .filter(thinking -> !thinking.thinking().isEmpty())
+              .ifPresent(thinking ->
+                  IO.println("[thinking] " + thinking.thinking()));
+          block.toolUse()
+              .ifPresent(call -> IO.println("[tool_use] " + recordId(call)));
+          block.text()
+              .ifPresent(text -> IO.println("[text] " + text.text()));
+      }
+      return response;
+  }
+
+  void ask(String question) {
+      IO.println("> " + question);
+      params.addUserMessage(question);
+      send();
+  }
+
+  void main() {
+      ask("Will product MUG-7 sell out before a reorder lands?");
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  const GET_RECORD = [
+      'name' => 'get_record',
+      'description' => 'Get a product or supplier record by ID.',
+      'inputSchema' => [
+          'type' => 'object',
+          'properties' => ['id' => ['type' => 'string']],
+          'required' => ['id'],
+      ],
+  ];
+
+  const SYSTEM = 'After each tool result, reflect on what it shows and '
+      . 'plan your next step before you act.';
+
+  $messages = [];
+
+  /** @param list<UserMessageParam> $messages */
+  function send(Client $client, array $messages): Message
+  {
+      $response = $client->messages->create(
+          model: Model::CLAUDE_OPUS_5_6,
+          maxTokens: 16000,
+          thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+          system: SYSTEM,
+          tools: [GET_RECORD],
+          messages: $messages,
+      );
+      foreach ($response->content as $block) {
+          switch (true) {
+              case $block instanceof \Anthropic\Messages\ThinkingBlock:
+                  if ($block->thinking !== '') {
+                      echo "[thinking] {$block->thinking}\n";
+                  }
+                  break;
+              case $block instanceof \Anthropic\Messages\ToolUseBlock:
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  echo "[tool_use] {$input['id']}\n";
+                  break;
+              case $block instanceof \Anthropic\Messages\TextBlock:
+                  echo "[text] {$block->text}\n";
+                  break;
+          }
+      }
+
+      return $response;
+  }
+
+  /** @param list<UserMessageParam> $messages */
+  function ask(Client $client, array &$messages, string $question): void
+  {
+      echo "> {$question}\n";
+      $messages[] = UserMessageParam::with(content: $question);
+      send($client, $messages);
+  }
+
+  ask(
+      $client,
+      $messages,
+      'Will product MUG-7 sell out before a reorder lands?',
+  );
+  ```
+
+  ```ruby Ruby
+  CLIENT = Anthropic::Client.new
+
+  GET_RECORD = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: {id: {type: "string"}},
+      required: ["id"]
+    }
+  }
+
+  SYSTEM = "After each tool result, reflect on what it shows and " \
+    "plan your next step before you act."
+
+  def send_request(messages)
+    response = CLIENT.messages.create(
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
+      max_tokens: 16_000,
+      thinking: {type: :adaptive, display: :summarized},
+      system_: SYSTEM,
+      tools: [GET_RECORD],
+      messages: messages
+    )
+    response.content.each do |block|
+      case block
+      when Anthropic::Models::ThinkingBlock
+        puts "[thinking] #{block.thinking}" unless block.thinking.empty?
+      when Anthropic::Models::ToolUseBlock
+        puts "[tool_use] #{block.input[:id]}"
+      when Anthropic::Models::TextBlock
+        puts "[text] #{block.text}"
+      end
+    end
+    response
+  end
+
+  def ask(messages, question)
+    puts "> #{question}"
+    messages << {role: "user", content: question}
+    send_request(messages)
+  end
+
+  messages = []
+  ask(messages, "Will product MUG-7 sell out before a reorder lands?")
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde \
+  //   --features anthropic/schemars,serde/derive
+  // ...
+  #[derive(Deserialize, JsonSchema)]
+  struct GetRecord {
+      id: String,
+  }
+
+  const SYSTEM: &str = "After each tool result, reflect on what it shows \
+      and plan your next step before you act.";
+
+  async fn send(client: &Client, params: &MessageCreateParams) -> anthropic::Result<Message> {
+      let response = client.messages().create(params).await?;
+      for block in &response.content {
+          match block {
+              ContentBlock::Thinking(block) if !block.thinking.is_empty() => {
+                  println!("[thinking] {}", block.thinking)
+              }
+              ContentBlock::ToolUse(block) => {
+                  let GetRecord { id } = block.parse_input()?;
+                  println!("[tool_use] {id}")
+              }
+              ContentBlock::Text(block) => {
+                  println!("[text] {}", block.text)
+              }
+              _ => {}
+          }
+      }
+      Ok(response)
+  }
+
+  async fn ask(
+      client: &Client,
+      params: &mut MessageCreateParams,
+      question: &str,
+  ) -> anthropic::Result<()> {
+      println!("> {question}");
+      params.messages.push(MessageParam::user(question));
+      send(client, params).await?;
+      Ok(())
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let tool = Tool::for_type::<GetRecord>("get_record")
+          .description("Get a product or supplier record by ID.");
+      let thinking = ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized);
+
+      // The params hold the messages of the conversation
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_6)
+          .max_tokens(16_000)
+          .messages([])
+          .thinking(thinking)
+          .system(SYSTEM)
+          .add_tool(tool)
+          .build();
+
+      ask(
+          &client,
+          &mut params,
+          "Will product MUG-7 sell out before a reorder lands?",
+      )
+      .await?;
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+```text Output wrap
+> Will product MUG-7 sell out before a reorder lands?
+[thinking] I need the stock and sales for MUG-7 first.
+[text] I'll start with the product record.
+[tool_use] MUG-7
+```
+
+The response ends with a tool call and has no answer. The thinking block comes first, when there’s one. Claude can skip it when the next step is obvious. A note before the call prints as text, or as thinking when it’s a [progress update](https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates).
+
+## Return tool results with the thinking
+
+The program stops at the first call. Add a loop that runs each call and returns the result. Before the result, add the whole response to `messages`, so that its thinking blocks go back unchanged.
+
+<CodeGroup exclude="shell">
+  ```python Python
+  client = anthropic.Anthropic()
+
+  RECORDS = {
+      "MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+      "MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+      "SUP-2": "lead time: 4 weeks, minimum order: 200 units",
+  }
+
+  get_record: ToolParam = {
+      "name": "get_record",
+      "description": "Get a product or supplier record by ID.",
+      "input_schema": {
+          "type": "object",
+          "properties": {"id": {"type": "string"}},
+          "required": ["id"],
+      },
+  }
+
+  SYSTEM = (
+      "After each tool result, reflect on what it shows and "
+      "plan your next step before you act."
+  )
+
+  messages: list[MessageParam] = []
+
+
+  def send() -> Message:
+      response = client.messages.create(
+          model="claude-opus-5-6",
+          max_tokens=16000,
+          thinking={"type": "adaptive", "display": "summarized"},
+          system=SYSTEM,
+          tools=[get_record],
+          messages=messages,
+      )
+      for block in response.content:
+          match block.type:
+              case "thinking" if block.thinking:
+                  print(f"[thinking] {block.thinking}")
+              case "tool_use":
+                  print(f"[tool_use] {block.input['id']}")
+              case "text":
+                  print(f"[text] {block.text}")
+      return response
+
+
+  def ask(question: str) -> None:
+      print(f"> {question}")
+      messages.append({"role": "user", "content": question})
+      while True:
+          response = send()
+          # Send the response back whole, thinking blocks included
+          messages.append({"role": "assistant", "content": response.content})
+          if response.stop_reason != "tool_use":
+              break
+          results: list[ToolResultBlockParam] = [
+              {
+                  "type": "tool_result",
+                  "tool_use_id": block.id,
+                  "content": RECORDS.get(str(block.input["id"]), "Not found"),
+              }
+              for block in response.content
+              if block.type == "tool_use"
+          ]
+          messages.append({"role": "user", "content": results})
+
+
+  ask("Will product MUG-7 sell out before a reorder lands?")
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const records: Record<string, string> = {
+    "MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+    "MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+    "SUP-2": "lead time: 4 weeks, minimum order: 200 units"
+  };
+
+  const getRecord: Anthropic.Tool = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"]
+    }
+  };
+
+  const system =
+    "After each tool result, reflect on what it shows and " +
+    "plan your next step before you act.";
+
+  const messages: Anthropic.MessageParam[] = [];
+
+  async function send(): Promise<Anthropic.Message> {
+    const response = await client.messages.create({
+      model: "claude-opus-5-6",
+      max_tokens: 16000,
+      thinking: { type: "adaptive", display: "summarized" },
+      system,
+      tools: [getRecord],
+      messages
+    });
+    for (const block of response.content) {
+      switch (block.type) {
+        case "thinking":
+          if (block.thinking) {
+            console.log(`[thinking] ${block.thinking}`);
+          }
+          break;
+        case "tool_use":
+          console.log(`[tool_use] ${(block.input as { id: string }).id}`);
+          break;
+        case "text":
+          console.log(`[text] ${block.text}`);
+          break;
+      }
+    }
+    return response;
+  }
+
+  async function ask(question: string): Promise<void> {
+    console.log(`> ${question}`);
+    messages.push({ role: "user", content: question });
+    while (true) {
+      const response = await send();
+      // Send the response back whole, thinking blocks included
+      messages.push({ role: "assistant", content: response.content });
+      if (response.stop_reason !== "tool_use") {
+        break;
+      }
+      const results: Anthropic.ToolResultBlockParam[] = [];
+      for (const block of response.content) {
+        if (block.type !== "tool_use") {
+          continue;
+        }
+        const { id } = block.input as { id: string };
+        results.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: records[id] ?? "Not found"
+        });
+      }
+      messages.push({ role: "user", content: results });
+    }
+  }
+
+  await ask("Will product MUG-7 sell out before a reorder lands?");
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var records = new Dictionary<string, string>
+  {
+      ["MUG-7"] = "stock: 140, weekly sales: 45, supplier: SUP-2",
+      ["MUG-9"] = "stock: 300, weekly sales: 30, supplier: SUP-2",
+      ["SUP-2"] = "lead time: 4 weeks, minimum order: 200 units",
+  };
+
+  var getRecord = new Tool
+  {
+      Name = "get_record",
+      Description = "Get a product or supplier record by ID.",
+      InputSchema = new InputSchema
+      {
+          Properties = new Dictionary<string, JsonElement>
           {
-              toolUseBlock = toolUse;
+              ["id"] = JsonSerializer.SerializeToElement(
+                  new { type = "string" }),
+          },
+          Required = ["id"],
+      },
+  };
+
+  const string SystemPrompt =
+      "After each tool result, reflect on what it shows and "
+      + "plan your next step before you act.";
+
+  List<MessageParam> messages = [];
+
+  async Task<Message> Send()
+  {
+      var response = await client.Messages.Create(new MessageCreateParams
+      {
+          Model = Model.ClaudeOpus5_6,
+          MaxTokens = 16000,
+          Thinking = new ThinkingConfigAdaptive
+          {
+              Display = Display.Summarized,
+          },
+          System = SystemPrompt,
+          Tools = [getRecord],
+          Messages = messages,
+      });
+      foreach (var block in response.Content)
+      {
+          if (block.TryPickThinking(out var thinking)
+              && thinking.Thinking != "")
+              Console.WriteLine($"[thinking] {thinking.Thinking}");
+          else if (block.TryPickToolUse(out var toolUse))
+              Console.WriteLine($"[tool_use] {toolUse.Input["id"]}");
+          else if (block.TryPickText(out var text))
+              Console.WriteLine($"[text] {text.Text}");
+      }
+      return response;
+  }
+
+  async Task Ask(string question)
+  {
+      Console.WriteLine($"> {question}");
+      messages.Add(new UserMessageParam { Content = question });
+      while (true)
+      {
+          var response = await Send();
+          // Send the response back whole, thinking blocks included
+          messages.Add(new AssistantMessageParam
+          {
+              Content = response.Content
+                  .Select(block => new ContentBlockParam(block.Json))
+                  .ToList(),
+          });
+          if (response.StopReason != StopReason.ToolUse) break;
+          List<ContentBlockParam> results = [];
+          foreach (var block in response.Content)
+          {
+              if (!block.TryPickToolUse(out var toolUse)) continue;
+              var id = toolUse.Input["id"].ToString();
+              results.Add(new ToolResultBlockParam(toolUse.ID)
+              {
+                  Content = records.GetValueOrDefault(id, "Not found"),
+              });
+          }
+          messages.Add(new UserMessageParam { Content = results });
+      }
+  }
+
+  await Ask("Will product MUG-7 sell out before a reorder lands?");
+  ```
+
+  ```go Go
+  var client = anthropic.NewClient()
+
+  var records = map[string]string{
+  	"MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+  	"MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+  	"SUP-2": "lead time: 4 weeks, minimum order: 200 units",
+  }
+
+  var getRecord = anthropic.ToolParam{
+  	Name: "get_record",
+  	Description: anthropic.String(
+  		"Get a product or supplier record by ID.",
+  	),
+  	InputSchema: anthropic.ToolInputSchemaParam{
+  		Properties: map[string]any{
+  			"id": map[string]any{"type": "string"},
+  		},
+  		Required: []string{"id"},
+  	},
+  }
+
+  const systemPrompt = "After each tool result, reflect on what it shows " +
+  	"and plan your next step before you act."
+
+  var messages []anthropic.MessageParam
+
+  func recordID(toolUse anthropic.ToolUseBlock) string {
+  	var input struct {
+  		ID string `json:"id"`
+  	}
+  	if err := json.Unmarshal(toolUse.Input, &input); err != nil {
+  		log.Fatal(err)
+  	}
+  	return input.ID
+  }
+
+  func send() *anthropic.Message {
+  	ctx := context.Background()
+  	adaptive := &anthropic.ThinkingConfigAdaptiveParam{
+  		Display: anthropic.ThinkingConfigAdaptiveDisplaySummarized,
+  	}
+  	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_6,
+  		MaxTokens: 16000,
+  		Thinking: anthropic.ThinkingConfigParamUnion{
+  			OfAdaptive: adaptive,
+  		},
+  		System:   []anthropic.TextBlockParam{{Text: systemPrompt}},
+  		Tools:    []anthropic.ToolUnionParam{{OfTool: &getRecord}},
+  		Messages: messages,
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	for _, block := range response.Content {
+  		switch block := block.AsAny().(type) {
+  		case anthropic.ThinkingBlock:
+  			if block.Thinking != "" {
+  				fmt.Println("[thinking]", block.Thinking)
+  			}
+  		case anthropic.ToolUseBlock:
+  			fmt.Println("[tool_use]", recordID(block))
+  		case anthropic.TextBlock:
+  			fmt.Println("[text]", block.Text)
+  		}
+  	}
+  	return response
+  }
+
+  func ask(question string) {
+  	fmt.Println(">", question)
+  	messages = append(
+  		messages,
+  		anthropic.NewUserMessage(anthropic.NewTextBlock(question)),
+  	)
+  	for {
+  		response := send()
+  		// Send the response back whole, thinking blocks included
+  		messages = append(messages, response.ToParam())
+  		if response.StopReason != anthropic.StopReasonToolUse {
+  			break
+  		}
+  		var results []anthropic.ContentBlockParamUnion
+  		for _, block := range response.Content {
+  			if toolUse, ok := block.AsAny().(anthropic.ToolUseBlock); ok {
+  				record, found := records[recordID(toolUse)]
+  				if !found {
+  					record = "Not found"
+  				}
+  				results = append(results, anthropic.NewToolResultBlock(
+  					toolUse.ID, record, false,
+  				))
+  			}
+  		}
+  		messages = append(messages, anthropic.NewUserMessage(results...))
+  	}
+  }
+
+  func main() {
+  	ask("Will product MUG-7 sell out before a reorder lands?")
+  }
+  ```
+
+  ```java Java
+  final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  final Map<String, String> records = Map.of(
+      "MUG-7", "stock: 140, weekly sales: 45, supplier: SUP-2",
+      "MUG-9", "stock: 300, weekly sales: 30, supplier: SUP-2",
+      "SUP-2", "lead time: 4 weeks, minimum order: 200 units");
+
+  final Tool getRecord = Tool.builder()
+      .name("get_record")
+      .description("Get a product or supplier record by ID.")
+      .inputSchema(Tool.InputSchema.builder()
+          .properties(
+              JsonValue.from(Map.of("id", Map.of("type", "string"))))
+          .required(List.of("id"))
+          .build())
+      .build();
+
+  // The builder holds the messages of the conversation
+  final MessageCreateParams.Builder params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_6)
+      .maxTokens(16000L)
+      .thinking(ThinkingConfigAdaptive.builder()
+          .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
+          .build())
+      .system("After each tool result, reflect on what it shows and "
+          + "plan your next step before you act.")
+      .addTool(getRecord);
+
+  String recordId(ToolUseBlock toolUse) {
+      return String.valueOf(toolUse._input().convert(Map.class).get("id"));
+  }
+
+  Message send() {
+      Message response = client.messages().create(params.build());
+      for (var block : response.content()) {
+          block.thinking()
+              .filter(thinking -> !thinking.thinking().isEmpty())
+              .ifPresent(thinking ->
+                  IO.println("[thinking] " + thinking.thinking()));
+          block.toolUse()
+              .ifPresent(call -> IO.println("[tool_use] " + recordId(call)));
+          block.text()
+              .ifPresent(text -> IO.println("[text] " + text.text()));
+      }
+      return response;
+  }
+
+  void ask(String question) {
+      IO.println("> " + question);
+      params.addUserMessage(question);
+      while (true) {
+          Message response = send();
+          // Send the response back whole, thinking blocks included
+          params.addMessage(response);
+          if (!StopReason.TOOL_USE.equals(
+                  response.stopReason().orElse(null))) {
               break;
           }
-      }
-
-      var weatherData = new { temperature = 88 };
-
-      // Build continuation with tool result
-      var continuationParams = new MessageCreateParams
-      {
-          Model = Model.ClaudeOpus5_5,
-          MaxTokens = 16000,
-          Thinking = new ThinkingConfigAdaptive(),
-          Tools = [weatherTool],
-          Messages = [
-              new UserMessageParam { Content = "What's the weather in Paris?" },
-              // response.Content includes the thinking blocks; passing them back is required
-              new AssistantMessageParam { Content = response.Content.Select(block => new ContentBlockParam(block.Json)).ToList() },
-              new UserMessageParam
-              {
-                  Content = new List<ContentBlockParam>
-                  {
-                      new ContentBlockParam(new ToolResultBlockParam()
-                      {
-                          ToolUseID = toolUseBlock?.ID ?? "",
-                          Content = $"Current temperature: {weatherData.temperature}°F"
-                      })
-                  }
-              }
-          ]
-      };
-
-      var continuation = await client.Messages.Create(continuationParams);
-      Console.WriteLine(continuation);
-      ```
-
-      ```go Go
-      client := anthropic.NewClient()
-
-      weatherTool := anthropic.ToolUnionParam{
-      	OfTool: &anthropic.ToolParam{
-      		Name:        "get_weather",
-      		Description: anthropic.String("Get current weather for a location"),
-      		InputSchema: anthropic.ToolInputSchemaParam{
-      			Properties: map[string]any{
-      				"location": map[string]any{
-      					"type":        "string",
-      					"description": "City name",
-      				},
-      			},
-      			Required: []string{"location"},
-      		},
-      	},
-      }
-
-      response, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-      	Model:     anthropic.ModelClaudeOpus5_5,
-      	MaxTokens: 16000,
-      	Thinking: anthropic.ThinkingConfigParamUnion{
-      		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-      	},
-      	Tools: []anthropic.ToolUnionParam{weatherTool},
-      	Messages: []anthropic.MessageParam{
-      		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in Paris?")),
-      	},
-      })
-      if err != nil {
-      	log.Fatal(err)
-      }
-
-      var toolUseBlock anthropic.ToolUseBlock
-      for _, block := range response.Content {
-      	if v, ok := block.AsAny().(anthropic.ToolUseBlock); ok {
-      		toolUseBlock = v
-      		break
-      	}
-      }
-
-      weatherData := map[string]int{"temperature": 88}
-
-      continuation, err := client.Messages.New(context.TODO(), anthropic.MessageNewParams{
-      	Model:     anthropic.ModelClaudeOpus5_5,
-      	MaxTokens: 16000,
-      	Thinking: anthropic.ThinkingConfigParamUnion{
-      		OfAdaptive: &anthropic.ThinkingConfigAdaptiveParam{},
-      	},
-      	Tools: []anthropic.ToolUnionParam{weatherTool},
-      	Messages: []anthropic.MessageParam{
-      		anthropic.NewUserMessage(anthropic.NewTextBlock("What's the weather in Paris?")),
-      		response.ToParam(),
-      		anthropic.NewUserMessage(
-      			anthropic.NewToolResultBlock(toolUseBlock.ID, fmt.Sprintf("Current temperature: %d°F", weatherData["temperature"]), false),
-      		),
-      	},
-      })
-      if err != nil {
-      	log.Fatal(err)
-      }
-
-      fmt.Println(continuation)
-      ```
-
-      ```java Java
-      import com.anthropic.models.messages.ThinkingConfigAdaptive;
-      // ...
-
-      void main() {
-          AnthropicClient client = AnthropicOkHttpClient.fromEnv();
-
-          Tool weatherTool = Tool.builder()
-              .name("get_weather")
-              .description("Get current weather for a location")
-              .inputSchema(Tool.InputSchema.builder()
-                  .properties(JsonValue.from(Map.of(
-                      "location", Map.of("type", "string", "description", "City name")
-                  )))
-                  .required(List.of("location"))
-                  .build())
-              .build();
-
-          MessageCreateParams initialParams = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(16000L)
-              .thinking(ThinkingConfigAdaptive.builder().build())
-              .addTool(weatherTool)
-              .addUserMessage("What's the weather in Paris?")
-              .build();
-
-          Message response = client.messages().create(initialParams);
-
-          ToolUseBlock toolUseBlock = null;
+          List<ContentBlockParam> results = new ArrayList<>();
           for (var block : response.content()) {
-              if (block.toolUse().isPresent()) {
-                  toolUseBlock = block.toolUse().get();
-                  break;
-              }
-          }
-
-          int temperature = 88;
-
-          // Second request: echo the assistant turn as received, then the tool result
-          MessageCreateParams continuationParams = MessageCreateParams.builder()
-              .model(Model.CLAUDE_OPUS_5_5)
-              .maxTokens(16000L)
-              .thinking(ThinkingConfigAdaptive.builder().build())
-              .addTool(weatherTool)
-              .addUserMessage("What's the weather in Paris?")
-              .addMessage(response)
-              .addUserMessageOfContentBlockParams(List.of(
+              block.toolUse().ifPresent(toolUse -> results.add(
                   ContentBlockParam.ofToolResult(
                       ToolResultBlockParam.builder()
-                          .toolUseId(toolUseBlock.id())
-                          .content("Current temperature: " + temperature + "°F")
-                          .build()
-                  )
-              ))
-              .build();
-
-          Message continuation = client.messages().create(continuationParams);
-          IO.println(continuation);
+                          .toolUseId(toolUse.id())
+                          .content(records.getOrDefault(
+                              recordId(toolUse), "Not found"))
+                          .build())));
+          }
+          params.addUserMessageOfContentBlockParams(results);
       }
-      ```
+  }
 
-      ```php PHP
-      $client = new Client();
+  void main() {
+      ask("Will product MUG-7 sell out before a reorder lands?");
+  }
+  ```
 
-      $weatherTool = [
-          'name' => 'get_weather',
-          'description' => 'Get current weather for a location',
-          'input_schema' => [
-              'type' => 'object',
-              'properties' => [
-                  'location' => [
-                      'type' => 'string',
-                      'description' => 'City name'
-                  ]
-              ],
-              'required' => ['location']
-          ]
-      ];
+  ```php PHP
+  $client = new Client();
 
+  const RECORDS = [
+      'MUG-7' => 'stock: 140, weekly sales: 45, supplier: SUP-2',
+      'MUG-9' => 'stock: 300, weekly sales: 30, supplier: SUP-2',
+      'SUP-2' => 'lead time: 4 weeks, minimum order: 200 units',
+  ];
+
+  const GET_RECORD = [
+      'name' => 'get_record',
+      'description' => 'Get a product or supplier record by ID.',
+      'inputSchema' => [
+          'type' => 'object',
+          'properties' => ['id' => ['type' => 'string']],
+          'required' => ['id'],
+      ],
+  ];
+
+  const SYSTEM = 'After each tool result, reflect on what it shows and '
+      . 'plan your next step before you act.';
+
+  $messages = [];
+
+  /** @param list<UserMessageParam|AssistantMessageParam> $messages */
+  function send(Client $client, array $messages): Message
+  {
       $response = $client->messages->create(
+          model: Model::CLAUDE_OPUS_5_6,
           maxTokens: 16000,
-          messages: [
-              ['role' => 'user', 'content' => "What's the weather in Paris?"]
-          ],
-          model: 'claude-opus-5-5',
-          thinking: ['type' => 'adaptive'],
-          tools: [$weatherTool],
+          thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+          system: SYSTEM,
+          tools: [GET_RECORD],
+          messages: $messages,
       );
-
-      $toolUseBlock = null;
       foreach ($response->content as $block) {
-          if ($block->type === 'tool_use') {
-              $toolUseBlock = $block;
-              break;
+          switch (true) {
+              case $block instanceof \Anthropic\Messages\ThinkingBlock:
+                  if ($block->thinking !== '') {
+                      echo "[thinking] {$block->thinking}\n";
+                  }
+                  break;
+              case $block instanceof \Anthropic\Messages\ToolUseBlock:
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  echo "[tool_use] {$input['id']}\n";
+                  break;
+              case $block instanceof \Anthropic\Messages\TextBlock:
+                  echo "[text] {$block->text}\n";
+                  break;
           }
       }
 
-      $weatherData = ['temperature' => 88];
+      return $response;
+  }
 
-      $continuation = $client->messages->create(
-          maxTokens: 16000,
-          messages: [
-              ['role' => 'user', 'content' => "What's the weather in Paris?"],
-              ['role' => 'assistant', 'content' => $response->content],
-              ['role' => 'user', 'content' => [
-                  [
-                      'type' => 'tool_result',
-                      'tool_use_id' => $toolUseBlock->id,
-                      'content' => "Current temperature: {$weatherData['temperature']}°F"
-                  ]
-              ]]
-          ],
-          model: 'claude-opus-5-5',
-          thinking: ['type' => 'adaptive'],
-          tools: [$weatherTool],
-      );
-
-      echo $continuation;
-      ```
-
-      ```ruby Ruby
-      client = Anthropic::Client.new
-
-      weather_tool = {
-        name: "get_weather",
-        description: "Get current weather for a location",
-        input_schema: {
-          type: "object",
-          properties: {
-            location: { type: "string", description: "City name" }
-          },
-          required: ["location"]
-        }
+  /** @param list<UserMessageParam|AssistantMessageParam> $messages */
+  function ask(Client $client, array &$messages, string $question): void
+  {
+      echo "> {$question}\n";
+      $messages[] = UserMessageParam::with(content: $question);
+      while (true) {
+          $response = send($client, $messages);
+          // Send the response back whole, thinking blocks included
+          $messages[] = AssistantMessageParam::fromArray([
+              'content' => $response->content,
+          ]);
+          if ($response->stopReason !== 'tool_use') {
+              break;
+          }
+          $results = [];
+          foreach ($response->content as $block) {
+              if ($block instanceof \Anthropic\Messages\ToolUseBlock) {
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  $results[] = ToolResultBlockParam::with(
+                      toolUseID: $block->id,
+                      content: RECORDS[$input['id']] ?? 'Not found',
+                  );
+              }
+          }
+          $messages[] = UserMessageParam::with(content: $results);
       }
+  }
 
-      response = client.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 16000,
-        thinking: {
-          type: "adaptive"
-        },
-        tools: [weather_tool],
-        messages: [
-          { role: "user", content: "What's the weather in Paris?" }
-        ]
-      )
+  ask(
+      $client,
+      $messages,
+      'Will product MUG-7 sell out before a reorder lands?',
+  );
+  ```
 
-      tool_use_block = response.content.find { |block| block.type == :tool_use }
+  ```ruby Ruby
+  CLIENT = Anthropic::Client.new
 
-      raise "No tool_use block found" unless tool_use_block
+  RECORDS = {
+    "MUG-7" => "stock: 140, weekly sales: 45, supplier: SUP-2",
+    "MUG-9" => "stock: 300, weekly sales: 30, supplier: SUP-2",
+    "SUP-2" => "lead time: 4 weeks, minimum order: 200 units"
+  }
 
-      weather_data = { temperature: 88 }
-
-      continuation = client.messages.create(
-        model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 16000,
-        thinking: {
-          type: "adaptive"
-        },
-        tools: [weather_tool],
-        messages: [
-          { role: "user", content: "What's the weather in Paris?" },
-          { role: "assistant", content: response.content },
-          { role: "user", content: [
-            {
-              type: "tool_result",
-              tool_use_id: tool_use_block.id,
-              content: "Current temperature: #{weather_data[:temperature]}°F"
-            }
-          ] }
-        ]
-      )
-
-      puts continuation
-      ```
-
-      ```rust Rust
-      // cargo add anthropic schemars --features anthropic/schemars
-      #[derive(JsonSchema)]
-      struct GetWeather {
-          /// City name
-          location: String,
-      }
-
-      #[tokio::main]
-      async fn main() -> anthropic::Result<()> {
-          let client = Client::from_env()?;
-
-          let weather_tool = Tool::for_type::<GetWeather>("get_weather")
-              .description("Get current weather for a location");
-
-          let question = MessageParam::user("What's the weather in Paris?");
-          let params = MessageCreateParams::builder()
-              .model(Model::ClaudeOpus5_5)
-              .max_tokens(16_000)
-              .messages([question])
-              .thinking(ThinkingConfigAdaptive::new())
-              .add_tool(weather_tool)
-              .build();
-          let response = client.messages().create(&params).await?;
-
-          // This is where your actual weather API call would go
-          // Pretend this is what the weather API returns
-          let temperature = 88;
-          let results: Vec<_> = response
-              .tool_uses()
-              .map(|tool_use| tool_use.result(format!("Current temperature: {temperature}°F")))
-              .collect();
-
-          // Second request: include the assistant turn and the tool result
-          let params = params
-              // Echo the assistant content exactly as received. When a thinking
-              // block is present, it must accompany the tool_use block.
-              .add_message(response)
-              .add_message(MessageParam::user(results));
-          let continuation = client.messages().create(params).await?;
-          println!("{continuation:#?}");
-          Ok(())
-      }
-      ```
-    </CodeGroup>
-  </Step>
-
-  <Step title="Read the final response">
-    You should see Claude complete the turn with text. Because [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking) is automatic in adaptive mode, the continuation can also open with a new thinking block before the final text:
-
-    ```json Output
-    {
-      "content": [
-        {
-          "type": "text",
-          "text": "Currently in Paris, the temperature is 88°F (31°C)"
-        }
-      ]
+  GET_RECORD = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: {id: {type: "string"}},
+      required: ["id"]
     }
-    ```
-  </Step>
-</Steps>
+  }
 
-## How interleaved thinking changes the flow
+  SYSTEM = "After each tool result, reflect on what it shows and " \
+    "plan your next step before you act."
 
-Interleaved thinking lets Claude think between tool calls, reasoning about each tool result before acting on it. The concept and per-model availability are covered in [Interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking#interleaved-thinking) on the Thinking page; interleaving changes where thinking blocks appear, not whether tool calls can chain. The following comparison shows what interleaved thinking changes in a two-tool workflow:
+  def send_request(messages)
+    response = CLIENT.messages.create(
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
+      max_tokens: 16_000,
+      thinking: {type: :adaptive, display: :summarized},
+      system_: SYSTEM,
+      tools: [GET_RECORD],
+      messages: messages
+    )
+    response.content.each do |block|
+      case block
+      when Anthropic::Models::ThinkingBlock
+        puts "[thinking] #{block.thinking}" unless block.thinking.empty?
+      when Anthropic::Models::ToolUseBlock
+        puts "[tool_use] #{block.input[:id]}"
+      when Anthropic::Models::TextBlock
+        puts "[text] #{block.text}"
+      end
+    end
+    response
+  end
 
-<AccordionGroup>
-  <Accordion title="Tool use without interleaved thinking">
-    Without interleaved thinking, Claude thinks once at the start of the assistant turn. Subsequent responses after tool results continue without new thinking blocks.
+  def ask(messages, question)
+    puts "> #{question}"
+    messages << {role: "user", content: question}
+    loop do
+      response = send_request(messages)
+      # Send the response back whole, thinking blocks included
+      messages << {role: "assistant", content: response.content}
+      break unless response.stop_reason == :tool_use
 
-    ```text
-    User: "What's the total revenue if we sold 150 units at $50 each,
-           and how does this compare to our average monthly revenue?"
+      calls = response.content.grep(Anthropic::Models::ToolUseBlock)
+      results = calls.map do |block|
+        {
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: RECORDS.fetch(block.input[:id], "Not found")
+        }
+      end
+      messages << {role: "user", content: results}
+    end
+  end
 
-    Response 1: [thinking] "I need to calculate 150 * $50, then check the database..."
-                [tool_use: calculator] { "expression": "150 * 50" }
-      ↓ tool result: "7500"
+  messages = []
+  ask(messages, "Will product MUG-7 sell out before a reorder lands?")
+  ```
 
-    Response 2: [tool_use: database_query] { "query": "SELECT AVG(revenue)..." }
-                ↑ no thinking block
-      ↓ tool result: "5200"
+  ```rust Rust
+  // cargo add anthropic schemars serde \
+  //   --features anthropic/schemars,serde/derive
+  // ...
+  #[derive(Deserialize, JsonSchema)]
+  struct GetRecord {
+      id: String,
+  }
 
-    Response 3: [text] "The total revenue is $7,500, which is 44% above your
-                average monthly revenue of $5,200."
-                ↑ no thinking block
-    ```
-  </Accordion>
+  const SYSTEM: &str = "After each tool result, reflect on what it shows \
+      and plan your next step before you act.";
 
-  <Accordion title="Tool use with interleaved thinking">
-    With interleaved thinking enabled, Claude can think after receiving each tool result, allowing it to reason about intermediate results before continuing.
+  fn get_record(id: &str) -> &'static str {
+      match id {
+          "MUG-7" => "stock: 140, weekly sales: 45, supplier: SUP-2",
+          "MUG-9" => "stock: 300, weekly sales: 30, supplier: SUP-2",
+          "SUP-2" => "lead time: 4 weeks, minimum order: 200 units",
+          _ => "Not found",
+      }
+  }
 
-    ```text
-    User: "What's the total revenue if we sold 150 units at $50 each,
-           and how does this compare to our average monthly revenue?"
+  async fn send(client: &Client, params: &MessageCreateParams) -> anthropic::Result<Message> {
+      let response = client.messages().create(params).await?;
+      for block in &response.content {
+          match block {
+              ContentBlock::Thinking(block) if !block.thinking.is_empty() => {
+                  println!("[thinking] {}", block.thinking)
+              }
+              ContentBlock::ToolUse(block) => {
+                  let GetRecord { id } = block.parse_input()?;
+                  println!("[tool_use] {id}")
+              }
+              ContentBlock::Text(block) => {
+                  println!("[text] {}", block.text)
+              }
+              _ => {}
+          }
+      }
+      Ok(response)
+  }
 
-    Response 1: [thinking] "I need to calculate 150 * $50 first..."
-                [tool_use: calculator] { "expression": "150 * 50" }
-      ↓ tool result: "7500"
+  async fn ask(
+      client: &Client,
+      params: &mut MessageCreateParams,
+      question: &str,
+  ) -> anthropic::Result<()> {
+      println!("> {question}");
+      params.messages.push(MessageParam::user(question));
+      loop {
+          let response = send(client, params).await?;
+          // Send the response back whole, thinking blocks included
+          params.messages.push(response.clone().into());
+          if response.stop_reason != Some(StopReason::ToolUse) {
+              break;
+          }
+          let tool_results: Vec<_> = response
+              .tool_uses()
+              .map(|call| match call.parse_input::<GetRecord>() {
+                  Ok(input) => call.result(get_record(&input.id)),
+                  Err(error) => call.error_result(error.to_string()),
+              })
+              .collect();
+          params.messages.push(MessageParam::user(tool_results));
+      }
+      Ok(())
+  }
 
-    Response 2: [thinking] "Got $7,500. Now I should query the database to compare..."
-                [tool_use: database_query] { "query": "SELECT AVG(revenue)..." }
-                ↑ thinking after receiving calculator result
-      ↓ tool result: "5200"
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
 
-    Response 3: [thinking] "$7,500 vs $5,200 average - that's a 44% increase..."
-                [text] "The total revenue is $7,500, which is 44% above your
-                average monthly revenue of $5,200."
-                ↑ thinking before final answer
-    ```
-  </Accordion>
-</AccordionGroup>
+      let tool = Tool::for_type::<GetRecord>("get_record")
+          .description("Get a product or supplier record by ID.");
+      let thinking = ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized);
 
-## Next steps
+      // The params hold the messages of the conversation
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_6)
+          .max_tokens(16_000)
+          .messages([])
+          .thinking(thinking)
+          .system(SYSTEM)
+          .add_tool(tool)
+          .build();
 
-<CardGroup cols={3}>
-  <Card title="Thinking" icon="brain" href="https://platform.claude.com/docs/en/build-with-claude/thinking">
-    The overview: turn thinking on, read thinking output, and review the full rules for tool use, caching, and streaming.
-  </Card>
+      ask(
+          &client,
+          &mut params,
+          "Will product MUG-7 sell out before a reorder lands?",
+      )
+      .await?;
+      Ok(())
+  }
+  ```
+</CodeGroup>
 
-  <Card title="Steering thinking" icon="compass" href="https://platform.claude.com/docs/en/build-with-claude/thinking-steering-and-cost">
-    Steer how often and how deeply Claude thinks with effort levels and prompt-based guidance.
-  </Card>
+```text Output wrap
+> Will product MUG-7 sell out before a reorder lands?
+[thinking] I need the stock and sales for MUG-7 first.
+[text] I'll start with the product record.
+[tool_use] MUG-7
+[thinking] 140 units at 45 a week is about 3 weeks. I need the lead time for SUP-2.
+[text] Stock covers about 3 weeks. Next, I'll check the supplier.
+[tool_use] SUP-2
+[thinking] The lead time is 4 weeks, so there's a gap of about 1 week.
+[text] Yes. MUG-7 sells out in about 3 weeks, and a reorder takes 4.
+```
 
-  <Card title="Extended thinking" icon="clock" href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking">
-    Manual thinking budgets: `budget_tokens` mechanics and migration to adaptive thinking.
-  </Card>
-</CardGroup>
+The three requests are one assistant turn. Claude thinks again after each result, which is [interleaved thinking](https://platform.claude.com/docs/en/build-with-claude/thinking/interleaved). If the loop edited or rebuilt the thinking blocks, the API would return a 400 error. [Thinking with tool use](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/tool-use) has the rules.
+
+## Ask a follow-up question
+
+The agent answers one question. Ask a second one with the same `messages`. The history already holds the earlier thinking, so nothing else changes.
+
+<CodeGroup exclude="shell">
+  ```python Python
+  client = anthropic.Anthropic()
+
+  RECORDS = {
+      "MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+      "MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+      "SUP-2": "lead time: 4 weeks, minimum order: 200 units",
+  }
+
+  get_record: ToolParam = {
+      "name": "get_record",
+      "description": "Get a product or supplier record by ID.",
+      "input_schema": {
+          "type": "object",
+          "properties": {"id": {"type": "string"}},
+          "required": ["id"],
+      },
+  }
+
+  SYSTEM = (
+      "After each tool result, reflect on what it shows and "
+      "plan your next step before you act."
+  )
+
+  messages: list[MessageParam] = []
+
+
+  def send() -> Message:
+      response = client.messages.create(
+          model="claude-opus-5-6",
+          max_tokens=16000,
+          thinking={"type": "adaptive", "display": "summarized"},
+          system=SYSTEM,
+          tools=[get_record],
+          messages=messages,
+      )
+      for block in response.content:
+          match block.type:
+              case "thinking" if block.thinking:
+                  print(f"[thinking] {block.thinking}")
+              case "tool_use":
+                  print(f"[tool_use] {block.input['id']}")
+              case "text":
+                  print(f"[text] {block.text}")
+      return response
+
+
+  def ask(question: str) -> None:
+      print(f"> {question}")
+      messages.append({"role": "user", "content": question})
+      while True:
+          response = send()
+          # Send the response back whole, thinking blocks included
+          messages.append({"role": "assistant", "content": response.content})
+          if response.stop_reason != "tool_use":
+              break
+          results: list[ToolResultBlockParam] = [
+              {
+                  "type": "tool_result",
+                  "tool_use_id": block.id,
+                  "content": RECORDS.get(str(block.input["id"]), "Not found"),
+              }
+              for block in response.content
+              if block.type == "tool_use"
+          ]
+          messages.append({"role": "user", "content": results})
+
+
+  ask("Will product MUG-7 sell out before a reorder lands?")
+  ask("How about MUG-9? Can both share one order?")
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const records: Record<string, string> = {
+    "MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+    "MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+    "SUP-2": "lead time: 4 weeks, minimum order: 200 units"
+  };
+
+  const getRecord: Anthropic.Tool = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"]
+    }
+  };
+
+  const system =
+    "After each tool result, reflect on what it shows and " +
+    "plan your next step before you act.";
+
+  const messages: Anthropic.MessageParam[] = [];
+
+  async function send(): Promise<Anthropic.Message> {
+    const response = await client.messages.create({
+      model: "claude-opus-5-6",
+      max_tokens: 16000,
+      thinking: { type: "adaptive", display: "summarized" },
+      system,
+      tools: [getRecord],
+      messages
+    });
+    for (const block of response.content) {
+      switch (block.type) {
+        case "thinking":
+          if (block.thinking) {
+            console.log(`[thinking] ${block.thinking}`);
+          }
+          break;
+        case "tool_use":
+          console.log(`[tool_use] ${(block.input as { id: string }).id}`);
+          break;
+        case "text":
+          console.log(`[text] ${block.text}`);
+          break;
+      }
+    }
+    return response;
+  }
+
+  async function ask(question: string): Promise<void> {
+    console.log(`> ${question}`);
+    messages.push({ role: "user", content: question });
+    while (true) {
+      const response = await send();
+      // Send the response back whole, thinking blocks included
+      messages.push({ role: "assistant", content: response.content });
+      if (response.stop_reason !== "tool_use") {
+        break;
+      }
+      const results: Anthropic.ToolResultBlockParam[] = [];
+      for (const block of response.content) {
+        if (block.type !== "tool_use") {
+          continue;
+        }
+        const { id } = block.input as { id: string };
+        results.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: records[id] ?? "Not found"
+        });
+      }
+      messages.push({ role: "user", content: results });
+    }
+  }
+
+  await ask("Will product MUG-7 sell out before a reorder lands?");
+  await ask("How about MUG-9? Can both share one order?");
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var records = new Dictionary<string, string>
+  {
+      ["MUG-7"] = "stock: 140, weekly sales: 45, supplier: SUP-2",
+      ["MUG-9"] = "stock: 300, weekly sales: 30, supplier: SUP-2",
+      ["SUP-2"] = "lead time: 4 weeks, minimum order: 200 units",
+  };
+
+  var getRecord = new Tool
+  {
+      Name = "get_record",
+      Description = "Get a product or supplier record by ID.",
+      InputSchema = new InputSchema
+      {
+          Properties = new Dictionary<string, JsonElement>
+          {
+              ["id"] = JsonSerializer.SerializeToElement(
+                  new { type = "string" }),
+          },
+          Required = ["id"],
+      },
+  };
+
+  const string SystemPrompt =
+      "After each tool result, reflect on what it shows and "
+      + "plan your next step before you act.";
+
+  List<MessageParam> messages = [];
+
+  async Task<Message> Send()
+  {
+      var response = await client.Messages.Create(new MessageCreateParams
+      {
+          Model = Model.ClaudeOpus5_6,
+          MaxTokens = 16000,
+          Thinking = new ThinkingConfigAdaptive
+          {
+              Display = Display.Summarized,
+          },
+          System = SystemPrompt,
+          Tools = [getRecord],
+          Messages = messages,
+      });
+      foreach (var block in response.Content)
+      {
+          if (block.TryPickThinking(out var thinking)
+              && thinking.Thinking != "")
+              Console.WriteLine($"[thinking] {thinking.Thinking}");
+          else if (block.TryPickToolUse(out var toolUse))
+              Console.WriteLine($"[tool_use] {toolUse.Input["id"]}");
+          else if (block.TryPickText(out var text))
+              Console.WriteLine($"[text] {text.Text}");
+      }
+      return response;
+  }
+
+  async Task Ask(string question)
+  {
+      Console.WriteLine($"> {question}");
+      messages.Add(new UserMessageParam { Content = question });
+      while (true)
+      {
+          var response = await Send();
+          // Send the response back whole, thinking blocks included
+          messages.Add(new AssistantMessageParam
+          {
+              Content = response.Content
+                  .Select(block => new ContentBlockParam(block.Json))
+                  .ToList(),
+          });
+          if (response.StopReason != StopReason.ToolUse) break;
+          List<ContentBlockParam> results = [];
+          foreach (var block in response.Content)
+          {
+              if (!block.TryPickToolUse(out var toolUse)) continue;
+              var id = toolUse.Input["id"].ToString();
+              results.Add(new ToolResultBlockParam(toolUse.ID)
+              {
+                  Content = records.GetValueOrDefault(id, "Not found"),
+              });
+          }
+          messages.Add(new UserMessageParam { Content = results });
+      }
+  }
+
+  await Ask("Will product MUG-7 sell out before a reorder lands?");
+  await Ask("How about MUG-9? Can both share one order?");
+  ```
+
+  ```go Go
+  var client = anthropic.NewClient()
+
+  var records = map[string]string{
+  	"MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+  	"MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+  	"SUP-2": "lead time: 4 weeks, minimum order: 200 units",
+  }
+
+  var getRecord = anthropic.ToolParam{
+  	Name: "get_record",
+  	Description: anthropic.String(
+  		"Get a product or supplier record by ID.",
+  	),
+  	InputSchema: anthropic.ToolInputSchemaParam{
+  		Properties: map[string]any{
+  			"id": map[string]any{"type": "string"},
+  		},
+  		Required: []string{"id"},
+  	},
+  }
+
+  const systemPrompt = "After each tool result, reflect on what it shows " +
+  	"and plan your next step before you act."
+
+  var messages []anthropic.MessageParam
+
+  func recordID(toolUse anthropic.ToolUseBlock) string {
+  	var input struct {
+  		ID string `json:"id"`
+  	}
+  	if err := json.Unmarshal(toolUse.Input, &input); err != nil {
+  		log.Fatal(err)
+  	}
+  	return input.ID
+  }
+
+  func send() *anthropic.Message {
+  	ctx := context.Background()
+  	adaptive := &anthropic.ThinkingConfigAdaptiveParam{
+  		Display: anthropic.ThinkingConfigAdaptiveDisplaySummarized,
+  	}
+  	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_6,
+  		MaxTokens: 16000,
+  		Thinking: anthropic.ThinkingConfigParamUnion{
+  			OfAdaptive: adaptive,
+  		},
+  		System:   []anthropic.TextBlockParam{{Text: systemPrompt}},
+  		Tools:    []anthropic.ToolUnionParam{{OfTool: &getRecord}},
+  		Messages: messages,
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	for _, block := range response.Content {
+  		switch block := block.AsAny().(type) {
+  		case anthropic.ThinkingBlock:
+  			if block.Thinking != "" {
+  				fmt.Println("[thinking]", block.Thinking)
+  			}
+  		case anthropic.ToolUseBlock:
+  			fmt.Println("[tool_use]", recordID(block))
+  		case anthropic.TextBlock:
+  			fmt.Println("[text]", block.Text)
+  		}
+  	}
+  	return response
+  }
+
+  func ask(question string) {
+  	fmt.Println(">", question)
+  	messages = append(
+  		messages,
+  		anthropic.NewUserMessage(anthropic.NewTextBlock(question)),
+  	)
+  	for {
+  		response := send()
+  		// Send the response back whole, thinking blocks included
+  		messages = append(messages, response.ToParam())
+  		if response.StopReason != anthropic.StopReasonToolUse {
+  			break
+  		}
+  		var results []anthropic.ContentBlockParamUnion
+  		for _, block := range response.Content {
+  			if toolUse, ok := block.AsAny().(anthropic.ToolUseBlock); ok {
+  				record, found := records[recordID(toolUse)]
+  				if !found {
+  					record = "Not found"
+  				}
+  				results = append(results, anthropic.NewToolResultBlock(
+  					toolUse.ID, record, false,
+  				))
+  			}
+  		}
+  		messages = append(messages, anthropic.NewUserMessage(results...))
+  	}
+  }
+
+  func main() {
+  	ask("Will product MUG-7 sell out before a reorder lands?")
+  	ask("How about MUG-9? Can both share one order?")
+  }
+  ```
+
+  ```java Java
+  final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  final Map<String, String> records = Map.of(
+      "MUG-7", "stock: 140, weekly sales: 45, supplier: SUP-2",
+      "MUG-9", "stock: 300, weekly sales: 30, supplier: SUP-2",
+      "SUP-2", "lead time: 4 weeks, minimum order: 200 units");
+
+  final Tool getRecord = Tool.builder()
+      .name("get_record")
+      .description("Get a product or supplier record by ID.")
+      .inputSchema(Tool.InputSchema.builder()
+          .properties(
+              JsonValue.from(Map.of("id", Map.of("type", "string"))))
+          .required(List.of("id"))
+          .build())
+      .build();
+
+  // The builder holds the messages of the conversation
+  final MessageCreateParams.Builder params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_6)
+      .maxTokens(16000L)
+      .thinking(ThinkingConfigAdaptive.builder()
+          .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
+          .build())
+      .system("After each tool result, reflect on what it shows and "
+          + "plan your next step before you act.")
+      .addTool(getRecord);
+
+  String recordId(ToolUseBlock toolUse) {
+      return String.valueOf(toolUse._input().convert(Map.class).get("id"));
+  }
+
+  Message send() {
+      Message response = client.messages().create(params.build());
+      for (var block : response.content()) {
+          block.thinking()
+              .filter(thinking -> !thinking.thinking().isEmpty())
+              .ifPresent(thinking ->
+                  IO.println("[thinking] " + thinking.thinking()));
+          block.toolUse()
+              .ifPresent(call -> IO.println("[tool_use] " + recordId(call)));
+          block.text()
+              .ifPresent(text -> IO.println("[text] " + text.text()));
+      }
+      return response;
+  }
+
+  void ask(String question) {
+      IO.println("> " + question);
+      params.addUserMessage(question);
+      while (true) {
+          Message response = send();
+          // Send the response back whole, thinking blocks included
+          params.addMessage(response);
+          if (!StopReason.TOOL_USE.equals(
+                  response.stopReason().orElse(null))) {
+              break;
+          }
+          List<ContentBlockParam> results = new ArrayList<>();
+          for (var block : response.content()) {
+              block.toolUse().ifPresent(toolUse -> results.add(
+                  ContentBlockParam.ofToolResult(
+                      ToolResultBlockParam.builder()
+                          .toolUseId(toolUse.id())
+                          .content(records.getOrDefault(
+                              recordId(toolUse), "Not found"))
+                          .build())));
+          }
+          params.addUserMessageOfContentBlockParams(results);
+      }
+  }
+
+  void main() {
+      ask("Will product MUG-7 sell out before a reorder lands?");
+      ask("How about MUG-9? Can both share one order?");
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  const RECORDS = [
+      'MUG-7' => 'stock: 140, weekly sales: 45, supplier: SUP-2',
+      'MUG-9' => 'stock: 300, weekly sales: 30, supplier: SUP-2',
+      'SUP-2' => 'lead time: 4 weeks, minimum order: 200 units',
+  ];
+
+  const GET_RECORD = [
+      'name' => 'get_record',
+      'description' => 'Get a product or supplier record by ID.',
+      'inputSchema' => [
+          'type' => 'object',
+          'properties' => ['id' => ['type' => 'string']],
+          'required' => ['id'],
+      ],
+  ];
+
+  const SYSTEM = 'After each tool result, reflect on what it shows and '
+      . 'plan your next step before you act.';
+
+  $messages = [];
+
+  /** @param list<UserMessageParam|AssistantMessageParam> $messages */
+  function send(Client $client, array $messages): Message
+  {
+      $response = $client->messages->create(
+          model: Model::CLAUDE_OPUS_5_6,
+          maxTokens: 16000,
+          thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+          system: SYSTEM,
+          tools: [GET_RECORD],
+          messages: $messages,
+      );
+      foreach ($response->content as $block) {
+          switch (true) {
+              case $block instanceof \Anthropic\Messages\ThinkingBlock:
+                  if ($block->thinking !== '') {
+                      echo "[thinking] {$block->thinking}\n";
+                  }
+                  break;
+              case $block instanceof \Anthropic\Messages\ToolUseBlock:
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  echo "[tool_use] {$input['id']}\n";
+                  break;
+              case $block instanceof \Anthropic\Messages\TextBlock:
+                  echo "[text] {$block->text}\n";
+                  break;
+          }
+      }
+
+      return $response;
+  }
+
+  /** @param list<UserMessageParam|AssistantMessageParam> $messages */
+  function ask(Client $client, array &$messages, string $question): void
+  {
+      echo "> {$question}\n";
+      $messages[] = UserMessageParam::with(content: $question);
+      while (true) {
+          $response = send($client, $messages);
+          // Send the response back whole, thinking blocks included
+          $messages[] = AssistantMessageParam::fromArray([
+              'content' => $response->content,
+          ]);
+          if ($response->stopReason !== 'tool_use') {
+              break;
+          }
+          $results = [];
+          foreach ($response->content as $block) {
+              if ($block instanceof \Anthropic\Messages\ToolUseBlock) {
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  $results[] = ToolResultBlockParam::with(
+                      toolUseID: $block->id,
+                      content: RECORDS[$input['id']] ?? 'Not found',
+                  );
+              }
+          }
+          $messages[] = UserMessageParam::with(content: $results);
+      }
+  }
+
+  ask(
+      $client,
+      $messages,
+      'Will product MUG-7 sell out before a reorder lands?',
+  );
+  ask($client, $messages, 'How about MUG-9? Can both share one order?');
+  ```
+
+  ```ruby Ruby
+  CLIENT = Anthropic::Client.new
+
+  RECORDS = {
+    "MUG-7" => "stock: 140, weekly sales: 45, supplier: SUP-2",
+    "MUG-9" => "stock: 300, weekly sales: 30, supplier: SUP-2",
+    "SUP-2" => "lead time: 4 weeks, minimum order: 200 units"
+  }
+
+  GET_RECORD = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: {id: {type: "string"}},
+      required: ["id"]
+    }
+  }
+
+  SYSTEM = "After each tool result, reflect on what it shows and " \
+    "plan your next step before you act."
+
+  def send_request(messages)
+    response = CLIENT.messages.create(
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
+      max_tokens: 16_000,
+      thinking: {type: :adaptive, display: :summarized},
+      system_: SYSTEM,
+      tools: [GET_RECORD],
+      messages: messages
+    )
+    response.content.each do |block|
+      case block
+      when Anthropic::Models::ThinkingBlock
+        puts "[thinking] #{block.thinking}" unless block.thinking.empty?
+      when Anthropic::Models::ToolUseBlock
+        puts "[tool_use] #{block.input[:id]}"
+      when Anthropic::Models::TextBlock
+        puts "[text] #{block.text}"
+      end
+    end
+    response
+  end
+
+  def ask(messages, question)
+    puts "> #{question}"
+    messages << {role: "user", content: question}
+    loop do
+      response = send_request(messages)
+      # Send the response back whole, thinking blocks included
+      messages << {role: "assistant", content: response.content}
+      break unless response.stop_reason == :tool_use
+
+      calls = response.content.grep(Anthropic::Models::ToolUseBlock)
+      results = calls.map do |block|
+        {
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: RECORDS.fetch(block.input[:id], "Not found")
+        }
+      end
+      messages << {role: "user", content: results}
+    end
+  end
+
+  messages = []
+  ask(messages, "Will product MUG-7 sell out before a reorder lands?")
+  ask(messages, "How about MUG-9? Can both share one order?")
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde \
+  //   --features anthropic/schemars,serde/derive
+  // ...
+  #[derive(Deserialize, JsonSchema)]
+  struct GetRecord {
+      id: String,
+  }
+
+  const SYSTEM: &str = "After each tool result, reflect on what it shows \
+      and plan your next step before you act.";
+
+  fn get_record(id: &str) -> &'static str {
+      match id {
+          "MUG-7" => "stock: 140, weekly sales: 45, supplier: SUP-2",
+          "MUG-9" => "stock: 300, weekly sales: 30, supplier: SUP-2",
+          "SUP-2" => "lead time: 4 weeks, minimum order: 200 units",
+          _ => "Not found",
+      }
+  }
+
+  async fn send(client: &Client, params: &MessageCreateParams) -> anthropic::Result<Message> {
+      let response = client.messages().create(params).await?;
+      for block in &response.content {
+          match block {
+              ContentBlock::Thinking(block) if !block.thinking.is_empty() => {
+                  println!("[thinking] {}", block.thinking)
+              }
+              ContentBlock::ToolUse(block) => {
+                  let GetRecord { id } = block.parse_input()?;
+                  println!("[tool_use] {id}")
+              }
+              ContentBlock::Text(block) => {
+                  println!("[text] {}", block.text)
+              }
+              _ => {}
+          }
+      }
+      Ok(response)
+  }
+
+  async fn ask(
+      client: &Client,
+      params: &mut MessageCreateParams,
+      question: &str,
+  ) -> anthropic::Result<()> {
+      println!("> {question}");
+      params.messages.push(MessageParam::user(question));
+      loop {
+          let response = send(client, params).await?;
+          // Send the response back whole, thinking blocks included
+          params.messages.push(response.clone().into());
+          if response.stop_reason != Some(StopReason::ToolUse) {
+              break;
+          }
+          let tool_results: Vec<_> = response
+              .tool_uses()
+              .map(|call| match call.parse_input::<GetRecord>() {
+                  Ok(input) => call.result(get_record(&input.id)),
+                  Err(error) => call.error_result(error.to_string()),
+              })
+              .collect();
+          params.messages.push(MessageParam::user(tool_results));
+      }
+      Ok(())
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let tool = Tool::for_type::<GetRecord>("get_record")
+          .description("Get a product or supplier record by ID.");
+      let thinking = ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized);
+
+      // The params hold the messages of the conversation
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_6)
+          .max_tokens(16_000)
+          .messages([])
+          .thinking(thinking)
+          .system(SYSTEM)
+          .add_tool(tool)
+          .build();
+
+      ask(
+          &client,
+          &mut params,
+          "Will product MUG-7 sell out before a reorder lands?",
+      )
+      .await?;
+      ask(
+          &client,
+          &mut params,
+          "How about MUG-9? Can both share one order?",
+      )
+      .await?;
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+```text Output wrap
+> Will product MUG-7 sell out before a reorder lands?
+...
+> How about MUG-9? Can both share one order?
+[tool_use] MUG-9
+[thinking] 300 units at 30 a week is 10 weeks. Both come from SUP-2, with a 200-unit minimum.
+[text] MUG-9 has about 10 weeks of stock. Both come from SUP-2, so they can share an order.
+```
+
+Claude doesn’t look up the supplier again, because that result is in the history. The first response of this turn has no thinking block, and the loop handles that with no special case. Keep adding to the history and don’t edit it, because [preserved thinking](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking) ties each block to what came before it.
+
+## Measure the thinking in each turn
+
+The summaries don’t show what the thinking cost. Add up the output tokens and thinking tokens across the requests of each turn.
+
+<CodeGroup exclude="shell">
+  ```python Python
+  client = anthropic.Anthropic()
+
+  RECORDS = {
+      "MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+      "MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+      "SUP-2": "lead time: 4 weeks, minimum order: 200 units",
+  }
+
+  get_record: ToolParam = {
+      "name": "get_record",
+      "description": "Get a product or supplier record by ID.",
+      "input_schema": {
+          "type": "object",
+          "properties": {"id": {"type": "string"}},
+          "required": ["id"],
+      },
+  }
+
+  SYSTEM = (
+      "After each tool result, reflect on what it shows and "
+      "plan your next step before you act."
+  )
+
+  messages: list[MessageParam] = []
+
+
+  def send() -> Message:
+      response = client.messages.create(
+          model="claude-opus-5-6",
+          max_tokens=16000,
+          thinking={"type": "adaptive", "display": "summarized"},
+          system=SYSTEM,
+          tools=[get_record],
+          messages=messages,
+      )
+      for block in response.content:
+          match block.type:
+              case "thinking" if block.thinking:
+                  print(f"[thinking] {block.thinking}")
+              case "tool_use":
+                  print(f"[tool_use] {block.input['id']}")
+              case "text":
+                  print(f"[text] {block.text}")
+      return response
+
+
+  def ask(question: str) -> None:
+      print(f"> {question}")
+      messages.append({"role": "user", "content": question})
+      output = thinking = 0
+      while True:
+          response = send()
+          output += response.usage.output_tokens
+          if details := response.usage.output_tokens_details:
+              thinking += details.thinking_tokens
+          # Send the response back whole, thinking blocks included
+          messages.append({"role": "assistant", "content": response.content})
+          if response.stop_reason != "tool_use":
+              break
+          results: list[ToolResultBlockParam] = [
+              {
+                  "type": "tool_result",
+                  "tool_use_id": block.id,
+                  "content": RECORDS.get(str(block.input["id"]), "Not found"),
+              }
+              for block in response.content
+              if block.type == "tool_use"
+          ]
+          messages.append({"role": "user", "content": results})
+      print(f"Turn: {output} output tokens, {thinking} for thinking")
+
+
+  ask("Will product MUG-7 sell out before a reorder lands?")
+  ask("How about MUG-9? Can both share one order?")
+  ```
+
+  ```typescript TypeScript
+  const client = new Anthropic();
+
+  const records: Record<string, string> = {
+    "MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+    "MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+    "SUP-2": "lead time: 4 weeks, minimum order: 200 units"
+  };
+
+  const getRecord: Anthropic.Tool = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: { id: { type: "string" } },
+      required: ["id"]
+    }
+  };
+
+  const system =
+    "After each tool result, reflect on what it shows and " +
+    "plan your next step before you act.";
+
+  const messages: Anthropic.MessageParam[] = [];
+
+  async function send(): Promise<Anthropic.Message> {
+    const response = await client.messages.create({
+      model: "claude-opus-5-6",
+      max_tokens: 16000,
+      thinking: { type: "adaptive", display: "summarized" },
+      system,
+      tools: [getRecord],
+      messages
+    });
+    for (const block of response.content) {
+      switch (block.type) {
+        case "thinking":
+          if (block.thinking) {
+            console.log(`[thinking] ${block.thinking}`);
+          }
+          break;
+        case "tool_use":
+          console.log(`[tool_use] ${(block.input as { id: string }).id}`);
+          break;
+        case "text":
+          console.log(`[text] ${block.text}`);
+          break;
+      }
+    }
+    return response;
+  }
+
+  async function ask(question: string): Promise<void> {
+    console.log(`> ${question}`);
+    messages.push({ role: "user", content: question });
+    let output = 0;
+    let thinking = 0;
+    while (true) {
+      const response = await send();
+      output += response.usage.output_tokens;
+      thinking += response.usage.output_tokens_details?.thinking_tokens ?? 0;
+      // Send the response back whole, thinking blocks included
+      messages.push({ role: "assistant", content: response.content });
+      if (response.stop_reason !== "tool_use") {
+        break;
+      }
+      const results: Anthropic.ToolResultBlockParam[] = [];
+      for (const block of response.content) {
+        if (block.type !== "tool_use") {
+          continue;
+        }
+        const { id } = block.input as { id: string };
+        results.push({
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: records[id] ?? "Not found"
+        });
+      }
+      messages.push({ role: "user", content: results });
+    }
+    console.log(`Turn: ${output} output tokens, ${thinking} for thinking`);
+  }
+
+  await ask("Will product MUG-7 sell out before a reorder lands?");
+  await ask("How about MUG-9? Can both share one order?");
+  ```
+
+  ```csharp C#
+  AnthropicClient client = new();
+
+  var records = new Dictionary<string, string>
+  {
+      ["MUG-7"] = "stock: 140, weekly sales: 45, supplier: SUP-2",
+      ["MUG-9"] = "stock: 300, weekly sales: 30, supplier: SUP-2",
+      ["SUP-2"] = "lead time: 4 weeks, minimum order: 200 units",
+  };
+
+  var getRecord = new Tool
+  {
+      Name = "get_record",
+      Description = "Get a product or supplier record by ID.",
+      InputSchema = new InputSchema
+      {
+          Properties = new Dictionary<string, JsonElement>
+          {
+              ["id"] = JsonSerializer.SerializeToElement(
+                  new { type = "string" }),
+          },
+          Required = ["id"],
+      },
+  };
+
+  const string SystemPrompt =
+      "After each tool result, reflect on what it shows and "
+      + "plan your next step before you act.";
+
+  List<MessageParam> messages = [];
+
+  async Task<Message> Send()
+  {
+      var response = await client.Messages.Create(new MessageCreateParams
+      {
+          Model = Model.ClaudeOpus5_6,
+          MaxTokens = 16000,
+          Thinking = new ThinkingConfigAdaptive
+          {
+              Display = Display.Summarized,
+          },
+          System = SystemPrompt,
+          Tools = [getRecord],
+          Messages = messages,
+      });
+      foreach (var block in response.Content)
+      {
+          if (block.TryPickThinking(out var thinking)
+              && thinking.Thinking != "")
+              Console.WriteLine($"[thinking] {thinking.Thinking}");
+          else if (block.TryPickToolUse(out var toolUse))
+              Console.WriteLine($"[tool_use] {toolUse.Input["id"]}");
+          else if (block.TryPickText(out var text))
+              Console.WriteLine($"[text] {text.Text}");
+      }
+      return response;
+  }
+
+  async Task Ask(string question)
+  {
+      Console.WriteLine($"> {question}");
+      messages.Add(new UserMessageParam { Content = question });
+      long output = 0, thinking = 0;
+      while (true)
+      {
+          var response = await Send();
+          output += response.Usage.OutputTokens;
+          thinking +=
+              response.Usage.OutputTokensDetails?.ThinkingTokens ?? 0;
+          // Send the response back whole, thinking blocks included
+          messages.Add(new AssistantMessageParam
+          {
+              Content = response.Content
+                  .Select(block => new ContentBlockParam(block.Json))
+                  .ToList(),
+          });
+          if (response.StopReason != StopReason.ToolUse) break;
+          List<ContentBlockParam> results = [];
+          foreach (var block in response.Content)
+          {
+              if (!block.TryPickToolUse(out var toolUse)) continue;
+              var id = toolUse.Input["id"].ToString();
+              results.Add(new ToolResultBlockParam(toolUse.ID)
+              {
+                  Content = records.GetValueOrDefault(id, "Not found"),
+              });
+          }
+          messages.Add(new UserMessageParam { Content = results });
+      }
+      Console.WriteLine(
+          $"Turn: {output} output tokens, {thinking} for thinking");
+  }
+
+  await Ask("Will product MUG-7 sell out before a reorder lands?");
+  await Ask("How about MUG-9? Can both share one order?");
+  ```
+
+  ```go Go
+  var client = anthropic.NewClient()
+
+  var records = map[string]string{
+  	"MUG-7": "stock: 140, weekly sales: 45, supplier: SUP-2",
+  	"MUG-9": "stock: 300, weekly sales: 30, supplier: SUP-2",
+  	"SUP-2": "lead time: 4 weeks, minimum order: 200 units",
+  }
+
+  var getRecord = anthropic.ToolParam{
+  	Name: "get_record",
+  	Description: anthropic.String(
+  		"Get a product or supplier record by ID.",
+  	),
+  	InputSchema: anthropic.ToolInputSchemaParam{
+  		Properties: map[string]any{
+  			"id": map[string]any{"type": "string"},
+  		},
+  		Required: []string{"id"},
+  	},
+  }
+
+  const systemPrompt = "After each tool result, reflect on what it shows " +
+  	"and plan your next step before you act."
+
+  var messages []anthropic.MessageParam
+
+  func recordID(toolUse anthropic.ToolUseBlock) string {
+  	var input struct {
+  		ID string `json:"id"`
+  	}
+  	if err := json.Unmarshal(toolUse.Input, &input); err != nil {
+  		log.Fatal(err)
+  	}
+  	return input.ID
+  }
+
+  func send() *anthropic.Message {
+  	ctx := context.Background()
+  	adaptive := &anthropic.ThinkingConfigAdaptiveParam{
+  		Display: anthropic.ThinkingConfigAdaptiveDisplaySummarized,
+  	}
+  	response, err := client.Messages.New(ctx, anthropic.MessageNewParams{
+  		Model:     anthropic.ModelClaudeOpus5_6,
+  		MaxTokens: 16000,
+  		Thinking: anthropic.ThinkingConfigParamUnion{
+  			OfAdaptive: adaptive,
+  		},
+  		System:   []anthropic.TextBlockParam{{Text: systemPrompt}},
+  		Tools:    []anthropic.ToolUnionParam{{OfTool: &getRecord}},
+  		Messages: messages,
+  	})
+  	if err != nil {
+  		log.Fatal(err)
+  	}
+  	for _, block := range response.Content {
+  		switch block := block.AsAny().(type) {
+  		case anthropic.ThinkingBlock:
+  			if block.Thinking != "" {
+  				fmt.Println("[thinking]", block.Thinking)
+  			}
+  		case anthropic.ToolUseBlock:
+  			fmt.Println("[tool_use]", recordID(block))
+  		case anthropic.TextBlock:
+  			fmt.Println("[text]", block.Text)
+  		}
+  	}
+  	return response
+  }
+
+  func ask(question string) {
+  	fmt.Println(">", question)
+  	messages = append(
+  		messages,
+  		anthropic.NewUserMessage(anthropic.NewTextBlock(question)),
+  	)
+  	var output, thinking int64
+  	for {
+  		response := send()
+  		output += response.Usage.OutputTokens
+  		thinking += response.Usage.OutputTokensDetails.ThinkingTokens
+  		// Send the response back whole, thinking blocks included
+  		messages = append(messages, response.ToParam())
+  		if response.StopReason != anthropic.StopReasonToolUse {
+  			break
+  		}
+  		var results []anthropic.ContentBlockParamUnion
+  		for _, block := range response.Content {
+  			if toolUse, ok := block.AsAny().(anthropic.ToolUseBlock); ok {
+  				record, found := records[recordID(toolUse)]
+  				if !found {
+  					record = "Not found"
+  				}
+  				results = append(results, anthropic.NewToolResultBlock(
+  					toolUse.ID, record, false,
+  				))
+  			}
+  		}
+  		messages = append(messages, anthropic.NewUserMessage(results...))
+  	}
+  	fmt.Printf(
+  		"Turn: %d output tokens, %d for thinking\n", output, thinking,
+  	)
+  }
+
+  func main() {
+  	ask("Will product MUG-7 sell out before a reorder lands?")
+  	ask("How about MUG-9? Can both share one order?")
+  }
+  ```
+
+  ```java Java
+  final AnthropicClient client = AnthropicOkHttpClient.fromEnv();
+
+  final Map<String, String> records = Map.of(
+      "MUG-7", "stock: 140, weekly sales: 45, supplier: SUP-2",
+      "MUG-9", "stock: 300, weekly sales: 30, supplier: SUP-2",
+      "SUP-2", "lead time: 4 weeks, minimum order: 200 units");
+
+  final Tool getRecord = Tool.builder()
+      .name("get_record")
+      .description("Get a product or supplier record by ID.")
+      .inputSchema(Tool.InputSchema.builder()
+          .properties(
+              JsonValue.from(Map.of("id", Map.of("type", "string"))))
+          .required(List.of("id"))
+          .build())
+      .build();
+
+  // The builder holds the messages of the conversation
+  final MessageCreateParams.Builder params = MessageCreateParams.builder()
+      .model(Model.CLAUDE_OPUS_5_6)
+      .maxTokens(16000L)
+      .thinking(ThinkingConfigAdaptive.builder()
+          .display(ThinkingConfigAdaptive.Display.SUMMARIZED)
+          .build())
+      .system("After each tool result, reflect on what it shows and "
+          + "plan your next step before you act.")
+      .addTool(getRecord);
+
+  String recordId(ToolUseBlock toolUse) {
+      return String.valueOf(toolUse._input().convert(Map.class).get("id"));
+  }
+
+  Message send() {
+      Message response = client.messages().create(params.build());
+      for (var block : response.content()) {
+          block.thinking()
+              .filter(thinking -> !thinking.thinking().isEmpty())
+              .ifPresent(thinking ->
+                  IO.println("[thinking] " + thinking.thinking()));
+          block.toolUse()
+              .ifPresent(call -> IO.println("[tool_use] " + recordId(call)));
+          block.text()
+              .ifPresent(text -> IO.println("[text] " + text.text()));
+      }
+      return response;
+  }
+
+  void ask(String question) {
+      IO.println("> " + question);
+      params.addUserMessage(question);
+      long output = 0, thinking = 0;
+      while (true) {
+          Message response = send();
+          output += response.usage().outputTokens();
+          thinking += response.usage().outputTokensDetails()
+              .map(details -> details.thinkingTokens())
+              .orElse(0L);
+          // Send the response back whole, thinking blocks included
+          params.addMessage(response);
+          if (!StopReason.TOOL_USE.equals(
+                  response.stopReason().orElse(null))) {
+              break;
+          }
+          List<ContentBlockParam> results = new ArrayList<>();
+          for (var block : response.content()) {
+              block.toolUse().ifPresent(toolUse -> results.add(
+                  ContentBlockParam.ofToolResult(
+                      ToolResultBlockParam.builder()
+                          .toolUseId(toolUse.id())
+                          .content(records.getOrDefault(
+                              recordId(toolUse), "Not found"))
+                          .build())));
+          }
+          params.addUserMessageOfContentBlockParams(results);
+      }
+      IO.println("Turn: " + output + " output tokens, "
+          + thinking + " for thinking");
+  }
+
+  void main() {
+      ask("Will product MUG-7 sell out before a reorder lands?");
+      ask("How about MUG-9? Can both share one order?");
+  }
+  ```
+
+  ```php PHP
+  $client = new Client();
+
+  const RECORDS = [
+      'MUG-7' => 'stock: 140, weekly sales: 45, supplier: SUP-2',
+      'MUG-9' => 'stock: 300, weekly sales: 30, supplier: SUP-2',
+      'SUP-2' => 'lead time: 4 weeks, minimum order: 200 units',
+  ];
+
+  const GET_RECORD = [
+      'name' => 'get_record',
+      'description' => 'Get a product or supplier record by ID.',
+      'inputSchema' => [
+          'type' => 'object',
+          'properties' => ['id' => ['type' => 'string']],
+          'required' => ['id'],
+      ],
+  ];
+
+  const SYSTEM = 'After each tool result, reflect on what it shows and '
+      . 'plan your next step before you act.';
+
+  $messages = [];
+
+  /** @param list<UserMessageParam|AssistantMessageParam> $messages */
+  function send(Client $client, array $messages): Message
+  {
+      $response = $client->messages->create(
+          model: Model::CLAUDE_OPUS_5_6,
+          maxTokens: 16000,
+          thinking: ['type' => 'adaptive', 'display' => 'summarized'],
+          system: SYSTEM,
+          tools: [GET_RECORD],
+          messages: $messages,
+      );
+      foreach ($response->content as $block) {
+          switch (true) {
+              case $block instanceof \Anthropic\Messages\ThinkingBlock:
+                  if ($block->thinking !== '') {
+                      echo "[thinking] {$block->thinking}\n";
+                  }
+                  break;
+              case $block instanceof \Anthropic\Messages\ToolUseBlock:
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  echo "[tool_use] {$input['id']}\n";
+                  break;
+              case $block instanceof \Anthropic\Messages\TextBlock:
+                  echo "[text] {$block->text}\n";
+                  break;
+          }
+      }
+
+      return $response;
+  }
+
+  /** @param list<UserMessageParam|AssistantMessageParam> $messages */
+  function ask(Client $client, array &$messages, string $question): void
+  {
+      echo "> {$question}\n";
+      $messages[] = UserMessageParam::with(content: $question);
+      $output = $thinking = 0;
+      while (true) {
+          $response = send($client, $messages);
+          $output += $response->usage->outputTokens;
+          $details = $response->usage->outputTokensDetails;
+          $thinking += $details === null ? 0 : $details->thinkingTokens;
+          // Send the response back whole, thinking blocks included
+          $messages[] = AssistantMessageParam::fromArray([
+              'content' => $response->content,
+          ]);
+          if ($response->stopReason !== 'tool_use') {
+              break;
+          }
+          $results = [];
+          foreach ($response->content as $block) {
+              if ($block instanceof \Anthropic\Messages\ToolUseBlock) {
+                  /** @var array{id: string} $input */
+                  $input = $block->input;
+                  $results[] = ToolResultBlockParam::with(
+                      toolUseID: $block->id,
+                      content: RECORDS[$input['id']] ?? 'Not found',
+                  );
+              }
+          }
+          $messages[] = UserMessageParam::with(content: $results);
+      }
+      echo "Turn: {$output} output tokens, {$thinking} for thinking\n";
+  }
+
+  ask(
+      $client,
+      $messages,
+      'Will product MUG-7 sell out before a reorder lands?',
+  );
+  ask($client, $messages, 'How about MUG-9? Can both share one order?');
+  ```
+
+  ```ruby Ruby
+  CLIENT = Anthropic::Client.new
+
+  RECORDS = {
+    "MUG-7" => "stock: 140, weekly sales: 45, supplier: SUP-2",
+    "MUG-9" => "stock: 300, weekly sales: 30, supplier: SUP-2",
+    "SUP-2" => "lead time: 4 weeks, minimum order: 200 units"
+  }
+
+  GET_RECORD = {
+    name: "get_record",
+    description: "Get a product or supplier record by ID.",
+    input_schema: {
+      type: "object",
+      properties: {id: {type: "string"}},
+      required: ["id"]
+    }
+  }
+
+  SYSTEM = "After each tool result, reflect on what it shows and " \
+    "plan your next step before you act."
+
+  def send_request(messages)
+    response = CLIENT.messages.create(
+      model: Anthropic::Model::CLAUDE_OPUS_5_6,
+      max_tokens: 16_000,
+      thinking: {type: :adaptive, display: :summarized},
+      system_: SYSTEM,
+      tools: [GET_RECORD],
+      messages: messages
+    )
+    response.content.each do |block|
+      case block
+      when Anthropic::Models::ThinkingBlock
+        puts "[thinking] #{block.thinking}" unless block.thinking.empty?
+      when Anthropic::Models::ToolUseBlock
+        puts "[tool_use] #{block.input[:id]}"
+      when Anthropic::Models::TextBlock
+        puts "[text] #{block.text}"
+      end
+    end
+    response
+  end
+
+  def ask(messages, question)
+    puts "> #{question}"
+    messages << {role: "user", content: question}
+    output = thinking = 0
+    loop do
+      response = send_request(messages)
+      output += response.usage.output_tokens
+      thinking += response.usage.output_tokens_details&.thinking_tokens || 0
+      # Send the response back whole, thinking blocks included
+      messages << {role: "assistant", content: response.content}
+      break unless response.stop_reason == :tool_use
+
+      calls = response.content.grep(Anthropic::Models::ToolUseBlock)
+      results = calls.map do |block|
+        {
+          type: "tool_result",
+          tool_use_id: block.id,
+          content: RECORDS.fetch(block.input[:id], "Not found")
+        }
+      end
+      messages << {role: "user", content: results}
+    end
+    puts "Turn: #{output} output tokens, #{thinking} for thinking"
+  end
+
+  messages = []
+  ask(messages, "Will product MUG-7 sell out before a reorder lands?")
+  ask(messages, "How about MUG-9? Can both share one order?")
+  ```
+
+  ```rust Rust
+  // cargo add anthropic schemars serde \
+  //   --features anthropic/schemars,serde/derive
+  // ...
+  #[derive(Deserialize, JsonSchema)]
+  struct GetRecord {
+      id: String,
+  }
+
+  const SYSTEM: &str = "After each tool result, reflect on what it shows \
+      and plan your next step before you act.";
+
+  fn get_record(id: &str) -> &'static str {
+      match id {
+          "MUG-7" => "stock: 140, weekly sales: 45, supplier: SUP-2",
+          "MUG-9" => "stock: 300, weekly sales: 30, supplier: SUP-2",
+          "SUP-2" => "lead time: 4 weeks, minimum order: 200 units",
+          _ => "Not found",
+      }
+  }
+
+  async fn send(client: &Client, params: &MessageCreateParams) -> anthropic::Result<Message> {
+      let response = client.messages().create(params).await?;
+      for block in &response.content {
+          match block {
+              ContentBlock::Thinking(block) if !block.thinking.is_empty() => {
+                  println!("[thinking] {}", block.thinking)
+              }
+              ContentBlock::ToolUse(block) => {
+                  let GetRecord { id } = block.parse_input()?;
+                  println!("[tool_use] {id}")
+              }
+              ContentBlock::Text(block) => {
+                  println!("[text] {}", block.text)
+              }
+              _ => {}
+          }
+      }
+      Ok(response)
+  }
+
+  async fn ask(
+      client: &Client,
+      params: &mut MessageCreateParams,
+      question: &str,
+  ) -> anthropic::Result<()> {
+      println!("> {question}");
+      params.messages.push(MessageParam::user(question));
+      let (mut output, mut thinking) = (0, 0);
+      loop {
+          let response = send(client, params).await?;
+          output += response.usage.output_tokens;
+          if let Some(details) = &response.usage.output_tokens_details {
+              thinking += details.thinking_tokens;
+          }
+          // Send the response back whole, thinking blocks included
+          params.messages.push(response.clone().into());
+          if response.stop_reason != Some(StopReason::ToolUse) {
+              break;
+          }
+          let tool_results: Vec<_> = response
+              .tool_uses()
+              .map(|call| match call.parse_input::<GetRecord>() {
+                  Ok(input) => call.result(get_record(&input.id)),
+                  Err(error) => call.error_result(error.to_string()),
+              })
+              .collect();
+          params.messages.push(MessageParam::user(tool_results));
+      }
+      println!("Turn: {output} output tokens, {thinking} for thinking");
+      Ok(())
+  }
+
+  #[tokio::main]
+  async fn main() -> anthropic::Result<()> {
+      let client = Client::from_env()?;
+
+      let tool = Tool::for_type::<GetRecord>("get_record")
+          .description("Get a product or supplier record by ID.");
+      let thinking = ThinkingConfigAdaptive::new().display(ThinkingDisplayMode::Summarized);
+
+      // The params hold the messages of the conversation
+      let mut params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_6)
+          .max_tokens(16_000)
+          .messages([])
+          .thinking(thinking)
+          .system(SYSTEM)
+          .add_tool(tool)
+          .build();
+
+      ask(
+          &client,
+          &mut params,
+          "Will product MUG-7 sell out before a reorder lands?",
+      )
+      .await?;
+      ask(
+          &client,
+          &mut params,
+          "How about MUG-9? Can both share one order?",
+      )
+      .await?;
+      Ok(())
+  }
+  ```
+</CodeGroup>
+
+```text Output wrap
+> Will product MUG-7 sell out before a reorder lands?
+...
+Turn: 595 output tokens, 99 for thinking
+> How about MUG-9? Can both share one order?
+...
+Turn: 733 output tokens, 148 for thinking
+```
+
+These counts come from one run on Claude Opus 5.5. Thinking is part of the output total, and it returns as input on later requests. To change how much Claude thinks, adjust [effort](https://platform.claude.com/docs/en/build-with-claude/effort) and compare the counts.
+
+## What you built
+
+The loop has the three habits that every agent with thinking needs: read blocks by type, send each response back whole, and only add to the history. Before production, handle the other [stop reasons](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons), such as `max_tokens`, and limit the number of requests in a turn. The [tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner) runs the same loop for you.
