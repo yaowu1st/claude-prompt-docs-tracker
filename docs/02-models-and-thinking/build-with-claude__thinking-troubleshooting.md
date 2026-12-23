@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/thinking-trou
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/thinking-troubleshooting.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "cf08831b0c620fd69581e193d607c6d56f859fa0d86329e43583ef100f6e9fd1"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "caf88d100b9280060ae5974d6d34982648c32014f084427ec096bfc4d6e85e08"
 ---
 
 # Thinking troubleshooting
@@ -52,6 +52,8 @@ Lower effort and compare `usage.output_tokens_details.thinking_tokens` before an
 ## The response stops before the answer is done
 
 Raise `max_tokens` if the request needed the reasoning, or lower effort if it didn’t. A `stop_reason` of `max_tokens` means that thinking and text together reached the limit. A limit that fits an answer alone is often too small once Claude thinks about a hard request.
+
+When thinking uses all of `max_tokens`, [Resumable Messages](https://platform.claude.com/docs/en/build-with-claude/resumption) lets Claude continue the same reasoning in another request.
 
 ## The SDK refuses a large `max_tokens` value
 

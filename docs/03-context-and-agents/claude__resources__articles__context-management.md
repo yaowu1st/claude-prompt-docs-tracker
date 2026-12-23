@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/context-management"
 fetched_from: "https://claude.com/resources/articles/context-management"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "b282dcf19cf68d30c2d810dae84989fc5bc5fc177c3514a6c6b3f5a1d22eefa4"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "0bfc580f47f2bc12edd419c91c9f8c0cc8983d1dad5d74a4e15d2539dd102670"
 ---
 
 # Managing context on the Claude Developer Platform
@@ -67,6 +67,17 @@ Explore all resources
 Article
 Dec 21, 2026
 
+### Claude Opus 5.6 and Claude Sonnet 5.6
+
+More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+
+Claude apps
+2 more
+: Claude Code and Claude Platform
+(opens in new tab)
+Article
+Dec 21, 2026
+
 ### Turn ideas into physical objects with Claude 3D Builds
 
 Go from idea to 3D model with Claude 3D Builds, now in beta.
@@ -100,11 +111,3 @@ Dec 16, 2026
 ### Advancing Claude for Microsoft 365
 
 Claude Enterprise
-Article
-Dec 15, 2026
-
-### Making Claude Science easier to use and share
-
-Researchers can now use Claude Science alongside their other projects and tools in Claude.
-
-Claude Science

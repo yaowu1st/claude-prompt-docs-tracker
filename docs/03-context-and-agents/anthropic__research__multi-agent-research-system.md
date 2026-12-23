@@ -4,8 +4,8 @@ source_url: "https://www.anthropic.com/research/multi-agent-research-system"
 fetched_from: "https://www.anthropic.com/research/multi-agent-research-system"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-02T15:59:13Z"
-content_sha256: "01d92d37ad94f9316034b907e57a75eb2774d9957b552537b3aeba90e6c6ef61"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "f3af0c67179f89fb4942ab9e643cd343411a76182dc9046e1f914f5bedc9afa0"
 ---
 
 # How we built our multi-agent research system
@@ -123,7 +123,7 @@ Explore courses
 
 ### Contributors
 
-Written by Jeremy Hadfield, Barry Zhang, Kenneth Lien, Florian Scholz, Jeremy Fox, and Daniel Ford.
+Written by Jeremy Hadfield, Barry Zhang, Kenneth, Florian Scholz, Jeremy Fox, and Daniel Ford.
 
 ### Acknowledgments
 

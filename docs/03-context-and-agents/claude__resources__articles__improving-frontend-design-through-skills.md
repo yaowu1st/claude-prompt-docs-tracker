@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/improving-frontend-design-thr
 fetched_from: "https://claude.com/resources/articles/improving-frontend-design-through-skills"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "b2d79133019624d8f126326da78cb1690db688e29bbc70e33261c34eab9afacc"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "c702d0030fe09acaaea7fa3548e67044e1730932c16c95854688f2270c102dc0"
 ---
 
 # Improving frontend design through Skills
@@ -203,6 +203,17 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 21, 2026
+
+### Getting the most out of Opus 5.6
+
+How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check.
+
+Claude Code
+1 more
+: Claude Platform
+(opens in new tab)
+Article
 Dec 18, 2026
 
 ### Seven security projects for defenders to start now
@@ -241,11 +252,3 @@ Our best practices moved from the prompt to your setup. Here’s how to set up l
 
 Claude Code
 (opens in new tab)
-Article
-Dec 14, 2026
-
-### Don't let infrastructure slow down your agent build
-
-Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
-
-Claude Platform

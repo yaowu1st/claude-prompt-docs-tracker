@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-generator"
 fetched_from: "https://claude.com/resources/articles/prompt-generator"
 category: "04-tools-and-tutorials"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "7ce72663dc19bdd63dae4e17e95a019fcbc1abfd21918b21c08306e3f4d29c46"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "de1c68a05f3fc276e38386c314603ee05cc5b27b7edbba00a921acf94c12f9ac"
 ---
 
 # Generate better prompts in the developer console
@@ -90,6 +90,17 @@ Explore all resources
 Article
 Dec 21, 2026
 
+### Claude Opus 5.6 and Claude Sonnet 5.6
+
+More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+
+Claude apps
+2 more
+: Claude Code and Claude Platform
+(opens in new tab)
+Article
+Dec 21, 2026
+
 ### Turn ideas into physical objects with Claude 3D Builds
 
 Go from idea to 3D model with Claude 3D Builds, now in beta.
@@ -123,11 +134,3 @@ Dec 16, 2026
 ### Advancing Claude for Microsoft 365
 
 Claude Enterprise
-Article
-Dec 15, 2026
-
-### Making Claude Science easier to use and share
-
-Researchers can now use Claude Science alongside their other projects and tools in Claude.
-
-Claude Science

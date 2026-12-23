@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/prompt-caching"
 fetched_from: "https://claude.com/resources/articles/prompt-caching"
 category: "03-context-and-agents"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "2dd3aca3d507004fe1b3010b4157d146d606ac0d2bdf58d80519b6026e94adf8"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "30e7c310d713452097ae9dc0bdedf3052645f0c97c893d8019913a6c9a0b65f8"
 ---
 
 # Prompt caching with Claude
@@ -70,6 +70,17 @@ Explore all resources
 Article
 Dec 21, 2026
 
+### Claude Opus 5.6 and Claude Sonnet 5.6
+
+More thorough, more perceptive models for the work teams do most. Claude Opus 5.6 brings new depth to complex coding and 3D design, and Claude Sonnet 5.6 can bring higher quality to everyday reports, reviews, and bug fixes.
+
+Claude apps
+2 more
+: Claude Code and Claude Platform
+(opens in new tab)
+Article
+Dec 21, 2026
+
 ### Turn ideas into physical objects with Claude 3D Builds
 
 Go from idea to 3D model with Claude 3D Builds, now in beta.
@@ -103,11 +114,3 @@ Dec 16, 2026
 ### Advancing Claude for Microsoft 365
 
 Claude Enterprise
-Article
-Dec 15, 2026
-
-### Making Claude Science easier to use and share
-
-Researchers can now use Claude Science alongside their other projects and tools in Claude.
-
-Claude Science

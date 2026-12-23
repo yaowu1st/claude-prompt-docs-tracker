@@ -4,8 +4,8 @@ source_url: "https://claude.com/resources/articles/best-practices-for-prompt-eng
 fetched_from: "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
 category: "01-prompt-engineering"
 sync_mode: "html_article"
-last_synced_utc: "2026-12-18T23:26:27Z"
-content_sha256: "37f9610dc3d5c12f8f04c3e04b1de586721040438684708c4f5d13cfa8e2460f"
+last_synced_utc: "2026-12-23T00:13:58Z"
+content_sha256: "8c863b306174f628a20a2ae82ce57ed492d6063592c13eb1515b3d5c7f771718"
 ---
 
 # Best practices for prompt engineering for 2026
@@ -443,6 +443,17 @@ Explore more product news and best practices for teams building with Claude.
 
 Explore all resources
 Article
+Dec 21, 2026
+
+### Getting the most out of Opus 5.6
+
+How to hand Opus 5.6 bigger jobs, work from drawings and screenshots, and keep long runs in check.
+
+Claude Code
+1 more
+: Claude Platform
+(opens in new tab)
+Article
 Dec 18, 2026
 
 ### Seven security projects for defenders to start now
@@ -481,11 +492,3 @@ Our best practices moved from the prompt to your setup. Here’s how to set up l
 
 Claude Code
 (opens in new tab)
-Article
-Dec 14, 2026
-
-### Don't let infrastructure slow down your agent build
-
-Enterprise agent projects are rarely delayed because the agent is too hard to build. More often, they are blocked on data, access, and infrastructure.
-
-Claude Platform
