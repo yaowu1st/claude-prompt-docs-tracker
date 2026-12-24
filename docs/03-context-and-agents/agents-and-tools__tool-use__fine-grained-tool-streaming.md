@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/fine-grained-tool-streaming.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "7d40fad63a437666a9c5efd46ea536c662da409fabeed330cae985316c133d91"
+last_synced_utc: "2026-12-24T00:00:46Z"
+content_sha256: "48b4cf23311c8cd933c8679c4b2a09e32bd13b535cccc085f649ab9b31896bca"
 ---
 
 # Fine-grained tool streaming
@@ -525,7 +525,7 @@ Complete tool input: {"filename": "poem.txt", "lines_of_text": ["The Wanderer's 
 
 Without `eager_input_streaming`, the API buffers and validates each parameter value before streaming it back, so nothing prints for a large parameter until Claude has finished generating it. With it, fragments arrive from the moment Claude starts the parameter, and they are typically longer, with fewer mid-word breaks.
 
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), the input of a [strict tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can arrive in larger parts or all at once at the end of the call. This happens even with fine-grained streaming on. The call’s block can stay open with its input cut short, so run the tool only when the stop reason is `tool_use`. Don’t send an open block back in your next request. See [Streaming strict tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
+The input of a [strict tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) can arrive in larger parts or all at once at the end of the call. This happens even with fine-grained streaming on. The call’s block can stay open with its input cut short, so run the tool only when the stop reason is `tool_use`. Don’t send an open block back in your next request. See [Streaming strict tool calls](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#streaming-strict-tool-calls).
 
 ## Accumulating tool input deltas
 

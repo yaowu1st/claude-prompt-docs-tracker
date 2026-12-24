@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "e2fb05149e71a7f49e5c16aa495255cba0f9df67a169e58531fd39c963f5c2af"
+last_synced_utc: "2026-12-24T00:00:46Z"
+content_sha256: "1f51d90ea611d70d84b90f3a1f0296353f00734e6bdd459b81f21f81eb23ff35"
 ---
 
 # Tool search tool
@@ -625,9 +625,9 @@ The computer use and browser use toolsets (`computer_toolset_20260801` and `brow
 
 Both tool search variants (`regex` and `bm25`) search tool names, descriptions, argument names, and argument descriptions.
 
-Internally, the API excludes deferred tools from the system-prompt prefix. When Claude discovers a deferred tool through tool search, the API appends a `tool_reference` block inline in the conversation, then expands it into the full tool definition before passing it to Claude. The grammar for [strict mode](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) builds from the full list of tools, so using `defer_loading` with strict mode doesn’t make the API recompile the grammar.
+Internally, the API excludes deferred tools from the system-prompt prefix. When Claude discovers a deferred tool through tool search, the API appends a `tool_reference` block inline in the conversation, then expands it into the full tool definition before passing it to Claude.
 
-What this section says about the grammar describes Claude 5.5 and earlier models. For later models, see [When a call doesn’t match](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) in Strict tool use.
+On [Claude 5.5 and earlier models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models#grammar-compilation-and-caching), the grammar for [strict mode](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) builds from the full list of tools, so using `defer_loading` with strict mode doesn’t make the API recompile the grammar.
 
 ## Response format
 

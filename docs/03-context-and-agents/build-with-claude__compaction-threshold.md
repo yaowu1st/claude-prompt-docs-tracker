@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/build-with-claude/compaction-th
 fetched_from: "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "cda90cf017373fe3c54ed27fd8ca65918d4df05eb840b0bcb8f4fce9df4b0837"
+last_synced_utc: "2026-12-24T00:00:46Z"
+content_sha256: "9dd10521bca996ed733542ba44513977a9661cc50472ecaad5bde1f65e4aceab"
 ---
 
 # Compaction at a token threshold
@@ -2510,8 +2510,6 @@ The `iterations` array shows usage for each sampling iteration. When compaction 
 ### Server tools
 
 When using server tools (such as web search), the compaction trigger is checked at the start of each sampling iteration. Compaction might occur multiple times within a single request depending on your trigger threshold and the amount of output generated.
-
-On [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models), compaction might not run again in a request after a [strict tool call](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) doesn’t match its schema.
 
 ### Message threads
 

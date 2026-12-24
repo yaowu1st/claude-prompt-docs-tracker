@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/models/fable-5-2/migration-guid
 fetched_from: "https://platform.claude.com/docs/en/models/fable-5-2/migration-guide.md"
 category: "02-models-and-thinking"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "20e1867b4630dd4d57682b0e57290748f5574227e3876f23b985233e6744c714"
+last_synced_utc: "2026-12-24T00:00:46Z"
+content_sha256: "073ee1a8650caf139840e6ec2c4598c77d553fc04254ea48fc9beeb443746526"
 ---
 
 # Claude Fable 5.2 and Claude Mythos 5.2 migration guide
@@ -184,7 +184,7 @@ Most of the steps for Claude Opus 5.5 apply to Claude Opus 5.6, which has the sa
 
 * **Model switches:** Claude Fable 5.2 can’t read Claude Opus 5.6’s thinking blocks, so the API drops them without an error. If a conversation needs its earlier reasoning, finish it on Claude Opus 5.6. A switch from Claude Fable 5.2 to Claude Opus 5.6 keeps the reasoning.
 * **Fallback models:** If you name `claude-opus-5-5` as a fallback model, replace it with one of Claude Fable 5.2’s [permitted fallback targets](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models#permitted-fallback-models).
-* **Structured outputs:** Check your requests against Claude Fable 5.2’s lower [schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules#schema-complexity-limits), such as 20 strict tools instead of 256. A request over a limit returns a 400 error.
+* **Structured outputs:** Check your requests against Claude Fable 5.2’s lower [schema complexity limits](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models#complexity-limits), such as 20 strict tools instead of 256. A request over a limit returns a 400 error.
 * **Prefix checks:** If your code passes the [prefix check](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks#prefix-check) on Claude Opus 5.6, you don’t need to test it again. Claude Fable 5.2 checks for the same edits to earlier turns.
 
 Then, work through [Migrating to Claude Fable 5.2 from Claude Opus 5.5](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide#migrating-from-claude-opus-5-5-to-claude-fable-5-2) with `claude-opus-5-6` as the model ID you replace. If you use fast mode, check [Availability of fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode#feature-availability) for each model’s platforms.

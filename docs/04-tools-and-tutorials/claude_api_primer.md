@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/claude_api_primer"
 fetched_from: "https://platform.claude.com/docs/en/claude_api_primer.md"
 category: "04-tools-and-tutorials"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "6ccccfde31daa3fc566e07f8b76ae9a1d5dfe43391e7ccb581dd98098a8d5d5a"
+last_synced_utc: "2026-12-24T00:00:46Z"
+content_sha256: "ee3e51f263dd49f10d6c8c24869c97a1613a84d27b868d88eba4d1a2bd4c0d6d"
 ---
 
 # API usage primer for Claude
@@ -203,7 +203,7 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from [enum value capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting#enum-value-casing).
+* **JSON that follows a schema:** Use [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from [capitalization on Claude 5.5 and earlier models](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models#enum-value-casing).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](https://platform.claude.com/docs/en/api/messages/create#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
 * **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices#migrating-away-from-prefilled-responses) section of the Prompting best practices page.

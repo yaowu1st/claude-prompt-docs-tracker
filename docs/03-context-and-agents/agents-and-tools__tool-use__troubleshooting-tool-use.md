@@ -4,8 +4,8 @@ source_url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troub
 fetched_from: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use.md"
 category: "03-context-and-agents"
 sync_mode: "platform_md"
-last_synced_utc: "2026-12-22T01:59:49Z"
-content_sha256: "0f374ad7addc73067f01040dbbfd0adb1cb67c071e6d552cc6fec12e63070950"
+last_synced_utc: "2026-12-24T00:00:46Z"
+content_sha256: "6e11b5eb80546bd1f730bba27972b35c34e35be52d8ee49dc0548a6b57aad20f"
 ---
 
 # Troubleshooting tool use
@@ -65,10 +65,6 @@ A [server tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/se
 * **The previous `stop_reason` was `pause_turn`:** You added a user message. Remove it so that the request ends with the paused response as an `assistant` message.
 
 For the full steps, see [When a server tool is still waiting](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#when-a-server-tool-is-still-waiting) and the [`pause_turn` stop reason](https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons#pause-turn).
-
-## The response stops with `schema_enforcement_failed`
-
-Only [models later than Claude 5.5](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models) return this stop reason. It means that the output didn’t match your [strict tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use#when-a-call-does-not-match) or your JSON output format. Discard the response, and don’t run its tool calls. For the next steps, see [Handling output that never matches a schema](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/output-that-never-matches).
 
 ## Error: thinking blocks cannot be modified
 
